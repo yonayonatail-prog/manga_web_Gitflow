@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Derived visual plan (never canonical source)",
+  "type": "object",
+  "required": ["panel_id", "visual_prompt", "negative_prompt", "pose_hint", "workflow_id", "planner"],
+  "properties": { "panel_id": { "type": "string" }, "visual_prompt": { "type": "string", "minLength": 1 }, "negative_prompt": { "type": "string" }, "pose_hint": { "type": "string" }, "workflow_id": { "type": "string" }, "planner": { "type": "string" } }
+}

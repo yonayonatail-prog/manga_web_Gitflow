@@ -1,0 +1,6 @@
+.manga/
+build/
+__pycache__/
+node_modules/
+*.log
+.env

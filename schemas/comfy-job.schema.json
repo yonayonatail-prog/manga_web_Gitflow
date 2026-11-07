@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved ComfyUI job",
+  "type": "object",
+  "required": ["schema_version", "panel_id", "stage", "source_revision", "prompt", "outputs", "workflow_hash"],
+  "properties": { "schema_version": { "const": "1.0" }, "panel_id": { "type": "string" }, "stage": { "enum": ["raw", "line", "segment", "background"] }, "source_revision": { "type": "string" }, "prompt": { "type": "object", "additionalProperties": { "type": "object", "required": ["class_type", "inputs"], "properties": { "class_type": { "type": "string" }, "inputs": { "type": "object" } } } }, "outputs": { "type": "object", "required": ["image"], "additionalProperties": { "type": "string" } }, "workflow_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+}

@@ -1,0 +1,19 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:4173:4173"
+      - "127.0.0.1:8188:8188"
+    volumes:
+      - ./workspace:/workspace
+    environment:
+      MANGA_MODE: "mock"
+      PLANNER_ENGINE: "external"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

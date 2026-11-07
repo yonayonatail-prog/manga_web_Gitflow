@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manga build manifest",
+  "type": "object",
+  "required": ["schema_version", "source_revision", "source_hash", "mode", "panels"],
+  "properties": {
+    "schema_version": { "const": "1.0" }, "source_revision": { "type": "string" }, "source_hash": { "type": "string" }, "mode": { "enum": ["mock", "comfy"] },
+    "panels": { "type": "object", "additionalProperties": { "type": "object", "required": ["stages"], "properties": { "panel_id": { "type": "string" }, "seed": { "type": "integer" }, "character": { "type": "string" }, "stages": { "type": "object", "additionalProperties": { "$ref": "#/$defs/stage" } } } } }
+  },
+  "$defs": { "stage": { "type": "object", "required": ["hash", "source_revision", "source_hash", "built_at", "input", "dependencies"], "properties": { "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "source_revision": { "type": "string" }, "source_hash": { "type": "string" }, "built_at": { "type": "number" }, "input": { "type": "object" }, "dependencies": { "type": "object", "additionalProperties": { "type": "string" } }, "file": { "type": "string" }, "mask": { "type": "string" }, "adapter": { "type": "string" }, "data": { "type": "object" } } } }
+}

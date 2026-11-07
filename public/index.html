@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manga Gitflow — 漫画制作スタジオ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rampart+One&family=Reggae+One&family=RocknRoll+One&display=swap"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/manga.css"></head>
+<body>
+  <div id="app"><div class="loading-screen"><span class="brand-mark">m</span><p>制作データを読み込んでいます…</p></div></div>
+  <div id="toast" role="status"></div>
+  <dialog id="modal"></dialog>
+  <input type="file" id="import-json" accept=".json,application/json" hidden>
+  <input type="file" id="import-asset" accept="image/png,image/webp,image/gif,image/jpeg,.png,.webp,.gif,.jpg,.jpeg" hidden>
+  <script type="module" src="/app.mjs"></script>
+</body></html>

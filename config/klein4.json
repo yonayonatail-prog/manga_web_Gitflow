@@ -1,0 +1,13 @@
+{
+  "mode": "comfy",
+  "comfy_url": "http://127.0.0.1:8188",
+  "timeout_seconds": 1800,
+  "planner": { "enabled": false, "api_base": "http://127.0.0.1:8080/v1", "model": "configured-qwen-model" },
+  "workflows": {
+    "raw": { "workflow": "workflows/character_flux2_klein4.api.json", "bindings": { "visual_prompt": "4.text", "seed": "6.noise_seed", "width": ["5.width", "9.width"], "height": ["5.height", "9.height"], "filename_prefix": "12.filename_prefix" }, "outputs": { "image": "12" } },
+    "line": { "workflow": "workflows/line_anyline.api.json", "bindings": { "input_image": "1.image", "filename_prefix": "3.filename_prefix" }, "outputs": { "image": "3" }, "composite_lines": true },
+    "segment": { "workflow": "workflows/segment_sam3.api.json", "bindings": { "input_image": "1.image", "segment_target": "3.text", "filename_prefix": "7.filename_prefix" }, "outputs": { "image": "7", "mask": "9" } },
+    "background": { "workflow": "workflows/character_flux2_klein4.api.json", "bindings": { "background_prompt": "4.text", "seed": "6.noise_seed", "width": ["5.width", "9.width"], "height": ["5.height", "9.height"], "filename_prefix": "12.filename_prefix" }, "outputs": { "image": "12" } }
+  },
+  "characters": {}
+}

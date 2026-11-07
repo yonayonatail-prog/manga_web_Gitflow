@@ -1,0 +1,5 @@
+{
+  "1": { "class_type": "LoadImage", "inputs": { "image": "example.png" } },
+  "2": { "class_type": "AnyLineArtPreprocessor_aux", "inputs": { "image": ["1", 0], "merge_with_lineart": "manga_line", "resolution": 768, "lineart_lower_bound": 0.0, "lineart_upper_bound": 1.0, "object_min_size": 36, "object_connectivity": 1 } },
+  "3": { "class_type": "SaveImage", "inputs": { "images": ["2", 0], "filename_prefix": "MangaGitflow/line" } }
+}

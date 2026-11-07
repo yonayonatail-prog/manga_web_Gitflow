@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "title": "放課後、まだ言えない。",
+  "subtitle": "第1話 · 名前のない気持ち",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "monochrome shoujo manga, clean ink lines, white-filled character, subtle screentone, no lettering, no balloons, isolated foreground",
+    "text": {
+      "font_size": 23,
+      "line_height": 1.35,
+      "font_family": "serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "yui",
+      "name": "結衣",
+      "prompt": "a schoolgirl, straight dark shoulder-length hair, school blazer and tie"
+    },
+    {
+      "id": "ren",
+      "name": "蓮",
+      "prompt": "a schoolboy, short dark tousled hair, school blazer and tie"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "after_school",
+      "name": "放課後の教室",
+      "direction": "告白の直前。静かな教室で会話の速度を落とし、最後の表情に余韻を残す。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "after_school",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "窓から差す夕日。結衣が言葉を探す。",
+          "visual": {
+            "character": "yui",
+            "shot": "medium",
+            "pose": "standing, shoulders slightly drawn in",
+            "expression": "hesitate",
+            "prompt": "quiet anticipation, looking toward the viewer",
+            "seed": 3829102,
+            "model": "workflow_default",
+            "width": 512,
+            "height": 768
+          },
+          "line": {
+            "width": 1
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.4,
+            "y": -0.08,
+            "scale": 0.95,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "empty school classroom, desks and chairs, large windows, afternoon sunlight, monochrome manga illustration, clean lineart, no people, no text, no lettering"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_01",
+              "speaker": "yui",
+              "text": "ねえ、蓮。\n少しだけ、\nいいかな。",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.74,
+                "y": 0.09,
+                "w": 0.19,
+                "h": 0.76,
+                "shape": "ellipse"
+              }
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_02",
+          "direction": "蓮が振り向く。短い返事と視線。",
+          "visual": {
+            "character": "ren",
+            "shot": "closeup",
+            "pose": "turning toward the speaker",
+            "expression": "serious",
+            "prompt": "gentle attentive eyes, calm expression",
+            "seed": 3829103,
+            "model": "workflow_default",
+            "width": 512,
+            "height": 768
+          },
+          "line": {
+            "width": 1
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.4,
+            "y": -0.15,
+            "scale": 0.85,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.285,
+              "w": 1,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_02",
+              "speaker": "ren",
+              "text": "うん。\nどうした？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.77,
+                "y": 0.13,
+                "w": 0.16,
+                "h": 0.68,
+                "shape": "ellipse"
+              }
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_03",
+          "direction": "言い出せない気持ち。結衣の表情を大きく、静かに見せる。",
+          "visual": {
+            "character": "yui",
+            "shot": "extreme_closeup",
+            "pose": "looking up, still",
+            "expression": "surprised",
+            "prompt": "a held breath, a tender moment, expressive eyes",
+            "seed": 3829104,
+            "model": "workflow_default",
+            "width": 512,
+            "height": 768
+          },
+          "line": {
+            "width": 1
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.42,
+            "y": -0.08,
+            "scale": 1.05,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.57,
+              "w": 1,
+              "h": 0.43
+            }
+          },
+          "background": {
+            "type": "gradient"
+          },
+          "effects": "tone",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_03",
+              "speaker": "yui",
+              "text": "わたし、\nずっと……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.74,
+                "y": 0.09,
+                "w": 0.19,
+                "h": 0.55,
+                "shape": "ellipse"
+              }
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    }
+  ],
+  "locales": {
+    "en": {
+      "d001_01": "Hey, Ren.\nCan we talk\nfor a minute?",
+      "d001_02": "Of course.\nWhat is it?",
+      "d001_03": "I have always…"
+    }
+  }
+}

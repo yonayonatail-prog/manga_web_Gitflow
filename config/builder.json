@@ -1,0 +1,8 @@
+{
+  "mode": "mock",
+  "comfy_url": "http://127.0.0.1:8188",
+  "timeout_seconds": 1200,
+  "planner": { "enabled": false, "api_base": "http://127.0.0.1:8080/v1", "model": "configured-qwen-model" },
+  "workflows": {},
+  "characters": {}
+}

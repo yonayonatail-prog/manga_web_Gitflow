@@ -1,0 +1,7 @@
+.git
+.manga
+build
+node_modules
+__pycache__
+*.log
+tests
