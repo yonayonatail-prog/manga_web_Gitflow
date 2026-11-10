@@ -1,0 +1,25 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+ナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：panicked screaming comedic
+ポーズ：clutching head and screaming in comedic shock, while Aoi looks on calmly with tea
+カメラ：ロングショット
+演出：書類の所属欄に銀色のペンで書かれた文字を見て頭を抱えて叫ぶナオと、のんきに提案する葵。
+追加指示：Foreground nao only, young man shouting with hands on head in comedic shock, report form on desk glowing faintly silver, woman calmly offering pen, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+office room at dusk, comic shock background screentone
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：葵が横からのぞき込み、報告書の所属欄を指差して不思議そうに指摘する。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

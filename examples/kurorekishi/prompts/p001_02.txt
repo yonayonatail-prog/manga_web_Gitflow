@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+ナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：perplexed and hesitant
+ポーズ：standing frozen inside room doorway, looking around in surprise
+カメラ：ミディアムショット
+演出：事務室の全景。机が4つ、くたびれたソファ、手書きメモの貼られたコピー機。奥の席に女性が一人だけいる。
+追加指示：Foreground nao only, young man in suit looking around quiet office room, surprised expression, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+quiet modest office interior, four office desks, tired old sofa, vintage photocopier with paper notes, sunlight through window
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。
+次のコマ：奥のデスクから顔を上げ、穏やかに微笑んで会釈する白瀬葵。胸元の職員証にはレトロなマスコット飾り。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

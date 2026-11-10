@@ -1,0 +1,242 @@
+[
+  {
+    "id": "p001_01",
+    "page": "page_001",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10101,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p001_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：nervous and tense\nポーズ：opening office door in office corridor, nervous posture\nカメラ：ロングショット\n演出：3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。\n追加指示：Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice corridor third floor, doorplate with Japanese kanji, quiet hallway, monochrome manga background\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：事務室の全景。机が4つ、くたびれたソファ、手書きメモの貼られたコピー機。奥の席に女性が一人だけいる。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p001_02",
+    "page": "page_001",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10102,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p001_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：perplexed and hesitant\nポーズ：standing frozen inside room doorway, looking around in surprise\nカメラ：ミディアムショット\n演出：事務室の全景。机が4つ、くたびれたソファ、手書きメモの貼られたコピー機。奥の席に女性が一人だけいる。\n追加指示：Foreground nao only, young man in suit looking around quiet office room, surprised expression, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nquiet modest office interior, four office desks, tired old sofa, vintage photocopier with paper notes, sunlight through window\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。\n次のコマ：奥のデスクから顔を上げ、穏やかに微笑んで会釈する白瀬葵。胸元の職員証にはレトロなマスコット飾り。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p001_03",
+    "page": "page_001",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10103,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p001_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：warm gentle smile\nポーズ：sitting at desk, looking up and gently bowing with warm smile\nカメラ：クローズアップ\n演出：奥のデスクから顔を上げ、穏やかに微笑んで会釈する白瀬葵。胸元の職員証にはレトロなマスコット飾り。\n追加指示：Foreground aoi only, young woman in beige cardigan sitting at desk smiling warmly, touching employee badge with cute mascot, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice desk with neat documents, soft indoor light, subtle screentone\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：事務室の全景。机が4つ、くたびれたソファ、手書きメモの貼られたコピー機。奥の席に女性が一人だけいる。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p002_01",
+    "page": "page_002",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10201,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p002_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：calm pleasant expression\nポーズ：sitting across desk, placing thin folder on table, calm explaining gesture\nカメラ：ミディアムショット\n演出：葵が薄いファイルをナオの前に置き、穏やかに説明を始める。\n追加指示：Foreground aoi only, woman in cardigan placing document folder on office table, talking politely, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice meeting desk, quiet government office setting\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：ナオが怪訝そうに尋ね、葵が真顔でとんでもないことを言う。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p002_02",
+    "page": "page_002",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10202,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p002_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：serene mild gaze\nポーズ：looking directly with serene deadpan smile\nカメラ：ミディアムショット\n演出：ナオが怪訝そうに尋ね、葵が真顔でとんでもないことを言う。\n追加指示：Foreground aoi only, woman smiling calmly across table, soft atmosphere, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice interior, subtle speed lines\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：葵が薄いファイルをナオの前に置き、穏やかに説明を始める。\n次のコマ：ナオの呆然とした表情。その時、机の上の固定電話が鳴り響く。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p002_03",
+    "page": "page_002",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10203,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p002_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：baffled sweatdrop\nポーズ：blinking blankly in confusion, frozen face\nカメラ：クローズアップ\n演出：ナオの呆然とした表情。その時、机の上の固定電話が鳴り響く。\n追加指示：Foreground nao only, young man with sweatdrop on temple looking completely baffled, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice desk with ringing telephone receiver vibrating\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：ナオが怪訝そうに尋ね、葵が真顔でとんでもないことを言う。\n次のコマ：受話器を置き鞄を手にした葵が、ナオを急遽現場へ誘う。平然と魔王の出現を告げる。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p002_04",
+    "page": "page_002",
+    "scene": "scene_office_intro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10204,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p002_04.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：composed gentle seriousness\nポーズ：standing with shoulder bag ready, urgent yet serene look\nカメラ：ミディアムショット\n演出：受話器を置き鞄を手にした葵が、ナオを急遽現場へ誘う。平然と魔王の出現を告げる。\n追加指示：Foreground aoi only, woman holding handbag standing up ready to depart office, looking back at colleague, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice doorway, ready to go outside\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：ナオの呆然とした表情。その時、机の上の固定電話が鳴り響く。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p003_01",
+    "page": "page_003",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10301,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p003_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：arrogant evil grin\nポーズ：standing pompously with arms crossed in front of cardboard book boxes, dramatic stance\nカメラ：ロングショット\n演出：平和な商店街の古本屋の前。腰丈の小さな魔王が、古本の箱の前で偉そうに腕組みしている。薄い黒い靄が漂う。\n追加指示：Foreground maou only, small chibi demon lord with oversized helmet and cape crossing arms proudly on street, dark smoky mist curling from body, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nordinary Japanese shopping street sidewalk outside second-hand bookstore, sunny day, bystanders looking with amused curiosity\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：買い物袋を持ったおばあさんが通る。魔王は名乗りを中断してサッと横へ道を譲る。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p003_02",
+    "page": "page_003",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10302,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p003_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nおばあさん：Elderly Japanese woman in 70s carrying colorful grocery shopping bags, casual neighborhood attire, calm ordinary pedestrian\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：cheerful neutral face\nポーズ：walking past briskly holding grocery bag, paying little heed\nカメラ：ミディアムショット\n演出：買い物袋を持ったおばあさんが通る。魔王は名乗りを中断してサッと横へ道を譲る。\n追加指示：Foreground old_woman only, elderly lady walking along sidewalk, small demon lord politely sidestepping to clear the way, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nbookstore entrance sidewalk, ordinary pedestrians\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：平和な商店街の古本屋の前。腰丈の小さな魔王が、古本の箱の前で偉そうに腕組みしている。薄い黒い靄が漂う。\n次のコマ：古本屋の店主が温かいお茶の紙コップを差し出す。魔王が素直に両手で受け取っている。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p003_03",
+    "page": "page_003",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10303,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p003_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n古本屋の店主：Elderly Japanese man in late 60s, gentle smiling face with laugh wrinkles, wearing shop apron and glasses, warm neighborhood bookseller\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：good-natured smile\nポーズ：offering steaming paper cup with friendly apron, smiling kindly\nカメラ：ミディアムショット\n演出：古本屋の店主が温かいお茶の紙コップを差し出す。魔王が素直に両手で受け取っている。\n追加指示：Foreground shopkeeper only, elderly bookstore keeper in apron offering paper cup of hot tea to small demon lord who takes it politely with both hands, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nbookstore storefront with book cartons, gentle outdoor light\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：買い物袋を持ったおばあさんが通る。魔王は名乗りを中断してサッと横へ道を譲る。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p004_01",
+    "page": "page_004",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10401,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p004_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：stubborn shouting\nポーズ：holding paper cup with both hands, shouting defiantly with puffed chest\nカメラ：ミディアムショット\n演出：店主が困り顔で説明し、魔王が両手でお茶の紙コップを持ったまま意地を張る。\n追加指示：Foreground maou only, chibi demon lord holding steaming paper cup stubbornly, bookstore keeper scratching head beside him, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nbookstore entrance, cardboard boxes of old books piled on ground\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：葵がしゃがんで目線を魔王に合わせる。魔王は足元の黒いノートを指差す。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p004_02",
+    "page": "page_004",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10402,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p004_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：kind gentle listening face\nポーズ：squatting down to eye level with gentle smile, listening attentively\nカメラ：ミディアムショット\n演出：葵がしゃがんで目線を魔王に合わせる。魔王は足元の黒いノートを指差す。\n追加指示：Foreground aoi only, young woman crouching down talking to tiny demon lord who points to a black notebook on ground, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nstreet ground level, black notebook labeled '漆黒騎士団 団員募集中' visible\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：店主が困り顔で説明し、魔王が両手でお茶の紙コップを持ったまま意地を張る。\n次のコマ：ナオの鋭いツッコミに、魔王が堂々と胸を張ってマントを翻す。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p004_03",
+    "page": "page_004",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10403,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p004_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：pompous pride\nポーズ：proudly declaring with high chin, preparing to sweep black cape dramatically\nカメラ：クローズアップ\n演出：ナオの鋭いツッコミに、魔王が堂々と胸を張ってマントを翻す。\n追加指示：Foreground maou only, chibi demon lord grinning proudly with chin held high, dramatic flair, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\ndramatic background screentone effect\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：葵がしゃがんで目線を魔王に合わせる。魔王は足元の黒いノートを指差す。\n次のコマ：勢いよく広げたマントが段ボールに引っかかり静止する魔王。葵がそっと外して褒め、魔王が赤面する。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p004_04",
+    "page": "page_004",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10404,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p004_04.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：embarrassed blushing\nポーズ：cape snagged on cardboard corner, frozen awkwardly, blushing under helmet\nカメラ：ミディアムショット\n演出：勢いよく広げたマントが段ボールに引っかかり静止する魔王。葵がそっと外して褒め、魔王が赤面する。\n追加指示：Foreground maou only, tiny demon lord stuck by cape on cardboard box, woman gently untangling cloth while smiling warmly, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nstreet side, cardboard box edge\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：ナオの鋭いツッコミに、魔王が堂々と胸を張ってマントを翻す。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p005_01",
+    "page": "page_005",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10501,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p005_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：solemn steadfast expression\nポーズ：looking down at notebook on ground, serious resolute gaze\nカメラ：ミディアムショット\n演出：店主の言葉に、魔王が真剣な眼差しでノートを見つめながら頑なに拒絶する。\n追加指示：Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nstreet pavement outside bookstore\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：魔王が自らの手でノートの表紙を開く。中には魔王と制服の少年の絵、『大人になっても、必ず迎えに来る』の文字。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p005_02",
+    "page": "page_005",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10502,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p005_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：reverent and hopeful\nポーズ：tiny hands carefully opening worn notebook pages, pointing finger at illustration\nカメラ：クローズアップ\n演出：魔王が自らの手でノートの表紙を開く。中には魔王と制服の少年の絵、『大人になっても、必ず迎えに来る』の文字。\n追加指示：Foreground maou only, pages of old middle school notebook opened, amateur drawing of demon lord alongside uniformed boy labeled 'Demon Lord Ally' with handwritten promise, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nsoft nostalgic screentone, gentle vignette\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：店主の言葉に、魔王が真剣な眼差しでノートを見つめながら頑なに拒絶する。\n次のコマ：ナオの鋭い質問に、魔王の声が急激に小さくなり、最後に図星を指されて叫ぶ大ゴマ。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p005_03",
+    "page": "page_005",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10503,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p005_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：hilariously flustered shouting\nポーズ：deflating and shrinking down with tiny embarrassed voice, then screeching in panic\nカメラ：ミディアムショット\n演出：ナオの鋭い質問に、魔王の声が急激に小さくなり、最後に図星を指されて叫ぶ大ゴマ。\n追加指示：Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\ncomic speedlines and sweat droplets in background\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：魔王が自らの手でノートの表紙を開く。中には魔王と制服の少年の絵、『大人になっても、必ず迎えに来る』の文字。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p006_01",
+    "page": "page_006",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10601,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p006_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：sincere and trustworthy\nポーズ：kneeling down, looking directly into demon lord helmet with sincere and gentle eyes\nカメラ：ミディアムショット\n演出：ナオが魔王と目を合わせ、誠実に語りかける。自分の中学時代の記憶と重ね合わせるように。\n追加指示：Foreground nao only, young man kneeling down speaking gently and earnestly to tiny demon lord on pavement, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nstreet side, warm afternoon sunlight\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：魔王が感動して胸を張り、即座にナオを副団長に任命。葵が嬉しそうに頷く。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p006_02",
+    "page": "page_006",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10602,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p006_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：grand proclamation grin\nポーズ：pointing proudly at Nao, declaring with supreme authority\nカメラ：ミディアムショット\n演出：魔王が感動して胸を張り、即座にナオを副団長に任命。葵が嬉しそうに頷く。\n追加指示：Foreground maou only, chibi demon lord pointing dramatically at flabbergasted young man, woman in background nodding happily, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nstreet background, comic energy\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：ナオが魔王と目を合わせ、誠実に語りかける。自分の中学時代の記憶と重ね合わせるように。\n次のコマ：ナオがノートを丁寧に持ち上げると、魔王の身体の靄がノートへ吸い込まれ、魔王の姿が消え始める。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p006_03",
+    "page": "page_006",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10603,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p006_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：awe and wonder\nポーズ：carefully lifting black notebook with both hands, watching black mist swirl gently into pages\nカメラ：ミディアムショット\n演出：ナオがノートを丁寧に持ち上げると、魔王の身体の靄がノートへ吸い込まれ、魔王の姿が消え始める。\n追加指示：Foreground nao only, young man holding notebook as shadowy wisps and chibi demon lord dissolve peacefully like mist into the paper cover, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\ngentle mystical particles and swirling ink tones\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：魔王が感動して胸を張り、即座にナオを副団長に任命。葵が嬉しそうに頷く。\n次のコマ：開いたノートの中で、少年の隣に戻った魔王がなぜか誇らしげに敬礼している。葵が封筒に収める。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p006_04",
+    "page": "page_006",
+    "scene": "scene_shopping_street",
+    "width": 768,
+    "height": 1024,
+    "seed": 10604,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p006_04.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：peaceful satisfied smile\nポーズ：putting notebook into privacy envelope with gentle caring hands\nカメラ：ミディアムショット\n演出：開いたノートの中で、少年の隣に戻った魔王がなぜか誇らしげに敬礼している。葵が封筒に収める。\n追加指示：Foreground aoi only, woman carefully placing retrieved notebook into brown paper envelope, closing flap, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\nstreet side, relaxed peaceful afternoon\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：ナオがノートを丁寧に持ち上げると、魔王の身体の靄がノートへ吸い込まれ、魔王の姿が消え始める。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p007_01",
+    "page": "page_007",
+    "scene": "scene_office_outro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10701,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p007_01.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：relieved diligent smile\nポーズ：sitting at office desk writing on paperwork with pen, relieved expression\nカメラ：ミディアムショット\n演出：夕方の事務所。ナオが机で報告書を熱心に記入している。最初の任務を無事終えて少し安心した表情。\n追加指示：Foreground nao only, young man in suit writing report paper at office desk under warm evening window light, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice desk in warm orange sunset light, neat stationery\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n次のコマ：葵が横からのぞき込み、報告書の所属欄を指差して不思議そうに指摘する。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p007_02",
+    "page": "page_007",
+    "scene": "scene_office_outro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10702,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p007_02.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：curious head-tilt\nポーズ：peeking over desk pointing finger at paper, puzzled polite expression\nカメラ：クローズアップ\n演出：葵が横からのぞき込み、報告書の所属欄を指差して不思議そうに指摘する。\n追加指示：Foreground aoi only, woman peeking at paperwork, pointing at department box with tilted head, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice desk with official form showing silver handwriting\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：夕方の事務所。ナオが机で報告書を熱心に記入している。最初の任務を無事終えて少し安心した表情。\n次のコマ：書類の所属欄に銀色のペンで書かれた文字を見て頭を抱えて叫ぶナオと、のんきに提案する葵。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  },
+  {
+    "id": "p007_03",
+    "page": "page_007",
+    "scene": "scene_office_outro",
+    "width": 768,
+    "height": 1024,
+    "seed": 10703,
+    "file": "C:/works/manga_web_Gitflow/examples/kurorekishi/prompts/p007_03.txt",
+    "prompt": "Geminiで画像を生成してください。\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\nナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：panicked screaming comedic\nポーズ：clutching head and screaming in comedic shock, while Aoi looks on calmly with tea\nカメラ：ロングショット\n演出：書類の所属欄に銀色のペンで書かれた文字を見て頭を抱えて叫ぶナオと、のんきに提案する葵。\n追加指示：Foreground nao only, young man shouting with hands on head in comedic shock, report form on desk glowing faintly silver, woman calmly offering pen, no text, no balloons, no panel borders, no background baked into subject\n\n【背景】\noffice room at dusk, comic shock background screentone\n作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n前のコマ：葵が横からのぞき込み、報告書の所属欄を指差して不思議そうに指摘する。\n\n【出力形式・必須】\n768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。"
+  }
+]

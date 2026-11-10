@@ -1,3 +1,4 @@
+import { computePanelGeometry } from './panel-geometry.mjs';
 import { panelRect, panelLayers, staticEffect } from './model.mjs';
 
 const NS='http://www.w3.org/2000/svg';
@@ -136,58 +137,119 @@ function draggable(el,parent,start,onMove) {
 export function renderPage(container,master,page,manifest,options={}) {
   const section=node('section','manga-page');section.setAttribute('aria-label',`ページ ${master.pages.indexOf(page)+1}`);section.style.aspectRatio=`${master.page_size.width} / ${master.page_size.height}`;
   section.dataset.pageId=page.id;
+  const {width,height}=master.page_size;
+  const geometry=page.composition===undefined?null:computePanelGeometry(page.composition,master.page_size,page.panels.map(panel=>panel.id));
+  const transcript=geometry?node('div','composition-transcript'):null;
+  if(geometry)section.classList.add('manga-composition');
   const canvases=[];
+  const dialogueLayer=node('div','manga-dialogue-layer');
   for(const panel of page.panels) {
-    const rect=panelRect(page,panel);if(!rect)continue;
+    const shape=geometry?.get(panel.id);
+    const bounds=shape?.bounds;
+    const rect=bounds?{x:bounds.x/width,y:bounds.y/height,w:bounds.w/width,h:bounds.h/height}:panelRect(page,panel);if(!rect)continue;
     const figure=node('figure','manga-panel');figure.dataset.panelId=panel.id;figure.classList.toggle('selected',panel.id===options.selected);
     figure.style.cssText=`left:${rect.x*100}%;top:${rect.y*100}%;width:${rect.w*100}%;height:${rect.h*100}%;`;
     if(options.onSelect){figure.tabIndex=0;figure.addEventListener('click',()=>options.onSelect(panel.id));figure.addEventListener('keydown',e=>{if(e.key==='Enter')options.onSelect(panel.id);});}
     const stages=manifest?.panels?.[panel.id]?.stages??{};figure.dataset.motionCamera='true';
     const composite=panel.background.composite===true;
+    const bgTransform=panel.background.transform??{x:0,y:0,scale:1,flip:false,z:0};
     const background=node('div',`panel-background bg-${panel.background.type}${composite?' panel-composite':''}`);background.dataset.layer='background';
     background.dataset.layerId='background';
-    if(panel.background.type==='image') {
-      const img=node('img');img.src=panel.background.file??stages.background?.file??'';img.alt='';background.append(img);
+    if(bgTransform.z!==undefined&&bgTransform.z!==0)background.style.zIndex=bgTransform.z;
+    if(options.nameMode) {
+      background.className='panel-background name-background';
+      const label=node('span');
+      label.className='name-background-label';
+      label.textContent=`背景 · ${panel.background.type}`;
+      const direction=node('p');
+      direction.textContent=panel.direction;
+      background.append(label);
+      if(options.showNameDirections)background.append(direction);
+    } else if(panel.background.type==='image') {
+      const img=node('img');img.src=panel.background.file??stages.background?.file??'';img.alt='';img.draggable=false;
+      img.style.position='absolute';
+      img.style.left=`calc(50% + ${bgTransform.x*100}%)`;
+      img.style.top=`calc(50% + ${bgTransform.y*100}%)`;
+      img.style.width=`${bgTransform.scale*100}%`;
+      img.style.height=`${bgTransform.scale*100}%`;
+      img.style.transform=`translate(-50%, -50%) scaleX(${bgTransform.flip?-1:1})`;
+      img.style.objectFit='contain';
+      if(options.onBackgroundMove)draggable(img,figure,{x:bgTransform.x,y:bgTransform.y},v=>options.onBackgroundMove(panel.id,v));
+      background.append(img);
     }
     const characterNodes=[];
     for(const layer of panelLayers(panel).filter(layer=>layer.type==='character')) {
       const transform=layer.transform??panel.layout,path=layer.source==='primary'||!panel.layers?(panel.asset?.locked?panel.asset.file:(stages.segment?.file??stages.line?.file??'')):layer.asset;
-      if(!path)continue;
-      const character=node('img','panel-character');character.dataset.layer='character';character.dataset.layerId=layer.id;
-      character.src=path;character.alt='';character.draggable=false;
+      if(!path&&!options.nameMode)continue;
+      const character=options.nameMode?node('span','panel-character name-character'):node('img','panel-character');character.dataset.layer='character';character.dataset.layerId=layer.id;
+      if(options.nameMode){
+        const id=layer.character_id??panel.visual.character;
+        character.textContent=master.characters.find(item=>item.id===id)?.name??id;
+      }else{
+        character.src=path;character.alt='';
+      }
+      character.draggable=false;
       character.style.left=`${transform.x*100}%`;character.style.top=`${transform.y*100}%`;character.style.width=`${transform.scale*46}%`;character.style.transform=`translateX(-50%) scaleX(${transform.flip?-1:1})`;
+      if(transform.z!==undefined&&transform.z!==0)character.style.zIndex=transform.z;
       if(options.onCharacterMove)draggable(character,figure,{x:transform.x,y:transform.y},v=>options.onCharacterMove(panel.id,layer.id,v));
       characterNodes.push(character);
     }
     const effect=node('div',`panel-effects effect-${staticEffect(panel)}`);effect.dataset.layer='effects';effect.append(effectsSVG(panel.effects));
-    if(composite)figure.append(background);else figure.append(background,...characterNodes,effect);
+    if(composite&&!options.nameMode)figure.append(background);else figure.append(background,...characterNodes,effect);
     if(options.onEffectCenterMove&&Array.isArray(panel.effects))for(const item of panel.effects.filter(item=>item.preset==='focus')){const center=item.center??{x:.5,y:.5},handle=node('button','effect-center-handle');handle.type='button';handle.title='集中線の中心';handle.style.left=`${center.x*100}%`;handle.style.top=`${center.y*100}%`;handle.dataset.layer='effects';draggable(handle,figure,center,v=>options.onEffectCenterMove(panel.id,item.id,{x:Math.max(0,Math.min(1,v.x)),y:Math.max(0,Math.min(1,v.y))}));figure.append(handle);}
     const caption=node('figcaption','sr-only');const direction=node('p');direction.textContent=panel.direction;caption.append(direction);
+    
+    // セリフ・SFX用コンテナ（枠線を飛び越えてはみ出せるよう最前面レイヤーへ配置）
+    const dialogueGroup=node('div','panel-dialogue-group');
+    dialogueGroup.dataset.panelId=panel.id;
+    dialogueGroup.style.cssText=`left:${rect.x*100}%;top:${rect.y*100}%;width:${rect.w*100}%;height:${rect.h*100}%;`;
+    
     for(const dialogue of panel.dialogue) {
-      const box=dialogue.balloon,balloon=node('div','panel-balloon');balloon.dataset.dialogueId=dialogue.id;balloon.style.cssText=`left:${box.x*100}%;top:${box.y*100}%;width:${box.w*100}%;height:${box.h*100}%;--balloon-x:${box.x*100}%;--balloon-w:${box.w*100}%;`;
-      if(box.tail){const tail=balloonTailSVG(dialogue);tail.dataset.layer='balloon';figure.append(tail);}
-      const shape=balloonSVG(dialogue);shape.dataset.layer='balloon';balloon.append(shape);
+      const box=dialogue.balloon,balloon=node('div','panel-balloon');balloon.dataset.dialogueId=dialogue.id;balloon.dataset.panelId=panel.id;
+      balloon.style.cssText=`left:${box.x*100}%;top:${box.y*100}%;width:${box.w*100}%;height:${box.h*100}%;--balloon-x:${box.x*100}%;--balloon-w:${box.w*100}%;`;
+      if(options.onSelect){balloon.addEventListener('click',e=>{e.stopPropagation();options.onSelect(panel.id);});}
+      if(box.tail){const tail=balloonTailSVG(dialogue);tail.dataset.layer='balloon';dialogueGroup.append(tail);}
+      const shapeNode=balloonSVG(dialogue);shapeNode.dataset.layer='balloon';balloon.append(shapeNode);
       const canvas=node('canvas','dialogue-canvas');canvas.setAttribute('aria-hidden','true');canvas.dataset.layer='text';balloon.append(canvas);
       const locale=options.locale??'ja',text=dialogueText(master,dialogue,locale),mode=locale==='ja'||locale.startsWith('zh')?dialogue.direction:'horizontal';
       canvases.push([canvas,text,master.style.text,mode]);
       const p=node('p','dialogue');p.dataset.speaker=dialogue.speaker;p.lang=locale;
       p.textContent=`${master.characters.find(c=>c.id===dialogue.speaker)?.name??dialogue.speaker}：${text}`;caption.append(p);
-      if(options.onBalloonMove)draggable(balloon,figure,{x:box.x,y:box.y},v=>options.onBalloonMove(panel.id,dialogue.id,{x:Math.max(0,Math.min(1-box.w,v.x)),y:Math.max(0,Math.min(1-box.h,v.y))}));
-      figure.append(balloon);
-      if(box.tail&&options.onBalloonTailMove){const handle=node('button','balloon-tail-handle');handle.type='button';handle.title='吹き出しの先端';handle.style.left=`${box.tail.x*100}%`;handle.style.top=`${box.tail.y*100}%`;handle.dataset.layer='balloon';draggable(handle,figure,box.tail,v=>options.onBalloonTailMove(panel.id,dialogue.id,{x:Math.max(0,Math.min(1,v.x)),y:Math.max(0,Math.min(1,v.y))}));figure.append(handle);}
+      if(options.onBalloonMove)draggable(balloon,dialogueGroup,{x:box.x,y:box.y},v=>options.onBalloonMove(panel.id,dialogue.id,{x:Math.max(0,Math.min(1-box.w,v.x)),y:Math.max(0,Math.min(1-box.h,v.y))}));
+      dialogueGroup.append(balloon);
+      if(box.tail&&options.onBalloonTailMove){const handle=node('button','balloon-tail-handle');handle.type='button';handle.title='吹き出しの先端';handle.style.left=`${box.tail.x*100}%`;handle.style.top=`${box.tail.y*100}%`;handle.dataset.layer='balloon';draggable(handle,dialogueGroup,box.tail,v=>options.onBalloonTailMove(panel.id,dialogue.id,{x:Math.max(0,Math.min(1,v.x)),y:Math.max(0,Math.min(1,v.y))}));dialogueGroup.append(handle);}
     }
     for(const sfx of panel.sfx??[]) {
-      const item=node('div',`panel-sfx sfx-${sfx.font_family}`);item.dataset.layer='text';item.dataset.sfxId=sfx.id;item.style.cssText=`left:${sfx.x*100}%;top:${sfx.y*100}%;width:${sfx.w*100}%;height:${sfx.h*100}%;transform:rotate(${sfx.rotation}deg);color:${sfx.color??'#1d1d1d'};`;
+      const item=node('div',`panel-sfx sfx-${sfx.font_family}`);item.dataset.layer='text';item.dataset.sfxId=sfx.id;item.dataset.panelId=panel.id;
+      item.style.cssText=`left:${sfx.x*100}%;top:${sfx.y*100}%;width:${sfx.w*100}%;height:${sfx.h*100}%;transform:rotate(${sfx.rotation}deg);color:${sfx.color??'#1d1d1d'};`;
+      if(options.onSelect){item.addEventListener('click',e=>{e.stopPropagation();options.onSelect(panel.id);});}
       const sfxLocale=options.locale??'ja',sfxText=dialogueText(master,sfx,sfxLocale);
-      if(sfx.image&&sfxLocale==='ja'){const image=node('img');image.src=sfx.image;image.alt=sfxText;image.draggable=false;item.append(image);}else{const label=node('span');label.textContent=sfxText;item.append(label);}
-      if(options.onSfxMove)draggable(item,figure,{x:sfx.x,y:sfx.y},v=>options.onSfxMove(panel.id,sfx.id,{x:Math.max(0,Math.min(1-sfx.w,v.x)),y:Math.max(0,Math.min(1-sfx.h,v.y))}));
-      figure.append(item);
+      if(!options.nameMode&&sfx.image&&sfxLocale==='ja'){const image=node('img');image.src=sfx.image;image.alt=sfxText;image.draggable=false;item.append(image);}else{const label=node('span');label.textContent=sfxText;item.append(label);}
+      if(options.onSfxMove)draggable(item,dialogueGroup,{x:sfx.x,y:sfx.y},v=>options.onSfxMove(panel.id,sfx.id,{x:Math.max(0,Math.min(1-sfx.w,v.x)),y:Math.max(0,Math.min(1-sfx.h,v.y))}));
+      dialogueGroup.append(item);
     }
+    dialogueLayer.append(dialogueGroup);
     figure.append(caption);
     if(options.labels){const label=node('span','panel-index');label.textContent=String(panel.layout.slot).padStart(2,'0');figure.append(label);}
+    if(shape){
+      figure.style.clipPath='polygon('+shape.localPoints.map(([x,y])=>x*100+'% '+y*100+'%').join(',')+')';
+      const ns='http://www.w3.org/2000/svg';
+      const svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('class','panel-polygon-border');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('viewBox','0 0 '+bounds.w+' '+bounds.h);
+      svg.setAttribute('preserveAspectRatio','none');
+      const polygon=document.createElementNS(ns,'polygon');
+      polygon.setAttribute('points',shape.points.map(([x,y])=>[x-bounds.x,y-bounds.y].join(',')).join(' '));
+      svg.append(polygon);
+      figure.append(svg);
+      for(const item of caption.children)transcript.append(item.cloneNode(true));
+    }
     section.append(figure);
   }
+  section.append(dialogueLayer);
   container.append(section);
+  if(transcript)container.append(transcript);
   const redraw=()=>canvases.forEach(args=>drawDialogue(...args));
   const observer=new ResizeObserver(redraw);observer.observe(section);
   requestAnimationFrame(redraw);document.fonts.ready.then(redraw);

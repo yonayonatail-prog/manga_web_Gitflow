@@ -1,0 +1,25 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+古本屋の店主：Elderly Japanese man in late 60s, gentle smiling face with laugh wrinkles, wearing shop apron and glasses, warm neighborhood bookseller
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：good-natured smile
+ポーズ：offering steaming paper cup with friendly apron, smiling kindly
+カメラ：ミディアムショット
+演出：古本屋の店主が温かいお茶の紙コップを差し出す。魔王が素直に両手で受け取っている。
+追加指示：Foreground shopkeeper only, elderly bookstore keeper in apron offering paper cup of hot tea to small demon lord who takes it politely with both hands, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+bookstore storefront with book cartons, gentle outdoor light
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：買い物袋を持ったおばあさんが通る。魔王は名乗りを中断してサッと横へ道を譲る。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

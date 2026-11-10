@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：pompous pride
+ポーズ：proudly declaring with high chin, preparing to sweep black cape dramatically
+カメラ：クローズアップ
+演出：ナオの鋭いツッコミに、魔王が堂々と胸を張ってマントを翻す。
+追加指示：Foreground maou only, chibi demon lord grinning proudly with chin held high, dramatic flair, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+dramatic background screentone effect
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：葵がしゃがんで目線を魔王に合わせる。魔王は足元の黒いノートを指差す。
+次のコマ：勢いよく広げたマントが段ボールに引っかかり静止する魔王。葵がそっと外して褒め、魔王が赤面する。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

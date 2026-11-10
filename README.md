@@ -27,6 +27,21 @@ Gemini用の依頼文は背景込み・透過不要のJPEG／JPG完成コマを�
 
 コミット後の「再ビルド」は変更工程だけを実行します。工程ボタンはそのコマの「ここからやり直す」です。手修正した透過PNGを読み込むと`source: manual, locked: true`になり、再生成から保護されます。履歴の復元も新しいコミットとして残ります。
 
+### ビルドメニュー（詳細モード）
+
+詳細モードのビルドストリップ右側にある「ビルドメニュー」から、正本 `master/script.json` を対象にした固定引数のCLI操作を実行できます。シェルは介さず、実行中の二重ビルドはサーバー側で拒否します。正本と `.manga/revisions/` は変更しません。
+
+- **Validate** — `--validate` で正本JSONの契約を検証します（読み取り専用）。
+- **Plan** — `--plan` を実行し、`build/qa-mock/` を基準に実際のdirty工程をコマ別に表示します（読み取り専用）。
+- **Mock** — `--mock` でGPU・Planner・ComfyUI・ネットワークを使わず `build/qa-mock/` へ確認ビルドします。
+- **Comfy** — 選択中のコマだけを `--panel ID` でローカルComfyUIへ送り、`build/qa-comfy/` へ出力します。
+
+Mock / Comfy は `build/assets/` の手修正・ロック済み素材をQA出力へコピーしてからCLIを起動します。参照素材が欠けている場合はビルドを開始せず、不足パスを安全化して表示します。Comfyは `config/local.json` が `mode: "comfy"`、接続先がローカル、`planner.enabled` が無効、選択コマに必要なworkflowが揃っている場合だけ実行します。ComfyUIの自動起動やmockへのフォールバックはせず、外部API・課金ノードも拒否します。
+
+画面には操作・コマ・モード・現在の工程・成否・exit code・安全化したエラー・出力先を表示します。ログは `build/`、`build/qa-mock/`、`build/qa-comfy/` の `events.jsonl` / `status.json` / `build_manifest.json` を読み、現在のheadと一致する「最新」、headと異なる「古いログ」、ファイルがない「ログなし」、実行中の「実行中」を区別します。HTTP 402を含む外部サービスの制限で失敗した場合は `blocked` として停止します。
+
+APIでは `POST /api/build` に `{ "operation": "rebuild" | "validate" | "plan" | "mock" | "comfy", "panel": "p001_03" }` を渡します。既存の `rebuild` は従来どおり `panel` / `from` / `force` / `planner_only` を受け付けます。ログは `GET /api/logs?target=build|mock|comfy` で取得できます。
+
 「漫画を読む」で日本語/英語を切り替え、縦読み・台詞の表示/コピーを確認できます。横2列・横3列を含め、スマホではコマが読順どおり縦に並びます。「動きをプレビュー」を押した時だけInteractive RendererとPixiJS（パーティクル使用時）を遅延ロードし、通常表示は従来のStatic Rendererのままです。「書き出し」は両renderer、PNG・正本・マニフェストをZIPにまとめます。ES Modulesを使用するのでZIP展開後はHTTPで配信してください。
 
 ## Pythonの縦一本
@@ -151,3 +166,32 @@ npm run check
 ```
 
 ソース保持、コマ単位のDirty伝播、翻訳・配置の独立性、キャッシュ再開、手修正ロック、エラーログ、履歴復元、ZIP整合性、ルビ/基本禁則処理をテストします。実機検証結果は`docs/validation.md`参照。Canvasは基本的な縦書き・ルビ・禁則・フィットに対応し、全文はDOMの`figcaption`に残ります。特殊な組み文字や商業組版の全ルールを網羅する実装ではありません。
+
+## 場面から選ぶコマ割りプリセット
+
+LLMに台本パックを作らせるときは、ページの `composition` に
+`{"preset_id":"action_then_react"}` のように指定します。下表の数だけ
+`panels` を読順に並べ、各コマに固有のIDを付けてください。同じ段は右から左です。
+Studioの「台本パックを読み込む」と「作品データ → JSONを反映」で、
+プリセットを編集可能な分割ツリーへ展開します。保存済みの `tree` がある場合はその形を使います。
+コマ間隔は既定で12pxです。`gutter_px` で調整できます。
+
+| キー | コマ数 | 場面の使いどころ | 読順と形 |
+| --- | ---: | --- | --- |
+| `steady_sequence` | 3 | 反復、ルーティン、淡々と進む時間 | 同じ高さの3段を上から順に読む |
+| `establish_then_react` | 3 | 新しい場所、登場人物の位置関係 | 上の大ゴマで全景、下段の右と左で人物や細部 |
+| `dialogue_exchange` | 4 | 二人の会話、発言と返答 | 均等な2段2列。各段を右から左へ読む |
+| `build_to_reveal` | 3 | 発見、正体の開示、オチ | 小さい上2段で手がかり、広い最下段で明かす |
+| `action_then_react` | 4 | 衝突や急変と、その直後の反応 | 上段を斜めに2分割し、下段を斜めに左右分割 |
+| `hold_on_reaction` | 2 | 言葉の直後の沈黙や表情を長めに見せたい場面 | 小さい上段で原因、広い下段で反応 |
+| `full_page_impact` | 1 | 登場、クライマックス、風景を一枚で見せる場面 | ページ全体で1コマ |
+
+場面との対応と分割比率は、次の解説をもとにこのStudio用に設計したものです。
+[小学館・コマ割り前編](https://shincomi.shogakukan.co.jp/training/004.html)、
+[小学館・コマ割り後編](https://shincomi.shogakukan.co.jp/training/005.html)、
+[MediBang・画面作り](https://medibangpaint.com/use/2021/09/mangatutorialforbeginners06/)、
+[ジャンプSQ.・マンガの極意](https://jumpsq.shueisha.co.jp/contents/manganogokui7/interview4.html)。
+
+同じページIDの台本を再取り込みすると、編集中の台本にある展開済みのツリーを引き継ぎます。
+入力にプリセットや別のツリーが含まれていても既存のコマ割りが優先されます。
+既存ツリーとコマIDの集合が一致しない場合は取り込みを拒否します。

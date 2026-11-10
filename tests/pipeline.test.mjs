@@ -1,3 +1,4 @@
+import { computePanelGeometry } from '../shared/panel-geometry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -58,6 +59,24 @@ test('Wide column layouts collapse to ordered single-column panels on phones',as
   const css=await readFile(new URL('../public/manga.css',import.meta.url),'utf8');
   assert.deepEqual(LAYOUTS['2_columns'].slots.map(slot=>slot.x),[.51,0]);
   assert.deepEqual(LAYOUTS['3_columns'].slots.map(slot=>slot.x),[.68,.34,0]);
-  assert.match(css,/@media\(max-width:600px\).*\.manga-reader \.manga-page\{[^}]*display:grid/s);
-  assert.match(css,/@media\(max-width:600px\).*\.manga-reader \.manga-panel\{[^}]*position:relative;[^}]*width:100%!important/s);
+  assert.match(css,/@media\(max-width:600px\).*\.manga-reader \.manga-page:not\(\.manga-composition\)\{[^}]*display:grid/s);
+  assert.match(css,/@media\(max-width:600px\).*\.manga-reader \.manga-page:not\(\.manga-composition\) \.manga-panel\{[^}]*position:relative;[^}]*width:100%!important/s);
+});
+
+test('composition clips diagonal and nested panels with a perpendicular gutter',()=>{
+  const leaf=panel_id=>({t:'leaf',panel_id});
+  const tree={t:'split',dir:'h',a:.25,b:.75,c:[leaf('top'),{t:'split',dir:'v',a:.5,b:.5,c:[leaf('left'),leaf('right')]}]};
+  const composition={tree,gutter_px:10};
+  const size={width:200,height:200}, ids=['right','top','left'];
+  const copy=structuredClone(composition);
+  const result=computePanelGeometry(composition,size,ids);
+  assert.deepEqual(composition,copy);
+  const top=result.get('top').points;
+  assert.ok(top.some(([x,y])=>x===0 && Math.abs(y-(50-5*Math.hypot(1,.5)))<1e-8));
+  const {bounds:left}=result.get('left'), {bounds:right}=result.get('right');
+  assert.equal(right.x-left.x-left.w,10);
+  assert.throws(()=>computePanelGeometry(composition,size,['top','left','unknown']));
+  assert.throws(()=>computePanelGeometry(composition,size,['top','left','left']));
+  assert.throws(()=>computePanelGeometry({...composition,gutter_px:999},size,ids));
+  assert.throws(()=>computePanelGeometry({...composition,tree:{...tree,a:2}},size,ids));
 });

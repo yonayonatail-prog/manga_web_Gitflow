@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：curious head-tilt
+ポーズ：peeking over desk pointing finger at paper, puzzled polite expression
+カメラ：クローズアップ
+演出：葵が横からのぞき込み、報告書の所属欄を指差して不思議そうに指摘する。
+追加指示：Foreground aoi only, woman peeking at paperwork, pointing at department box with tilted head, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+office desk with official form showing silver handwriting
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：夕方の事務所。ナオが机で報告書を熱心に記入している。最初の任務を無事終えて少し安心した表情。
+次のコマ：書類の所属欄に銀色のペンで書かれた文字を見て頭を抱えて叫ぶナオと、のんきに提案する葵。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

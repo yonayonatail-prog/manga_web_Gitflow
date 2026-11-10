@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+魔王：Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：grand proclamation grin
+ポーズ：pointing proudly at Nao, declaring with supreme authority
+カメラ：ミディアムショット
+演出：魔王が感動して胸を張り、即座にナオを副団長に任命。葵が嬉しそうに頷く。
+追加指示：Foreground maou only, chibi demon lord pointing dramatically at flabbergasted young man, woman in background nodding happily, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+street background, comic energy
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：ナオが魔王と目を合わせ、誠実に語りかける。自分の中学時代の記憶と重ね合わせるように。
+次のコマ：ナオがノートを丁寧に持ち上げると、魔王の身体の靄がノートへ吸い込まれ、魔王の姿が消え始める。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

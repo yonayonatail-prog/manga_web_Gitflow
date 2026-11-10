@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+ナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：awe and wonder
+ポーズ：carefully lifting black notebook with both hands, watching black mist swirl gently into pages
+カメラ：ミディアムショット
+演出：ナオがノートを丁寧に持ち上げると、魔王の身体の靄がノートへ吸い込まれ、魔王の姿が消え始める。
+追加指示：Foreground nao only, young man holding notebook as shadowy wisps and chibi demon lord dissolve peacefully like mist into the paper cover, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+gentle mystical particles and swirling ink tones
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：魔王が感動して胸を張り、即座にナオを副団長に任命。葵が嬉しそうに頷く。
+次のコマ：開いたノートの中で、少年の隣に戻った魔王がなぜか誇らしげに敬礼している。葵が封筒に収める。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

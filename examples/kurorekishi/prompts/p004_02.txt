@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+白瀬葵：Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：kind gentle listening face
+ポーズ：squatting down to eye level with gentle smile, listening attentively
+カメラ：ミディアムショット
+演出：葵がしゃがんで目線を魔王に合わせる。魔王は足元の黒いノートを指差す。
+追加指示：Foreground aoi only, young woman crouching down talking to tiny demon lord who points to a black notebook on ground, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+street ground level, black notebook labeled '漆黒騎士団 団員募集中' visible
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：店主が困り顔で説明し、魔王が両手でお茶の紙コップを持ったまま意地を張る。
+次のコマ：ナオの鋭いツッコミに、魔王が堂々と胸を張ってマントを翻す。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

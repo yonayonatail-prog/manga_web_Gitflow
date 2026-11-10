@@ -1,3 +1,6 @@
+import { isReferenceURL } from './reference-url.mjs';
+import { computePanelGeometry } from './panel-geometry.mjs';
+
 export const STAGES=['script','visual','raw','line','segment','background','layout','text','web','render'];
 export const LABELS={script:'脚本',visual:'演出',raw:'生成',line:'線',segment:'抜き',background:'背景',layout:'配置',text:'文字',web:'Web演出',render:'出力'};
 export const DEPS={script:[],visual:['script'],raw:['visual'],line:['raw'],segment:['line'],background:[],layout:[],text:[],web:[],render:['segment','background','layout','text','web']};
@@ -22,9 +25,10 @@ export function staticEffect(panel) {
 }
 export function panelLayers(panel) {
   if(Array.isArray(panel.layers)&&panel.layers.length)return panel.layers;
+  const bgTransform = panel.background?.transform ?? {x:0, y:0, scale:1, flip:false, z:0};
   return [
-    {id:'background',type:'background'},
-    {id:'character_primary',type:'character',character_id:panel.visual?.character,source:'primary',asset:null,transform:{x:panel.layout?.x??.5,y:panel.layout?.y??0,scale:panel.layout?.scale??1,flip:panel.layout?.flip??false}}
+    {id:'background',type:'background',transform:bgTransform},
+    {id:'character_primary',type:'character',character_id:panel.visual?.character,source:'primary',asset:null,transform:{x:panel.layout?.x??.5,y:panel.layout?.y??0,scale:panel.layout?.scale??1,flip:panel.layout?.flip??false,z:1}}
   ];
 }
 export function downstream(stage) {
@@ -47,7 +51,7 @@ export function stageInput(master,page,panel,stage,settings={}) {
     case 'line':return {line:panel.line,adapter:settings.mode,workflow:settings.workflows?.line};
     case 'segment':return panel.asset?.locked ? {manual:panel.asset} : {segment:panel.segment,adapter:settings.mode,workflow:settings.workflows?.segment};
     case 'background':return {background:panel.background,adapter:settings.mode,workflow:settings.workflows?.background};
-    case 'layout':return {layout_id:page.layout_id,layout:panel.layout,layers:panel.layers,legacy_effect:typeof panel.effects==='string'?panel.effects:undefined,balloons:panel.dialogue.map(d=>({id:d.id,balloon:d.balloon})),sfx:(panel.sfx??[]).map(s=>({id:s.id,x:s.x,y:s.y,w:s.w,h:s.h,rotation:s.rotation})),manual_override:panel.manual_override};
+    case 'layout':return {...(page.composition===undefined?{}:{composition:page.composition}),layout_id:page.layout_id,layout:panel.layout,layers:panel.layers,background_transform:panel.background?.transform,legacy_effect:typeof panel.effects==='string'?panel.effects:undefined,balloons:panel.dialogue.map(d=>({id:d.id,balloon:d.balloon})),sfx:(panel.sfx??[]).map(s=>({id:s.id,x:s.x,y:s.y,w:s.w,h:s.h,rotation:s.rotation})),manual_override:panel.manual_override};
     case 'text':return {dialogue:panel.dialogue,sfx:(panel.sfx??[]).map(({id,text,image,font_family,color})=>({id,text,image,font_family,color})),style:master.style.text,locales:Object.fromEntries(Object.entries(master.locales??{}).map(([language,map])=>[language,Object.fromEntries([...panel.dialogue,...(panel.sfx??[])].filter(item=>map[item.id]!==undefined).map(item=>[item.id,map[item.id]]))]))};
     case 'web':return {motion:panel.motion??[],effects:Array.isArray(panel.effects)?panel.effects:[]};
     case 'render':return {renderer_version:2,pageSize:master.page_size};
@@ -73,8 +77,17 @@ export function validateMaster(master) {
     required(master.scenes.some(s=>s.id===page.scene_id),`シーンが見つかりません: ${page.scene_id}`);
     required(Array.isArray(page.panels)&&page.panels.length>0&&page.panels.length<=20,'各ページは1〜20コマにしてください');
     required(page.layout_id==='custom'||page.panels.length===LAYOUTS[page.layout_id].slots.length,'定型コマ割りとコマ数が一致しません。コマ数を変える場合は追加・削除またはカスタムを使ってください');
+    if(page.composition!==undefined)computePanelGeometry(page.composition,master.page_size,page.panels.map(panel=>panel.id));
     const slots=new Set();
     for(const panel of page.panels) {
+      if(panel.references!==undefined){
+        required(Array.isArray(panel.references)&&panel.references.length<=50,'参照資料は50件以内にしてください');
+        for(const ref of panel.references){
+          required(ref&&['background','character','prop'].includes(ref.target)&&isReferenceURL(ref.url)&&
+            typeof ref.purpose==='string'&&ref.purpose.trim()&&ref.purpose.length<=120&&
+            typeof ref.note==='string'&&ref.note.length<=1000,'参照資料の対象・URL・用途・メモを確認してください');
+        }
+      }
       identifier(panel.id);required(typeof panel.direction==='string','コマにdirectionが必要です');
       required(master.characters.some(c=>c.id===panel.visual?.character),`人物が見つかりません: ${panel.visual?.character}`);
       required(['shot','pose','expression','prompt','model'].every(k=>typeof panel.visual[k]==='string'),'visual に shot / pose / expression / prompt / model が必要です');
@@ -85,21 +98,23 @@ export function validateMaster(master) {
       required(finite(panel.layout?.x,-2,2)&&finite(panel.layout.y,-2,2)&&finite(panel.layout.scale,.1,5)&&typeof panel.layout.flip==='boolean','人物配置の数値が範囲外です');
       required(Number.isInteger(panel.layout.slot)&&panel.layout.slot>=1&&!slots.has(panel.layout.slot),'slotは重複のない1以上の整数にしてください');slots.add(panel.layout.slot);
       if(page.layout_id!=='custom')required(panel.layout.slot<=page.panels.length,'slotがコマ数を超えています');
-      const rect=panelRect(page,panel);required(rect&&['x','y','w','h'].every(k=>finite(rect[k],0,1))&&rect.w>0&&rect.h>0&&rect.x+rect.w<=1.001&&rect.y+rect.h<=1.001,'コマの矩形はページ内の0〜1で指定してください');
+      const rect=panelRect(page,panel);if(page.composition===undefined)required(rect&&['x','y','w','h'].every(k=>finite(rect[k],0,1))&&rect.w>0&&rect.h>0&&rect.x+rect.w<=1.001&&rect.y+rect.h<=1.001,'コマの矩形はページ内の0〜1で指定してください');
       required(['school','tone','white','night','gradient','image'].includes(panel.background?.type),'背景タイプが不正です');
       if(panel.background.composite!==undefined)required(typeof panel.background.composite==='boolean'&&(!panel.background.composite||panel.background.type==='image'&&/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(panel.background.file??'')),'完成コマ画像にはcomposite: trueと読み込み済みPNGが必要です');
       if(panel.background.type==='image')required(/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(panel.background.file??'')||typeof panel.background.prompt==='string'&&panel.background.prompt.trim(),'背景画像にはPNGパスまたは生成プロンプトを指定してください');
+      if(panel.background.transform!==undefined){const bt=panel.background.transform;required(bt&&finite(bt.x,-2,2)&&finite(bt.y,-2,2)&&finite(bt.scale,.1,5)&&typeof bt.flip==='boolean','background.transformが範囲外です');if(bt.z!==undefined)required(finite(bt.z,-10,50),'background.transform.zが範囲外です');}
       required(panel.effects===undefined||typeof panel.effects==='string'&&['none','speed','focus','tone'].includes(panel.effects)||Array.isArray(panel.effects),'effectsは旧形式の文字列または配列にしてください');
       if(Array.isArray(panel.layers)) {
         required(panel.layers.length<=20,'layersは20件以内にしてください');const layerIds=new Set();
         for(const layer of panel.layers) {
           required(typeof layer.id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(layer.id)&&!layerIds.has(layer.id),'layer IDはコマ内で一意な英数字にしてください');layerIds.add(layer.id);
           required(['background','character'].includes(layer.type),'layer.typeはbackground / characterにしてください');
+          if(layer.transform!==undefined){const t=layer.transform;required(t&&finite(t.x,-2,2)&&finite(t.y,-2,2)&&finite(t.scale,.1,5)&&typeof t.flip==='boolean','layer.transformが範囲外です');if(t.z!==undefined)required(finite(t.z,-10,50),'layer.transform.zが範囲外です');}
           if(layer.type==='character') {
             required(master.characters.some(c=>c.id===(layer.character_id??panel.visual.character)),'layerの人物が見つかりません');
             required(['primary','manual'].includes(layer.source??'manual'),'layer.sourceはprimary / manualにしてください');
             if(layer.asset!==null&&layer.asset!==undefined)required(/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(layer.asset),'layer.assetは読み込み済みPNGにしてください');
-            const t=layer.transform;required(t&&finite(t.x,-2,2)&&finite(t.y,-2,2)&&finite(t.scale,.1,5)&&typeof t.flip==='boolean','layer.transformが範囲外です');
+            const t=layer.transform;required(t,'character layerにtransformが必要です');
           }
         }
       }

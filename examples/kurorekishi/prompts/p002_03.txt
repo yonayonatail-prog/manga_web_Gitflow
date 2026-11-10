@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+ナオ：Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：baffled sweatdrop
+ポーズ：blinking blankly in confusion, frozen face
+カメラ：クローズアップ
+演出：ナオの呆然とした表情。その時、机の上の固定電話が鳴り響く。
+追加指示：Foreground nao only, young man with sweatdrop on temple looking completely baffled, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+office desk with ringing telephone receiver vibrating
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：ナオが怪訝そうに尋ね、葵が真顔でとんでもないことを言う。
+次のコマ：受話器を置き鞄を手にした葵が、ナオを急遽現場へ誘う。平然と魔王の出現を告げる。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

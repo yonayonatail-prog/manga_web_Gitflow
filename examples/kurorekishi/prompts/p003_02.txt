@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+おばあさん：Elderly Japanese woman in 70s carrying colorful grocery shopping bags, casual neighborhood attire, calm ordinary pedestrian
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：cheerful neutral face
+ポーズ：walking past briskly holding grocery bag, paying little heed
+カメラ：ミディアムショット
+演出：買い物袋を持ったおばあさんが通る。魔王は名乗りを中断してサッと横へ道を譲る。
+追加指示：Foreground old_woman only, elderly lady walking along sidewalk, small demon lord politely sidestepping to clear the way, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+bookstore entrance sidewalk, ordinary pedestrians
+作品全体：Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：平和な商店街の古本屋の前。腰丈の小さな魔王が、古本の箱の前で偉そうに腕組みしている。薄い黒い靄が漂う。
+次のコマ：古本屋の店主が温かいお茶の紙コップを差し出す。魔王が素直に両手で受け取っている。
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { readFile, writeFile, mkdir, rename, readdir, copyFile, stat } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
-import { resolve, dirname, join, basename, extname, sep } from 'node:path';
+import { resolve, dirname, join, basename, extname, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateMaster, stableJSON } from '../shared/model.mjs';
 import { inspectPNG } from './png.mjs';
@@ -12,7 +12,10 @@ import { exportViewer } from '../scripts/export.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const PROJECT=process.env.MANGA_PROJECT_DIR?resolve(process.env.MANGA_PROJECT_DIR):ROOT;
-const DATA=join(PROJECT,'.manga'),MASTER=join(PROJECT,'master/script.json'),BUILD=join(PROJECT,'build'),CONFIG=join(PROJECT,'config/builder.json');
+const DATA=join(PROJECT,'.manga'),MASTER=join(PROJECT,'master/script.json'),BUILD=join(PROJECT,'build'),CONFIG=join(PROJECT,'config/builder.json'),LOCAL_CONFIG=join(PROJECT,'config/local.json');
+const QA_MOCK=join(BUILD,'qa-mock'),QA_COMFY=join(BUILD,'qa-comfy');
+const LOG_TARGETS={build:{label:'Studio Build',dir:BUILD},mock:{label:'QA Mock',dir:QA_MOCK},comfy:{label:'QA Comfy',dir:QA_COMFY}};
+const rel=path=>relative(PROJECT,path).split(sep).join('/')||'.';
 const hash=value=>createHash('sha256').update(typeof value==='string'?value:stableJSON(value)).digest('hex');
 async function readJSON(file,fallback=null){try{return JSON.parse(await readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return fallback;throw e;}}
 async function atomicJSON(file,value){await mkdir(dirname(file),{recursive:true});const tmp=file+'.'+randomUUID()+'.tmp';await writeFile(tmp,JSON.stringify(value,null,2));await rename(tmp,file);}
@@ -29,17 +32,160 @@ function pythonExecutable(){
   return 'python3';
 }
 const PYTHON=pythonExecutable();
-function python(args,onData){return new Promise((resolveResult,reject)=>{
-  const child=spawn(PYTHON,[join(ROOT,'build.py'),MASTER,'--output',BUILD,'--config',CONFIG,...args],{cwd:ROOT,windowsHide:true,env:{...process.env,PYTHONIOENCODING:'utf-8'}});
-  let output='',error='';child.stdout.on('data',chunk=>{output+=chunk.toString();onData?.(chunk.toString());});child.stderr.on('data',chunk=>error+=chunk.toString());
-  child.on('error',reject);child.on('close',code=>code===0?resolveResult(output):reject(new Error(error.trim()||'Builder failed ('+code+')')));
+const SECRET_ENV_VALUES=Object.entries(process.env).filter(([key,value])=>value&&value.length>=6&&/(KEY|TOKEN|SECRET|PASSWORD|AUTH|CREDENTIAL)/i.test(key)).map(([,value])=>value).sort((a,b)=>b.length-a.length);
+function sanitizeText(value,limit=4000){
+  let text=String(value??'');
+  for(const secret of SECRET_ENV_VALUES)text=text.split(secret).join('[REDACTED]');
+  text=text.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/gi,'$1 [REDACTED]');
+  text=text.replace(/((?:api[_-]?key|access[_-]?token|token|secret|password|authorization|auth)[\"']?\s*[=:]\s*)[^\s&,;\"'}]+/gi,'$1[REDACTED]');
+  text=text.replace(/([?&](?:api[_-]?key|key|token|access_token|auth|signature|sig)=)[^&\s]+/gi,'$1[REDACTED]');
+  text=text.replace(/\b(?:sk-[A-Za-z0-9_-]{8,}|hf_[A-Za-z0-9]{8,}|gh[pousr]_[A-Za-z0-9]{8,}|AKIA[0-9A-Z]{16})\b/g,'[REDACTED]');
+  text=text.trim();
+  return text.length>limit?text.slice(0,limit)+'…':text;
+}
+function sanitizeValue(value,depth=0){
+  if(depth>8)return '[truncated]';
+  if(typeof value==='string')return sanitizeText(value,2000);
+  if(Array.isArray(value))return value.slice(-100).map(item=>sanitizeValue(item,depth+1));
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).slice(0,80).map(([key,item])=>[key,sanitizeValue(item,depth+1)]));
+  return value;
+}
+function runPython(args,{output=BUILD,config=CONFIG,master=MASTER,onStdout}={}){return new Promise(resolveResult=>{
+  const child=spawn(PYTHON,[join(ROOT,'build.py'),master,'--output',output,'--config',config,...args],{cwd:ROOT,windowsHide:true,env:{...process.env,PYTHONIOENCODING:'utf-8'}});
+  let outputText='',errorText='';child.stdout.on('data',chunk=>{const text=chunk.toString();outputText+=text;onStdout?.(text);});child.stderr.on('data',chunk=>{errorText+=chunk.toString();});
+  child.on('error',error=>resolveResult({code:null,stdout:outputText,stderr:errorText+'\n'+error.message,spawnError:true}));
+  child.on('close',code=>resolveResult({code,stdout:outputText,stderr:errorText}));
 });}
+function builderError(result,fallback='Builder failed'){
+  const message=sanitizeText(result.stderr||result.stdout||`${fallback} (${result.code??'spawn error'})`);
+  const error=new Error(message);error.exitCode=result.code??null;return error;
+}
+async function python(args,options){const result=await runPython(args,options);if(result.code!==0)throw builderError(result);return result.stdout;}
 let busy=false,job={running:false,error:null},cachedPlan=null;
 async function refreshPlan(){cachedPlan=JSON.parse(await python(['--plan']));return cachedPlan;}
+function parseJSONOutput(text){
+  const trimmed=String(text??'').trim();if(!trimmed)throw new Error('Builder returned empty output');
+  try{return JSON.parse(trimmed);}catch{}
+  const lines=trimmed.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  for(let index=lines.length-1;index>=0;index--){try{return JSON.parse(lines[index]);}catch{}}
+  const start=trimmed.indexOf('{'),end=trimmed.lastIndexOf('}');
+  if(start>=0&&end>start)return JSON.parse(trimmed.slice(start,end+1));
+  throw new Error('Builder output was not JSON');
+}
+function lastOutputLine(text){return String(text??'').trim().split(/\r?\n/).map(line=>line.trim()).filter(Boolean).at(-1)??'';}
+function panelRecord(master,id){for(const page of master?.pages??[])for(const panel of page.panels??[])if(panel.id===id)return {page,panel};return null;}
+function collectAssetPaths(value,result=new Set()){
+  if(typeof value==='string'){
+    if(value.startsWith('/assets/')){
+      const name=value.slice(8);
+      if(!/^[A-Za-z0-9_.-]+$/.test(name)||name==='.'||name==='..')throw new Error('不正な素材パスです: '+sanitizeText(value,200));
+      result.add(name);
+    }
+  }else if(Array.isArray(value)){
+    for(const item of value)collectAssetPaths(item,result);
+  }else if(value&&typeof value==='object'){
+    for(const item of Object.values(value))collectAssetPaths(item,result);
+  }
+  return result;
+}
+async function copyAssetInputs(value,outputDir){
+  const names=collectAssetPaths(value);
+  if(!names.size)return [];
+  const sourceDir=join(BUILD,'assets'),targetDir=join(outputDir,'assets'),missing=[];
+  for(const name of [...names].sort()){
+    const source=join(sourceDir,name);
+    if(!existsSync(source)){missing.push('/assets/'+name);continue;}
+    await mkdir(targetDir,{recursive:true});
+    await copyFile(source,join(targetDir,name));
+  }
+  if(missing.length){
+    const error=new Error(`必要な素材が build/assets にありません: ${missing.slice(0,8).join(', ')}${missing.length>8?` ほか${missing.length-8}件`:''}。正本とrevisionは変更していません。素材を配置してから再実行してください。`);
+    error.code='MISSING_ASSETS';throw error;
+  }
+  return [...names];
+}
+function assertLocalUrl(value,label){
+  let url;try{url=new URL(value);}catch{throw new Error(label+'が不正です');}
+  if(!['http:','https:'].includes(url.protocol))throw new Error(label+'はHTTP/HTTPSで指定してください');
+  const host=url.hostname.replace(/^\[|\]$/g,'').toLowerCase();
+  if(!['127.0.0.1','localhost','::1'].includes(host))throw new Error(label+'はローカル（127.0.0.1 / localhost / ::1）を指定してください');
+}
+function workflowSpecFor(settings,stage,panel){
+  if(stage==='raw'&&settings.characters?.[panel?.visual?.character])return settings.characters[panel.visual.character];
+  return settings.workflows?.[stage];
+}
+function workflowFileFor(spec,label){
+  if(!spec||typeof spec.bindings!=='object'||(!spec.outputs&&!spec.output_node))throw new Error(label+': workflow / bindings / outputs が必要です');
+  if(typeof spec.workflow!=='string')return null;
+  const file=resolve(ROOT,spec.workflow);
+  if(!file.startsWith(ROOT+sep))throw new Error(label+': workflowはプロジェクト内のファイルを指定してください');
+  if(!existsSync(file))throw new Error(label+': workflowファイルがありません: '+spec.workflow);
+  return file;
+}
+function assertNoPaidNodes(workflow,label){
+  const forbidden=new Set(['api_key','api_key_comfy_org','auth_token_comfy_org','comfy_org_api_key','openai_api_key','anthropic_api_key','api_node','is_api_node']);
+  const visit=(node,path)=>{
+    if(!node||typeof node!=='object')return;
+    if(Array.isArray(node)){node.forEach((item,index)=>visit(item,`${path}[${index}]`));return;}
+    for(const [key,value] of Object.entries(node)){
+      const lower=key.toLowerCase();
+      if(forbidden.has(lower)&&value!==false&&value!==null&&value!==undefined&&value!==''&&value!==0)throw new Error(`${label}: 外部APIノードの可能性がある設定があります (${path}.${key})`);
+      if(lower==='class_type'&&typeof value==='string'&&/(^|[_\s.-])(api|cloud)([_\s.-]|$)|comfy[._-]?org/i.test(value))throw new Error(`${label}: 外部API/クラウドノードは使用できません: ${value}`);
+      visit(value,path?path+'.'+key:key);
+    }
+  };
+  visit(workflow,'workflow');
+}
+async function validateComfyConfig(settings,master,panel){
+  if(!settings||typeof settings!=='object')throw new Error('config/local.json がありません。ローカルComfyUI用の設定を用意してください');
+  if(settings.mode!=='comfy')throw new Error('Comfy QAには config/local.json の mode: "comfy" が必要です（mockへの自動フォールバックはしません）');
+  assertLocalUrl(settings.comfy_url,'ComfyUI URL');
+  if(settings.planner?.enabled)throw new Error('Comfy QAでは planner.enabled を false にしてください（外部課金サービスの誤接続を防ぎます）');
+  const configured=[...Object.entries(settings.workflows??{}).map(([stage,spec])=>[`workflow ${stage}`,spec]),...Object.entries(settings.characters??{}).map(([id,spec])=>[`character ${id}`,spec])];
+  for(const [label,spec] of configured){
+    const inline=spec&&typeof spec.workflow==='object'&&spec.workflow!==null?spec.workflow:null;
+    if(inline){if(Array.isArray(inline)||'nodes' in inline)throw new Error(`${label}: ComfyUIの「Export (API)」形式のworkflowを指定してください`);assertNoPaidNodes(inline,label);}
+    const file=workflowFileFor(spec,label);
+    if(file){let workflow;try{workflow=JSON.parse(await readFile(file,'utf8'));}catch(error){throw new Error(`${label}: workflow JSONを読み込めません: ${error.message}`);}if(!workflow||typeof workflow!=='object'||Array.isArray(workflow)||'nodes' in workflow)throw new Error(`${label}: ComfyUIの「Export (API)」形式のworkflowを指定してください`);assertNoPaidNodes(workflow,label);}
+  }
+  const required=new Set();
+  if(!panel.asset?.locked){required.add('raw');required.add('line');required.add('segment');}
+  if(!panel.background?.file&&panel.background?.prompt)required.add('background');
+  for(const stage of required){const spec=workflowSpecFor(settings,stage,panel);if(!spec)throw new Error(`選択コマに必要な ${stage} workflow がありません`);}
+  return settings;
+}
+async function readLogs(targetName){
+  const target=LOG_TARGETS[targetName];if(!target)throw new Error('Invalid log target');
+  const [status,manifest,head]=await Promise.all([readJSON(join(target.dir,'status.json'),{}),readJSON(join(target.dir,'build_manifest.json')),readJSON(join(DATA,'head.json'))]);
+  let raw=null;try{raw=await readFile(join(target.dir,'events.jsonl'),'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}
+  const fileEvents=[];
+  if(raw)for(const line of raw.split(/\r?\n/)){const trimmed=line.trim();if(!trimmed)continue;try{const item=JSON.parse(trimmed);if(item&&typeof item==='object')fileEvents.push(item);}catch{}}
+  const statusEvents=Array.isArray(status.events)?status.events:[],active=job.running&&job.outputDir===target.dir&&['rebuild','mock','comfy'].includes(job.operation);
+  const events=(statusEvents.length?statusEvents:fileEvents.slice(-100)).slice(-100).map(item=>sanitizeValue(item));
+  let logState='current',staleReason=null;
+  if(active)logState='live';
+  else if(!raw&&!Object.keys(status).length&&!manifest){logState='missing';staleReason='events.jsonl / status.json / build_manifest.json がありません';}
+  else if(!manifest){logState='stale';staleReason='build_manifest.json がありません';}
+  else if(head?.id&&manifest.source_revision!==head.id){logState='stale';staleReason=`出力の source_revision ${manifest.source_revision??'不明'} が現在の head ${head.id} と一致しません`;}
+  else if(!raw&&!statusEvents.length){logState='stale';staleReason='events.jsonl がありません';}
+  let age=null;try{const info=await stat(join(target.dir,'events.jsonl'));age=Math.max(0,Date.now()/1000-info.mtimeMs/1000);}catch{if(typeof status.finished_at==='number')age=Math.max(0,Date.now()/1000-status.finished_at);}
+  const error=(active?job.error:null)??status.error??null;
+  return {target:targetName,label:target.label,output:rel(target.dir),state:logState,stale_reason:staleReason,log_exists:raw!==null,status_exists:Object.keys(status).length>0,manifest_exists:Boolean(manifest),source_revision:manifest?.source_revision??null,head_revision:head?.id??null,event_count:fileEvents.length,events_source:statusEvents.length?'status.json':'events.jsonl',events,running:active,stage:active?job.stage??null:status.stage??null,panel:active?job.panel??null:status.panel_id??null,error:error?sanitizeText(error):null,started_at:active?job.started_at??null:status.started_at??null,finished_at:status.finished_at??null,age_seconds:age};
+}
+function sanitizeEvents(events){return (Array.isArray(events)?events:[]).slice(-100).map(item=>sanitizeValue(item));}
+async function jobView(modeFallback){
+  const outputDir=job.outputDir??BUILD,status=await readJSON(join(outputDir,'status.json'),{});
+  const statusFresh=typeof status.started_at==='number'&&(!job.started_at||status.started_at>=job.started_at-1);
+  const running=busy,events=statusFresh&&Array.isArray(status.events)?status.events:job.events??[];
+  const stage=running?(statusFresh?status.stage??job.stage:job.stage):(job.stage??(statusFresh?status.stage:null));
+  const panel=job.operation!==undefined?job.panel??null:(statusFresh?status.panel_id:null)??null;
+  const error=job.error??(statusFresh?status.error:null)??null;
+  const inferredOutcome=!running&&statusFresh&&status.started_at&&status.running===false?(status.error?'failed':'success'):null;
+  return {running,operation:job.operation??'rebuild',panel,progress_panel:job.progress_panel??(statusFresh?status.panel_id:null)??null,mode:job.mode??modeFallback??null,stage:stage??null,outcome:job.outcome??inferredOutcome,exit_code:job.exit_code??null,error:error?sanitizeText(error):null,output:job.output??rel(outputDir),events:sanitizeEvents(events),plan:job.plan?sanitizeValue(job.plan):null,result:job.result?sanitizeText(job.result,1000):null,started_at:job.started_at??(statusFresh?status.started_at??null:null),finished_at:job.finished_at??(statusFresh?status.finished_at??null:null)};
+}
 async function state(){
-  const [master,manifest,settings,history,head,status]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json')),readJSON(join(BUILD,'status.json'),{})]);
-  const activeStatus=busy&&status.started_at<job.started_at?job:status;
-  return {master,manifest,settings,history,head,plan:cachedPlan,job:busy?{...activeStatus,running:true,error:activeStatus.error??null}:{...status,...job,running:false}};
+  const [master,manifest,settings,history,head]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json'))]);
+  return {master,manifest,settings,history,head,plan:cachedPlan,job:await jobView(settings?.mode)};
 }
 async function createRevision(master,message,restoreManifest=null){
   validateMaster(master);
@@ -56,19 +202,39 @@ async function createRevision(master,message,restoreManifest=null){
   await atomicJSON(join(DATA,'history.json'),[revision,...history]);await atomicJSON(join(DATA,'head.json'),revision);
   await refreshPlan();return revision;
 }
-function startBuild(args){
+function startOperation(operation,{args=[],panel=null,mode='mock',output=BUILD,config=CONFIG,preflight=null}={}){
   if(busy)throw new Error('ビルド中です。完了してから操作してください');
-  busy=true;job={running:true,error:null,started_at:Date.now()/1000,events:[]};
+  busy=true;
+  job={running:true,operation,panel,mode,stage:preflight?'preflight':operation,outcome:null,exit_code:null,error:null,started_at:Date.now()/1000,events:[],plan:null,result:null,output:rel(output),outputDir:output};
+  const stdoutEvents=text=>{
+    for(const line of String(text).split(/\r?\n/)){
+      const trimmed=line.trim();if(!trimmed.startsWith('{'))continue;
+      try{const item=JSON.parse(trimmed);if(item&&typeof item==='object'&&('action' in item||'stage' in item)){job.events=[...(job.events??[]),sanitizeValue(item)].slice(-100);if(item.stage)job.stage=item.stage;if(item.panel_id)job.progress_panel=item.panel_id;}}catch{}
+    }
+  };
   (async()=>{
+    let phase=preflight?'preflight':'build';
     try {
-      const head=await readJSON(join(DATA,'head.json'));
-      await python(['--revision',head.id,...args]);
-      await atomicJSON(join(DATA,'revisions',head.id,'manifest.json'),await readJSON(join(BUILD,'build_manifest.json')));
-      job={running:false,error:null,finished_at:Date.now()/1000};
-    }catch(error){job={running:false,error:error.message,finished_at:Date.now()/1000};}
-    finally{try{await refreshPlan();}catch(error){job.error=error.message;}busy=false;}
+      if(preflight)await preflight();
+      phase='build';job.stage=operation==='validate'?'validate':operation==='plan'?'plan':'starting';
+      const result=await runPython(args,{output,config,onStdout:stdoutEvents});
+      job.exit_code=result.code;
+      if(result.code!==0)throw builderError(result,`${operation} failed`);
+      if(operation==='plan'){job.plan=parseJSONOutput(result.stdout);job.result=`${job.plan.dirty_count??0} dirty`;}
+      else if(operation==='validate')job.result=lastOutputLine(result.stdout)||'Valid master pack';
+      else job.result='complete';
+      if(operation==='rebuild'){const head=await readJSON(join(DATA,'head.json'));await atomicJSON(join(DATA,'revisions',head.id,'manifest.json'),await readJSON(join(BUILD,'build_manifest.json')));}
+      job.running=false;job.outcome='success';job.stage='complete';job.finished_at=Date.now()/1000;
+    }catch(error){
+      const blocked=/HTTP\s*402/i.test(String(error.message??''));
+      job.running=false;job.outcome=blocked?'blocked':phase==='preflight'?'rejected':'failed';job.error=sanitizeText(error.message||'Operation failed');job.exit_code=error.exitCode??job.exit_code??null;job.finished_at=Date.now()/1000;
+    }finally{
+      try{await refreshPlan();}catch(error){job.plan_error=sanitizeText(error.message);}
+      job.output=rel(output);busy=false;
+    }
   })();
 }
+function startBuild(args,mode='mock',panel=null){startOperation('rebuild',{args,mode,panel,output:BUILD,config:CONFIG});}
 function validateSettings(settings){
   if(!['mock','comfy'].includes(settings.mode))throw new Error('modeはmock / comfyを指定してください');
   for(const value of [settings.comfy_url,settings.planner?.api_base].filter(Boolean)){const url=new URL(value);if(!['http:','https:'].includes(url.protocol))throw new Error('接続先はHTTP/HTTPSで指定してください');}
@@ -107,10 +273,35 @@ async function route(req,res){
     const id=url.searchParams.get('id');if(!/^[a-f0-9]{12}$/.test(id??''))throw new Error('Invalid revision');return send(res,await readJSON(join(DATA,'revisions',id,'master.json')));
   }
   if(path==='/api/build'&&req.method==='POST'){
-    const data=JSON.parse((await body(req)).toString()),args=[];
-    if(data.panel)args.push('--panel',String(data.panel));if(data.from)args.push('--from',String(data.from));if(data.force)args.push('--force');if(data.planner_only)args.push('--planner-only');
-    startBuild(args);return send(res,{started:true},202);
+    const data=JSON.parse((await body(req)).toString()),operation=data.operation??'rebuild';
+    if(!['rebuild','validate','plan','mock','comfy'].includes(operation))throw new Error('operationは rebuild / validate / plan / mock / comfy のいずれかです');
+    const settings=await readJSON(CONFIG,{mode:'mock'}),master=await readJSON(MASTER),head=await readJSON(join(DATA,'head.json'));
+    if(operation==='rebuild'){
+      const args=[];
+      if(head?.id)args.push('--revision',head.id);
+      if(data.panel)args.push('--panel',String(data.panel));if(data.from)args.push('--from',String(data.from));if(data.force)args.push('--force');if(data.planner_only)args.push('--planner-only');
+      const panel=data.panel?String(data.panel):null;startBuild(args,settings.mode??'mock',panel);return send(res,{started:true,operation,panel,mode:settings.mode??'mock',output:rel(BUILD)},202);
+    }
+    if(!master)throw new Error('正本JSONが見つかりません: master/script.json');
+    if(operation==='validate'){
+      startOperation('validate',{args:['--validate'],mode:'validate',output:QA_MOCK,config:CONFIG});
+      return send(res,{started:true,operation,panel:null,mode:'validate',output:rel(QA_MOCK)},202);
+    }
+    if(operation==='plan'){
+      startOperation('plan',{args:['--plan'],mode:settings.mode??'mock',output:BUILD,config:CONFIG});
+      return send(res,{started:true,operation,panel:null,mode:settings.mode??'mock',output:rel(BUILD)},202);
+    }
+    if(operation==='mock'){
+      startOperation('mock',{args:['--mock',...(head?.id?['--revision',head.id]:[])],mode:'mock',output:QA_MOCK,config:CONFIG,preflight:()=>copyAssetInputs(master,QA_MOCK)});
+      return send(res,{started:true,operation,panel:null,mode:'mock',output:rel(QA_MOCK)},202);
+    }
+    const panelId=data.panel?String(data.panel):'';
+    if(!/^[A-Za-z0-9_.-]{1,100}$/.test(panelId))throw new Error('Comfy QAには有効な選択コマIDが必要です');
+    const selected=panelRecord(master,panelId);if(!selected)throw new Error('選択したコマが正本にありません: '+panelId);
+    startOperation('comfy',{args:['--panel',panelId,...(head?.id?['--revision',head.id]:[])],mode:'comfy',output:QA_COMFY,config:LOCAL_CONFIG,panel:panelId,preflight:async()=>{const local=await readJSON(LOCAL_CONFIG);await validateComfyConfig(local,master,selected.panel);await copyAssetInputs(selected.panel,QA_COMFY);}});
+    return send(res,{started:true,operation,panel:panelId,mode:'comfy',output:rel(QA_COMFY)},202);
   }
+  if(path==='/api/logs'&&req.method==='GET')return send(res,await readLogs(url.searchParams.get('target')??'build'));
   if(path==='/api/settings'&&req.method==='POST'){
     const settings=validateSettings(JSON.parse((await body(req)).toString()));await atomicJSON(CONFIG,settings);await refreshPlan();return send(res,await state());
   }
@@ -121,7 +312,9 @@ async function route(req,res){
     const catalog=await response.json(),names=Object.keys(catalog);return send(res,{connected:true,node_count:names.length,sam:names.filter(n=>/SAM3_Detect|Sam2Segmentation/.test(n)),line:names.filter(n=>/AnyLine/.test(n))});
   }
   if(path==='/api/asset'&&req.method==='POST'){
-    const bytes=await body(req),info=inspectPNG(bytes,url.searchParams.get('role')!=='background'),name='manual_'+hash(bytes.toString('base64')).slice(0,20)+'.png';
+    const bytes=await body(req),info=inspectPNG(bytes,url.searchParams.get('role')!=='background');
+    const requestedName=url.searchParams.get('name');
+    const name=(requestedName&&/^[A-Za-z0-9_.-]+\.png$/.test(requestedName)&&!requestedName.includes('..'))?requestedName:'manual_'+hash(bytes.toString('base64')).slice(0,20)+'.png';
     await mkdir(join(BUILD,'assets'),{recursive:true});await writeFile(join(BUILD,'assets',name),bytes);return send(res,{file:'/assets/'+name,...info});
   }
   if(path==='/api/export'&&req.method==='GET'){
@@ -149,10 +342,14 @@ if(!existsSync(join(DATA,'head.json'))){
 }
 await refreshPlan();
 if(!existsSync(join(BUILD,'build_manifest.json'))) {
-  console.log('Building first demo…');const head=await readJSON(join(DATA,'head.json'));await python(['--mock','--revision',head.id]);
-  await atomicJSON(join(DATA,'revisions',head.id,'manifest.json'),await readJSON(join(BUILD,'build_manifest.json')));await refreshPlan();
+  console.log('Building first demo…');const head=await readJSON(join(DATA,'head.json'));const result=await runPython(['--mock','--revision',head.id]);
+  if(result.code===0){await atomicJSON(join(DATA,'revisions',head.id,'manifest.json'),await readJSON(join(BUILD,'build_manifest.json')));await refreshPlan();}
+  else {
+    const message=sanitizeText(result.stderr||result.stdout||`Initial demo build failed (${result.code??'spawn error'})`);console.error('Initial demo build failed: '+message);
+    await atomicJSON(join(BUILD,'status.json'),{running:false,started_at:Date.now()/1000,finished_at:Date.now()/1000,error:message,events:[{time:Date.now()/1000,panel_id:null,stage:'startup',action:'failed',error:message}]});
+  }
 }
 const port=Number(process.env.PORT??4173),host=process.env.HOST??'127.0.0.1';
-const server=http.createServer((req,res)=>{route(req,res).catch(error=>{if(error.code==='ENOENT')send(res,{error:'Not found'},404);else send(res,{error:error.message},400);});});
+const server=http.createServer((req,res)=>{route(req,res).catch(error=>{if(error.code==='ENOENT')send(res,{error:'Not found'},404);else send(res,{error:sanitizeText(error.message||'Request failed')},400);});});
 server.listen(port,host,()=>console.log(`Manga Gitflow Studio: http://${host}:${port}\nPython: ${PYTHON}`));
 server.on('error',error=>{console.error(error.message);process.exitCode=1;});
