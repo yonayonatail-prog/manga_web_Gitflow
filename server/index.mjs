@@ -1,11 +1,12 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
-import { readFile, writeFile, mkdir, rename, readdir, copyFile, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename, readdir, copyFile, stat, appendFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import { resolve, dirname, join, basename, extname, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateMaster, stableJSON } from '../shared/model.mjs';
+import { extractExplicitDirectionNotes } from '../shared/semantic-diff.mjs';
 import { inspectPNG } from './png.mjs';
 import { zip } from './zip.mjs';
 import { exportViewer } from '../scripts/export.mjs';
@@ -13,6 +14,7 @@ import { exportViewer } from '../scripts/export.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const PROJECT=process.env.MANGA_PROJECT_DIR?resolve(process.env.MANGA_PROJECT_DIR):ROOT;
 const DATA=join(PROJECT,'.manga'),MASTER=join(PROJECT,'master/script.json'),BUILD=join(PROJECT,'build'),CONFIG=join(PROJECT,'config/builder.json'),LOCAL_CONFIG=join(PROJECT,'config/local.json');
+const HISTORY_DIR=join(PROJECT,'history'),EDITS_LOG=join(HISTORY_DIR,'edits.jsonl'),LEARNING_DIR=join(PROJECT,'learning'),DIFF_REPORT=join(LEARNING_DIR,'diff_report.json'),SKILL_CANDIDATES=join(LEARNING_DIR,'skill_candidates.json');
 const QA_MOCK=join(BUILD,'qa-mock'),QA_COMFY=join(BUILD,'qa-comfy');
 const LOG_TARGETS={build:{label:'Studio Build',dir:BUILD},mock:{label:'QA Mock',dir:QA_MOCK},comfy:{label:'QA Comfy',dir:QA_COMFY}};
 const rel=path=>relative(PROJECT,path).split(sep).join('/')||'.';
@@ -187,16 +189,108 @@ async function state(){
   const [master,manifest,settings,history,head]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json'))]);
   return {master,manifest,settings,history,head,plan:cachedPlan,job:await jobView(settings?.mode)};
 }
-async function createRevision(master,message,restoreManifest=null){
+async function recordEdits(revision, edits=[], master=null){
+  if(!Array.isArray(edits)||edits.length===0)return;
+  await mkdir(HISTORY_DIR,{recursive:true});
+  await mkdir(LEARNING_DIR,{recursive:true});
+  await mkdir(join(DATA,'revisions',revision.id),{recursive:true});
+  const timestamp=new Date().toISOString();
+  const masterNotes=extractExplicitDirectionNotes(master);
+  const normalizeExplicitNotes=(list)=>list.map(n=>({
+    dialogue_id:n.dialogue_id??n.dialogueId??null,
+    speaker:n.speaker??n.speakerName??null,
+    note:String(n.note??n.directionNote??''),
+    origin:'human_explicit',
+    inferred:false
+  })).filter(n=>n.note.trim()!=='');
+  const formatted=edits.map((item,idx)=>{
+    const panelExplicit=Array.isArray(item.explicit_direction_notes)
+      ? normalizeExplicitNotes(item.explicit_direction_notes)
+      : (item.panel_id ? normalizeExplicitNotes(masterNotes.filter(n=>n.panelId===item.panel_id)) : []);
+    return {
+      id:`edit_${revision.id}_${idx+1}`,
+      timestamp,
+      revision_id:revision.id,
+      revision_number:revision.number,
+      commit_message:revision.message,
+      target_skill:item.target_skill||'name_layout',
+      page_index:item.page_index??0,
+      panel_id:item.panel_id??null,
+      character:item.character??null,
+      category:item.category??'編集',
+      intent:String(item.intent||'').trim(),
+      tags:Array.isArray(item.tags)?item.tags:[],
+      include_in_learning:item.include_in_learning!==false,
+      diffs:Array.isArray(item.diffs)?item.diffs:[],
+      explicit_direction_notes:panelExplicit,
+      inferred_classification:item.inferred_classification??null,
+      backend:item.backend??null
+    };
+  });
+  await atomicJSON(join(DATA,'revisions',revision.id,'edits.json'),formatted);
+  const jsonl=formatted.map(e=>JSON.stringify(e)).join('\n')+'\n';
+  await appendFile(EDITS_LOG,jsonl,'utf8');
+
+  try {
+    let allEdits=[];
+    if(existsSync(EDITS_LOG)){
+      const text=await readFile(EDITS_LOG,'utf8');
+      allEdits=text.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch{return null;}}).filter(Boolean);
+    }
+    const report={
+      generated_at:timestamp,
+      latest_revision:{id:revision.id,number:revision.number,message:revision.message},
+      total_edits:allEdits.length,
+      by_skill:{
+        name_layout:allEdits.filter(e=>e.target_skill==='name_layout').length,
+        visual_direction:allEdits.filter(e=>e.target_skill==='visual_direction').length,
+        prompt_generation:allEdits.filter(e=>e.target_skill==='prompt_generation').length,
+        none:allEdits.filter(e=>e.target_skill==='none').length
+      },
+      panel_frequencies:allEdits.reduce((acc,e)=>{if(e.panel_id)acc[e.panel_id]=(acc[e.panel_id]||0)+1;return acc;},{})
+    };
+    await atomicJSON(DIFF_REPORT,report);
+
+    const candidates={
+      generated_at:timestamp,
+      total_candidates:allEdits.filter(e=>e.include_in_learning&&(e.intent||e.tags?.length)).length,
+      explicit_direction_notes:masterNotes.map(n=>({
+        panel_id:n.panelId,
+        dialogue_id:n.dialogueId,
+        speaker:n.speakerName,
+        note:n.directionNote,
+        origin:'human_explicit',
+        inferred:false
+      })),
+      rules:{
+        name_layout:allEdits.filter(e=>e.target_skill==='name_layout'&&e.include_in_learning&&(e.intent||e.tags?.length)).map(e=>({panel_id:e.panel_id,intent:e.intent,tags:e.tags,diff_summary:e.diffs?.map(d=>d.summary||d.label).join(', ')||'',explicit_direction_notes:e.explicit_direction_notes??[],inferred_classification:e.inferred_classification??null,recorded_at:e.timestamp})),
+        visual_direction:allEdits.filter(e=>e.target_skill==='visual_direction'&&e.include_in_learning&&(e.intent||e.tags?.length)).map(e=>({panel_id:e.panel_id,character:e.character,intent:e.intent,tags:e.tags,diff_summary:e.diffs?.map(d=>d.summary||d.label).join(', ')||'',explicit_direction_notes:e.explicit_direction_notes??[],inferred_classification:e.inferred_classification??null,recorded_at:e.timestamp})),
+        prompt_generation:allEdits.filter(e=>e.target_skill==='prompt_generation'&&e.include_in_learning&&(e.intent||e.tags?.length)).map(e=>({panel_id:e.panel_id,backend:e.backend,intent:e.intent,tags:e.tags,diff_summary:e.diffs?.map(d=>d.summary||d.label).join(', ')||'',explicit_direction_notes:e.explicit_direction_notes??[],inferred_classification:e.inferred_classification??null,recorded_at:e.timestamp}))
+      }
+    };
+    await atomicJSON(SKILL_CANDIDATES,candidates);
+  }catch(e){console.error('Learning reports error:',e);}
+}
+async function createRevision(master,message,restoreManifest=null,edits=[]){
   validateMaster(master);
   const current=await readJSON(MASTER),oldHead=await readJSON(join(DATA,'head.json'));
   if(current&&oldHead&&hash(master)===hash(current)&&!restoreManifest)throw new Error('正本に変更がありません');
   // The current source revision keeps its completed artifact snapshot.
   if(oldHead){const oldManifest=await readJSON(join(BUILD,'build_manifest.json'),{panels:{}});await atomicJSON(join(DATA,'revisions',oldHead.id,'manifest.json'),oldManifest);}
   const history=await readJSON(join(DATA,'history.json'),[]);
-  const revision={id:hash({master,parent:oldHead?.id,time:Date.now(),salt:randomUUID()}).slice(0,12),number:history.length+1,parent:oldHead?.id??null,message:message.trim()||'正本を更新',created_at:new Date().toISOString(),source_hash:hash(master)};
+  const revision={
+    id:hash({master,parent:oldHead?.id,time:Date.now(),salt:randomUUID()}).slice(0,12),
+    number:history.length+1,
+    parent:oldHead?.id??null,
+    message:message.trim()||'正本を更新',
+    created_at:new Date().toISOString(),
+    source_hash:hash(master),
+    edits_count:Array.isArray(edits)?edits.length:0,
+    edits_summary:Array.isArray(edits)&&edits.length>0?edits.map(e=>e.intent||e.tags?.[0]||e.category).filter(Boolean).slice(0,3).join(' / '):null
+  };
   await atomicJSON(join(DATA,'revisions',revision.id,'master.json'),master);
   await atomicJSON(join(DATA,'revisions',revision.id,'manifest.json'),restoreManifest??await readJSON(join(BUILD,'build_manifest.json'),{panels:{}}));
+  await recordEdits(revision,edits,master);
   await atomicJSON(MASTER,master);
   if(restoreManifest)await atomicJSON(join(BUILD,'build_manifest.json'),restoreManifest);
   await atomicJSON(join(DATA,'history.json'),[revision,...history]);await atomicJSON(join(DATA,'head.json'),revision);
@@ -262,7 +356,24 @@ async function route(req,res){
   if(path==='/api/commit'&&req.method==='POST'){
     const data=JSON.parse((await body(req)).toString());validateMaster(data.master);
     for(const page of data.master.pages)for(const p of page.panels)for(const file of [p.asset?.file,p.background?.file,...(p.layers??[]).map(layer=>layer.asset),...(p.sfx??[]).map(item=>item.image)].filter(Boolean))if(!existsSync(join(BUILD,'assets',basename(file))))throw new Error('素材が見つかりません: '+file);
-    await createRevision(data.master,data.message??'正本を更新');return send(res,await state());
+    await createRevision(data.master,data.message??'正本を更新',null,data.edits??data.intent_records??[]);return send(res,await state());
+  }
+  if(path==='/api/edits'&&req.method==='GET'){
+    const revId=url.searchParams.get('revision');
+    if(revId){
+      if(!/^[a-f0-9]{12}$/.test(revId))throw new Error('Invalid revision');
+      return send(res,await readJSON(join(DATA,'revisions',revId,'edits.json'),[]));
+    }
+    if(!existsSync(EDITS_LOG))return send(res,[]);
+    const content=await readFile(EDITS_LOG,'utf8');
+    const list=content.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch{return null;}}).filter(Boolean);
+    return send(res,list.slice(-100).reverse());
+  }
+  if(path==='/api/learning-candidates'&&req.method==='GET'){
+    return send(res,await readJSON(SKILL_CANDIDATES,{generated_at:null,total_candidates:0,rules:{name_layout:[],visual_direction:[],prompt_generation:[]}}));
+  }
+  if(path==='/api/diff-report'&&req.method==='GET'){
+    return send(res,await readJSON(DIFF_REPORT,{generated_at:null,total_edits:0,by_skill:{},panel_frequencies:{}}));
   }
   if(path==='/api/restore'&&req.method==='POST'){
     const {id}=JSON.parse((await body(req)).toString());if(!/^[a-f0-9]{12}$/.test(id))throw new Error('Revision ID invalid');

@@ -87,3 +87,41 @@ test('dialogue balloons render in top-level dialogue layer for overflow beyond p
   assert.match(css, /\.manga-dialogue-layer\{[^}]*z-index:10/);
   assert.match(css, /\.panel-dialogue-group\{[^}]*overflow:visible/);
 });
+
+test('dialogue balloon coordinates support crossing panel boundaries (negative x/y and out-of-panel positions)', () => {
+  const master = structuredClone(sample);
+  const balloon = master.pages[0].panels[0].dialogue[0].balloon;
+
+  // Crossing panel left border with negative x
+  balloon.x = -0.3;
+  balloon.y = -0.1;
+  balloon.tail = { x: -0.2, y: 0.5 };
+  assert.doesNotThrow(() => validateMaster(master));
+
+  // Crossing panel right/bottom border with x + w > 1
+  balloon.x = 0.9;
+  balloon.w = 0.4;
+  assert.doesNotThrow(() => validateMaster(master));
+
+  // Out of allowable -2..2 range fails validation
+  const invalidNegative = structuredClone(master);
+  invalidNegative.pages[0].panels[0].dialogue[0].balloon.x = -2.5;
+  assert.throws(() => validateMaster(invalidNegative), /吹き出しの座標が範囲外/);
+
+  const invalidPositive = structuredClone(master);
+  invalidPositive.pages[0].panels[0].dialogue[0].balloon.x = 2.5;
+  assert.throws(() => validateMaster(invalidPositive), /吹き出しの座標が範囲外/);
+});
+
+test('background image dragging uses center-offset coordinates and provides visual pivot indicator', async () => {
+  const rendererCode = await readFile(new URL('../shared/renderer.mjs', import.meta.url), 'utf8');
+  assert.ok(rendererCode.includes('bg-pivot-indicator'), 'Must render bg-pivot-indicator for background image drag');
+  assert.ok(rendererCode.includes('panel-center-guide'), 'Must render panel-center-guide for visual alignment');
+  assert.ok(rendererCode.includes('calc(50% + ${'), 'Must preserve 50% center base offset during positioning');
+  assert.ok(rendererCode.includes('applyBgPosition'), 'Must update style via callback during dragging without resetting to 0% base');
+
+  const css = await readFile(new URL('../public/manga.css', import.meta.url), 'utf8');
+  assert.match(css, /\.bg-pivot-indicator\{[^}]*z-index:8/);
+  assert.match(css, /\.panel-center-guide\{[^}]*left:50%/);
+});
+

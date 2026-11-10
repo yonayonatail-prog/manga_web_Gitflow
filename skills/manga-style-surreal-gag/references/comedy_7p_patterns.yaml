@@ -1,0 +1,1726 @@
+# 抽象化されたコマ割り・演出構造パターン集（商業7P短編・会話劇／ギャグ／すれ違い系 2話×7P＝計14ページ実測）
+# 注意: 固有名詞・セリフ原文は一切含みません。絶対ルールではなく「演出の引き出し（仮説）」として参照してください。
+schema_version: "1.0"
+status: "hypothesis"
+pages:
+  - page: 1
+    archetype: "7p_infiltration_chaos_p1"
+    beat: "intro"
+    panel_count: 6
+    silent_panel_count: 2
+    dialogue_count: 7
+    total_dialogue_chars: 106
+    max_panel_area_ratio: 0.1911
+    min_panel_area_ratio: 0.0528
+    max_to_min_area_ratio: 3.62
+    summary: "上部扉帯（約27%）を除き、看板文字による場所提示→決意の扁平目元→末コマの無言違和感で次Pへ繋ぐ導入"
+    page_flow_note: "上段はタイトル帯、本編6コマ。ナレーション枠を使わず建物看板の文字で場所を示し、中段左の極扁平目元アップ(h=0.11)で決意を強調。右下小コマで油断させた直後、左下断ち切り大ゴマで無言の落書き違和感を示してめくりへ渡す。"
+    panels:
+      - panel: 1
+        story_role: "場所・目的地の環境テキスト提示"
+        area_ratio: 0.1911
+        rect_ratio: [0.51, 0.28, 0.49, 0.39]
+        shot: "wide"
+        angle: "low"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "見上げアングルのビル看板・案内標識という作中文字だけで場所を説明し、ナレーション箱を省く"
+      - panel: 2
+        story_role: "主人公の内面意気込み"
+        area_ratio: 0.1296
+        rect_ratio: [0.02, 0.28, 0.48, 0.27]
+        shot: "wide"
+        angle: "high"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["rounded", "rounded"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [26, 16]
+        sfx_count: 2
+        direction_note: "俯瞰全身に心拍SFX反復を添え、緊張と期待を2つのモノローグ枠に分けて見せる"
+      - panel: 3
+        story_role: "決意の強調（極扁平アップ）"
+        area_ratio: 0.0528
+        rect_ratio: [0.02, 0.56, 0.48, 0.11]
+        shot: "extreme_closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [5, 12]
+        sfx_count: 2
+        direction_note: "高さ0.11の極扁平コマで目元をアップにし、左右に短い台詞を挟んで鋭い決意を刻む"
+      - panel: 4
+        story_role: "油断・楽観の確認"
+        area_ratio: 0.0828
+        rect_ratio: [0.54, 0.69, 0.46, 0.18]
+        shot: "wide"
+        angle: "high"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["box", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [17, 19]
+        sfx_count: 3
+        direction_note: "俯瞰で歩かせながら「厄介な人物はいないはず」というフリを置く"
+      - panel: 5
+        story_role: "めくり直前の油断"
+        area_ratio: 0.0552
+        rect_ratio: [0.54, 0.88, 0.46, 0.12]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [11]
+        sfx_count: 0
+        direction_note: "小さいバストアップで油断の独白を置いた直後に左下大コマへ視線を流す"
+      - panel: 6
+        story_role: "めくりへの違和感フック（断ち切り無言）"
+        area_ratio: 0.1612
+        rect_ratio: [0.0, 0.69, 0.52, 0.31]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "左・下断ち切りで不審な書き換え看板を見せ、主人公の横顔見切れと無言で次ページへ引き渡す"
+
+  - page: 2
+    archetype: "7p_infiltration_chaos_p2"
+    beat: "inciting"
+    panel_count: 6
+    silent_panel_count: 1
+    dialogue_count: 13
+    total_dialogue_chars: 176
+    max_panel_area_ratio: 0.238
+    min_panel_area_ratio: 0.069
+    max_to_min_area_ratio: 3.45
+    summary: "めくり直後の右上驚愕小コマ→左上大ゴマの連行開示→中下段で日常トーンと劇画ギャップを導入するトリガー"
+    page_flow_note: "前P末のフリを受け、右上細長コマ(w=0.24)で驚愕リアクションを先出しし、左上大ゴマ(area=0.24)で騒動の原因を開示。中段以降は横長と2人構図で会話のテンポを作り、末コマで劇画調切り替えの落差を作る。"
+    panels:
+      - panel: 1
+        story_role: "めくり即リアクション（驚愕受け）"
+        area_ratio: 0.0816
+        rect_ratio: [0.74, 0.02, 0.24, 0.34]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 2
+        direction_note: "めくり右上1コマ目に驚愕顔と巨大擬音だけを置き、左上の大ゴマへ原因開示を委ねる"
+      - panel: 2
+        story_role: "異質なトラブル人物の騒動開示"
+        area_ratio: 0.238
+        rect_ratio: [0.02, 0.02, 0.7, 0.34]
+        shot: "wide"
+        angle: "eye"
+        character_count: 4
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech", "speech"]
+        dialogue_shapes: ["jagged", "burst", "jagged", "jagged"]
+        dialogue_tail_styles: ["triangle", "triangle", "triangle", "zigzag"]
+        dialogue_char_counts: [10, 8, 7, 7]
+        sfx_count: 4
+        direction_note: "集中線＋複数叫び枠（枠外はみ出し含む）＋手前見切れツッコミの絶叫で騒動の異常さを一気に提示"
+      - panel: 3
+        story_role: "緊張から日常ボケへの急落"
+        area_ratio: 0.069
+        rect_ratio: [0.68, 0.37, 0.3, 0.23]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [2, 14]
+        sfx_count: 1
+        direction_note: "投げ出された直後に連結フキダシで間の抜けた挨拶をさせ、騒動の深刻さを笑いへ逃がす"
+      - panel: 4
+        story_role: "距離感バグの絡みと呆れツッコミ"
+        area_ratio: 0.1472
+        rect_ratio: [0.02, 0.37, 0.64, 0.23]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "wavy"]
+        dialogue_tail_styles: ["triangle", "none", "triangle"]
+        dialogue_char_counts: [10, 14, 15]
+        sfx_count: 2
+        direction_note: "右に勝手なあだ名で絡むボケ、左に縦線トーンを背負って弱気ツッコミする受け手を対比配置"
+      - panel: 5
+        story_role: "目的の確認と手書きツッコミ"
+        area_ratio: 0.1584
+        rect_ratio: [0.54, 0.62, 0.44, 0.36]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle"]
+        dialogue_char_counts: [19, 24]
+        sfx_count: 1
+        direction_note: "会話の中央に手書きツッコミSFXを斜めに割り込ませて掛け合いのリズムを保つ"
+      - panel: 6
+        story_role: "画風温度差ボケ（劇画シリアス化）"
+        area_ratio: 0.18
+        rect_ratio: [0.02, 0.62, 0.5, 0.36]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [18, 28]
+        sfx_count: 0
+        direction_note: "劇画・美形調の濃い陰影顔へ突然切り替えて理不尽な愚痴を語らせるギャップ演出"
+
+  - page: 3
+    archetype: "7p_infiltration_chaos_p3"
+    beat: "comedic_turn"
+    panel_count: 8
+    silent_panel_count: 1
+    dialogue_count: 13
+    total_dialogue_chars: 216
+    max_panel_area_ratio: 0.1824
+    min_panel_area_ratio: 0.072
+    max_to_min_area_ratio: 2.53
+    summary: "理不尽な言い分→正論ツッコミ→中段全幅の無言絶叫→被害妄想からの急冷スンッ顔というコメディ転換"
+    page_flow_note: "上段3列で逆ギレと正論の衝突を作り、中段全幅(w=0.96)の黒背景・完全無言絶叫で大きな溜めを作る。下段は被害妄想ボケを右2段で膨らませた後、左上コマで白背景・棒立ち遠景の急冷温度差を入れ、左下笑顔へ反転させる。"
+    panels:
+      - panel: 1
+        story_role: "ボケの逆ギレ主張"
+        area_ratio: 0.0744
+        rect_ratio: [0.67, 0.06, 0.31, 0.24]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["jagged", "jagged"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [16, 20]
+        sfx_count: 1
+        direction_note: "枠上辺を突き抜けるギザギザ2連フキダシで無茶な怒号を強調"
+      - panel: 2
+        story_role: "受け手の小さな違和感"
+        area_ratio: 0.072
+        rect_ratio: [0.35, 0.06, 0.3, 0.24]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought"]
+        dialogue_shapes: ["rounded"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [15]
+        sfx_count: 1
+        direction_note: "相手の言動に対する素朴な心のツッコミを中列小コマに挟む"
+      - panel: 3
+        story_role: "正論による反論"
+        area_ratio: 0.0744
+        rect_ratio: [0.02, 0.06, 0.31, 0.24]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [22, 20]
+        sfx_count: 0
+        direction_note: "落ち着いた正論を2つの通常楕円に分けて明快に返す"
+      - panel: 4
+        story_role: "過剰リアクションの間（全幅無言）"
+        area_ratio: 0.1824
+        rect_ratio: [0.02, 0.31, 0.96, 0.19]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "黒ベタ背景にシリアス劇画調の無音絶叫顔だけを見せ、言葉を奪われた過剰ショックの間を作る"
+      - panel: 5
+        story_role: "被害妄想へのこじらせ"
+        area_ratio: 0.098
+        rect_ratio: [0.49, 0.52, 0.49, 0.2]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "thought"]
+        dialogue_shapes: ["ellipse", "thought"]
+        dialogue_tail_styles: ["triangle", "dots"]
+        dialogue_char_counts: [31, 10]
+        sfx_count: 2
+        direction_note: "極端な被害妄想を語らせ、枠内端でツッコミの弱気否定を添える"
+      - panel: 6
+        story_role: "泣き演技とツッコミの狼狽"
+        area_ratio: 0.1225
+        rect_ratio: [0.49, 0.73, 0.49, 0.25]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["jagged"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [16]
+        sfx_count: 3
+        direction_note: "手前で泣き崩れる大人物と奥で慌てる小全身を遠近配置"
+      - panel: 7
+        story_role: "急冷温度差（白背景・棒立ちスンッ顔）"
+        area_ratio: 0.081
+        rect_ratio: [0.02, 0.52, 0.45, 0.18]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle", "none"]
+        dialogue_char_counts: [10, 2, 13]
+        sfx_count: 1
+        direction_note: "直前の号泣から一転し、背景を完全に白抜きにして棒立ち遠景と小フキダシで急激に温度差を落とす"
+      - panel: 8
+        story_role: "極端なポジティブ転換（美形笑顔）"
+        area_ratio: 0.1215
+        rect_ratio: [0.02, 0.71, 0.45, 0.27]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [20, 21]
+        sfx_count: 0
+        direction_note: "爽やか美少年風キラキラスイッチで勝手な前向き決意へ着地し次Pへ繋ぐ"
+
+  - page: 4
+    archetype: "7p_infiltration_chaos_p4"
+    beat: "escalation"
+    panel_count: 7
+    silent_panel_count: 0
+    dialogue_count: 16
+    total_dialogue_chars: 205
+    max_panel_area_ratio: 0.1952
+    min_panel_area_ratio: 0.048
+    max_to_min_area_ratio: 4.07
+    summary: "無茶な再挑戦宣言→障害物の確認→物騒な選択肢ボケ→1コマ圧縮ナレーションで即場面転換"
+    page_flow_note: "中段全幅の超引きコマに手書き小ツッコミを浮かべて緩急を取り、下段右の縦長大ゴマ(h=0.42)で美形顔×物騒発言のギャップを見せる。左下2小コマで作戦名と「――という訳で」箱ナレーションを置き高速で次場面へ飛ばす。"
+    panels:
+      - panel: 1
+        story_role: "勝手に再挑戦を決める勢い"
+        area_ratio: 0.1952
+        rect_ratio: [0.37, 0.02, 0.61, 0.32]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech", "speech"]
+        dialogue_shapes: ["jagged", "jagged", "jagged", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none", "triangle", "triangle"]
+        dialogue_char_counts: [14, 13, 3, 13]
+        sfx_count: 4
+        direction_note: "勢いよく飛び出すボケに小さな不穏SFXを混ぜて怪しさを残す"
+      - panel: 2
+        story_role: "障害物（警備）の簡潔な課題提示"
+        area_ratio: 0.1056
+        rect_ratio: [0.02, 0.02, 0.33, 0.32]
+        shot: "wide"
+        angle: "high"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [27]
+        sfx_count: 0
+        direction_note: "縦長小コマ1つにターゲット人物の俯瞰と課題台詞を収める"
+      - panel: 3
+        story_role: "超引きの緩急とボソッとツッコミ"
+        area_ratio: 0.1728
+        rect_ratio: [0.02, 0.36, 0.96, 0.18]
+        shot: "extreme_wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "thought"]
+        dialogue_shapes: ["ellipse", "ellipse", "none"]
+        dialogue_tail_styles: ["triangle", "triangle", "none"]
+        dialogue_char_counts: [8, 10, 5]
+        sfx_count: 0
+        direction_note: "薄ぼかし背景の超引き構図で間を取り、枠なし手書き小ツッコミ(none)を添える"
+      - panel: 4
+        story_role: "美形作画×物騒内容のギャップ"
+        area_ratio: 0.1806
+        rect_ratio: [0.55, 0.56, 0.43, 0.42]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [10, 11]
+        sfx_count: 0
+        direction_note: "縦長大ゴマで爽やかな笑顔のまま物騒な手段を提示するギャップ笑い"
+      - panel: 5
+        story_role: "全力ツッコミと即座の温度差返し"
+        area_ratio: 0.1071
+        rect_ratio: [0.02, 0.56, 0.51, 0.21]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["jagged", "jagged", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none", "triangle"]
+        dialogue_char_counts: [14, 13, 16]
+        sfx_count: 2
+        direction_note: "ツッコミの絶叫の左奥に無表情遠景のボケを置いて軽やかにいなす"
+      - panel: 6
+        story_role: "バカらしい作戦の早口提示"
+        area_ratio: 0.048
+        rect_ratio: [0.29, 0.78, 0.24, 0.2]
+        shot: "none"
+        angle: "none"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [39]
+        sfx_count: 0
+        direction_note: "小コマに文字だけのフキダシを詰めて一息で作戦名を言い切る"
+      - panel: 7
+        story_role: "1コマ圧縮ブリッジ（場面スキップ）"
+        area_ratio: 0.05
+        rect_ratio: [0.02, 0.78, 0.25, 0.2]
+        shot: "none"
+        angle: "none"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["narration", "speech"]
+        dialogue_shapes: ["box", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [6, 3]
+        sfx_count: 1
+        direction_note: "四角箱ナレーション1個と小さな戸惑いだけで移動過程を丸ごとスキップし次Pへ繋ぐ"
+
+  - page: 5
+    archetype: "7p_infiltration_chaos_p5"
+    beat: "setup"
+    panel_count: 7
+    silent_panel_count: 0
+    dialogue_count: 16
+    total_dialogue_chars: 293
+    max_panel_area_ratio: 0.2112
+    min_panel_area_ratio: 0.0819
+    max_to_min_area_ratio: 2.58
+    summary: "ナレーション圧縮移動→息切れ小円群→固定アングル掛け合い→シリアス本音吐露での共感フック"
+    page_flow_note: "1段目右は2つのboxナレーション＋引きで苦労を1コマ圧縮、左は息切れ小円群で疲労を可視化。2段目は固定アングルで押し問答し、3段目全幅(w=0.96)の白空バックで急に本音・熱意を見せて共感を作る。"
+    panels:
+      - panel: 1
+        story_role: "移動過程の2段boxナレーション圧縮"
+        area_ratio: 0.1128
+        rect_ratio: [0.51, 0.02, 0.47, 0.24]
+        shot: "wide"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["narration", "narration", "thought"]
+        dialogue_shapes: ["box", "box", "ellipse"]
+        dialogue_tail_styles: ["none", "none", "none"]
+        dialogue_char_counts: [16, 19, 8]
+        sfx_count: 2
+        direction_note: "上辺左右のboxナレーション2つと廊下遠景で「運んで潜入した」事実を1コマで済ませる"
+      - panel: 2
+        story_role: "疲労到着と無茶な追加要求"
+        area_ratio: 0.1128
+        rect_ratio: [0.02, 0.02, 0.47, 0.24]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [13, 14]
+        sfx_count: 8
+        direction_note: "周囲に多数の息切れ小円フキダシ群を散らし、荷物に手書きラベルを添える"
+      - panel: 3
+        story_role: "無生物越しの掛け合いと絶叫"
+        area_ratio: 0.1155
+        rect_ratio: [0.43, 0.28, 0.55, 0.21]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged", "jagged"]
+        dialogue_tail_styles: ["none", "triangle", "none"]
+        dialogue_char_counts: [23, 6, 22]
+        sfx_count: 1
+        direction_note: "姿が見えないケースへしっぽを伸ばして内部会話を見せる"
+      - panel: 4
+        story_role: "カメラ固定による間の維持"
+        area_ratio: 0.0819
+        rect_ratio: [0.02, 0.28, 0.39, 0.21]
+        shot: "medium"
+        angle: "eye"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [15, 16]
+        sfx_count: 0
+        direction_note: "直前コマからケースへの画角を動かさず、音声だけの弁解を聞かせて間を作る"
+      - panel: 5
+        story_role: "シリアス本音吐露（共感スイッチ）"
+        area_ratio: 0.2112
+        rect_ratio: [0.02, 0.51, 0.96, 0.22]
+        shot: "wide"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [37, 33]
+        sfx_count: 0
+        direction_note: "全幅横長＋白い空背景でギャグを一時停止し、真っ直ぐな悔しさと誇りを語る"
+      - panel: 6
+        story_role: "受け手の共感・心変わり"
+        area_ratio: 0.1058
+        rect_ratio: [0.52, 0.75, 0.46, 0.23]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["none", "none"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [8, 18]
+        sfx_count: 0
+        direction_note: "枠なし浮きモノローグでツッコミ側の感情が動いたことを静かに伝える"
+      - panel: 7
+        story_role: "熱い本気の宣言"
+        area_ratio: 0.1104
+        rect_ratio: [0.02, 0.75, 0.48, 0.23]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [19, 26]
+        sfx_count: 0
+        direction_note: "狭いケースの中で本気の目をする姿で協力の動機を確定させる"
+
+  - page: 6
+    archetype: "7p_infiltration_chaos_p6"
+    beat: "climax"
+    panel_count: 8
+    silent_panel_count: 1
+    dialogue_count: 13
+    total_dialogue_chars: 125
+    max_panel_area_ratio: 0.2352
+    min_panel_area_ratio: 0.076
+    max_to_min_area_ratio: 3.09
+    summary: "入室前の静けさ→ダッチアングル扉→右2小段溜めから左2段ぶち抜き大ゴマキメ登場→不穏跨ぎSFXで暴走直前へ"
+    page_flow_note: "中段に『右側2小段積み(溜め)＋左側2段ぶち抜き大ゴマ(area=0.24, 無言キメ登場)』を配置した黄金の盛り上げ構図。下段ではコマ7-8を跨ぐ不穏SFX連続で最終Pの大暴走へ引き込む。"
+    panels:
+      - panel: 1
+        story_role: "覚悟の静けさ（大引き）"
+        area_ratio: 0.1078
+        rect_ratio: [0.49, 0.02, 0.49, 0.22]
+        shot: "extreme_wide"
+        angle: "high"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [7, 9]
+        sfx_count: 0
+        direction_note: "広い廊下に1人とケースを小さく置き、決意の静けさとシュールさを両立"
+      - panel: 2
+        story_role: "ダッチアングルによる入室経過"
+        area_ratio: 0.099
+        rect_ratio: [0.02, 0.02, 0.45, 0.22]
+        shot: "wide"
+        angle: "dutch"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [17, 5]
+        sfx_count: 1
+        direction_note: "傾いた天井と扉開け音だけで呼び出しと入室の時間を1コマで繋ぐ"
+      - panel: 3
+        story_role: "キメ登場への溜め1（緊張の小声）"
+        area_ratio: 0.076
+        rect_ratio: [0.6, 0.26, 0.38, 0.2]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "thought"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [9, 4]
+        sfx_count: 3
+        direction_note: "右2小段の上。ヒソヒソ音と物音で期待を煽る"
+      - panel: 4
+        story_role: "キメ登場への溜め2（対象側の気付き）"
+        area_ratio: 0.0798
+        rect_ratio: [0.6, 0.47, 0.38, 0.21]
+        shot: "medium"
+        angle: "low"
+        character_count: 3
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [2]
+        sfx_count: 2
+        direction_note: "右2小段の下。短い一言と「パチン」音だけで左の大ゴマへ視線を押し出す"
+      - panel: 5
+        story_role: "2段ぶち抜き大ゴマ（無言ドヤ顔登場）"
+        area_ratio: 0.2352
+        rect_ratio: [0.02, 0.26, 0.56, 0.42]
+        shot: "closeup"
+        angle: "low"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 1
+        direction_note: "右2小段の溜めから解放される左2段ぶち抜き大ゴマ。台詞を置かずドヤ顔と巨大SFX一発でキメる"
+      - panel: 6
+        story_role: "相手の驚愕リアクション"
+        area_ratio: 0.0784
+        rect_ratio: [0.7, 0.7, 0.28, 0.28]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["jagged", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [14, 9]
+        sfx_count: 1
+        direction_note: "大ゴマ登場に対する即座の驚き返し"
+      - panel: 7
+        story_role: "言い訳と背後の不穏スイッチ"
+        area_ratio: 0.098
+        rect_ratio: [0.33, 0.7, 0.35, 0.28]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle", "none"]
+        dialogue_char_counts: [13, 11, 21]
+        sfx_count: 3
+        direction_note: "主人公の弁明の背後で相手が暗黒オーラを放ち、上辺の不穏SFXが次コマへ跨ぐ"
+      - panel: 8
+        story_role: "異変察知（めくり直前引き）"
+        area_ratio: 0.0812
+        rect_ratio: [0.02, 0.7, 0.29, 0.28]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [4]
+        sfx_count: 2
+        direction_note: "前コマから跨いだ不穏SFXと青ざめた表情で最終Pの大暴走を予感させる"
+
+  - page: 7
+    archetype: "7p_infiltration_chaos_p7"
+    beat: "resolution"
+    panel_count: 8
+    silent_panel_count: 1
+    dialogue_count: 12
+    total_dialogue_chars: 146
+    max_panel_area_ratio: 0.297
+    min_panel_area_ratio: 0.0392
+    max_to_min_area_ratio: 7.58
+    summary: "最大大ゴマでの物理大暴れ→極小シルエット放逐→無音の余韻2コマ→逆光締めナレーションの7P最終オチ"
+    page_flow_note: "面積比7.6倍の極端な緩急ページ。中段右大ゴマ(0.30)で豪快に暴れた直後、左小2コマ(最小0.04)で強制退場を圧縮処理。下段右・中の2コマで無音の呼吸・余韻を挟み、左下断ち切り逆光＋締めナレーション箱で着地する。"
+    panels:
+      - panel: 1
+        story_role: "大暴走の宣戦布告"
+        area_ratio: 0.12
+        rect_ratio: [0.48, 0.02, 0.5, 0.24]
+        shot: "extreme_closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [19]
+        sfx_count: 2
+        direction_note: "顔アップに怪しい笑みと不穏SFXを乗せ暴走開始を告げる"
+      - panel: 2
+        story_role: "武器取り出し＋豆粒ツッコミ反応"
+        area_ratio: 0.1056
+        rect_ratio: [0.02, 0.02, 0.44, 0.24]
+        shot: "medium"
+        angle: "dutch"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [5, 12]
+        sfx_count: 2
+        direction_note: "斜め構図の隅に豆粒デフォルメツッコミを浮かべてツッコミを同居させる"
+      - panel: 3
+        story_role: "クライマックス大暴れアクション"
+        area_ratio: 0.297
+        rect_ratio: [0.32, 0.27, 0.66, 0.45]
+        shot: "wide"
+        angle: "dutch"
+        character_count: 4
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["box", "ellipse", "jagged"]
+        dialogue_tail_styles: ["none", "triangle", "triangle"]
+        dialogue_char_counts: [12, 6, 13]
+        sfx_count: 2
+        direction_note: "ページ最大コマ。黒反転斜め叫び、吹っ飛ぶ相手、見切れ絶叫、下枠を跨ぐ巨大SFXでカオスを最大化"
+      - panel: 4
+        story_role: "修羅場の文字圧縮"
+        area_ratio: 0.0672
+        rect_ratio: [0.02, 0.27, 0.28, 0.24]
+        shot: "none"
+        angle: "none"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [23]
+        sfx_count: 3
+        direction_note: "警備を呼ぶ声と重なる乱闘擬音群だけで詳細描写を圧縮する"
+      - panel: 5
+        story_role: "極小シルエット放逐（高速処理）"
+        area_ratio: 0.0392
+        rect_ratio: [0.02, 0.52, 0.28, 0.14]
+        shot: "extreme_wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [9]
+        sfx_count: 2
+        direction_note: "面積4%未満の極小コマにシルエット放り出しを描き、強制終了のテンポを出す"
+      - panel: 6
+        story_role: "暴走後の静寂・余韻1"
+        area_ratio: 0.072
+        rect_ratio: [0.68, 0.74, 0.3, 0.24]
+        shot: "extreme_wide"
+        angle: "high"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [6]
+        sfx_count: 1
+        direction_note: "大暴れ直後に遠景と無言ドット「……」だけを置き呼吸を整える"
+      - panel: 7
+        story_role: "静寂の慰め（完全無言コマ）"
+        area_ratio: 0.0528
+        rect_ratio: [0.44, 0.74, 0.22, 0.24]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 2
+        direction_note: "台詞ゼロで肩にポンと手を置く静かな仕草を見せ、最終オチのタメを作る"
+      - panel: 8
+        story_role: "他人事総括ボケとナレーション締めオチ"
+        area_ratio: 0.1092
+        rect_ratio: [0.0, 0.74, 0.42, 0.26]
+        shot: "wide"
+        angle: "low"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "narration"]
+        dialogue_shapes: ["ellipse", "jagged", "double_box"]
+        dialogue_tail_styles: ["triangle", "triangle", "none"]
+        dialogue_char_counts: [10, 17, 14]
+        sfx_count: 1
+        direction_note: "断ち切り逆光で他人事の総括ボケ→ツッコミ絶叫→締めの箱ナレーションで話全体を畳む"
+
+  - page: 8
+    archetype: "7p_locked_room_escalation_p1"
+    beat: "intro"
+    panel_count: 6
+    silent_panel_count: 0
+    dialogue_count: 10
+    total_dialogue_chars: 136
+    max_panel_area_ratio: 0.1034
+    min_panel_area_ratio: 0.0648
+    max_to_min_area_ratio: 1.6
+    summary: "下部タイトル帯（約18%）を持つ導入P。背景2分割標識→日常ボケ会話→末コマで密室の隠れキャラ視点へ切替"
+    page_flow_note: "ページ下端をタイトル帯に使い、上〜中段6コマで完結。1コマ目で外観看板＋入口標識の背景2分割により説明ナレーション無しで空間定義。中段は日常やり取りから足元の違和感へ寄せ、末コマで内側人物視点へ切り替えて密室すれ違い構造を確立する。"
+    panels:
+      - panel: 1
+        story_role: "背景2分割＋標識文字での場所提示"
+        area_ratio: 0.1034
+        rect_ratio: [0.51, 0.02, 0.47, 0.22]
+        shot: "wide"
+        angle: "eye"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [13]
+        sfx_count: 0
+        direction_note: "建物看板と室内標識を1コマ内で2分割して見せ、会話1本だけで場所と時間帯を示す"
+      - panel: 2
+        story_role: "軽い導入フリ笑顔"
+        area_ratio: 0.1034
+        rect_ratio: [0.02, 0.02, 0.47, 0.22]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [15, 8]
+        sfx_count: 0
+        direction_note: "屈託のない笑顔で日常の空気を作る"
+      - panel: 3
+        story_role: "距離感の近さに対するツッコミ"
+        area_ratio: 0.0736
+        rect_ratio: [0.52, 0.26, 0.46, 0.16]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle"]
+        dialogue_char_counts: [22, 14]
+        sfx_count: 0
+        direction_note: "扁平めの横長コマで立ち位置の近さを示しながら小ボケを消化"
+      - panel: 4
+        story_role: "日常掛け合いテンポ維持"
+        area_ratio: 0.0874
+        rect_ratio: [0.52, 0.43, 0.46, 0.19]
+        shot: "object"
+        angle: "low"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none", "none"]
+        dialogue_char_counts: [12, 13, 20]
+        sfx_count: 0
+        direction_note: "足元ローアングルのまま3連会話でテンポを保つ（次の靴視認への導線）"
+      - panel: 5
+        story_role: "異変の視認（扉下の影）"
+        area_ratio: 0.0648
+        rect_ratio: [0.32, 0.26, 0.18, 0.36]
+        shot: "object"
+        angle: "low"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["none"]
+        dialogue_char_counts: [10]
+        sfx_count: 0
+        direction_note: "縦長細コマで扉下の靴影を強調し「誰かいる」気づきを落とす"
+      - panel: 6
+        story_role: "内側キャラ視点への切替（めくり引き）"
+        area_ratio: 0.1008
+        rect_ratio: [0.02, 0.26, 0.28, 0.36]
+        shot: "medium"
+        angle: "low"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [9]
+        sfx_count: 4
+        direction_note: "P1末尾で個室内にカメラを切り替え、焦る隠れ人物を見せて1話のすれ違い構図を完成させる"
+
+  - page: 9
+    archetype: "7p_locked_room_escalation_p2"
+    beat: "setup"
+    panel_count: 7
+    silent_panel_count: 0
+    dialogue_count: 17
+    total_dialogue_chars: 255
+    max_panel_area_ratio: 0.1763
+    min_panel_area_ratio: 0.08
+    max_to_min_area_ratio: 2.2
+    summary: "ウニフラッシュ焦り思考の並列→極端な俯瞰×枠なし小声→嘘の怪談ルール定義と誇張ホラーオチ"
+    page_flow_note: "1段目右で2人のウニフラッシュ焦り思考(flash+thought)を空間の左右に並列し、2段目左は鳥瞰アングル＋枠なし小文字(none)でヒソヒソ距離感を表現。下段は怪談の嘘ルールを積み上げて、末コマで誇張シルエットオチを爆発させる。"
+    panels:
+      - panel: 1
+        story_role: "扉越しのウニフラッシュ焦り並列"
+        area_ratio: 0.155
+        rect_ratio: [0.36, 0.02, 0.62, 0.25]
+        shot: "wide"
+        angle: "eye"
+        character_count: 3
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["flash", "flash"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [19, 20]
+        sfx_count: 0
+        direction_note: "扉を挟む同一空間の左右に各キャラの放射トゲ思考枠(flash)を置き、互いの誤解・焦りを対比"
+      - panel: 2
+        story_role: "隠れ側の様子見決断"
+        area_ratio: 0.08
+        rect_ratio: [0.02, 0.02, 0.32, 0.25]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought", "thought"]
+        dialogue_shapes: ["flash", "ellipse", "thought"]
+        dialogue_tail_styles: ["none", "none", "none"]
+        dialogue_char_counts: [28, 9, 10]
+        sfx_count: 0
+        direction_note: "内心で気まずさを計算して待つ判断を固める"
+      - panel: 3
+        story_role: "謎の確信顔（シリアス陰影）"
+        area_ratio: 0.1188
+        rect_ratio: [0.54, 0.28, 0.44, 0.27]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [11, 5]
+        sfx_count: 1
+        direction_note: "顔に斜め影を落としてホラー導入のスイッチを入れる"
+      - panel: 4
+        story_role: "鳥瞰俯瞰×枠なし小声（ヒソヒソ距離感）"
+        area_ratio: 0.105
+        rect_ratio: [0.02, 0.28, 0.5, 0.21]
+        shot: "extreme_wide"
+        angle: "bird"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["none", "none", "none"]
+        dialogue_tail_styles: ["none", "none", "none"]
+        dialogue_char_counts: [18, 12, 14]
+        sfx_count: 2
+        direction_note: "真上近い俯瞰カメラ＋枠なし小文字(none)＋ヒソヒソ音で、扉の向こうに聞かれない小声感を作る"
+      - panel: 5
+        story_role: "怪談語りのシリアス導入"
+        area_ratio: 0.1763
+        rect_ratio: [0.55, 0.57, 0.43, 0.41]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [19, 16]
+        sfx_count: 0
+        direction_note: "縦長大ゴマに放射トーンを敷いて怪談らしい不気味な雰囲気を作る"
+      - panel: 6
+        story_role: "嘘ルールの提示"
+        area_ratio: 0.1122
+        rect_ratio: [0.02, 0.51, 0.51, 0.22]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none", "none"]
+        dialogue_char_counts: [25, 14, 10]
+        sfx_count: 0
+        direction_note: "条件説明を3つの短文楕円に分割し、聞き手の困惑表情で受ける"
+      - panel: 7
+        story_role: "誇張ホラーシルエットの衝撃オチ"
+        area_ratio: 0.1224
+        rect_ratio: [0.02, 0.74, 0.51, 0.24]
+        shot: "wide"
+        angle: "eye"
+        character_count: 3
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged"]
+        dialogue_tail_styles: ["none", "triangle"]
+        dialogue_char_counts: [13, 12]
+        sfx_count: 4
+        direction_note: "誇張された悲劇シルエットに手前両者の見切れ絶叫を被せてページを締める"
+
+  - page: 10
+    archetype: "7p_locked_room_escalation_p3"
+    beat: "escalation"
+    panel_count: 10
+    silent_panel_count: 3
+    dialogue_count: 18
+    total_dialogue_chars: 283
+    max_panel_area_ratio: 0.196
+    min_panel_area_ratio: 0.0345
+    max_to_min_area_ratio: 5.68
+    summary: "ツッコミと狂気の応酬→真剣な行動実行→左列の「無言3連縦積みクロスカット」で沈黙と緊張の間を作る"
+    page_flow_note: "10コマ高密度ページ。上中段でツッコミを押し切った後、下段中央の縦長大ゴマ(0.20)で真剣な謝罪を描き、左端に同サイズの小コマを3つ縦積み(コマ8-10, 各area=0.035)して完全無言で外→内→外の沈黙を刻む。"
+    panels:
+      - panel: 1
+        story_role: "設定矛盾への常識ツッコミ連打"
+        area_ratio: 0.1144
+        rect_ratio: [0.46, 0.02, 0.52, 0.22]
+        shot: "none"
+        angle: "none"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["jagged", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none", "none"]
+        dialogue_char_counts: [27, 16, 20]
+        sfx_count: 0
+        direction_note: "背景なしトーンでツッコミとボケの強弁をテキスト中心にテンポ良くぶつける"
+      - panel: 2
+        story_role: "押し切り断言"
+        area_ratio: 0.0924
+        rect_ratio: [0.02, 0.02, 0.42, 0.22]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged"]
+        dialogue_tail_styles: ["triangle", "triangle"]
+        dialogue_char_counts: [19, 23]
+        sfx_count: 0
+        direction_note: "弱気な疑問を強引な断言で踏み潰す"
+      - panel: 3
+        story_role: "心理的な追い込みと隠れ側の動揺"
+        area_ratio: 0.1081
+        rect_ratio: [0.51, 0.25, 0.47, 0.23]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "thought", "thought"]
+        dialogue_shapes: ["ellipse", "ellipse", "thought", "flash"]
+        dialogue_tail_styles: ["none", "none", "none", "none"]
+        dialogue_char_counts: [16, 17, 5, 12]
+        sfx_count: 0
+        direction_note: "相手の本気顔アップに心の動揺と反論思考を重ねて揺さぶる"
+      - panel: 4
+        story_role: "対処手順の指示"
+        area_ratio: 0.1081
+        rect_ratio: [0.02, 0.25, 0.47, 0.23]
+        shot: "wide"
+        angle: "high"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle", "none"]
+        dialogue_char_counts: [16, 12, 25]
+        sfx_count: 0
+        direction_note: "引きアングルで次の行動へ移る立ち位置を示す"
+      - panel: 5
+        story_role: "儀式動作の開始"
+        area_ratio: 0.0493
+        rect_ratio: [0.69, 0.49, 0.29, 0.17]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "triangle"]
+        dialogue_char_counts: [10, 9]
+        sfx_count: 2
+        direction_note: "右小コマで動作音(パパン)と共に開始を切る"
+      - panel: 6
+        story_role: "隠れ側のパニック葛藤"
+        area_ratio: 0.0899
+        rect_ratio: [0.69, 0.67, 0.29, 0.31]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["flash", "flash"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [18, 19]
+        sfx_count: 0
+        direction_note: "2つのウニフラッシュ思考で「何か返すべきか黙るべきか」の葛藤を見せる"
+      - panel: 7
+        story_role: "真剣謝罪（背後覗き込み同居）"
+        area_ratio: 0.196
+        rect_ratio: [0.27, 0.49, 0.4, 0.49]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [10, 9]
+        sfx_count: 0
+        direction_note: "下段中央の縦長大ゴマで太字の真摯な謝罪を響かせ、背後窓から覗く隠れ側の恐怖を添える"
+      - panel: 8
+        story_role: "無言クロスカット1（外で待つ）"
+        area_ratio: 0.0345
+        rect_ratio: [0.02, 0.49, 0.23, 0.15]
+        shot: "extreme_wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "無言3連縦積み1コマ目。外の2人の後ろ姿で静寂の間を開く"
+      - panel: 9
+        story_role: "無言クロスカット2（中で耐える）"
+        area_ratio: 0.0368
+        rect_ratio: [0.02, 0.65, 0.23, 0.16]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "無言3連縦積み2コマ目。個室内の汗だく葛藤を台詞なしで見せる"
+      - panel: 10
+        story_role: "無言クロスカット3（外で顔を見合わせる）"
+        area_ratio: 0.0368
+        rect_ratio: [0.02, 0.82, 0.23, 0.16]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 2
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "無言3連縦積み3コマ目。外→中→外の完全無言3ビートで気まずい沈黙を確定させ次Pへ渡す"
+
+  - page: 11
+    archetype: "7p_locked_room_escalation_p4"
+    beat: "escalation"
+    panel_count: 10
+    silent_panel_count: 0
+    dialogue_count: 24
+    total_dialogue_chars: 304
+    max_panel_area_ratio: 0.1128
+    min_panel_area_ratio: 0.048
+    max_to_min_area_ratio: 2.35
+    summary: "沈黙の誤認から段階2（水かぶり＋土下座＋架空言語要求）へ、斜め境界を交えて狂気を加速する高密度P"
+    page_flow_note: "下段から斜め境界コマ割り（dutch分割）を投入し、無茶振りが加速するパニック感を視覚化。各コマは20〜30字前後の短文掛け合い＋寄生ミニ顔アイコンや枠跨ぎSFXでテンポよく転がす。"
+    panels:
+      - panel: 1
+        story_role: "沈黙の誤解釈＋寄生ミニ怯え顔"
+        area_ratio: 0.1128
+        rect_ratio: [0.51, 0.02, 0.47, 0.24]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged"]
+        dialogue_tail_styles: ["triangle", "triangle"]
+        dialogue_char_counts: [19, 8]
+        sfx_count: 2
+        direction_note: "怒っていると曲解する横顔と、フキダシ横に寄生する別人の怯えミニ顔を1コマに同居"
+      - panel: 2
+        story_role: "後出しルールと抗議ツッコミ"
+        area_ratio: 0.1128
+        rect_ratio: [0.02, 0.02, 0.47, 0.24]
+        shot: "none"
+        angle: "none"
+        character_count: 0
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "jagged"]
+        dialogue_tail_styles: ["none", "none", "none"]
+        dialogue_char_counts: [11, 20, 16]
+        sfx_count: 1
+        direction_note: "トーン背景にテキストとガビーン音だけを置き、後出し設定の理不尽さを際立たせる"
+      - panel: 3
+        story_role: "エスカレート要求2（水をかぶる）"
+        area_ratio: 0.0946
+        rect_ratio: [0.55, 0.28, 0.43, 0.22]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse", "jagged"]
+        dialogue_tail_styles: ["triangle", "none", "none", "none"]
+        dialogue_char_counts: [15, 8, 10, 10]
+        sfx_count: 2
+        direction_note: "小コマ分割前の短い攻防で即実行へ追い込む"
+      - panel: 4
+        story_role: "実行と枠跨ぎSFX"
+        area_ratio: 0.1122
+        rect_ratio: [0.02, 0.28, 0.51, 0.22]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["jagged", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none", "none"]
+        dialogue_char_counts: [17, 13, 3]
+        sfx_count: 1
+        direction_note: "濡れた反応のコマ上辺に巨大SFX「ザパーン」を跨がせて水しぶきの勢いを表現"
+      - panel: 5
+        story_role: "エスカレート要求2-B（土下座・斜め分割）"
+        area_ratio: 0.0884
+        rect_ratio: [0.64, 0.51, 0.34, 0.26]
+        shot: "wide"
+        angle: "dutch"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle", "triangle"]
+        dialogue_char_counts: [18, 11, 6]
+        sfx_count: 3
+        direction_note: "下段から斜め境界を投入し、理不尽の加速度を増す"
+      - panel: 6
+        story_role: "隠れ側の罪悪感と葛藤"
+        area_ratio: 0.06
+        rect_ratio: [0.68, 0.78, 0.3, 0.2]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought"]
+        dialogue_shapes: ["flash", "flash"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [19, 17]
+        sfx_count: 0
+        direction_note: "自分のせいで酷い目に遭う外への焦りをウニフラッシュで挟む"
+      - panel: 7
+        story_role: "細部やり取り（合言葉の確認）"
+        area_ratio: 0.048
+        rect_ratio: [0.42, 0.51, 0.2, 0.24]
+        shot: "wide"
+        angle: "dutch"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [10, 10]
+        sfx_count: 2
+        direction_note: "小コマで短い確認を挟んで次の異常発言のフリを作る"
+      - panel: 8
+        story_role: "扉越し待機"
+        area_ratio: 0.0572
+        rect_ratio: [0.4, 0.76, 0.26, 0.22]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [8]
+        sfx_count: 2
+        direction_note: "耳を澄ます姿で合図待ちの緊張を繋ぐ"
+      - panel: 9
+        story_role: "不穏な例外条項の導入"
+        area_ratio: 0.0836
+        rect_ratio: [0.02, 0.51, 0.38, 0.22]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "none"]
+        dialogue_char_counts: [13, 12]
+        sfx_count: 0
+        direction_note: "ニヤリとした陰影顔で「許す場合は…」と意味深な溜めを作る"
+      - panel: 10
+        story_role: "架空言語要求とページ末ツッコミ引き"
+        area_ratio: 0.0864
+        rect_ratio: [0.02, 0.74, 0.36, 0.24]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "jagged"]
+        dialogue_tail_styles: ["none", "triangle"]
+        dialogue_char_counts: [21, 9]
+        sfx_count: 1
+        direction_note: "有り得ない言語名を出して即座にページ末ツッコミ「どこの言葉それ！」で切る"
+
+  - page: 12
+    archetype: "7p_locked_room_escalation_p5"
+    beat: "escalation"
+    panel_count: 8
+    silent_panel_count: 0
+    dialogue_count: 24
+    total_dialogue_chars: 306
+    max_panel_area_ratio: 0.1804
+    min_panel_area_ratio: 0.0576
+    max_to_min_area_ratio: 3.13
+    summary: "闇＋俯瞰静寂→第3段階エスカレート（左2段ぶち抜き大ゴマで無茶難題提示）→反復リズム→練習の末コマ引き"
+    page_flow_note: "上段は闇背景の呼びかけと鳥瞰「し―――ん」で無反応を示し、中段は『右横長＋右下2小コマ→左2段ぶち抜き大ゴマ(0.18)』でハードルの高い新条件を叩きつける。下段右のスクワット連打反復から下段左の発声練習末コマでめくりフリを作る。"
+    panels:
+      - panel: 1
+        story_role: "闇背景の必死謝罪と内側の苦悩"
+        area_ratio: 0.1152
+        rect_ratio: [0.5, 0.02, 0.48, 0.24]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "thought", "thought"]
+        dialogue_shapes: ["jagged", "jagged", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none", "triangle", "none"]
+        dialogue_char_counts: [13, 13, 13, 12]
+        sfx_count: 2
+        direction_note: "真っ黒な背景に外の絶叫と中の震える独白を同居させる"
+      - panel: 2
+        story_role: "俯瞰と長音SFX「し―――ん」の無反応"
+        area_ratio: 0.1104
+        rect_ratio: [0.02, 0.02, 0.46, 0.24]
+        shot: "wide"
+        angle: "bird"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "jagged"]
+        dialogue_tail_styles: ["triangle", "none", "triangle"]
+        dialogue_char_counts: [12, 11, 11]
+        sfx_count: 1
+        direction_note: "俯瞰で冷え切った空間を見せ、沈黙の長さを行き詰まりとして表現"
+      - panel: 3
+        story_role: "第3段階の無茶動作提示"
+        area_ratio: 0.1007
+        rect_ratio: [0.45, 0.27, 0.53, 0.19]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "jagged"]
+        dialogue_tail_styles: ["triangle", "none", "none"]
+        dialogue_char_counts: [12, 20, 4]
+        sfx_count: 1
+        direction_note: "右横長で奇妙な運動しながらの謝罪を提案"
+      - panel: 4
+        story_role: "もし失敗したらという質問"
+        area_ratio: 0.0648
+        rect_ratio: [0.71, 0.47, 0.27, 0.24]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["jagged"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [12]
+        sfx_count: 3
+        direction_note: "右2小コマのうち右端。恐怖確認のタメ"
+      - panel: 5
+        story_role: "新ルールへの誘導"
+        area_ratio: 0.0576
+        rect_ratio: [0.45, 0.47, 0.24, 0.24]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "triangle"]
+        dialogue_char_counts: [10, 15]
+        sfx_count: 0
+        direction_note: "次の2段ぶち抜き大ゴマへ送る受けの問いかけ"
+      - panel: 6
+        story_role: "2段ぶち抜き大ゴマ（不可能級の特殊発声要求）"
+        area_ratio: 0.1804
+        rect_ratio: [0.02, 0.27, 0.41, 0.44]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "jagged"]
+        dialogue_tail_styles: ["none", "none", "triangle"]
+        dialogue_char_counts: [26, 13, 18]
+        sfx_count: 1
+        direction_note: "左2段ぶち抜きで解説と無茶な要求を叩きつけ、絶叫顔＋ガビーンで笑いを作る"
+      - panel: 7
+        story_role: "同一コマ内の運動反復リズム"
+        area_ratio: 0.1275
+        rect_ratio: [0.47, 0.73, 0.51, 0.25]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "none", "none", "none", "none"]
+        dialogue_char_counts: [9, 10, 9, 7, 13]
+        sfx_count: 7
+        direction_note: "1コマの中に途切れ途切れの短フキダシ5個と運動SFX・息切れを並べて過酷な反復を表現"
+      - panel: 8
+        story_role: "狂気の発声練習（めくり直前フリ）"
+        area_ratio: 0.1075
+        rect_ratio: [0.02, 0.73, 0.43, 0.25]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought", "speech"]
+        dialogue_shapes: ["flash", "flash", "ellipse"]
+        dialogue_tail_styles: ["none", "none", "triangle"]
+        dialogue_char_counts: [22, 14, 7]
+        sfx_count: 0
+        direction_note: "変顔で謎の奇声を練習し始めた「こ…んにょ…」で切り、次ページ冒頭の爆発回収へ繋ぐ"
+
+  - page: 13
+    archetype: "7p_locked_room_escalation_p6"
+    beat: "cliffhanger"
+    panel_count: 10
+    silent_panel_count: 1
+    dialogue_count: 21
+    total_dialogue_chars: 295
+    max_panel_area_ratio: 0.1224
+    min_panel_area_ratio: 0.0646
+    max_to_min_area_ratio: 1.89
+    summary: "めくり1コマ目で奇声爆発回収→無言唖然コマ→集中線勘違い→最終突入の極大クリフハンガー"
+    page_flow_note: "前P末の練習フリをめくり直後右上1コマ目の黒反転ホラー文字で爆発回収し、上段中央の完全無言・唖然後ろ姿で間を取り、左コマの集中線＋右下ワイプ顔で誤解を確定。下段は残像表現等を経て末コマの扉突入で強烈な引きを作る。"
+    panels:
+      - panel: 1
+        story_role: "めくり1コマ目・奇声爆発回収"
+        area_ratio: 0.0783
+        rect_ratio: [0.71, 0.02, 0.27, 0.29]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["wavy", "jagged"]
+        dialogue_tail_styles: ["none", "none"]
+        dialogue_char_counts: [10, 2]
+        sfx_count: 0
+        direction_note: "黒反転ウネウネフキダシで前P末の奇声を異世界ホラー音として爆裂させる"
+      - panel: 2
+        story_role: "唖然の静止（完全無言コマ）"
+        area_ratio: 0.0725
+        rect_ratio: [0.44, 0.02, 0.25, 0.29]
+        shot: "wide"
+        angle: "eye"
+        character_count: 2
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "上段中央に完全無言の後ろ姿だけを挟み、何が起きたか理解が追いつかない間を取る"
+      - panel: 3
+        story_role: "集中線シリアス勘違い＋ワイプ顔"
+        area_ratio: 0.116
+        rect_ratio: [0.02, 0.02, 0.4, 0.29]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "triangle"]
+        dialogue_char_counts: [19, 17]
+        sfx_count: 2
+        direction_note: "集中線バックの超シリアス誤認顔の片隅に丸枠ワイプで隠れ側の絶望顔を添える"
+      - panel: 4
+        story_role: "最終手段（直接覗き込み）の提案"
+        area_ratio: 0.1032
+        rect_ratio: [0.55, 0.32, 0.43, 0.24]
+        shot: "medium"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["jagged", "jagged", "jagged"]
+        dialogue_tail_styles: ["triangle", "none", "triangle"]
+        dialogue_char_counts: [21, 17, 12]
+        sfx_count: 0
+        direction_note: "最後の賭けを提示して緊迫感を一気に頂点へ持っていく"
+      - panel: 5
+        story_role: "成功と失敗の二択ルール提示"
+        area_ratio: 0.1224
+        rect_ratio: [0.02, 0.32, 0.51, 0.24]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "box", "box"]
+        dialogue_tail_styles: ["triangle", "none", "none"]
+        dialogue_char_counts: [19, 22, 20]
+        sfx_count: 1
+        direction_note: "四角系説明枠で条件分岐（無事消滅 vs 引きずり込み）を簡潔に突きつける"
+      - panel: 6
+        story_role: "恐怖の確定反応"
+        area_ratio: 0.0646
+        rect_ratio: [0.64, 0.57, 0.34, 0.19]
+        shot: "extreme_closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["jagged"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [16]
+        sfx_count: 1
+        direction_note: "逃げ道なしを自覚する目元アップ"
+      - panel: 7
+        story_role: "引きでの押し問答"
+        area_ratio: 0.0714
+        rect_ratio: [0.64, 0.77, 0.34, 0.21]
+        shot: "wide"
+        angle: "high"
+        character_count: 3
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle", "none"]
+        dialogue_char_counts: [13, 12, 13]
+        sfx_count: 0
+        direction_note: "壁越しの位置関係を斜め俯瞰で再確認する"
+      - panel: 8
+        story_role: "キョロキョロ残像葛藤（縦長）"
+        area_ratio: 0.1025
+        rect_ratio: [0.37, 0.57, 0.25, 0.41]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "triangle", "triangle"]
+        dialogue_char_counts: [21, 10, 8]
+        sfx_count: 2
+        direction_note: "顔を左右2重に描く残像手法で突入前の激しい動揺を表しつつ観念する"
+      - panel: 9
+        story_role: "直前の制止と突入号令"
+        area_ratio: 0.066
+        rect_ratio: [0.02, 0.57, 0.33, 0.2]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech", "speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse"]
+        dialogue_tail_styles: ["none", "triangle", "none"]
+        dialogue_char_counts: [8, 9, 12]
+        sfx_count: 0
+        direction_note: "猶予ゼロで行動へ踏み切る掛け合い"
+      - panel: 10
+        story_role: "極大クリフハンガー突入（めくり引き）"
+        area_ratio: 0.066
+        rect_ratio: [0.02, 0.78, 0.33, 0.2]
+        shot: "medium"
+        angle: "low"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["jagged"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [14]
+        sfx_count: 1
+        direction_note: "決まり文句の絶叫と共に壁上へ飛び出す瞬間で切り、次P冒頭1コマ目の衝撃視覚オチへ繋ぐ"
+
+  - page: 14
+    archetype: "7p_locked_room_escalation_p7"
+    beat: "resolution"
+    panel_count: 8
+    silent_panel_count: 4
+    dialogue_count: 11
+    total_dialogue_chars: 121
+    max_panel_area_ratio: 0.231
+    min_panel_area_ratio: 0.0324
+    max_to_min_area_ratio: 7.13
+    summary: "めくり即「無言大ゴマ視覚オチ」→無言連続で状況確定→安堵勘違い→ガター外小人物による二段ひっくり返し締め"
+    page_flow_note: "全8コマ中4コマが無言コマ。前P末の突入を受け、めくり1コマ目の超大ゴマ(0.23)を完全無言にして異様な絵面一発で笑わせる。続く2・3コマ目も無言でシュールさを確定させ、安堵・退場を経て、最後の左下コマ右ガター外に遠景小立ち姿を置いて『実は気付いて気を遣っていた』という二段逆転で締める。"
+    panels:
+      - panel: 1
+        story_role: "めくり即・無言大ゴマ視覚一発オチ"
+        area_ratio: 0.231
+        rect_ratio: [0.43, 0.02, 0.55, 0.42]
+        shot: "wide"
+        angle: "high"
+        character_count: 3
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "文字・セリフ・SFXを一切置かず、異様な姿勢で誤魔化す姿一発でオチの衝撃を叩き込む"
+      - panel: 2
+        story_role: "極限の静止・無言確認1"
+        area_ratio: 0.0819
+        rect_ratio: [0.02, 0.02, 0.39, 0.21]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "冷や汗だけ描いた完全無言コマで気まずい数秒を引き延ばす"
+      - panel: 3
+        story_role: "極限の静止・無言確認2"
+        area_ratio: 0.078
+        rect_ratio: [0.02, 0.24, 0.39, 0.2]
+        shot: "medium"
+        angle: "eye"
+        character_count: 3
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "覗く2人と固まる1人を無言のまま並べ、現実が通ってしまうシュールさを確定させる"
+      - panel: 4
+        story_role: "爽やかな見落とし安堵"
+        area_ratio: 0.1323
+        rect_ratio: [0.49, 0.46, 0.49, 0.27]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech"]
+        dialogue_shapes: ["ellipse", "ellipse"]
+        dialogue_tail_styles: ["triangle", "triangle"]
+        dialogue_char_counts: [16, 11]
+        sfx_count: 0
+        direction_note: "満面の笑顔で「誰もいない」と喜ぶ（後の二段オチへのフリ）"
+      - panel: 5
+        story_role: "細縦無言の緊張維持"
+        area_ratio: 0.0324
+        rect_ratio: [0.35, 0.46, 0.12, 0.27]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 1
+        is_silent: true
+        dialogue_types: []
+        dialogue_shapes: []
+        dialogue_tail_styles: []
+        dialogue_char_counts: []
+        sfx_count: 0
+        direction_note: "幅12%の細縦無言コマで、まだ緊張が解けない視点の切り替えを作る"
+      - panel: 6
+        story_role: "退室音と安堵の崩れ"
+        area_ratio: 0.0837
+        rect_ratio: [0.02, 0.46, 0.31, 0.27]
+        shot: "medium"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["speech"]
+        dialogue_shapes: ["ellipse"]
+        dialogue_tail_styles: ["triangle"]
+        dialogue_char_counts: [6]
+        sfx_count: 3
+        direction_note: "扉が閉まる音と遠ざかる笑い声を聞き、力が抜ける安堵の「……!?」を置く"
+      - panel: 7
+        story_role: "哀愁の帰り道（奇跡の誤認）"
+        area_ratio: 0.1081
+        rect_ratio: [0.51, 0.75, 0.47, 0.23]
+        shot: "extreme_wide"
+        angle: "eye"
+        character_count: 1
+        is_silent: false
+        dialogue_types: ["thought", "thought", "thought", "thought"]
+        dialogue_shapes: ["ellipse", "ellipse", "ellipse", "jagged"]
+        dialogue_tail_styles: ["none", "none", "none", "none"]
+        dialogue_char_counts: [9, 10, 14, 10]
+        sfx_count: 4
+        direction_note: "引きの廊下で「バレなかった奇跡」を噛み締める姿を描き、最終コマの反転の落差を作る"
+      - panel: 8
+        story_role: "二段ひっくり返し締めオチ＋ガター外小立ち姿"
+        area_ratio: 0.0966
+        rect_ratio: [0.02, 0.75, 0.42, 0.23]
+        shot: "closeup"
+        angle: "eye"
+        character_count: 2
+        is_silent: false
+        dialogue_types: ["speech", "speech", "thought", "narration"]
+        dialogue_shapes: ["ellipse", "ellipse", "none", "none"]
+        dialogue_tail_styles: ["triangle", "triangle", "none", "none"]
+        dialogue_char_counts: [13, 10, 10, 12]
+        sfx_count: 0
+        direction_note: "右ガター外余白に2人の小立ち姿を置きつつ、「実は気付いて気を遣っただけ」という温かい二段逆転オチと締めキャプションで完結"

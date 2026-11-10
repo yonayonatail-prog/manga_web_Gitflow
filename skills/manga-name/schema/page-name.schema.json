@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/manga-name/page-name.schema.json",
+  "title": "Manga Page Extraction (Page-level Story + Visual + Ratio Contract)",
+  "type": "object",
+  "required": ["page", "read_direction", "context_before", "story_position", "panels"],
+  "properties": {
+    "page": { "type": "integer", "minimum": 1 },
+    "source": { "type": "string" },
+    "read_direction": { "enum": ["rtl", "ltr"] },
+    "context_before": {
+      "type": "string",
+      "minLength": 1,
+      "description": "このページ直前までの物語状況（既知情報・直前の出来事）"
+    },
+    "story_position": {
+      "type": "object",
+      "required": ["beat", "summary"],
+      "properties": {
+        "beat": {
+          "enum": ["intro", "setup", "inciting", "escalation", "climax", "reaction", "comedic_turn", "cliffhanger", "resolution", "transition"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "page_end_hook": { "type": "string" }
+      }
+    },
+    "page_flow_note": {
+      "type": "string",
+      "description": "ページ全体のテンポ・視線誘導・大小コントラストの狙い"
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/panel" }
+    }
+  },
+  "$defs": {
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "rect_ratio": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unit" },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x, y, w, h] normalized 0.0-1.0 relative to page (or panel for balloon)"
+    },
+    "panel": {
+      "type": "object",
+      "required": ["panel", "story_role", "rect_ratio", "area_ratio", "visual", "dialogue", "sfx", "direction", "confidence"],
+      "properties": {
+        "panel": { "type": "integer", "minimum": 1 },
+        "story_role": { "type": "string", "minLength": 1 },
+        "context_up_to_here": { "type": "string" },
+        "rect_ratio": { "$ref": "#/$defs/rect_ratio" },
+        "area_ratio": { "type": "number", "minimum": 0.001, "maximum": 1 },
+        "visual": {
+          "type": "object",
+          "required": ["shot", "angle", "characters", "background", "visual_prompt_hint"],
+          "properties": {
+            "shot": { "enum": ["extreme_closeup", "closeup", "medium", "wide", "extreme_wide", "object", "none"] },
+            "angle": { "enum": ["eye", "high", "low", "bird", "dutch", "none"] },
+            "characters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "appearance", "pose", "expression"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,60}$" },
+                  "name": { "type": "string" },
+                  "appearance": { "type": "string" },
+                  "pose": { "type": "string" },
+                  "expression": { "type": "string" }
+                }
+              }
+            },
+            "background": { "type": "string" },
+            "effects": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "visual_prompt_hint": {
+              "type": "string",
+              "minLength": 1,
+              "description": "English visual prompt (no dialogue, no speech balloons, no panel borders)"
+            }
+          }
+        },
+        "dialogue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["order", "speaker", "type", "text", "direction", "balloon_shape", "balloon_ratio"],
+            "properties": {
+              "order": { "type": "integer", "minimum": 1 },
+              "speaker": { "type": "string", "minLength": 1 },
+              "type": { "enum": ["speech", "thought", "narration", "caption"] },
+              "text": { "type": "string" },
+              "direction": { "enum": ["vertical", "horizontal"] },
+              "balloon_shape": { "enum": ["ellipse", "thought", "box", "rounded", "double_box", "jagged", "flash", "burst", "wavy", "dashed", "none"] },
+              "tail_style": { "enum": ["none", "triangle", "curved", "dots", "zigzag"] },
+              "balloon_ratio": { "$ref": "#/$defs/rect_ratio" }
+            }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "style_hint"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "style_hint": { "enum": ["impact", "uneasy", "light", "handwritten", "speed"] },
+              "placement_note": { "type": "string" }
+            }
+          }
+        },
+        "direction": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

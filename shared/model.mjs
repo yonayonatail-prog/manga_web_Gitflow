@@ -2,6 +2,8 @@ import { isReferenceURL } from './reference-url.mjs';
 import { computePanelGeometry } from './panel-geometry.mjs';
 
 export const STAGES=['script','visual','raw','line','segment','background','layout','text','web','render'];
+export const BALLOON_SHAPES=['ellipse','thought','cloud','box','rounded','double_box','jagged','flash','burst','wavy','dashed','none'];
+export const TAIL_STYLES=['none','triangle','curved','dots','zigzag'];
 export const LABELS={script:'脚本',visual:'演出',raw:'生成',line:'線',segment:'抜き',background:'背景',layout:'配置',text:'文字',web:'Web演出',render:'出力'};
 export const DEPS={script:[],visual:['script'],raw:['visual'],line:['raw'],segment:['line'],background:[],layout:[],text:[],web:[],render:['segment','background','layout','text','web']};
 export const LAYOUTS={
@@ -52,9 +54,9 @@ export function stageInput(master,page,panel,stage,settings={}) {
     case 'segment':return panel.asset?.locked ? {manual:panel.asset} : {segment:panel.segment,adapter:settings.mode,workflow:settings.workflows?.segment};
     case 'background':return {background:panel.background,adapter:settings.mode,workflow:settings.workflows?.background};
     case 'layout':return {...(page.composition===undefined?{}:{composition:page.composition}),layout_id:page.layout_id,layout:panel.layout,layers:panel.layers,background_transform:panel.background?.transform,legacy_effect:typeof panel.effects==='string'?panel.effects:undefined,balloons:panel.dialogue.map(d=>({id:d.id,balloon:d.balloon})),sfx:(panel.sfx??[]).map(s=>({id:s.id,x:s.x,y:s.y,w:s.w,h:s.h,rotation:s.rotation})),manual_override:panel.manual_override};
-    case 'text':return {dialogue:panel.dialogue,sfx:(panel.sfx??[]).map(({id,text,image,font_family,color})=>({id,text,image,font_family,color})),style:master.style.text,locales:Object.fromEntries(Object.entries(master.locales??{}).map(([language,map])=>[language,Object.fromEntries([...panel.dialogue,...(panel.sfx??[])].filter(item=>map[item.id]!==undefined).map(item=>[item.id,map[item.id]]))]))};
+    case 'text':return {dialogue:panel.dialogue.map(({direction_note:_,...rest})=>rest),sfx:(panel.sfx??[]).map(({id,text,image,font_family,color})=>({id,text,image,font_family,color})),style:master.style.text,locales:Object.fromEntries(Object.entries(master.locales??{}).map(([language,map])=>[language,Object.fromEntries([...panel.dialogue,...(panel.sfx??[])].filter(item=>map[item.id]!==undefined).map(item=>[item.id,map[item.id]]))]))};
     case 'web':return {motion:panel.motion??[],effects:Array.isArray(panel.effects)?panel.effects:[]};
-    case 'render':return {renderer_version:2,pageSize:master.page_size};
+    case 'render':return {renderer_version:3,pageSize:master.page_size};
   }
 }
 const required=(value,message)=>{if(!value)throw new Error(message);};
@@ -132,19 +134,23 @@ export function validateMaster(master) {
       required(Array.isArray(panel.dialogue)&&panel.dialogue.length<=10,'dialogueは10件以内の配列にしてください');
       for(const d of panel.dialogue) {
         identifier(d.id);required(typeof d.text==='string'&&d.text.length<=2000,'台詞は2000文字以内にしてください');
+        if(d.direction_note!==undefined)required(typeof d.direction_note==='string'&&d.direction_note.length<=2000,'演出意図（制作メモ）は2000文字以内の文字列にしてください');
         required(['vertical','horizontal'].includes(d.direction),'台詞のdirectionが不正です');
         required(['speech','thought','narration'].includes(d.type),'台詞のtypeが不正です');
         required(master.characters.some(c=>c.id===d.speaker),'speakerが見つかりません');
-        required(d.balloon&&['x','y','w','h'].every(k=>finite(d.balloon[k],0,1))&&d.balloon.w>0&&d.balloon.h>0&&d.balloon.x+d.balloon.w<=1.001&&d.balloon.y+d.balloon.h<=1.001,'吹き出しの矩形がページ範囲外です');
-        required(['ellipse','box','thought'].includes(d.balloon.shape),'吹き出しshapeが不正です');
-        if(d.balloon.tail!==undefined)required(finite(d.balloon.tail.x,0,1)&&finite(d.balloon.tail.y,0,1),'吹き出しの尻尾座標は0〜1にしてください');
+        required(d.balloon&&finite(d.balloon.x,-2,2)&&finite(d.balloon.y,-2,2)&&finite(d.balloon.w,.01,2)&&finite(d.balloon.h,.01,2),'吹き出しの座標が範囲外です');
+        required(BALLOON_SHAPES.includes(d.balloon.shape),'吹き出しshapeが不正です');
+        if(d.balloon.tail!==undefined){
+          required(d.balloon.tail&&typeof d.balloon.tail==='object'&&finite(d.balloon.tail.x,-2,2)&&finite(d.balloon.tail.y,-2,2),'吹き出しの尻尾座標は範囲外です');
+          if(d.balloon.tail.style!==undefined)required(TAIL_STYLES.includes(d.balloon.tail.style),'吹き出しの尻尾スタイルが不正です');
+        }
       }
       if(panel.sfx!==undefined) {
         required(Array.isArray(panel.sfx)&&panel.sfx.length<=20,'sfxは20件以内の配列にしてください');
         for(const sfx of panel.sfx) {
           identifier(sfx.id);required(typeof sfx.text==='string'&&sfx.text.length<=200,'効果音は200文字以内にしてください');
           if(sfx.image!==null&&sfx.image!==undefined)required(/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(sfx.image),'効果音画像は読み込み済みPNGにしてください');
-          required(['x','y','w','h'].every(k=>finite(sfx[k],0,1))&&sfx.w>0&&sfx.h>0&&sfx.x+sfx.w<=1.001&&sfx.y+sfx.h<=1.001,'効果音の矩形が範囲外です');
+          required(finite(sfx.x,-2,2)&&finite(sfx.y,-2,2)&&finite(sfx.w,.01,2)&&finite(sfx.h,.01,2),'効果音の座標が範囲外です');
           required(finite(sfx.rotation,-180,180)&&['rock','reggae','gothic','rampart'].includes(sfx.font_family),'効果音の回転または書体が不正です');
         }
       }

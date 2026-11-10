@@ -2,7 +2,9 @@ import { isReferenceURL } from '/shared/reference-url.mjs';
 import { expandCompositionPresets } from '/shared/composition-presets.mjs';
 import { mountBoundaryEditor } from './boundary-editor.mjs';
 import { STAGES, LABELS, LAYOUTS, downstream, stageInput, stableJSON, validateMaster, allPanels, panelLayers, staticEffect } from '/shared/model.mjs';
+import { analyzeSemanticDiff, SKILL_CATEGORIES, PRESET_TAGS } from '/shared/semantic-diff.mjs';
 import { renderPage, renderReader } from '/shared/renderer.mjs';
+import { BALLOON_SHAPE_META, TAIL_STYLE_META, balloonIconHTML, normalizeBalloonShape, resolveTailStyle, suggestSpeakerTail } from '/shared/balloon-svg.mjs';
 import { TUTORIAL_STEPS, BEGINNER_GUIDES, TECH_GUIDES, createBrainstormPrompt, createPanelPrompt } from '/guides.mjs';
 
 const $=selector=>document.querySelector(selector),esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,6 +13,7 @@ const icon=name=>`<svg class="icon" viewBox="0 0 24 26" aria-hidden="true"><path
 const UI_MODE_KEY='manga-gitflow-ui-mode',TOUR_KEY='manga-gitflow-tutorial-step';
 const readLocal=(key,fallback=null)=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}},writeLocal=(key,value)=>{try{localStorage.setItem(key,String(value));}catch{}};
 let state,draft,view='name',pageId,selected,tab='direction',locale='ja',cleanup=[],toastTimer,pollTimer,pollBusy=false,sourceText='',zoom=100,transcript=false,scrollReader=false,motionPreview=false,assetRole='character',assetTarget=null,motionTarget=null,uiMode=readLocal(UI_MODE_KEY),tutorialStep=Number(readLocal(TOUR_KEY,'0')),docsAudience='beginner',promptFormat='detailed';
+let activeItem=null,quickInspectorVisible=false,quickInspectorPos=null;
 const layers=new Set(['background','character','effects','balloon','text']);
 const OPERATION_LABELS={validate:'Validate',plan:'Plan',mock:'Mock',comfy:'Comfy',rebuild:'Rebuild'};
 let buildLogTarget='build',buildLogRequest=0;
@@ -59,13 +62,14 @@ function statuses(panel=currentPanel()) {
   return result;
 }
 function options(list,current){return list.map(([value,label])=>`<option value="${esc(value)}" ${value===current?'selected':''}>${esc(label)}</option>`).join('');}
-function field(label,path,{type='text',values,rows,step,min,max,scope='panel',help}={}) {
+function field(label,path,{type='text',values,rows,step,min,max,scope='panel',help,placeholder}={}) {
   const object=scope==='master'?draft:scope==='page'?currentPage():currentPanel(),value=valuePath(object,path),attrs=`data-field="${esc(path)}" data-scope="${scope}"`;
+  const placeholderAttr=placeholder!==undefined?` placeholder="${esc(placeholder)}"`:'';
   let input;
   if(values&&value!==undefined&&!values.some(([option])=>option===value))values=[[value,value],...values];
   if(values)input=`<select ${attrs}>${options(values,value)}</select>`;
-  else if(rows)input=`<textarea ${attrs} rows="${rows}">${esc(value)}</textarea>`;
-  else input=`<input ${attrs} type="${type}" value="${esc(value)}" ${step!==undefined?`step="${step}"`:''} ${min!==undefined?`min="${min}"`:''} ${max!==undefined?`max="${max}"`:''}>`;
+  else if(rows)input=`<textarea ${attrs} rows="${rows}"${placeholderAttr}>${esc(value)}</textarea>`;
+  else input=`<input ${attrs} type="${type}" value="${esc(value)}"${placeholderAttr} ${step!==undefined?`step="${step}"`:''} ${min!==undefined?`min="${min}"`:''} ${max!==undefined?`max="${max}"`:''}>`;
   return `<label class="field"><span class="field-title">${esc(label)}${type==='range'?`<span class="range-value">${Number(value).toFixed(2)}</span>`:''}</span>${input}${help?`<span class="help-text">${esc(help)}</span>`:''}</label>`;
 }
 function sidebar(){
@@ -210,23 +214,367 @@ function referenceModal(index){
   };
 }
 
+function isCardSelected(type,id,panelId=currentPanel()?.id){
+  return activeItem?.type===type&&activeItem?.id===id&&activeItem?.panelId===panelId;
+}
+function scopeBannerHTML(panel){
+  if(!activeItem||activeItem.panelId!==panel.id)return '';
+  let scopeLabel='';
+  if(activeItem.type==='dialogue'){
+    const d=panel.dialogue.find(item=>item.id===activeItem.id);
+    if(d){
+      const speaker=draft.characters.find(c=>c.id===d.speaker)?.name??d.speaker;
+      scopeLabel=`💬 セリフ選択中: ${speaker}「${d.text.slice(0,14)}${d.text.length>14?'…':''}」`;
+    }
+  }else if(activeItem.type==='character'){
+    const layer=panelLayers(panel).find(item=>item.id===activeItem.id);
+    if(layer){
+      const charName=draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??'人物';
+      scopeLabel=`👤 人物選択中: ${charName}`;
+    }
+  }else if(activeItem.type==='sfx'){
+    const s=(panel.sfx??[]).find(item=>item.id===activeItem.id);
+    if(s)scopeLabel=`⚡ 効果音選択中:「${s.text}」`;
+  }else if(activeItem.type==='background'){
+    scopeLabel=`🖼 背景・画像選択中 (${panel.background.type})`;
+  }else if(activeItem.type==='effect'){
+    scopeLabel=`✨ エフェクト選択中`;
+  }else if(activeItem.type==='panel'){
+    scopeLabel=`⬜ コマ ${panel.layout.slot} 選択中`;
+  }
+  if(!scopeLabel)return '';
+  return `<div class="inspector-scope-banner"><span class="inspector-scope-dot"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(scopeLabel)}</span>${activeItem.type!=='panel'?`<button type="button" class="quiet small" data-action="open-quick-inspector" title="画面上に編集モーダルを開く">画面編集</button>`:''}<button type="button" class="quiet small" data-action="clear-scope" title="選択を解除">解除</button></div>`;
+}
+function balloonShapePickerHTML(dialogue,attrName,attrVal){
+  const current=normalizeBalloonShape(dialogue.balloon.shape);
+  return `<div class="balloon-shape-grid">${BALLOON_SHAPE_META.map(meta=>`<button type="button" class="balloon-shape-btn${current===meta.id?' active':''}" ${attrName}="${esc(attrVal)}" data-shape="${esc(meta.id)}" title="${esc(meta.title)}">${balloonIconHTML(meta.id)}<span>${esc(meta.label)}</span></button>`).join('')}</div>`;
+}
+function balloonTailControlsHTML(dialogue,styleAttrName,styleAttrVal,aimAttrName,aimAttrVal){
+  const curStyle=resolveTailStyle(dialogue.balloon);
+  return `<div class="balloon-tail-box"><div class="balloon-tail-head"><span>話者を指す尻尾</span><button type="button" class="quiet small balloon-aim-btn" ${aimAttrName}="${esc(aimAttrVal)}" title="選択中の話者へ尻尾を向ける">話者の方向へ向ける</button></div><div class="quick-btn-group balloon-tail-group">${TAIL_STYLE_META.map(ts=>`<button type="button" class="quick-btn${curStyle===ts.id?' active':''}" ${styleAttrName}="${esc(styleAttrVal)}" data-tail-style="${esc(ts.id)}">${esc(ts.label)}</button>`).join('')}</div>${curStyle!=='none'?`<p class="help-text" style="margin:6px 0 0">プレビュー上の赤い先端をドラッグして微調整できます。</p>`:''}</div>`;
+}
+function applyBalloonShape(dialogue,nextShape){
+  const prevCanonical=normalizeBalloonShape(dialogue.balloon.shape);
+  const nextCanonical=normalizeBalloonShape(nextShape);
+  dialogue.balloon.shape=nextCanonical;
+  if(dialogue.balloon.tail){
+    if(nextCanonical==='thought'&&(!dialogue.balloon.tail.style||dialogue.balloon.tail.style==='triangle'))dialogue.balloon.tail.style='dots';
+    else if(prevCanonical==='thought'&&nextCanonical!=='thought'&&dialogue.balloon.tail.style==='dots')dialogue.balloon.tail.style='triangle';
+  }
+}
+function applyBalloonTailStyle(panel,dialogue,nextStyle){
+  if(nextStyle==='none'){delete dialogue.balloon.tail;return;}
+  if(!dialogue.balloon.tail)dialogue.balloon.tail=suggestSpeakerTail(panel,dialogue,characterLayers(panel));
+  dialogue.balloon.tail.style=nextStyle;
+}
+function aimBalloonTailToSpeaker(panel,dialogue){
+  const target=suggestSpeakerTail(panel,dialogue,characterLayers(panel));
+  const curStyle=resolveTailStyle(dialogue.balloon);
+  dialogue.balloon.tail={x:target.x,y:target.y,style:curStyle!=='none'?curStyle:(normalizeBalloonShape(dialogue.balloon.shape)==='thought'?'dots':'triangle')};
+}
 function inspector(){const panel=currentPanel(),stages=state.manifest.panels?.[panel.id]?.stages??{},chars=characterLayers(panel);let content='';
-  if(tab==='direction')content=`<div class="section-label">演出・ビジュアル <span class="eyebrow">VISUAL</span></div>${field('コマの演出意図','direction',{rows:3})}${field('主役（生成対象）','visual.character',{values:draft.characters.map(c=>[c.id,c.name])})}<div class="field-row">${field('ショット','visual.shot',{values:[['wide','ロング'],['medium','ミディアム'],['closeup','クローズアップ'],['extreme_closeup','表情アップ'],['low_angle','あおり'],['overhead','俯瞰'],['dynamic','動きのある構図'],['establishing','状況説明']]})}${field('表情','visual.expression',{values:[['hesitate','ためらい'],['serious','真剣'],['surprised','驚き'],['smile','微笑み'],['sad','悲しみ']]})}</div>${field('ポーズ','visual.pose',{rows:2})}<div class="prompt-maker"><div><strong>${icon('spark')} このコマの絵を作る</strong><p>Gemini用は背景込みJPG、詳細／GPT用は透過人物素材です。</p></div><select id="prompt-format" aria-label="画像指示の形式">${options([['short','短い指示（透過）'],['detailed','詳細指示（透過）'],['gemini','Gemini用（背景込みJPG）'],['gpt','GPT用（透過）']],promptFormat)}</select><button class="small primary" data-action="copy-panel-prompt">指示をコピー</button></div><div class="advanced-only">${field('ビジュアルプロンプト','visual.prompt',{rows:3})}<div class="field-row">${field('Seed','visual.seed',{type:'number',min:0,step:1})}${field('線幅','line.width',{type:'number',min:.2,max:4,step:.1})}</div><p class="help-text">表情の変更は演出から、線幅の変更は線処理から再ビルドします。</p><button class="small" data-action="global-line">${icon('layers')} 全コマの線幅を揃える</button></div><div class="inspector-rule"></div><div class="section-label">背景・静止効果</div>${field('背景','background.type',{values:[['school','放課後の教室'],['tone','スクリーントーン'],['white','白'],['gradient','淡いグラデーション'],['night','夜'],['image','背景PNG']]})}<label class="field"><span class="field-title">効果</span><select data-static-effect>${options([['none','なし'],['focus','集中線'],['speed','スピード線'],['tone','トーン']],staticEffect(panel))}</select></label><label class="field ${view==='name'?'':'advanced-only'}"><span class="field-title">背景の生成プロンプト（任意）</span><textarea data-field="background.prompt" data-scope="panel" rows="2">${esc(panel.background.prompt??'')}</textarea></label><button class="small" data-action="upload-background">${icon('upload')} 背景画像を読み込む</button>`;
-  if(tab==='dialogue')content=`<div class="section-label">台詞・吹き出し <span class="eyebrow">DIALOGUE</span></div>${panel.dialogue.map((d,i)=>`<div class="dialogue-card"><div class="dialogue-card-head"><span>${advanced()?esc(d.id):`台詞 ${i+1}`}</span><button class="quiet small" data-delete-dialogue="${i}" title="台詞を削除">${icon('trash')}</button></div>${field('話者',`dialogue.${i}.speaker`,{values:draft.characters.map(c=>[c.id,c.name])})}${field('日本語の台詞',`dialogue.${i}.text`,{rows:4})}<div class="field-row">${field('文字の向き',`dialogue.${i}.direction`,{values:[['vertical','縦書き'],['horizontal','横書き']]})}${field('吹き出し',`dialogue.${i}.balloon.shape`,{values:[['ellipse','会話'],['thought','思考'],['box','ナレーション']]})}</div><label class="inline-check"><input type="checkbox" data-balloon-tail="${i}" ${d.balloon.tail?'checked':''}> 話者を指す尻尾を表示</label>${d.balloon.tail?`<p class="help-text">プレビュー上の赤い先端を、話者の方向へドラッグできます。</p>`:''}<label class="field"><span class="field-title">English（原文は残ります）</span><textarea data-translation="${d.id}" rows="3">${esc(draft.locales?.en?.[d.id]??'')}</textarea></label><div class="field-row advanced-only">${field('幅',`dialogue.${i}.balloon.w`,{type:'number',min:.05,max:1,step:.01})}${field('高さ',`dialogue.${i}.balloon.h`,{type:'number',min:.05,max:1,step:.01})}</div></div>`).join('')}<button class="small" data-action="add-dialogue">${icon('plus')} 台詞を追加</button><div class="inspector-rule"></div><div class="section-label">効果音・オノマトペ <span class="eyebrow">SFX</span></div>${(panel.sfx??[]).map((s,i)=>`<div class="dialogue-card"><div class="dialogue-card-head"><span>${advanced()?esc(s.id):`効果音 ${i+1}`}</span><button class="quiet small" data-delete-sfx="${i}">${icon('trash')}</button></div>${field('日本語',`sfx.${i}.text`)}<label class="field"><span class="field-title">English</span><input data-translation="${s.id}" value="${esc(draft.locales?.en?.[s.id]??'')}"></label>${field('書体',`sfx.${i}.font_family`,{values:[['rock','勢い'],['reggae','不穏'],['gothic','太字'],['rampart','縁取り']]})}<div class="field-row">${field('幅',`sfx.${i}.w`,{type:'number',min:.05,max:1,step:.01})}${field('回転',`sfx.${i}.rotation`,{type:'number',min:-180,max:180,step:1})}</div><button class="small" data-upload-sfx="${s.id}">${icon('upload')} ${s.image?'透過画像を差し替え':'特別な透過画像を使う'}</button></div>`).join('')}<button class="small" data-action="add-sfx">${icon('plus')} 効果音を追加</button><div class="inspector-rule"></div>${field('文字サイズ（作品全体）','style.text.font_size',{type:'number',min:8,max:80,step:1,scope:'master'})}<p class="help-text">吹き出し・効果音はプレビュー上でドラッグできます。ルビは「｜漢字《かんじ》」で指定。台詞と効果音の翻訳は同じ仕組みで保存されます。</p>`;
+  if(tab==='direction')content=`<div class="section-label">演出・ビジュアル <span class="eyebrow">VISUAL</span></div>${field('コマの演出意図','direction',{rows:3})}${field('主役（生成対象）','visual.character',{values:draft.characters.map(c=>[c.id,c.name])})}<div class="field-row">${field('ショット','visual.shot',{values:[['wide','ロング'],['medium','ミディアム'],['closeup','クローズアップ'],['extreme_closeup','表情アップ'],['low_angle','あおり'],['overhead','俯瞰'],['dynamic','動きのある構図'],['establishing','状況説明']]})}${field('表情','visual.expression',{values:[['hesitate','ためらい'],['serious','真剣'],['surprised','驚き'],['smile','微笑み'],['sad','悲しみ']]})}</div>${field('ポーズ','visual.pose',{rows:2})}<div class="prompt-maker"><div><strong>${icon('spark')} このコマの絵を作る</strong><p>Gemini用は背景込みJPG、詳細／GPT用は透過人物素材です。</p></div><select id="prompt-format" aria-label="画像指示の形式">${options([['short','短い指示（透過）'],['detailed','詳細指示（透過）'],['gemini','Gemini用（背景込みJPG）'],['gpt','GPT用（透過）']],promptFormat)}</select><button class="small primary" data-action="copy-panel-prompt">指示をコピー</button></div><div class="advanced-only">${field('ビジュアルプロンプト','visual.prompt',{rows:3})}<div class="field-row">${field('Seed','visual.seed',{type:'number',min:0,step:1})}${field('線幅','line.width',{type:'number',min:.2,max:4,step:.1})}</div><p class="help-text">表情の変更は演出から、線幅の変更は線処理から再ビルドします。</p><button class="small" data-action="global-line">${icon('layers')} 全コマの線幅を揃える</button></div><div class="inspector-rule"></div><div class="dialogue-card scope-card${isCardSelected('background','background',panel.id)?' active-card':''}" data-card-type="background" data-card-id="background" data-card-panel="${esc(panel.id)}"><div class="section-label">背景・静止効果</div>${field('背景','background.type',{values:[['school','放課後の教室'],['tone','スクリーントーン'],['white','白'],['gradient','淡いグラデーション'],['night','夜'],['image','背景PNG']]})}<label class="field"><span class="field-title">効果</span><select data-static-effect>${options([['none','なし'],['focus','集中線'],['speed','スピード線'],['tone','トーン']],staticEffect(panel))}</select></label><label class="field ${view==='name'?'':'advanced-only'}"><span class="field-title">背景の生成プロンプト（任意）</span><textarea data-field="background.prompt" data-scope="panel" rows="2">${esc(panel.background.prompt??'')}</textarea></label><button class="small" data-action="upload-background">${icon('upload')} 背景画像を読み込む</button></div>`;
+  if(tab==='dialogue')content=`<div class="section-label">台詞・吹き出し <span class="eyebrow">DIALOGUE</span></div>${panel.dialogue.map((d,i)=>`<div class="dialogue-card${isCardSelected('dialogue',d.id,panel.id)?' active-card':''}" data-card-type="dialogue" data-card-id="${esc(d.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${advanced()?esc(d.id):`台詞 ${i+1}`}</span><button class="quiet small" data-delete-dialogue="${i}" title="台詞を削除">${icon('trash')}</button></div>${field('話者',`dialogue.${i}.speaker`,{values:draft.characters.map(c=>[c.id,c.name])})}${field('日本語の台詞',`dialogue.${i}.text`,{rows:4})}<div class="field-row">${field('文字の向き',`dialogue.${i}.direction`,{values:[['vertical','縦書き'],['horizontal','横書き']]})}${field('意味分類',`dialogue.${i}.type`,{values:[['speech','通常の会話'],['thought','心の声'],['narration','ナレーション']]})}</div><div class="field"><span class="field-title">吹き出しの形</span>${balloonShapePickerHTML(d,'data-right-dialogue-shape',i)}</div>${balloonTailControlsHTML(d,'data-right-tail-style',i,'data-right-tail-aim',i)}${field('演出意図（制作メモ）',`dialogue.${i}.direction_note`,{rows:2,placeholder:'例：本心を隠しているため、セリフは丁寧だが吹き出しは小さく圧迫感を出す'})}<label class="field"><span class="field-title">English（原文は残ります）</span><textarea data-translation="${d.id}" rows="3">${esc(draft.locales?.en?.[d.id]??'')}</textarea></label><div class="field-row advanced-only">${field('横位置 (X)',`dialogue.${i}.balloon.x`,{type:'number',min:-2,max:2,step:.01})}${field('縦位置 (Y)',`dialogue.${i}.balloon.y`,{type:'number',min:-2,max:2,step:.01})}</div><div class="field-row advanced-only">${field('幅',`dialogue.${i}.balloon.w`,{type:'number',min:.05,max:2,step:.01})}${field('高さ',`dialogue.${i}.balloon.h`,{type:'number',min:.05,max:2,step:.01})}</div></div>`).join('')}<button class="small" data-action="add-dialogue">${icon('plus')} 台詞を追加</button><div class="inspector-rule"></div><div class="section-label">効果音・オノマトペ <span class="eyebrow">SFX</span></div>${(panel.sfx??[]).map((s,i)=>`<div class="dialogue-card${isCardSelected('sfx',s.id,panel.id)?' active-card':''}" data-card-type="sfx" data-card-id="${esc(s.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${advanced()?esc(s.id):`効果音 ${i+1}`}</span><button class="quiet small" data-delete-sfx="${i}">${icon('trash')}</button></div>${field('日本語',`sfx.${i}.text`)}<label class="field"><span class="field-title">English</span><input data-translation="${s.id}" value="${esc(draft.locales?.en?.[s.id]??'')}"></label>${field('書体',`sfx.${i}.font_family`,{values:[['rock','勢い'],['reggae','不穏'],['gothic','太字'],['rampart','縁取り']]})}<div class="field-row">${field('幅',`sfx.${i}.w`,{type:'number',min:.05,max:1,step:.01})}${field('回転',`sfx.${i}.rotation`,{type:'number',min:-180,max:180,step:1})}</div><button class="small" data-upload-sfx="${s.id}">${icon('upload')} ${s.image?'透過画像を差し替え':'特別な透過画像を使う'}</button></div>`).join('')}<button class="small" data-action="add-sfx">${icon('plus')} 効果音を追加</button><div class="inspector-rule"></div>${field('文字サイズ（作品全体）','style.text.font_size',{type:'number',min:8,max:80,step:1,scope:'master'})}<p class="help-text">吹き出し・効果音はプレビュー上でドラッグできます。ルビは「｜漢字《かんじ》」で指定。台詞と効果音の翻訳は同じ仕組みで保存されます。</p>`;
   if(tab==='layout'){
     const bgT=panel.background?.transform??{x:0,y:0,scale:1,flip:false,z:0};
     const isImageBg=panel.background?.type==='image'||panel.background?.composite===true;
-    const bgSection=`<div class="inspector-rule"></div><div class="section-label">コマ画像・背景の配置 <span class="eyebrow">${panel.background?.composite?'COMPOSITE':'BACKGROUND'}</span></div>${isImageBg?`<div class="dialogue-card"><div class="field-row"><label class="field"><span class="field-title">横位置 (X)</span><input type="number" min="-2" max="2" step=".01" data-background-transform="true" data-transform-key="x" value="${bgT.x}"></label><label class="field"><span class="field-title">縦位置 (Y)</span><input type="number" min="-2" max="2" step=".01" data-background-transform="true" data-transform-key="y" value="${bgT.y}"></label></div><label class="field"><span class="field-title">拡大・縮小 <span class="range-value">${Number(bgT.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-background-transform="true" data-transform-key="scale" value="${bgT.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)</span><input type="number" min="-10" max="50" step="1" data-background-transform="true" data-transform-key="z" value="${bgT.z??0}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-background-transform="true" data-transform-key="flip" ${bgT.flip?'checked':''}> 左右反転</label></div></div><p class="help-text">アスペクト比を保ったまま拡大・縮小・配置できます。プレビュー上で画像をドラッグして移動も可能です。</p><button class="small quiet" data-action="reset-background-transform">配置を初期値に戻す</button></div>`:`<p class="help-text">背景画像または完成画像を使うと、X位置・Y位置・Z位置・拡大縮小を自由に調整できます。</p>`}`;
-    content=`<div class="section-label">ページのコマ割り <span class="eyebrow">LAYOUT</span></div>${currentPage().composition?`<p class="help-text">境界線をドラッグして移動、両端の丸をドラッグして傾きを調整。</p>`:`${field('テンプレート','layout_id',{scope:'page',values:Object.entries(LAYOUTS).filter(([id,s])=>id==='custom'||s.slots.length===currentPage().panels.length).map(([id,s])=>[id,s.name])})}<p class="help-text">横2列・横3列もスマホでは読順どおり縦に並びます。追加・削除するとカスタムへ切り替わります。</p><div class="field-row"><button class="small" data-action="add-panel" ${currentPage().composition?'disabled':''}>${icon('plus')} コマを追加</button><button class="small" data-action="delete-panel" ${currentPage().panels.length<=1?'disabled':''}>${icon('trash')} コマを削除</button></div>${!currentPage().composition&&currentPage().layout_id==='custom'?`<div class="inspector-rule"></div><div class="section-label">カスタム矩形（0〜1）</div><div class="field-row">${['x','y','w','h'].map(k=>field(k.toUpperCase(),`layout.rect.${k}`,{type:'number',min:0,max:1,step:.01})).join('')}</div>`:''}`}<div class="inspector-rule"></div>${splitControls()}${bgSection}<div class="inspector-rule"></div><div class="section-label">人物レイヤー <button class="quiet small" data-action="add-character-layer">${icon('plus')} 人物</button></div>${chars.map((layer,i)=>{const t=layer.transform??panel.layout,name=draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??'人物';return`<div class="dialogue-card character-layer-card"><div class="dialogue-card-head"><span>${esc(name)} · ${esc(layer.id)}</span>${i?`<button class="quiet small" data-delete-layer="${esc(layer.id)}">${icon('trash')}</button>`:'<span class="eyebrow">PRIMARY</span>'}</div><label class="field"><span class="field-title">人物</span><select data-layer-character="${esc(layer.id)}">${options(draft.characters.map(c=>[c.id,c.name]),layer.character_id??panel.visual.character)}</select></label><div class="field-row"><label class="field"><span class="field-title">横位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="x" value="${t.x}"></label><label class="field"><span class="field-title">縦位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="y" value="${t.y}"></label></div><label class="field"><span class="field-title">拡大率 <span class="range-value">${Number(t.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-layer-transform="${esc(layer.id)}" data-transform-key="scale" value="${t.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)</span><input type="number" min="-10" max="50" step="1" data-layer-transform="${esc(layer.id)}" data-transform-key="z" value="${t.z??(layer.source==='primary'?1:2)}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-layer-transform="${esc(layer.id)}" data-transform-key="flip" ${t.flip?'checked':''}> 左右反転</label></div></div><button class="small" data-upload-layer="${esc(layer.id)}">${icon('upload')} ${layer.source==='primary'?'主役の透過素材':'透過人物画像'}を${layer.asset?'差し替え':'読み込む'}</button></div>`;}).join('')}<label class="inline-check"><input type="checkbox" data-field="manual_override" ${panel.manual_override?'checked':''}> 手動調整のコマとして記録</label><p class="help-text">画像や人物ごとに透過PNGを重ねられます。プレビュー上でドラッグしても配置を更新できます。</p>`;
+    const bgSection=`<div class="inspector-rule"></div><div class="section-label">コマ画像・背景の配置 <span class="eyebrow">${panel.background?.composite?'COMPOSITE':'BACKGROUND'}</span></div>${isImageBg?`<div class="dialogue-card scope-card${isCardSelected('background','background',panel.id)?' active-card':''}" data-card-type="background" data-card-id="background" data-card-panel="${esc(panel.id)}"><div class="field-row"><label class="field"><span class="field-title">横位置 (X)</span><input type="number" min="-2" max="2" step=".01" data-background-transform="true" data-transform-key="x" value="${bgT.x}"></label><label class="field"><span class="field-title">縦位置 (Y)</span><input type="number" min="-2" max="2" step=".01" data-background-transform="true" data-transform-key="y" value="${bgT.y}"></label></div><label class="field"><span class="field-title">拡大・縮小 <span class="range-value">${Number(bgT.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-background-transform="true" data-transform-key="scale" value="${bgT.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)</span><input type="number" min="-10" max="50" step="1" data-background-transform="true" data-transform-key="z" value="${bgT.z??0}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-background-transform="true" data-transform-key="flip" ${bgT.flip?'checked':''}> 左右反転</label></div></div><p class="help-text">アスペクト比を保ったまま拡大・縮小・配置できます。プレビュー上で画像をドラッグして移動も可能です。</p><button class="small quiet" data-action="reset-background-transform">配置を初期値に戻す</button></div>`:`<div class="dialogue-card scope-card${isCardSelected('background','background',panel.id)?' active-card':''}" data-card-type="background" data-card-id="background" data-card-panel="${esc(panel.id)}"><p class="help-text" style="margin:0">背景画像または完成画像を使うと、X位置・Y位置・Z位置・拡大縮小を自由に調整できます。</p></div>`}`;
+    content=`<div class="section-label">ページのコマ割り <span class="eyebrow">LAYOUT</span></div>${currentPage().composition?`<p class="help-text">境界線をドラッグして移動、両端の丸をドラッグして傾きを調整。</p>`:`${field('テンプレート','layout_id',{scope:'page',values:Object.entries(LAYOUTS).filter(([id,s])=>id==='custom'||s.slots.length===currentPage().panels.length).map(([id,s])=>[id,s.name])})}<p class="help-text">横2列・横3列もスマホでは読順どおり縦に並びます。追加・削除するとカスタムへ切り替わります。</p><div class="field-row"><button class="small" data-action="add-panel" ${currentPage().composition?'disabled':''}>${icon('plus')} コマを追加</button><button class="small" data-action="delete-panel" ${currentPage().panels.length<=1?'disabled':''}>${icon('trash')} コマを削除</button></div>${!currentPage().composition&&currentPage().layout_id==='custom'?`<div class="inspector-rule"></div><div class="section-label">カスタム矩形（0〜1）</div><div class="field-row">${['x','y','w','h'].map(k=>field(k.toUpperCase(),`layout.rect.${k}`,{type:'number',min:0,max:1,step:.01})).join('')}</div>`:''}`}<div class="inspector-rule"></div>${splitControls()}${bgSection}<div class="inspector-rule"></div><div class="section-label">人物レイヤー <button class="quiet small" data-action="add-character-layer">${icon('plus')} 人物</button></div>${chars.map((layer,i)=>{const t=layer.transform??panel.layout,name=draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??'人物';return`<div class="dialogue-card character-layer-card${isCardSelected('character',layer.id,panel.id)?' active-card':''}" data-card-type="character" data-card-id="${esc(layer.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${esc(name)} · ${esc(layer.id)}</span>${i?`<button class="quiet small" data-delete-layer="${esc(layer.id)}">${icon('trash')}</button>`:'<span class="eyebrow">PRIMARY</span>'}</div><label class="field"><span class="field-title">人物</span><select data-layer-character="${esc(layer.id)}">${options(draft.characters.map(c=>[c.id,c.name]),layer.character_id??panel.visual.character)}</select></label><div class="field-row"><label class="field"><span class="field-title">横位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="x" value="${t.x}"></label><label class="field"><span class="field-title">縦位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="y" value="${t.y}"></label></div><label class="field"><span class="field-title">拡大率 <span class="range-value">${Number(t.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-layer-transform="${esc(layer.id)}" data-transform-key="scale" value="${t.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)</span><input type="number" min="-10" max="50" step="1" data-layer-transform="${esc(layer.id)}" data-transform-key="z" value="${t.z??(layer.source==='primary'?1:2)}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-layer-transform="${esc(layer.id)}" data-transform-key="flip" ${t.flip?'checked':''}> 左右反転</label></div></div><button class="small" data-upload-layer="${esc(layer.id)}">${icon('upload')} ${layer.source==='primary'?'主役の透過素材':'透過人物画像'}を${layer.asset?'差し替え':'読み込む'}</button></div>`;}).join('')}<label class="inline-check"><input type="checkbox" data-field="manual_override" ${panel.manual_override?'checked':''}> 手動調整のコマとして記録</label><p class="help-text">画像や人物ごとに透過PNGを重ねられます。プレビュー上でドラッグしても配置を更新できます。</p>`;
   }
   if(tab==='asset'){const composite=panel.background?.composite===true,asset=composite?panel.background.file:(panel.asset?.locked?panel.asset.file:stages.segment?.file);content=`<div class="section-label">コマの画像 <span class="eyebrow">${composite?'COMPLETE PANEL':advanced()?'RGBA PNG':'IMAGE'}</span></div><div class="asset-preview">${asset?`<img src="${esc(asset)}" alt="コマ素材の確認">`:'<p class="help-text">まだ画像がありません</p>'}</div><div class="import-route recommended-route"><div><span class="mode-tag">Gemini向け</span><strong>かんたん貼り付け</strong><p>背景込みJPGを完成コマとして使います。台詞は後から編集できます。</p></div><button class="small primary" data-action="upload-composite">${icon('upload')} 完成画像を使う</button></div><div class="import-route"><div><strong>画像の一括取り込み</strong><p>フォルダまたは複数画像から、コマID（p001_01等）に一致する完成画像をまとめて反映します。</p></div><button class="small" data-action="batch-import-assets">${icon('layers')} まとめて取り込む</button></div><div class="import-route"><div><strong>あとから編集</strong><p>人物だけの透過PNG／WebP／GIF。人物と背景を個別に調整できます。</p></div><button class="small" data-action="upload-character">${icon('upload')} 透過人物を使う</button></div><dl class="asset-metadata advanced-only"><dt>mode</dt><dd>${composite?'composite':'layers'}</dd><dt>source</dt><dd>${esc(panel.asset.source)}</dd><dt>revision</dt><dd>${esc(stages.segment?.source_revision??'—')}</dd><dt>hash</dt><dd>${esc(stages.segment?.hash?.slice(0,16)??'—')}</dd></dl>${!composite?`<label class="inline-check"><input type="checkbox" id="asset-lock" ${panel.asset.locked?'checked':''}> ${icon('lock')} この素材を保護する</label><p class="help-text">保護した素材は、ほかの変更を反映しても作り直されません。</p>`:''}${asset?`<a href="${esc(asset)}" download class="muted" style="font-size:10px">使用中のPNGをダウンロード ↗</a>`:''}<div class="advanced-only"><div class="inspector-rule"></div><div class="section-label">ここからやり直す</div><div class="stack-buttons">${['raw','line','segment'].map(s=>`<button class="small" data-rebuild="${s}" ${state.job.running||panel.asset.locked?'disabled':''}>${icon('play')} ${LABELS[s]}から再ビルド</button>`).join('')}</div><p class="help-text">入力・出力・生成元revisionはビルドマニフェストで追跡できます。</p></div>`;}
-  if(tab==='motion'){const target=chars.find(layer=>layer.id===motionTarget)??chars[0],camera=(panel.motion??[]).find(item=>item.target==='camera'),person=(panel.motion??[]).find(item=>item.target===target?.id),effects=Array.isArray(panel.effects)?panel.effects:panel.effects==='none'?[]:[{id:'legacy',preset:panel.effects,intensity:.5,center:{x:.5,y:.5}}];content=`<div class="section-label">コマ演出 <span class="eyebrow">WEB MOTION</span></div><label class="field"><span class="field-title">カメラ</span><select data-motion-preset="camera">${options([['none','なし'],['zoom_in','ゆっくり寄る'],['zoom_out','引く'],['pan_lr','左→右パン'],['shake','微振動']],camera?.preset??'none')}</select></label>${camera?`<label class="field"><span class="field-title">時間（ms）</span><input type="number" min="100" max="60000" step="100" data-motion-duration="${camera.id}" value="${camera.duration}"></label>`:''}<div class="inspector-rule"></div><div class="section-label">人物</div><label class="field"><span class="field-title">対象</span><select id="motion-target">${chars.map(layer=>`<option value="${esc(layer.id)}" ${layer.id===target?.id?'selected':''}>${esc(draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??layer.id)}</option>`).join('')}</select></label>${target?`<label class="field"><span class="field-title">動き</span><select data-motion-preset="${esc(target.id)}">${options([['none','なし'],['breathing','呼吸'],['sway','微揺れ'],['fade_in','フェードイン'],['slide_in','スライドイン']],person?.preset??'none')}</select></label>${person?`<label class="field"><span class="field-title">時間（ms）</span><input type="number" min="100" max="60000" step="100" data-motion-duration="${person.id}" value="${person.duration}"></label>`:''}`:'<p class="help-text">先に配置タブで人物レイヤーを追加してください。</p>'}<div class="inspector-rule"></div><div class="section-label">エフェクト <button class="quiet small" data-action="add-effect">${icon('plus')} 追加</button></div>${effects.map(effect=>`<div class="dialogue-card"><div class="dialogue-card-head"><span>${esc(effect.preset)}</span><button class="quiet small" data-delete-effect="${esc(effect.id)}">${icon('trash')}</button></div><label class="field"><span class="field-title">preset</span><select data-effect-field="${esc(effect.id)}" data-effect-key="preset">${options([['focus','集中線'],['speed','スピード線'],['tone','トーン'],['dust','パーティクル：埃'],['spark','パーティクル：光']],effect.preset)}</select></label><label class="field"><span class="field-title">強度 <span class="range-value">${Number(effect.intensity??.5).toFixed(2)}</span></span><input type="range" min="0" max="1" step=".05" data-effect-field="${esc(effect.id)}" data-effect-key="intensity" value="${effect.intensity??.5}"></label>${effect.preset==='focus'?`<div class="field-row"><label class="field"><span class="field-title">中心 X</span><input type="number" min="0" max="1" step=".01" data-effect-field="${esc(effect.id)}" data-effect-key="center.x" value="${effect.center?.x??.5}"></label><label class="field"><span class="field-title">中心 Y</span><input type="number" min="0" max="1" step=".01" data-effect-field="${esc(effect.id)}" data-effect-key="center.y" value="${effect.center?.y??.5}"></label></div>`:''}</div>`).join('')}<button class="primary" data-action="motion-preview">${icon('play')} ${motionPreview?'動きを停止':'動きをプレビュー'}</button><p class="help-text">プリセットだけを保存します。自由キーフレーム編集はまだ行いません。motion / effects が空なら従来どおり静止漫画です。</p>`;}
+  if(tab==='motion'){const target=chars.find(layer=>layer.id===motionTarget)??chars[0],camera=(panel.motion??[]).find(item=>item.target==='camera'),person=(panel.motion??[]).find(item=>item.target===target?.id),effects=Array.isArray(panel.effects)?panel.effects:panel.effects==='none'?[]:[{id:'legacy',preset:panel.effects,intensity:.5,center:{x:.5,y:.5}}];content=`<div class="section-label">コマ演出 <span class="eyebrow">WEB MOTION</span></div><label class="field"><span class="field-title">カメラ</span><select data-motion-preset="camera">${options([['none','なし'],['zoom_in','ゆっくり寄る'],['zoom_out','引く'],['pan_lr','左→右パン'],['shake','微振動']],camera?.preset??'none')}</select></label>${camera?`<label class="field"><span class="field-title">時間（ms）</span><input type="number" min="100" max="60000" step="100" data-motion-duration="${camera.id}" value="${camera.duration}"></label>`:''}<div class="inspector-rule"></div><div class="section-label">人物</div><label class="field"><span class="field-title">対象</span><select id="motion-target">${chars.map(layer=>`<option value="${esc(layer.id)}" ${layer.id===target?.id?'selected':''}>${esc(draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??layer.id)}</option>`).join('')}</select></label>${target?`<label class="field"><span class="field-title">動き</span><select data-motion-preset="${esc(target.id)}">${options([['none','なし'],['breathing','呼吸'],['sway','微揺れ'],['fade_in','フェードイン'],['slide_in','スライドイン']],person?.preset??'none')}</select></label>${person?`<label class="field"><span class="field-title">時間（ms）</span><input type="number" min="100" max="60000" step="100" data-motion-duration="${person.id}" value="${person.duration}"></label>`:''}`:'<p class="help-text">先に配置タブで人物レイヤーを追加してください。</p>'}<div class="inspector-rule"></div><div class="section-label">エフェクト <button class="quiet small" data-action="add-effect">${icon('plus')} 追加</button></div>${effects.map(effect=>`<div class="dialogue-card${isCardSelected('effect',effect.id,panel.id)?' active-card':''}" data-card-type="effect" data-card-id="${esc(effect.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${esc(effect.preset)}</span><button class="quiet small" data-delete-effect="${esc(effect.id)}">${icon('trash')}</button></div><label class="field"><span class="field-title">preset</span><select data-effect-field="${esc(effect.id)}" data-effect-key="preset">${options([['focus','集中線'],['speed','スピード線'],['tone','トーン'],['dust','パーティクル：埃'],['spark','パーティクル：光']],effect.preset)}</select></label><label class="field"><span class="field-title">強度 <span class="range-value">${Number(effect.intensity??.5).toFixed(2)}</span></span><input type="range" min="0" max="1" step=".05" data-effect-field="${esc(effect.id)}" data-effect-key="intensity" value="${effect.intensity??.5}"></label>${effect.preset==='focus'?`<div class="field-row"><label class="field"><span class="field-title">中心 X</span><input type="number" min="0" max="1" step=".01" data-effect-field="${esc(effect.id)}" data-effect-key="center.x" value="${effect.center?.x??.5}"></label><label class="field"><span class="field-title">中心 Y</span><input type="number" min="0" max="1" step=".01" data-effect-field="${esc(effect.id)}" data-effect-key="center.y" value="${effect.center?.y??.5}"></label></div>`:''}</div>`).join('')}<button class="primary" data-action="motion-preview">${icon('play')} ${motionPreview?'動きを停止':'動きをプレビュー'}</button><p class="help-text">プリセットだけを保存します。自由キーフレーム編集はまだ行いません。motion / effects が空なら従来どおり静止漫画です。</p>`;}
   if(view==='name'&&tab==='direction')content+=referenceSection(panel);
-  return `<aside class="inspector"><div class="inspector-title"><h2>コマの編集</h2><span class="mono">${esc(panel.id)} <button class="quiet small mobile-inspector-toggle" data-action="toggle-inspector">${icon('close')}</button></span></div><div class="inspector-tabs">${[['direction','演出'],['dialogue','台詞'],['layout','配置'],['asset','素材'],['motion','モーション']].map(([id,label])=>`<button class="inspector-tab ${tab===id?'active':''}" data-tab="${id}">${label}</button>`).join('')}</div><div class="inspector-body">${content}</div></aside>`;
+  return `<aside class="inspector"><div class="inspector-title"><h2>コマの編集</h2><span class="mono">${esc(panel.id)} <button class="quiet small mobile-inspector-toggle" data-action="toggle-inspector">${icon('close')}</button></span></div><div class="inspector-tabs">${[['direction','演出'],['dialogue','台詞'],['layout','配置'],['asset','素材'],['motion','モーション']].map(([id,label])=>`<button class="inspector-tab ${tab===id?'active':''}" data-tab="${id}">${label}</button>`).join('')}</div>${scopeBannerHTML(panel)}<div class="inspector-body">${content}</div></aside>`;
+}
+function selectElement(item,openInspector=true,clientPos=null){
+  if(!item){activeItem=null;quickInspectorVisible=false;render();return;}
+  if(item.type==='background'&&item.panelId!==selected&&!item.fromHandle){
+    item={type:'panel',id:item.panelId,panelId:item.panelId};
+  }
+  activeItem=item;
+  selected=item.panelId;
+  if(item.type==='dialogue'||item.type==='sfx')tab='dialogue';
+  else if(item.type==='character')tab='layout';
+  else if(item.type==='background')tab=view==='name'?'direction':'layout';
+  else if(item.type==='effect')tab='motion';
+  if(openInspector&&item.type!=='panel'){
+    quickInspectorVisible=true;
+    if(clientPos){
+      const pad=16,w=Math.min(368,Math.max(220,window.innerWidth-pad*2)),h=470;
+      const preferLeft=clientPos.x+w+36>window.innerWidth&&clientPos.x-w-24>=pad;
+      const rawLeft=preferLeft?clientPos.x-w-24:clientPos.x+20;
+      const left=Math.max(pad,Math.min(Math.max(pad,window.innerWidth-w-pad),rawLeft));
+      const top=Math.max(70,Math.min(Math.max(70,window.innerHeight-h-pad),clientPos.y-30));
+      quickInspectorPos={top,left};
+    }
+  }else if(item.type==='panel'){
+    quickInspectorVisible=false;
+  }
+  render();
+  scrollToActiveCard();
+  if(openInspector&&item.type==='dialogue'){
+    requestAnimationFrame(()=>{
+      const ta=document.querySelector('#quick-inspector-root .quick-textarea');
+      if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}
+    });
+  }
+}
+function scrollToActiveCard(){
+  requestAnimationFrame(()=>{
+    const card=document.querySelector('.inspector .active-card');
+    if(card)card.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+}
+function updateActiveScopeElements(){
+  document.querySelectorAll('.editor-view .active-scope').forEach(el=>el.classList.remove('active-scope'));
+  if(!activeItem)return;
+  const idSel=activeItem.id!==undefined?CSS.escape(String(activeItem.id)):'';
+  const panelSel=activeItem.panelId!==undefined?CSS.escape(String(activeItem.panelId)):'';
+  if(activeItem.type==='panel'){
+    document.querySelector(`.editor-view .manga-panel[data-panel-id="${panelSel}"]`)?.classList.add('active-scope');
+  }else if(activeItem.type==='dialogue'){
+    document.querySelector(`.editor-view .panel-balloon[data-dialogue-id="${idSel}"]`)?.classList.add('active-scope');
+    document.querySelector(`.editor-view .balloon-tail-handle[data-dialogue-id="${idSel}"]`)?.classList.add('active-scope');
+  }else if(activeItem.type==='character'){
+    document.querySelector(`.editor-view .panel-character[data-layer-id="${idSel}"]`)?.classList.add('active-scope');
+  }else if(activeItem.type==='sfx'){
+    document.querySelector(`.editor-view .panel-sfx[data-sfx-id="${idSel}"]`)?.classList.add('active-scope');
+  }else if(activeItem.type==='background'){
+    const p=document.querySelector(`.editor-view .manga-panel[data-panel-id="${panelSel}"]`);
+    p?.querySelector('.panel-background')?.classList.add('active-scope');
+    p?.querySelector('.bg-pivot-indicator')?.classList.add('active-scope');
+  }else if(activeItem.type==='effect'){
+    const p=document.querySelector(`.editor-view .manga-panel[data-panel-id="${panelSel}"]`);
+    p?.querySelector('.panel-effects')?.classList.add('active-scope');
+    p?.querySelector(`.effect-center-handle[data-effect-id="${idSel}"]`)?.classList.add('active-scope');
+    p?.querySelector('.panel-effect-chip')?.classList.add('active-scope');
+  }
+}
+function updateActiveCardStyles(){
+  document.querySelectorAll('.inspector .active-card').forEach(el=>el.classList.remove('active-card'));
+  const bannerHost=document.querySelector('.inspector-scope-banner');
+  if(activeItem){
+    const typeSel=CSS.escape(String(activeItem.type)),idSel=CSS.escape(String(activeItem.id));
+    const card=document.querySelector(`.inspector [data-card-type="${typeSel}"][data-card-id="${idSel}"]`);
+    card?.classList.add('active-card');
+  }
+  const panel=currentPanel();
+  const nextBanner=scopeBannerHTML(panel);
+  if(bannerHost){
+    if(nextBanner)bannerHost.outerHTML=nextBanner;
+    else bannerHost.remove();
+  }else if(nextBanner){
+    document.querySelector('.inspector-tabs')?.insertAdjacentHTML('afterend',nextBanner);
+  }
+}
+function ensureQuickInspectorRoot(){
+  let root=$('#quick-inspector-root');
+  if(!root){
+    root=document.createElement('div');
+    root.id='quick-inspector-root';
+    document.body.append(root);
+  }
+  bindQuickInspectorEvents(root);
+  return root;
+}
+function quickInspectorHTML(){
+  if(!isPageEditor()||!quickInspectorVisible||!activeItem||activeItem.type==='panel')return '';
+  const panel=currentPage().panels.find(p=>p.id===activeItem.panelId);
+  if(!panel)return '';
+  let title='',badgeClass='',badgeText='',body='';
+  if(activeItem.type==='dialogue'){
+    const dialogue=panel.dialogue.find(d=>d.id===activeItem.id);
+    if(!dialogue)return '';
+    const index=panel.dialogue.indexOf(dialogue);
+    const speaker=draft.characters.find(c=>c.id===dialogue.speaker)?.name??dialogue.speaker;
+    title=speaker;badgeText=`セリフ #${index+1}`;badgeClass='';
+    body=`
+      <label class="quick-field">
+        <span class="quick-field-label">セリフ内容 <span class="mono muted">コマ ${panel.layout.slot}</span></span>
+        <textarea class="quick-textarea" data-quick-dialogue-text="${esc(dialogue.id)}" rows="3" placeholder="台詞を入力…">${esc(dialogue.text)}</textarea>
+      </label>
+      <div class="quick-field-row">
+        <label class="quick-field">
+          <span class="quick-field-label">話者</span>
+          <select data-quick-dialogue-speaker="${esc(dialogue.id)}">${options(draft.characters.map(c=>[c.id,c.name]),dialogue.speaker)}</select>
+        </label>
+        <label class="quick-field">
+          <span class="quick-field-label">意味分類</span>
+          <select data-quick-dialogue-type="${esc(dialogue.id)}">${options([['speech','通常の会話'],['thought','心の声'],['narration','ナレーション']],dialogue.type)}</select>
+        </label>
+      </div>
+      <div class="quick-field">
+        <span class="quick-field-label">文字方向</span>
+        <div class="quick-btn-group">
+          <button type="button" class="quick-btn ${dialogue.direction==='vertical'?'active':''}" data-quick-dialogue-dir="${esc(dialogue.id)}" data-dir="vertical">縦書き</button>
+          <button type="button" class="quick-btn ${dialogue.direction==='horizontal'?'active':''}" data-quick-dialogue-dir="${esc(dialogue.id)}" data-dir="horizontal">横書き</button>
+        </div>
+      </div>
+      <div class="quick-field">
+        <span class="quick-field-label">吹き出しの形</span>
+        ${balloonShapePickerHTML(dialogue,'data-quick-dialogue-shape',dialogue.id)}
+      </div>
+      ${balloonTailControlsHTML(dialogue,'data-quick-tail-style',dialogue.id,'data-quick-tail-aim',dialogue.id)}
+      <label class="quick-field">
+        <span class="quick-field-label">演出意図（制作メモ）</span>
+        <textarea class="quick-note-textarea" data-quick-dialogue-note="${esc(dialogue.id)}" rows="2" placeholder="例：本心を隠しているため、セリフは丁寧だが吹き出しは小さく圧迫感を出す">${esc(dialogue.direction_note??'')}</textarea>
+      </label>
+      <div class="quick-inspector-footer">
+        <button type="button" class="quiet small danger" data-delete-dialogue="${index}">${icon('trash')} 削除</button>
+        <span class="quick-hint">ドラッグ移動可 · ルビ：｜漢字《かんじ》</span>
+      </div>`;
+  }else if(activeItem.type==='character'){
+    const layers=panelLayers(panel);
+    const layer=layers.find(l=>l.id===activeItem.id);
+    if(!layer)return '';
+    const charName=draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??'人物';
+    const transform=layer.transform??panel.layout;
+    title=charName;badgeText=layer.source==='primary'?'主役人物':'人物レイヤー';badgeClass='character';
+    body=`
+      <label class="quick-field">
+        <span class="quick-field-label">キャラクター</span>
+        <select data-quick-layer-character="${esc(layer.id)}">${options(draft.characters.map(c=>[c.id,c.name]),layer.character_id??panel.visual.character)}</select>
+      </label>
+      <div class="quick-field-row">
+        <label class="quick-field">
+          <span class="quick-field-label">拡大率 <span class="range-value mono">${Number(transform.scale).toFixed(2)}</span></span>
+          <input type="range" min="0.1" max="5" step="0.05" data-quick-layer-transform="${esc(layer.id)}" data-transform-key="scale" value="${transform.scale}">
+        </label>
+        <label class="quick-check-label" style="align-self:flex-end;padding-bottom:6px">
+          <input type="checkbox" data-quick-layer-transform="${esc(layer.id)}" data-transform-key="flip" ${transform.flip?'checked':''}>
+          <span>左右反転</span>
+        </label>
+      </div>
+      <div class="quick-field-row">
+        <label class="quick-field">
+          <span class="quick-field-label">重ね順 (Z)</span>
+          <input type="number" min="-10" max="50" step="1" data-quick-layer-transform="${esc(layer.id)}" data-transform-key="z" value="${transform.z??(layer.source==='primary'?1:2)}">
+        </label>
+        <button type="button" class="small" data-upload-layer="${esc(layer.id)}" style="align-self:flex-end">${icon('upload')} 画像差し替え</button>
+      </div>
+      <div class="quick-inspector-footer">
+        ${layer.source!=='primary'?`<button type="button" class="quiet small danger" data-delete-layer="${esc(layer.id)}">${icon('trash')} 削除</button>`:'<span class="muted" style="font-size:10px">主役レイヤー</span>'}
+        <span class="quick-hint">プレビュー上でドラッグ移動可</span>
+      </div>`;
+  }else if(activeItem.type==='sfx'){
+    const sfx=(panel.sfx??[]).find(s=>s.id===activeItem.id);
+    if(!sfx)return '';
+    const index=panel.sfx.indexOf(sfx);
+    title=sfx.text||'効果音';badgeText=`効果音 #${index+1}`;badgeClass='sfx';
+    body=`
+      <label class="quick-field">
+        <span class="quick-field-label">日本語テキスト</span>
+        <input type="text" data-quick-sfx-field="${index}" data-sfx-key="text" value="${esc(sfx.text)}">
+      </label>
+      <div class="quick-field-row">
+        <label class="quick-field">
+          <span class="quick-field-label">書体</span>
+          <select data-quick-sfx-field="${index}" data-sfx-key="font_family">${options([['rock','勢い'],['reggae','不穏'],['gothic','太字'],['rampart','縁取り']],sfx.font_family)}</select>
+        </label>
+        <label class="quick-field">
+          <span class="quick-field-label">回転角度</span>
+          <input type="number" min="-180" max="180" step="1" data-quick-sfx-field="${index}" data-sfx-key="rotation" value="${sfx.rotation}">
+        </label>
+      </div>
+      <div class="quick-inspector-footer">
+        <button type="button" class="quiet small danger" data-delete-sfx="${index}">${icon('trash')} 削除</button>
+        <button type="button" class="small" data-upload-sfx="${esc(sfx.id)}">${icon('upload')} 画像</button>
+      </div>`;
+  }else if(activeItem.type==='background'){
+    const bgT=panel.background?.transform??{x:0,y:0,scale:1,flip:false,z:0};
+    const isImageBg=panel.background.type==='image'||panel.background.composite===true;
+    title=panel.background.composite?'完成コマ画像':(panel.background.type==='image'?'背景画像':'背景');badgeText=panel.background.composite?'完成画像':'背景';badgeClass='bg';
+    body=`
+      <label class="quick-field">
+        <span class="quick-field-label">背景タイプ</span>
+        <select data-quick-bg-type>${options([['school','放課後の教室'],['tone','スクリーントーン'],['white','白'],['gradient','淡いグラデーション'],['night','夜'],['image','背景PNG']],panel.background.type)}</select>
+      </label>
+      ${isImageBg?`
+        <div class="quick-field-row">
+          <label class="quick-field">
+            <span class="quick-field-label">拡大率 <span class="range-value mono">${Number(bgT.scale).toFixed(2)}</span></span>
+            <input type="range" min="0.1" max="5" step="0.05" data-quick-bg-transform="scale" value="${bgT.scale}">
+          </label>
+          <label class="quick-check-label" style="align-self:flex-end;padding-bottom:6px">
+            <input type="checkbox" data-quick-bg-transform="flip" ${bgT.flip?'checked':''}>
+            <span>左右反転</span>
+          </label>
+        </div>
+        <div class="quick-field-row">
+          <button type="button" class="small quiet" data-action="reset-background-transform">配置リセット</button>
+          <button type="button" class="small" data-action="upload-background">${icon('upload')} 画像差し替え</button>
+        </div>`:`
+        <button type="button" class="small" data-action="upload-background" style="margin-top:4px">${icon('upload')} 背景画像を読み込む</button>`}`;
+  }else if(activeItem.type==='effect'){
+    const effects=effectList(panel);
+    const effect=effects.find(e=>e.id===activeItem.id)??effects[0];
+    if(!effect)return '';
+    title=effect.preset;badgeText='エフェクト';badgeClass='effect';
+    body=`
+      <label class="quick-field">
+        <span class="quick-field-label">効果プリセット</span>
+        <select data-quick-effect-field="${esc(effect.id)}" data-effect-key="preset">${options([['focus','集中線'],['speed','スピード線'],['tone','トーン'],['dust','パーティクル：埃'],['spark','パーティクル：光']],effect.preset)}</select>
+      </label>
+      <label class="quick-field">
+        <span class="quick-field-label">強度 <span class="range-value mono">${Number(effect.intensity??0.5).toFixed(2)}</span></span>
+        <input type="range" min="0" max="1" step="0.05" data-quick-effect-field="${esc(effect.id)}" data-effect-key="intensity" value="${effect.intensity??0.5}">
+      </label>
+      <div class="quick-inspector-footer">
+        <button type="button" class="quiet small danger" data-delete-effect="${esc(effect.id)}">${icon('trash')} 削除</button>
+      </div>`;
+  }
+  if(!body)return '';
+  const stylePos=quickInspectorPos?`top:${quickInspectorPos.top}px;left:${quickInspectorPos.left}px;`:`top:95px;right:340px;`;
+  return `<div class="quick-floating-inspector" id="quick-inspector" style="${stylePos}" role="dialog" aria-label="クイック編集インスペクター">
+    <div class="quick-inspector-header" id="quick-inspector-header">
+      <div class="quick-inspector-title"><span class="quick-inspector-badge ${badgeClass}">${badgeText}</span><strong>${esc(title)}</strong></div>
+      <div class="quick-inspector-actions">
+        <button type="button" class="quiet small" data-action="focus-right-panel" title="右パネルで詳しく編集">右パネル ↗</button>
+        <button type="button" class="quiet small" data-action="close-quick-inspector" title="閉じる" aria-label="閉じる">${icon('close')}</button>
+      </div>
+    </div>
+    <div class="quick-inspector-body">${body}</div>
+  </div>`;
+}
+function renderQuickInspector(force=false){
+  const root=ensureQuickInspectorRoot();
+  const activeElement=document.activeElement;
+  const inside=Boolean(activeElement&&root.contains(activeElement));
+  let focusAttr=null;
+  if(inside){
+    if(!force&&['TEXTAREA','INPUT','SELECT'].includes(activeElement.tagName)&&activeElement.type!=='checkbox')return;
+    for(const name of ['data-quick-dialogue-speaker','data-quick-dialogue-type','data-quick-layer-character','data-quick-bg-type','data-quick-effect-field','data-quick-sfx-field']){
+      if(activeElement.hasAttribute(name)){focusAttr=[name,activeElement.getAttribute(name)];break;}
+    }
+  }
+  root.innerHTML=quickInspectorHTML();
+  setupQuickInspectorDrag();
+  if(force&&focusAttr){
+    const restored=root.querySelector(`[${focusAttr[0]}="${CSS.escape(focusAttr[1])}"]`);
+    restored?.focus();
+  }
+}
+function setupQuickInspectorDrag(){
+  const inspectorEl=$('#quick-inspector'),header=$('#quick-inspector-header');
+  if(!inspectorEl||!header)return;
+  header.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    e.preventDefault();
+    const ox=e.clientX,oy=e.clientY,rect=inspectorEl.getBoundingClientRect(),startX=rect.left,startY=rect.top;
+    const move=evt=>{
+      const nx=Math.max(10,Math.min(window.innerWidth-rect.width-10,startX+(evt.clientX-ox)));
+      const ny=Math.max(65,Math.min(window.innerHeight-rect.height-10,startY+(evt.clientY-oy)));
+      inspectorEl.style.left=`${nx}px`;inspectorEl.style.top=`${ny}px`;
+      quickInspectorPos={left:nx,top:ny};
+    };
+    const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);};
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);
+  });
 }
 function render(){cleanup.forEach(fn=>fn());cleanup=[];const open=$('.app-shell')?.classList.contains('inspector-open');
   $('#app').innerHTML=`<div class="app-shell ${view==='name'?'name-mode':''} ${!isPageEditor()?'wide':''} ${view==='docs'?'content-only':''} ${advanced()?'advanced-mode':'simple-mode'} ${open?'inspector-open':''}"><header class="app-header"><div class="brand"><span class="brand-mark">m</span><div><div class="brand-name">manga gitflow</div><div class="brand-sub">EDITABLE MANGA STUDIO.</div></div></div><span class="header-divider"></span><div class="header-project">${icon('book')}<strong>${esc(draft.title)}</strong><span class="pill">第1話</span></div><div class="header-status"><span class="dot ${changed()?'dirty':''}"></span>${changed()?'編集中':'保存済み'}</div><div class="header-actions"><button class="quiet" data-action="tutorial" aria-label="チュートリアル" title="チュートリアル">${icon('help')}</button><button class="quiet" id="settings" data-action="settings" aria-label="表示設定" title="表示設定">${icon('settings')}</button><button class="small" data-action="export" ${state.job.running?'disabled':''}>${icon('download')}<span class="export-label">書き出し</span></button><button class="small" data-action="commit" ${!changed()||state.job.running?'disabled':''}>${icon('commit')} ${advanced()?'コミット':'保存ポイント'}</button><button class="primary small" data-action="build" ${state.job.running?'disabled':''}>${icon('play')} ${state.job.running?(advanced()?'ビルド中…':'反映中…'):(advanced()?'再ビルド':'変更を反映')}</button></div></header>${sidebar()}<main class="main-workspace">${toolbar()}<div id="view-content" style="display:flex;flex:1;flex-direction:column;min-height:0"></div></main>${inspector()}${buildStrip()}</div>`;
   renderContent();
+  renderQuickInspector();
 }
 function guideCard(guide){return `<article class="guide-card" id="guide-${esc(guide.id)}"><div class="guide-number">${esc(guide.number)}</div><div class="guide-copy"><p class="eyebrow">${esc(guide.summary)}</p><h2>${esc(guide.title)}</h2>${guide.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${guide.checklist?`<ul class="guide-checklist">${guide.checklist.map(item=>`<li>${icon('check')}<span>${esc(item)}</span></li>`).join('')}</ul>`:''}${guide.callout?`<aside class="guide-callout">${icon('spark')}<strong>${esc(guide.callout)}</strong></aside>`:''}${guide.template?`<button class="small guide-copy-button" data-copy-template="${esc(guide.template)}">${icon('file')} ${guide.template==='brainstorm'?'AIへの依頼文':'選択中のコマの画像指示'}をコピー</button>`:''}${guide.code?`<pre><code>${esc(guide.code)}</code></pre>`:''}</div></article>`;}
 function docsView(){
@@ -237,8 +585,37 @@ function startInteractive(container){let disposed=false,stop;cleanup.push(()=>{d
 function renderContent(){cleanup.forEach(fn=>fn());cleanup=[];const el=$('#view-content');if(!el)return;
   if(isPageEditor()) {
     const nameMode=view==='name';
-    el.innerHTML=`<div class="stage-area editor-view"><div class="page-meta"><h3>${esc(draft.subtitle??'第1話')}</h3>${nameMode?`<p>${esc(draft.scenes.find(scene=>scene.id===currentPage().scene_id)?.direction??'')}</p>`:''}<span>PAGE ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} · ${draft.page_size.width} × ${draft.page_size.height}</span></div><div class="paper" style="width:${zoom}%;max-width:${570*zoom/100}px">${nameMode?'':`<div class="paper-header"><div class="paper-title">${esc(draft.title)}</div><div class="paper-subtitle">AFTER SCHOOL, BEFORE WORDS.</div></div>`}<div id="page-canvas"></div><div class="paper-footer">— ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} —</div></div><div class="preview-note">${nameMode?'コマを選択して右側で編集':'コマを選んで編集'} · 画像・人物・吹き出しをドラッグして配置<br>${state.settings.mode==='mock'?'サンプルモード · オリジナルのテスト素材を使用':`ComfyUI · ${esc(state.settings.comfy_url)}`}</div></div>`;
-    const result=renderPage($('#page-canvas'),draft,currentPage(),state.manifest,{selected,labels:true,nameMode,showNameDirections,onSelect:id=>{selected=id;render();},onBackgroundMove:(id,v)=>{const p=currentPage().panels.find(p=>p.id===id);p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};p.background.transform.x=Math.max(-2,Math.min(2,Math.round(v.x*100)/100));p.background.transform.y=Math.max(-2,Math.min(2,Math.round(v.y*100)/100));selected=id;updateDraft();},onCharacterMove:(id,layerId,v)=>{const p=currentPage().panels.find(p=>p.id===id),x=Math.max(-2,Math.min(2,Math.round(v.x*100)/100)),y=Math.max(-2,Math.min(2,Math.round(v.y*100)/100));if(p.layers){const layer=p.layers.find(item=>item.id===layerId);layer.transform.x=x;layer.transform.y=y;if(layer.source==='primary'){p.layout.x=x;p.layout.y=y;}}else{p.layout.x=x;p.layout.y=y;}selected=id;render();},onBalloonMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.dialogue.find(d=>d.id===id).balloon,v);selected=pid;render();},onBalloonTailMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);p.dialogue.find(d=>d.id===id).balloon.tail=v;selected=pid;render();},onEffectCenterMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);p.effects.find(item=>item.id===id).center=v;selected=pid;render();},onSfxMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.sfx.find(item=>item.id===id),v);selected=pid;render();}});cleanup.push(result.destroy);
+    el.innerHTML=`<div class="stage-area editor-view"><div class="page-meta"><h3>${esc(draft.subtitle??'第1話')}</h3>${nameMode?`<p>${esc(draft.scenes.find(scene=>scene.id===currentPage().scene_id)?.direction??'')}</p>`:''}<span>PAGE ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} · ${draft.page_size.width} × ${draft.page_size.height}</span></div><div class="paper" style="width:${zoom}%;max-width:${570*zoom/100}px">${nameMode?'':`<div class="paper-header"><div class="paper-title">${esc(draft.title)}</div><div class="paper-subtitle">AFTER SCHOOL, BEFORE WORDS.</div></div>`}<div id="page-canvas"></div><div class="paper-footer">— ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} —</div></div><div class="preview-note">${nameMode?'コマを選択して右側で編集':'コマを選んで編集'} · 画像・人物・吹き出しをクリックして直接編集・ドラッグ配置<br>${state.settings.mode==='mock'?'サンプルモード · オリジナルのテスト素材を使用':`ComfyUI · ${esc(state.settings.comfy_url)}`}</div></div>`;
+    const result=renderPage($('#page-canvas'),draft,currentPage(),state.manifest,{
+      selected,
+      activeItem,
+      labels:true,
+      nameMode,
+      showNameDirections,
+      onSelect:id=>{selected=id;activeItem={type:'panel',id,panelId:id};quickInspectorVisible=false;render();},
+      onSelectElement:(item,e)=>{
+        const clientPos=e?{x:e.clientX,y:e.clientY}:null;
+        selectElement(item,true,clientPos);
+      },
+      onBackgroundMove:(id,v)=>{const p=currentPage().panels.find(p=>p.id===id);p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};p.background.transform.x=Math.max(-2,Math.min(2,Math.round(v.x*100)/100));p.background.transform.y=Math.max(-2,Math.min(2,Math.round(v.y*100)/100));selected=id;activeItem={type:'background',id:'background',panelId:id};render();},
+      onCharacterMove:(id,layerId,v)=>{const p=currentPage().panels.find(p=>p.id===id),x=Math.max(-2,Math.min(2,Math.round(v.x*100)/100)),y=Math.max(-2,Math.min(2,Math.round(v.y*100)/100));if(p.layers){const layer=p.layers.find(item=>item.id===layerId);layer.transform.x=x;layer.transform.y=y;if(layer.source==='primary'){p.layout.x=x;p.layout.y=y;}}else{p.layout.x=x;p.layout.y=y;}selected=id;activeItem={type:'character',id:layerId,panelId:id};render();},
+      onBalloonMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.dialogue.find(d=>d.id===id).balloon,v);selected=pid;activeItem={type:'dialogue',id,panelId:pid};render();},
+      onBalloonTailMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);const d=p.dialogue.find(d=>d.id===id);d.balloon.tail={...(d.balloon.tail??{}),...v};selected=pid;activeItem={type:'dialogue',id,panelId:pid};render();},
+      onEffectCenterMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);p.effects.find(item=>item.id===id).center=v;selected=pid;activeItem={type:'effect',id,panelId:pid};render();},
+      onSfxMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.sfx.find(item=>item.id===id),v);selected=pid;activeItem={type:'sfx',id,panelId:pid};render();}
+    });cleanup.push(result.destroy);
+    const stageArea=$('.stage-area');
+    if(stageArea){
+      stageArea.addEventListener('click',e=>{
+        if(!e.target.closest('.manga-panel,.panel-balloon,.panel-sfx,button,input,textarea,select')){
+          if(activeItem&&activeItem.type!=='panel'){
+            activeItem={type:'panel',id:selected,panelId:selected};
+            quickInspectorVisible=false;
+            render();
+          }
+        }
+      });
+    }
     const page=currentPage();
     if(page.composition && (nameMode||!motionPreview)){
       const canvas=$('#page-canvas');
@@ -266,13 +643,13 @@ function renderContent(){cleanup.forEach(fn=>fn());cleanup=[];const el=$('#view-
   } else if(view==='source') {
     el.innerHTML=`<div class="code-view"><textarea id="source-editor" spellcheck="false" aria-label="正本JSON">${esc(sourceText||JSON.stringify(draft,null,2))}</textarea><div class="code-actions"><span class="help-text">schema_version 1.0 · ${allPanels(draft).length} panels · UTF-8</span><button class="primary small" data-action="apply-source">${icon('check')} JSONを反映</button></div></div>`;
   } else if(view==='history') {
-    el.innerHTML=`<div class="revision-list"><p class="eyebrow">SOURCE REVISIONS</p><h2 style="font-family:var(--serif);font-weight:500;margin:15px 0 6px">物語の変更を、残しておく。</h2><p class="help-text">正本のスナップショットと、その時点の素材を保持します。復元も新しいコミットとして記録。</p>${state.history.map(r=>`<div class="revision-item"><span class="revision-point"></span><div class="revision-content"><h3>${esc(r.message)}</h3><p><span class="mono">${r.id.slice(0,7)}</span> · revision ${r.number} · ${new Date(r.created_at).toLocaleString('ja-JP')}${r.id===state.head.id?' · <span class="clean-badge">HEAD</span>':''}</p></div><button class="small" data-restore="${r.id}" ${r.id===state.head.id||state.job.running?'disabled':''}>復元</button></div>`).join('')}</div>`;
+    el.innerHTML=`<div class="revision-list"><p class="eyebrow">SOURCE REVISIONS</p><h2 style="font-family:var(--serif);font-weight:500;margin:15px 0 6px">物語の変更を、残しておく。</h2><p class="help-text">正本のスナップショットと、その時点の素材・編集意図を保持します。復元も新しいコミットとして記録。</p>${state.history.map(r=>`<div class="revision-item"><span class="revision-point"></span><div class="revision-content"><h3>${esc(r.message)}</h3><p><span class="mono">${r.id.slice(0,7)}</span> · revision ${r.number} · ${new Date(r.created_at).toLocaleString('ja-JP')}${r.id===state.head.id?' · <span class="clean-badge">HEAD</span>':''}</p>${r.edits_count?`<div class="revision-intent-summary"><div class="revision-intent-meta"><span class="revision-intent-badge">${r.edits_count}件の意図記録</span>${r.edits_summary?`<span><strong>意図:</strong> ${esc(r.edits_summary)}</span>`:''}</div><button class="quiet small revision-edits-btn" data-view-edits="${r.id}">${icon('file')} 意図の詳細を見る</button></div>`:''}</div><button class="small" data-restore="${r.id}" ${r.id===state.head.id||state.job.running?'disabled':''}>復元</button></div>`).join('')}</div>`;
   } else if(view==='docs') {
     el.innerHTML=docsView();
   }
 }
 function applyLayers(){const area=$('.editor-view');if(area)for(const name of ['background','character','effects','balloon','text'])area.classList.toggle('hide-'+name,!layers.has(name));}
-function updateDraft(){if(view==='name')console.debug('[name edit]',{pageId,panelId:selected});const header=$('.header-status');if(header)header.innerHTML=`<span class="dot dirty"></span>編集中`;$('[data-action=commit]').disabled=!changed()||state.job.running;const strip=$('.build-strip');strip.outerHTML=buildStrip();renderContent();}
+function updateDraft({renderPreview=true}={}){if(view==='name')console.debug('[name edit]',{pageId,panelId:selected});const header=$('.header-status');if(header)header.innerHTML=changed()?'<span class="dot dirty"></span>編集中':'<span class="dot"></span>保存済み';$('[data-action=commit]').disabled=!changed()||state.job.running;const strip=$('.build-strip');strip.outerHTML=buildStrip();if(renderPreview)renderContent();}
 function changes(a,b,prefix=''){let result=[];if(stableJSON(a)===stableJSON(b))return result;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const key of new Set([...Object.keys(a),...Object.keys(b)]))result.push(...changes(a[key],b[key],prefix?prefix+'.'+key:key));}else result.push({path:prefix,before:a,after:b});return result;}
 function modal(html){const dialog=$('#modal');dialog.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dialog.close());return dialog;}
 function modalHeading(title){return `<div class="modal-heading"><h2>${title}</h2><button class="quiet" data-close aria-label="閉じる">${icon('close')}</button></div>`;}
@@ -298,11 +675,251 @@ function tutorialModal(step=tutorialStep){
   $('#tutorial-next').onclick=()=>{if(index===TUTORIAL_STEPS.length-1){writeLocal(TOUR_KEY,TUTORIAL_STEPS.length);dialog.close();view='editor';render();toast('チュートリアル完了。最初の1ページを仕上げましょう。');}else tutorialModal(index+1);};
   $('#tutorial-try').onclick=()=>{dialog.close();if(item.action==='reader')view='reader';else if(item.action==='idea'){view='docs';docsAudience='beginner';}else {view='editor';if(['direction','asset','dialogue'].includes(item.action))tab=item.action;}render();if(item.action==='direction')toast('「指示をコピー」から外部AIへ渡せます');if(item.action==='asset')toast('GeminiのJPGは「かんたん貼り付け」を使います');};
 }
+async function editsModal(revisionId){
+  try{
+    const edits=await api(`/api/edits?revision=${revisionId}`);
+    const rev=state.history.find(h=>h.id===revisionId);
+    if(!edits||edits.length===0){
+      modal(`${modalHeading('編集意図とSkill記録')}<p class="help-text">このリビジョンには記録された編集意図がありません。</p><div class="modal-actions"><button class="primary" data-close>閉じる</button></div>`);
+      return;
+    }
+    const html=`<div class="commit-intent-dialog">
+      ${modalHeading(`編集意図 · Revision ${rev?.number??''} (${revisionId.slice(0,7)})`)}
+      <p class="help-text">${esc(rev?.message??'')} — ${edits.length}件の意図記録</p>
+      <div class="intent-panels-list">
+        ${edits.map(e=>`<div class="intent-card">
+          <div class="intent-card-head">
+            <div class="intent-card-title">
+              <span>${e.panel_id?`コマ ${esc(e.panel_id)}`:esc(e.category)}</span>
+              ${e.character?`<span class="mono muted">(${esc(e.character)})</span>`:''}
+            </div>
+            <div class="intent-card-badges">
+              <span class="intent-badge ${esc(e.target_skill)}">${esc(SKILL_CATEGORIES[e.target_skill]?.name??e.target_skill)}</span>
+              ${e.include_in_learning?'<span class="intent-badge prompt">Skill改善対象</span>':''}
+            </div>
+          </div>
+          <div style="font-size:12px;line-height:1.6;color:var(--text);font-weight:500">
+            <strong>理由:</strong> ${esc(e.intent||'(理由未入力)')}
+          </div>
+          ${e.explicit_direction_notes?.length?`<div class="explicit-intent-box"><span class="explicit-intent-badge">人間が明示した演出意図 (direction_note)</span>${e.explicit_direction_notes.map(n=>`<div class="explicit-intent-item"><b>${esc(n.speaker||n.dialogue_id||'')}:</b> ${esc(n.note)}</div>`).join('')}</div>`:''}
+          ${e.diffs?.length?`<div class="intent-diff-list">${e.diffs.map(d=>`<div class="intent-diff-item"><b>${esc(d.label)}:</b> ${esc(d.summary)}</div>`).join('')}</div>`:''}
+        </div>`).join('')}
+      </div>
+      <div class="modal-actions"><button class="primary" data-close>閉じる</button></div>
+    </div>`;
+    modal(html);
+  }catch(err){toast(err.message,true);}
+}
 async function commitModal(after){
   try{validateMaster(draft);}catch(error){toast(error.message,true);return;}
-  const diff=changes(state.master,draft),title=advanced()?'作品データをコミット':'保存ポイントを作る',detail=advanced()?`<p class="help-text">${diff.length}箇所の変更。作品データのスナップショットを保存し、影響する工程を更新します。</p><div class="diff-list">${diff.slice(0,60).map(d=>`<div class="diff-row"><strong>${esc(d.path)}</strong><br><del>− ${esc(JSON.stringify(d.before)??'(なし)')}</del><br><ins>＋ ${esc(JSON.stringify(d.after)??'(削除)')}</ins></div>`).join('')}</div>`:`<div class="save-point-summary">${icon('commit')}<div><strong>${diff.length}件の編集内容を保存します</strong><p>この時点は保存履歴に残り、あとから戻せます。画像の反映は次の操作で行います。</p></div></div>`;
-  const dialog=modal(`${modalHeading(title)}${detail}<label class="field" style="margin-top:20px"><span class="field-title">${advanced()?'コミットメッセージ':'この保存ポイントの名前'}</span><input class="commit-message" id="commit-message" value="${esc(diff[0]?.path.includes('dialogue')?'台詞を修正':diff[0]?.path.includes('layout')?'コマの配置を調整':'演出・作品を更新')}"></label><div class="modal-actions"><button data-close>キャンセル</button><button class="primary" id="save-commit">${icon('commit')} ${advanced()?'コミット':'保存'}${after?(advanced()?'してビルド':'して変更を反映'):''}</button></div>`);
-  $('#save-commit').onclick=async()=>{const button=$('#save-commit');button.disabled=true;try{const next=await api('/api/commit',{master:draft,message:$('#commit-message').value});setState(next);dialog.close();render();toast(advanced()?'作品データをコミットしました · '+state.head.id.slice(0,7):'保存ポイントを作成しました');if(after)await after();}catch(error){toast(error.message,true);button.disabled=false;}};
+  const rawDiff=changes(state.master,draft);
+  const semantic=analyzeSemanticDiff(state.master,draft);
+  const title=advanced()?'作品データをコミット（編集意図の記録）':'保存ポイントを作る（編集メモ）';
+  const defaultMsg=semantic.panels[0]?.categories?.length
+    ? `${semantic.panels[0].categories.join('・')}を修正`
+    : (rawDiff[0]?.path.includes('dialogue')?'台詞を修正':rawDiff[0]?.path.includes('layout')?'コマの配置を調整':'演出・作品を更新');
+
+  const panelsHTML=semantic.panels.length>0 ? `
+    <div class="intent-panels-list">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+        <span class="eyebrow" style="color:var(--text);font-weight:600">修正箇所と編集意図（Why）の入力 · ${semantic.panels.length}コマ</span>
+        <span class="muted" style="font-size:10px">各修正の意図を記録してSkill改善に活かします</span>
+      </div>
+      ${semantic.panels.map(p=>`
+        <div class="intent-card" data-panel-card="${esc(p.panelId)}">
+          <div class="intent-card-head">
+            <div class="intent-card-title">
+              <span>Page ${p.pageIndex+1} · コマ ${p.panelSlot}</span>
+              <span class="mono muted">(${esc(p.panelId)}${p.characterName?` · ${esc(p.characterName)}`:''})</span>
+            </div>
+            <div class="intent-card-badges">
+              ${p.categories.map(c=>`<span class="intent-badge ${esc(p.suggestedSkill)}">${esc(c)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="intent-diff-list">
+            ${p.diffs.slice(0,6).map(d=>`<div class="intent-diff-item"><b>${esc(d.label)}:</b> ${esc(d.summary)}</div>`).join('')}
+            ${p.diffs.length>6?`<div class="intent-diff-item muted">…他 ${p.diffs.length-6} 件の変更</div>`:''}
+          </div>
+
+          ${p.explicitIntents?.length?`
+          <div class="explicit-intent-box">
+            <span class="explicit-intent-badge">人間が明示した演出意図 (direction_note)</span>
+            ${p.explicitIntents.map(note=>`<div class="explicit-intent-item"><b>${esc(note.speakerName)}:</b> ${esc(note.directionNote)}</div>`).join('')}
+          </div>
+          `:''}
+
+          <label class="field" style="margin:0">
+            <span class="field-title" style="font-size:10px;color:var(--muted)">学習先Skill（知見の蓄積先）</span>
+            <div class="intent-target-skills">
+              ${Object.values(SKILL_CATEGORIES).map(cat=>`
+                <label class="skill-radio-label">
+                  <input type="radio" name="skill_${esc(p.panelId)}" value="${esc(cat.id)}" ${cat.id===p.suggestedSkill?'checked':''}>
+                  <div class="skill-radio-text">
+                    <strong>${esc(cat.name)}</strong>
+                    <small>${esc(cat.subtitle)}</small>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </label>
+
+          <label class="field" style="margin:0">
+            <span class="field-title" style="font-size:10px;color:var(--muted)">編集意図・直した理由（Why）</span>
+            <textarea class="intent-textarea" data-intent-input="${esc(p.panelId)}" placeholder="なぜこのように直しましたか？（例: セリフが被っていたため右上に移動、キャラの心理を強調するためアップに変更など）"></textarea>
+          </label>
+
+          <div class="quick-tags-container" data-tags-container="${esc(p.panelId)}">
+            <span class="quick-tag-label">クイックタグ:</span>
+            ${(PRESET_TAGS[p.suggestedSkill]||PRESET_TAGS.name_layout).map(tag=>`
+              <button type="button" class="quick-chip" data-chip-tag="${esc(tag)}" data-target-panel="${esc(p.panelId)}">+ ${esc(tag)}</button>
+            `).join('')}
+          </div>
+
+          <label class="learning-include-toggle">
+            <input type="checkbox" data-learning-include="${esc(p.panelId)}" checked>
+            <span>この修正意図を再帰改善ループ（Skill学習候補）として蓄積する</span>
+          </label>
+        </div>
+      `).join('')}
+    </div>
+  ` : (advanced()?`<div class="diff-list" style="margin-top:10px">${rawDiff.slice(0,30).map(d=>`<div class="diff-row"><strong>${esc(d.path)}</strong><br><del>− ${esc(JSON.stringify(d.before)??'(なし)')}</del><br><ins>＋ ${esc(JSON.stringify(d.after)??'(削除)')}</ins></div>`).join('')}</div>`:'');
+
+  const contentHTML=`
+    <div class="commit-intent-dialog">
+      ${modalHeading(title)}
+      <div class="learning-banner">
+        ${icon('spark')}
+        <div>
+          <strong>再帰改善ループへの知見フィードバック</strong>
+          人間による編集・修正の意図（Why）を注入することで、次回以降の制作Skill（ネーム・演出・Prompt）が向上します。
+        </div>
+      </div>
+      <label class="field" style="margin:0">
+        <span class="field-title">${advanced()?'コミットメッセージ':'この保存ポイントの名前'}</span>
+        <input class="commit-message" id="commit-message" value="${esc(defaultMsg)}">
+      </label>
+      <label class="field" style="margin:0">
+        <span class="field-title" style="font-size:10px;color:var(--muted)">全体メモ・演出方針（任意）</span>
+        <input class="commit-message" id="overall-intent" placeholder="作品全体に対する演出意図や修正方針があれば記入（任意）">
+      </label>
+      ${panelsHTML}
+      <div class="modal-actions" style="margin-top:10px">
+        <button data-close>キャンセル</button>
+        <button class="primary" id="save-commit">${icon('commit')} ${advanced()?'コミットして知見を蓄積':'保存して知見を記録'}${after?(advanced()?'してビルド':'して反映'):''}</button>
+      </div>
+    </div>
+  `;
+
+  const dialog=modal(contentHTML);
+
+  dialog.querySelectorAll('.quick-chip').forEach(chip=>{
+    chip.onclick=(e)=>{
+      e.preventDefault();
+      const tag=chip.dataset.chipTag;
+      const targetPanel=chip.dataset.targetPanel;
+      const textarea=dialog.querySelector(`[data-intent-input="${targetPanel}"]`);
+      if(textarea){
+        const prefix=textarea.value.trim()?`${textarea.value.trim()} `:'' ;
+        textarea.value=`${prefix}[${tag}] `;
+        textarea.focus();
+      }
+    };
+  });
+
+  semantic.panels.forEach(p=>{
+    dialog.querySelectorAll(`input[name="skill_${p.panelId}"]`).forEach(radio=>{
+      radio.onchange=()=>{
+        const selectedSkill=radio.value;
+        const container=dialog.querySelector(`[data-tags-container="${p.panelId}"]`);
+        if(container&&PRESET_TAGS[selectedSkill]){
+          container.innerHTML=`<span class="quick-tag-label">クイックタグ:</span>`+PRESET_TAGS[selectedSkill].map(tag=>`
+            <button type="button" class="quick-chip" data-chip-tag="${esc(tag)}" data-target-panel="${esc(p.panelId)}">+ ${esc(tag)}</button>
+          `).join('');
+          container.querySelectorAll('.quick-chip').forEach(newChip=>{
+            newChip.onclick=(e)=>{
+              e.preventDefault();
+              const tag=newChip.dataset.chipTag;
+              const textarea=dialog.querySelector(`[data-intent-input="${p.panelId}"]`);
+              if(textarea){
+                const prefix=textarea.value.trim()?`${textarea.value.trim()} `:'' ;
+                textarea.value=`${prefix}[${tag}] `;
+                textarea.focus();
+              }
+            };
+          });
+        }
+      };
+    });
+  });
+
+  $('#save-commit').onclick=async()=>{
+    const button=$('#save-commit');
+    button.disabled=true;
+    try {
+      const overallIntent=$('#overall-intent')?.value?.trim()||'';
+      const edits=semantic.panels.map(p=>{
+        const card=dialog.querySelector(`[data-panel-card="${p.panelId}"]`);
+        const skill=card?.querySelector(`input[name="skill_${p.panelId}"]:checked`)?.value||p.suggestedSkill;
+        const intent=card?.querySelector(`[data-intent-input="${p.panelId}"]`)?.value?.trim()||'';
+        const include=card?.querySelector(`[data-learning-include="${p.panelId}"]`)?.checked!==false;
+        const tagsMatches=(intent.match(/\[([^\]]+)\]/g)||[]).map(t=>t.slice(1,-1));
+        return {
+          panel_id:p.panelId,
+          page_index:p.pageIndex,
+          character:p.characterName,
+          category:p.categories.join('・')||'編集',
+          target_skill:skill,
+          intent:intent||(overallIntent?`[全体] ${overallIntent}`:''),
+          tags:tagsMatches,
+          include_in_learning:include,
+          diffs:p.diffs.map(d=>({label:d.label,summary:d.summary,path:d.path,origin:d.origin,inferred:d.inferred})),
+          explicit_direction_notes:(p.explicitIntents??[]).map(item=>({
+            dialogue_id:item.dialogueId,
+            speaker:item.speakerName,
+            note:item.directionNote,
+            origin:'human_explicit',
+            inferred:false
+          })),
+          inferred_classification:p.inferredClassification?{
+            origin:'inferred_from_diff',
+            inferred:true,
+            suggested_skill:p.inferredClassification.suggestedSkill,
+            preset_tags:p.inferredClassification.quickTags
+          }:null,
+          backend:state.settings?.mode??null
+        };
+      });
+
+      if(edits.length===0&&overallIntent){
+        edits.push({
+          panel_id:null,
+          category:'全体設定',
+          target_skill:'name_layout',
+          intent:overallIntent,
+          include_in_learning:true,
+          diffs:semantic.globalDiffs.map(d=>({label:d.label,summary:d.summary,path:d.path}))
+        });
+      }
+
+      const next=await api('/api/commit',{
+        master:draft,
+        message:$('#commit-message').value,
+        edits
+      });
+      setState(next);
+      dialog.close();
+      render();
+      const learningCount=edits.filter(e=>e.include_in_learning&&(e.intent||e.tags?.length)).length;
+      toast(advanced()
+        ? `コミット完了 (${state.head.id.slice(0,7)}) · ${edits.length}コマの編集意図を記録${learningCount?`（Skill候補: ${learningCount}件）`:''}`
+        : `保存ポイントを作成しました · ${edits.length}コマの意図を記録`);
+      if(after)await after();
+    }catch(error){
+      toast(error.message,true);
+      button.disabled=false;
+    }
+  };
 }
 async function build(options={}) {
   if(changed())return commitModal(()=>build(options));
@@ -444,6 +1061,7 @@ function deleteCurrentPanel(){
     for(const map of Object.values(draft.locales??{}))delete map[item.id];
   }
   selected=page.panels[0].id;
+  activeItem=null;quickInspectorVisible=false;
   updateDraft();
   toast('選択中のコマを削除しました');
 }
@@ -485,6 +1103,7 @@ function splitSelectedPanel(dir){
   const pages=draft.pages.map(item=>item===page?next:item);
   validateMaster({...draft,pages});
   draft.pages=pages;
+  activeItem={type:'panel',id:added.id,panelId:added.id};quickInspectorVisible=false;
   render();
 }
 
@@ -504,6 +1123,7 @@ function removeSelectedPage(){
     const next=draft.pages[Math.min(index,draft.pages.length-1)];
     pageId=next.id;
     selected=next.panels[0].id;
+    activeItem=null;quickInspectorVisible=false;
     dialog.close();
     render();
   };
@@ -511,25 +1131,249 @@ function removeSelectedPage(){
 
 function customSlots(page){page.layout_id='custom';page.panels.forEach((p,i)=>{p.layout.slot=i+1;p.layout.rect={x:0,y:i/page.panels.length,w:1,h:1/page.panels.length-.015};});}
 function newPanel(source,slot){const p=structuredClone(source),suffix=crypto.randomUUID().slice(0,8);p.id='p_'+suffix;p.layout.slot=slot;p.visual.seed++;p.asset={source:'generated',locked:false,file:null};p.dialogue=p.dialogue.map((d,i)=>({...d,id:'d_'+suffix+'_'+i}));p.sfx=(p.sfx??[]).map((s,i)=>({...s,id:'sfx_'+suffix+'_'+i,image:null}));p.motion=[];return p;}
+function bindQuickInspectorEvents(root){
+  if(root.dataset.bound)return;
+  root.dataset.bound='1';
+  root.addEventListener('click',async event=>{
+    const button=event.target.closest('button');if(!button||button.disabled)return;
+    try{
+      if(button.dataset.action==='close-quick-inspector'){quickInspectorVisible=false;renderQuickInspector();return;}
+      if(button.dataset.action==='focus-right-panel'){
+        if(activeItem?.type==='dialogue'||activeItem?.type==='sfx')tab='dialogue';
+        else if(activeItem?.type==='character')tab='layout';
+        else if(activeItem?.type==='background')tab=view==='name'?'direction':'layout';
+        else if(activeItem?.type==='effect')tab='motion';
+        render();
+        $('.app-shell')?.classList.add('inspector-open');
+        scrollToActiveCard();
+        return;
+      }
+      if(button.dataset.action==='upload-background'){openAssetPicker('background');return;}
+      if(button.dataset.action==='reset-background-transform'){const p=currentPanel();p.background.transform={x:0,y:0,scale:1,flip:false,z:0};render();toast('コマ画像の配置を初期化しました');return;}
+      if(button.dataset.quickDialogueDir){
+        const d=currentPanel().dialogue.find(item=>item.id===button.dataset.quickDialogueDir);
+        if(d){d.direction=button.dataset.dir;updateDraft();render();}
+        return;
+      }
+      if(button.dataset.quickDialogueShape){
+        const d=currentPanel().dialogue.find(item=>item.id===button.dataset.quickDialogueShape);
+        if(d){applyBalloonShape(d,button.dataset.shape);updateDraft();render();}
+        return;
+      }
+      if(button.dataset.quickTailStyle){
+        const p=currentPanel(),d=p.dialogue.find(item=>item.id===button.dataset.quickTailStyle);
+        if(d){applyBalloonTailStyle(p,d,button.dataset.tailStyle);updateDraft();render();}
+        return;
+      }
+      if(button.dataset.quickTailAim){
+        const p=currentPanel(),d=p.dialogue.find(item=>item.id===button.dataset.quickTailAim);
+        if(d){aimBalloonTailToSpeaker(p,d);updateDraft();render();}
+        return;
+      }
+      if(button.dataset.deleteDialogue!==undefined){
+        const removed=currentPanel().dialogue.splice(Number(button.dataset.deleteDialogue),1)[0];
+        for(const map of Object.values(draft.locales??{}))delete map[removed.id];
+        if(activeItem?.type==='dialogue'&&activeItem?.id===removed.id){activeItem=null;quickInspectorVisible=false;}
+        render();return;
+      }
+      if(button.dataset.deleteSfx!==undefined){
+        const removed=(currentPanel().sfx??[]).splice(Number(button.dataset.deleteSfx),1)[0];
+        for(const map of Object.values(draft.locales??{}))delete map[removed.id];
+        if(activeItem?.type==='sfx'&&activeItem?.id===removed.id){activeItem=null;quickInspectorVisible=false;}
+        render();return;
+      }
+      if(button.dataset.uploadSfx){openAssetPicker('sfx',button.dataset.uploadSfx);return;}
+      if(button.dataset.uploadLayer){openAssetPicker('character-layer',button.dataset.uploadLayer);return;}
+      if(button.dataset.deleteLayer){
+        const p=currentPanel();editableLayers(p);
+        p.layers=p.layers.filter(layer=>layer.id!==button.dataset.deleteLayer);
+        p.motion=(p.motion??[]).filter(motion=>motion.target!==button.dataset.deleteLayer);
+        if(activeItem?.type==='character'&&activeItem?.id===button.dataset.deleteLayer){activeItem=null;quickInspectorVisible=false;}
+        render();return;
+      }
+      if(button.dataset.deleteEffect){
+        const effects=effectList();const id=button.dataset.deleteEffect;
+        if(id==='legacy')currentPanel().effects=[];else currentPanel().effects=effects.filter(effect=>effect.id!==id);
+        if(activeItem?.type==='effect'&&activeItem?.id===id){activeItem=null;quickInspectorVisible=false;}
+        render();return;
+      }
+    }catch(error){toast(error.message,true);}
+  });
+  root.addEventListener('input',event=>{
+    const input=event.target;
+    if(input.dataset.quickDialogueText){
+      const p=currentPanel(),d=p.dialogue.find(item=>item.id===input.dataset.quickDialogueText);
+      if(d){
+        d.text=input.value;updateDraft();
+        const idx=p.dialogue.indexOf(d);
+        const rightEl=document.querySelector(`.inspector [data-field="dialogue.${idx}.text"]`);
+        if(rightEl)rightEl.value=input.value;
+        updateActiveCardStyles();
+      }
+      return;
+    }
+    if(input.dataset.quickDialogueNote){
+      const p=currentPanel(),d=p.dialogue.find(item=>item.id===input.dataset.quickDialogueNote);
+      if(d){
+        if(input.value==='')delete d.direction_note;
+        else d.direction_note=input.value;
+        updateDraft({renderPreview:false});
+        const idx=p.dialogue.indexOf(d);
+        const rightEl=document.querySelector(`.inspector [data-field="dialogue.${idx}.direction_note"]`);
+        if(rightEl)rightEl.value=input.value;
+        updateActiveCardStyles();
+      }
+      return;
+    }
+    if(input.dataset.quickLayerTransform){
+      const layer=editableLayers().find(item=>item.id===input.dataset.quickLayerTransform),key=input.dataset.transformKey;
+      if(layer){
+        layer.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);
+        if(layer.source==='primary')currentPanel().layout[key]=layer.transform[key];
+        if(input.type==='range')input.closest('.quick-field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);
+        updateDraft();
+        const rightEl=document.querySelector(`.inspector [data-layer-transform="${CSS.escape(layer.id)}"][data-transform-key="${CSS.escape(key)}"]`);
+        if(rightEl){
+          if(rightEl.type==='checkbox')rightEl.checked=layer.transform[key];
+          else{
+            rightEl.value=layer.transform[key];
+            if(rightEl.type==='range'){const rv=rightEl.closest('.field')?.querySelector('.range-value');if(rv)rv.textContent=Number(layer.transform[key]).toFixed(2);}
+          }
+        }
+      }
+      return;
+    }
+    if(input.dataset.quickSfxField!==undefined){
+      const idx=Number(input.dataset.quickSfxField),key=input.dataset.sfxKey,sfx=currentPanel().sfx?.[idx];
+      if(sfx){
+        sfx[key]=key==='rotation'?Number(input.value):input.value;
+        updateDraft();
+        if(key==='text'){
+          const hdrTitle=root.querySelector('#quick-inspector-header strong');
+          if(hdrTitle)hdrTitle.textContent=sfx.text||'効果音';
+          updateActiveCardStyles();
+        }
+        const rightEl=document.querySelector(`.inspector [data-field="sfx.${idx}.${key}"]`);
+        if(rightEl)rightEl.value=sfx[key];
+      }
+      return;
+    }
+    if(input.dataset.quickBgTransform){
+      const p=currentPanel();p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};
+      const key=input.dataset.quickBgTransform;
+      p.background.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);
+      if(input.type==='range')input.closest('.quick-field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);
+      updateDraft();
+      const rightEl=document.querySelector(`.inspector [data-background-transform][data-transform-key="${CSS.escape(key)}"]`);
+      if(rightEl){
+        if(rightEl.type==='checkbox')rightEl.checked=p.background.transform[key];
+        else{
+          rightEl.value=p.background.transform[key];
+          if(rightEl.type==='range'){const rv=rightEl.closest('.field')?.querySelector('.range-value');if(rv)rv.textContent=Number(p.background.transform[key]).toFixed(2);}
+        }
+      }
+      return;
+    }
+    if(input.dataset.quickEffectField){
+      const effects=effectList(),effect=effects.find(item=>item.id===input.dataset.quickEffectField)||effects[0];
+      if(effect){
+        const key=input.dataset.effectKey;
+        setPath(effect,key,key==='preset'?input.value:Number(input.value));
+        if(input.type==='range')input.closest('.quick-field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);
+        const rightEl=document.querySelector(`.inspector [data-effect-field="${CSS.escape(effect.id)}"][data-effect-key="${CSS.escape(key)}"]`);
+        if(rightEl){
+          rightEl.value=key==='preset'?effect.preset:effect.intensity;
+          if(rightEl.type==='range'){const rv=rightEl.closest('.field')?.querySelector('.range-value');if(rv)rv.textContent=Number(effect.intensity).toFixed(2);}
+        }
+        if(key==='preset'){render();renderQuickInspector(true);}
+        else updateDraft();
+      }
+      return;
+    }
+  });
+  root.addEventListener('change',event=>{
+    const input=event.target;
+    if(input.dataset.quickDialogueSpeaker){
+      const d=currentPanel().dialogue.find(item=>item.id===input.dataset.quickDialogueSpeaker);
+      if(d){d.speaker=input.value;updateDraft();render();renderQuickInspector(true);}
+      return;
+    }
+    if(input.dataset.quickDialogueType){
+      const d=currentPanel().dialogue.find(item=>item.id===input.dataset.quickDialogueType);
+      if(d){d.type=input.value;updateDraft();render();renderQuickInspector(true);}
+      return;
+    }
+    if(input.dataset.quickLayerCharacter){
+      const layer=editableLayers().find(item=>item.id===input.dataset.quickLayerCharacter);
+      if(layer){layer.character_id=input.value;if(layer.source==='primary')currentPanel().visual.character=input.value;updateDraft();render();renderQuickInspector(true);}
+      return;
+    }
+    if(input.dataset.quickBgType){
+      const p=currentPanel();p.background.type=input.value;
+      if(input.value!=='image'){delete p.background.composite;delete p.background.file;}
+      updateDraft();render();renderQuickInspector(true);
+      return;
+    }
+  });
+}
+$('#app').addEventListener('focusin',event=>{
+  const card=event.target.closest('[data-card-type]');
+  if(card&&card.dataset.cardType){
+    const type=card.dataset.cardType,id=card.dataset.cardId,panelId=card.dataset.cardPanel||selected;
+    if(!activeItem||activeItem.type!==type||activeItem.id!==id||activeItem.panelId!==panelId){
+      activeItem={type,id,panelId};
+      updateActiveScopeElements();
+      updateActiveCardStyles();
+      if(quickInspectorVisible)renderQuickInspector();
+    }
+  }
+});
 $('#app').addEventListener('click',async event=>{
+  const card=event.target.closest('[data-card-type]');
+  if(card&&!event.target.closest('button')){
+    const type=card.dataset.cardType,id=card.dataset.cardId,panelId=card.dataset.cardPanel||selected;
+    if(!activeItem||activeItem.type!==type||activeItem.id!==id||activeItem.panelId!==panelId){
+      activeItem={type,id,panelId};
+      updateActiveScopeElements();
+      updateActiveCardStyles();
+      if(quickInspectorVisible)renderQuickInspector();
+    }
+  }
   const button=event.target.closest('button,[data-restore]');if(!button||button.disabled)return;
   try{
     if(button.dataset.view){view=button.dataset.view;render();return;}
     if(button.dataset.docsAudience){docsAudience=button.dataset.docsAudience;renderContent();return;}
     if(button.dataset.copyTemplate){const text=button.dataset.copyTemplate==='brainstorm'?createBrainstormPrompt(draft):createPanelPrompt(draft,currentPage(),currentPanel(),promptFormat);await copyText(text,button.dataset.copyTemplate==='brainstorm'?'AIへの依頼文をコピーしました':'画像用の指示をコピーしました');return;}
-    if(button.dataset.page){pageId=button.dataset.page;selected=currentPage().panels[0].id;if(!isPageEditor())view='name';render();return;}
-    if(button.dataset.panel){selected=button.dataset.panel;if(!isPageEditor())view='name';render();return;}
+    if(button.dataset.page){pageId=button.dataset.page;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;if(!isPageEditor())view='name';render();return;}
+    if(button.dataset.panel){selected=button.dataset.panel;activeItem={type:'panel',id:selected,panelId:selected};quickInspectorVisible=false;if(!isPageEditor())view='name';render();return;}
     if(button.dataset.tab){tab=button.dataset.tab;render();return;}
     if(button.dataset.layerToggle){const name=button.dataset.layerToggle;layers.has(name)?layers.delete(name):layers.add(name);button.classList.toggle('active',layers.has(name));applyLayers();return;}
     if(button.dataset.rebuild){await build({panel:currentPanel().id,from:button.dataset.rebuild});return;}
-    if(button.dataset.deleteDialogue!==undefined){const removed=currentPanel().dialogue.splice(Number(button.dataset.deleteDialogue),1)[0];for(const map of Object.values(draft.locales??{}))delete map[removed.id];render();return;}
-    if(button.dataset.deleteSfx!==undefined){const removed=(currentPanel().sfx??[]).splice(Number(button.dataset.deleteSfx),1)[0];for(const map of Object.values(draft.locales??{}))delete map[removed.id];render();return;}
+    if(button.dataset.rightDialogueShape!==undefined){const p=currentPanel(),d=p.dialogue[Number(button.dataset.rightDialogueShape)];if(d){applyBalloonShape(d,button.dataset.shape);activeItem={type:'dialogue',id:d.id,panelId:p.id};updateDraft();render();}return;}
+    if(button.dataset.rightTailStyle!==undefined){const p=currentPanel(),d=p.dialogue[Number(button.dataset.rightTailStyle)];if(d){applyBalloonTailStyle(p,d,button.dataset.tailStyle);activeItem={type:'dialogue',id:d.id,panelId:p.id};updateDraft();render();}return;}
+    if(button.dataset.rightTailAim!==undefined){const p=currentPanel(),d=p.dialogue[Number(button.dataset.rightTailAim)];if(d){aimBalloonTailToSpeaker(p,d);activeItem={type:'dialogue',id:d.id,panelId:p.id};updateDraft();render();}return;}
+    if(button.dataset.deleteDialogue!==undefined){const removed=currentPanel().dialogue.splice(Number(button.dataset.deleteDialogue),1)[0];for(const map of Object.values(draft.locales??{}))delete map[removed.id];if(activeItem?.type==='dialogue'&&activeItem?.id===removed.id){activeItem=null;quickInspectorVisible=false;}render();return;}
+    if(button.dataset.deleteSfx!==undefined){const removed=(currentPanel().sfx??[]).splice(Number(button.dataset.deleteSfx),1)[0];for(const map of Object.values(draft.locales??{}))delete map[removed.id];if(activeItem?.type==='sfx'&&activeItem?.id===removed.id){activeItem=null;quickInspectorVisible=false;}render();return;}
     if(button.dataset.uploadSfx){openAssetPicker('sfx',button.dataset.uploadSfx);return;}
     if(button.dataset.uploadLayer){openAssetPicker('character-layer',button.dataset.uploadLayer);return;}
-    if(button.dataset.deleteLayer){const p=currentPanel();editableLayers(p);p.layers=p.layers.filter(layer=>layer.id!==button.dataset.deleteLayer);p.motion=(p.motion??[]).filter(motion=>motion.target!==button.dataset.deleteLayer);render();return;}
-    if(button.dataset.deleteEffect){const effects=effectList();const id=button.dataset.deleteEffect;if(id==='legacy')currentPanel().effects=[];else currentPanel().effects=effects.filter(effect=>effect.id!==id);render();return;}
+    if(button.dataset.deleteLayer){const p=currentPanel();editableLayers(p);p.layers=p.layers.filter(layer=>layer.id!==button.dataset.deleteLayer);p.motion=(p.motion??[]).filter(motion=>motion.target!==button.dataset.deleteLayer);if(activeItem?.type==='character'&&activeItem?.id===button.dataset.deleteLayer){activeItem=null;quickInspectorVisible=false;}render();return;}
+    if(button.dataset.deleteEffect){const effects=effectList();const id=button.dataset.deleteEffect;if(id==='legacy')currentPanel().effects=[];else currentPanel().effects=effects.filter(effect=>effect.id!==id);if(activeItem?.type==='effect'&&activeItem?.id===id){activeItem=null;quickInspectorVisible=false;}render();return;}
     if(button.dataset.restore){const id=button.dataset.restore;const target=await api('/api/revision?id='+id);const diff=changes(draft,target);const dialog=modal(`${modalHeading('リビジョンを復元')}<p class="help-text">${diff.length}箇所をrevision ${esc(id.slice(0,7))}の内容へ戻し、新しいコミットを作成します。${changed()?'未コミットの変更も置き換えます。':''}</p><div class="diff-list">${diff.slice(0,30).map(d=>`<div class="diff-row">${esc(d.path)}</div>`).join('')}</div><div class="modal-actions"><button data-close>キャンセル</button><button class="primary" id="do-restore">復元をコミット</button></div>`);$('#do-restore').onclick=async()=>{try{setState(await api('/api/restore',{id}));dialog.close();render();toast('復元をコミットしました');}catch(error){toast(error.message,true);}};return;}
+    if(button.dataset.viewEdits){await editsModal(button.dataset.viewEdits);return;}
     switch(button.dataset.action) {
+      case 'open-quick-inspector':quickInspectorVisible=true;renderQuickInspector();break;
+      case 'close-quick-inspector':quickInspectorVisible=false;renderQuickInspector();break;
+      case 'clear-scope':activeItem=null;quickInspectorVisible=false;render();break;
+      case 'focus-right-panel':{
+        if(activeItem?.type==='dialogue'||activeItem?.type==='sfx')tab='dialogue';
+        else if(activeItem?.type==='character')tab='layout';
+        else if(activeItem?.type==='background')tab=view==='name'?'direction':'layout';
+        else if(activeItem?.type==='effect')tab='motion';
+        render();
+        $('.app-shell')?.classList.add('inspector-open');
+        scrollToActiveCard();
+        break;
+      }
       case 'build':await build();break;
       case 'build-menu':openBuildMenu();break;
       case 'commit':await commitModal();break;
@@ -571,10 +1415,10 @@ $('#app').addEventListener('click',async event=>{
       case 'upload-character':openAssetPicker('character');break;
       case 'upload-background':openAssetPicker('background');break;
       case 'upload-composite':openAssetPicker('composite');break;
-      case 'apply-source':{const master=expandCompositionPresets(JSON.parse($('#source-editor').value),draft);draft=master;sourceText='';pageId=draft.pages[0].id;selected=currentPage().panels[0].id;render();toast('JSONの変更を反映しました。コミットで保存できます。');break;}
+      case 'apply-source':{const master=expandCompositionPresets(JSON.parse($('#source-editor').value),draft);draft=master;sourceText='';pageId=draft.pages[0].id;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;render();toast('JSONの変更を反映しました。コミットで保存できます。');break;}
       case 'global-line':for(const {panel}of allPanels(draft))panel.line.width=currentPanel().line.width;render();toast('全コマに線幅を反映しました');break;
       case 'reset-background-transform':{const p=currentPanel();p.background.transform={x:0,y:0,scale:1,flip:false,z:0};render();toast('コマ画像の配置を初期化しました');break;}
-      case 'add-panel':{const page=currentPage();if(page.composition)break;const p=newPanel(currentPanel(),page.panels.length+1);page.panels.push(p);customSlots(page);selected=p.id;render();break;}
+      case 'add-panel':{const page=currentPage();if(page.composition)break;const p=newPanel(currentPanel(),page.panels.length+1);page.panels.push(p);customSlots(page);selected=p.id;activeItem={type:'panel',id:p.id,panelId:p.id};quickInspectorVisible=false;render();break;}
       case 'delete-panel':deleteCurrentPanel();break;
       case 'split-panel-horizontal':splitSelectedPanel('h');break;
       case 'split-panel-vertical':splitSelectedPanel('v');break;
@@ -593,15 +1437,17 @@ $('#app').addEventListener('click',async event=>{
         draft.pages=pages;
         pageId=page.id;
         selected=panel.id;
+        activeItem={type:'panel',id:panel.id,panelId:panel.id};
+        quickInspectorVisible=false;
         tab='layout';
         if(!isPageEditor())view='name';
         render();
         break;
       }
-      case 'add-dialogue':{const p=currentPanel();if(p.dialogue.length>=10)throw new Error('台詞は1コマ10件までです');p.dialogue.push({id:'d_'+crypto.randomUUID().slice(0,8),speaker:p.visual.character,text:'新しい台詞',direction:'vertical',type:'speech',balloon:{x:.07,y:.12,w:.2,h:.6,shape:'ellipse'}});render();break;}
-      case 'add-sfx':{const p=currentPanel();p.sfx??=[];if(p.sfx.length>=20)throw new Error('効果音は1コマ20件までです');p.sfx.push({id:'sfx_'+crypto.randomUUID().slice(0,8),text:'ドン',image:null,x:.08,y:.12,w:.28,h:.2,rotation:-8,font_family:'rock',color:'#1d1d1d'});render();break;}
-      case 'add-character-layer':{const p=currentPanel(),list=editableLayers(p),used=new Set(list.map(layer=>layer.character_id)),character=draft.characters.find(c=>!used.has(c.id))??draft.characters[0];list.push({id:'character_'+crypto.randomUUID().slice(0,8),type:'character',character_id:character.id,source:'manual',asset:null,transform:{x:.45,y:0,scale:1,flip:false}});render();break;}
-      case 'add-effect':{effectList().push({id:'effect_'+crypto.randomUUID().slice(0,8),preset:'dust',intensity:.5,center:{x:.5,y:.5}});render();break;}
+      case 'add-dialogue':{const p=currentPanel();if(p.dialogue.length>=10)throw new Error('台詞は1コマ10件までです');const id='d_'+crypto.randomUUID().slice(0,8);p.dialogue.push({id,speaker:p.visual.character,text:'新しい台詞',direction:'vertical',type:'speech',balloon:{x:.07,y:.12,w:.2,h:.6,shape:'ellipse'}});activeItem={type:'dialogue',id,panelId:p.id};quickInspectorVisible=true;render();scrollToActiveCard();requestAnimationFrame(()=>{const ta=document.querySelector('#quick-inspector-root .quick-textarea');if(ta){ta.focus();ta.select();}});break;}
+      case 'add-sfx':{const p=currentPanel();p.sfx??=[];if(p.sfx.length>=20)throw new Error('効果音は1コマ20件までです');const id='sfx_'+crypto.randomUUID().slice(0,8);p.sfx.push({id,text:'ドン',image:null,x:.08,y:.12,w:.28,h:.2,rotation:-8,font_family:'rock',color:'#1d1d1d'});activeItem={type:'sfx',id,panelId:p.id};render();scrollToActiveCard();break;}
+      case 'add-character-layer':{const p=currentPanel(),list=editableLayers(p),used=new Set(list.map(layer=>layer.character_id)),character=draft.characters.find(c=>!used.has(c.id))??draft.characters[0];const id='character_'+crypto.randomUUID().slice(0,8);list.push({id,type:'character',character_id:character.id,source:'manual',asset:null,transform:{x:.45,y:0,scale:1,flip:false}});activeItem={type:'character',id,panelId:p.id};render();scrollToActiveCard();break;}
+      case 'add-effect':{const id='effect_'+crypto.randomUUID().slice(0,8);effectList().push({id,preset:'dust',intensity:.5,center:{x:.5,y:.5}});activeItem={type:'effect',id,panelId:currentPanel().id};render();scrollToActiveCard();break;}
     }
   }catch(error){toast(error.message,true);}
 });
@@ -609,22 +1455,28 @@ $('#app').addEventListener('input',event=>{
   const input=event.target;
   if(input.id==='source-editor'){sourceText=input.value;return;}
   if(input.dataset.translation){draft.locales??={};draft.locales.en??={};draft.locales.en[input.dataset.translation]=input.value;updateDraft();return;}
-  if(input.dataset.backgroundTransform){const p=currentPanel();p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};const key=input.dataset.transformKey;p.background.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);updateDraft();return;}
-  if(input.dataset.layerTransform){const layer=editableLayers().find(item=>item.id===input.dataset.layerTransform),key=input.dataset.transformKey;layer.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);if(layer.source==='primary')currentPanel().layout[key]=layer.transform[key];if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);updateDraft();return;}
-  if(input.dataset.layerCharacter){const layer=editableLayers().find(item=>item.id===input.dataset.layerCharacter);layer.character_id=input.value;if(layer.source==='primary')currentPanel().visual.character=input.value;updateDraft();return;}
+  if(input.dataset.backgroundTransform){const p=currentPanel();p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};const key=input.dataset.transformKey;p.background.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);updateDraft();if(quickInspectorVisible)renderQuickInspector();return;}
+  if(input.dataset.layerTransform){const layer=editableLayers().find(item=>item.id===input.dataset.layerTransform),key=input.dataset.transformKey;layer.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);if(layer.source==='primary')currentPanel().layout[key]=layer.transform[key];if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);updateDraft();if(quickInspectorVisible)renderQuickInspector();return;}
+  if(input.dataset.layerCharacter){const layer=editableLayers().find(item=>item.id===input.dataset.layerCharacter);layer.character_id=input.value;if(layer.source==='primary')currentPanel().visual.character=input.value;updateDraft();if(quickInspectorVisible)renderQuickInspector();return;}
   if(input.dataset.motionPreset){const p=currentPanel(),target=input.dataset.motionPreset;p.motion??=[];p.motion=p.motion.filter(item=>item.target!==target);if(input.value!=='none')p.motion.push({id:'motion_'+crypto.randomUUID().slice(0,8),target,preset:input.value,duration:['breathing','sway'].includes(input.value)?2400:1600,loop:['breathing','sway','shake','pan_lr'].includes(input.value)});render();return;}
   if(input.dataset.motionDuration){const motion=(currentPanel().motion??[]).find(item=>item.id===input.dataset.motionDuration);if(motion)motion.duration=Number(input.value);updateDraft();return;}
-  if(input.dataset.effectField){const effects=effectList(),effect=effects.find(item=>item.id===input.dataset.effectField)||effects[0];if(!effect)return;setPath(effect,input.dataset.effectKey,input.dataset.effectKey==='preset'?input.value:Number(input.value));if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);if(input.dataset.effectKey==='preset')render();else updateDraft();return;}
+  if(input.dataset.effectField){const effects=effectList(),effect=effects.find(item=>item.id===input.dataset.effectField)||effects[0];if(!effect)return;setPath(effect,input.dataset.effectKey,input.dataset.effectKey==='preset'?input.value:Number(input.value));if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);if(input.dataset.effectKey==='preset')render();else{updateDraft();if(quickInspectorVisible)renderQuickInspector();}return;}
   if(input.dataset.staticEffect!==undefined){const effects=effectList().filter(effect=>!['focus','speed','tone'].includes(effect.preset));if(input.value!=='none')effects.unshift({id:'effect_'+crypto.randomUUID().slice(0,8),preset:input.value,intensity:.5,center:{x:.5,y:.5}});currentPanel().effects=effects;render();return;}
   const path=input.dataset.field;if(!path)return;
   const object=input.dataset.scope==='master'?draft:input.dataset.scope==='page'?currentPage():currentPanel();
   const value=input.type==='checkbox'?input.checked:['number','range'].includes(input.type)?Number(input.value):input.value;
-  setPath(object,path,value);
+  const isDirectionNote=path.endsWith('.direction_note');
+  if(isDirectionNote&&value===''){
+    const parts=path.split('.');let target=object;for(const part of parts.slice(0,-1))target=target[part];
+    delete target.direction_note;
+  }else{
+    setPath(object,path,value);
+  }
   if(path==='background.type'&&value!=='image'){delete currentPanel().background.composite;delete currentPanel().background.file;}
   if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=value.toFixed(2);
-  if(path.endsWith('balloon.shape')) {const parts=path.split('.');currentPanel().dialogue[Number(parts[1])].type=value==='box'?'narration':value==='thought'?'thought':'speech';}
   if(path==='visual.character'){const primary=currentPanel().layers?.find(layer=>layer.source==='primary');if(primary)primary.character_id=value;}
-  updateDraft();
+  updateDraft({renderPreview:!isDirectionNote});
+  if(quickInspectorVisible)renderQuickInspector();
 });
 $('#app').addEventListener('change',event=>{
   const input=event.target;
@@ -632,14 +1484,13 @@ $('#app').addEventListener('change',event=>{
   if(input.id==='mobile-view'){view=input.value;render();}
   if(input.id==='prompt-format'){promptFormat=input.value;}
   if(input.id==='motion-target'){motionTarget=input.value;render();}
-  if(input.dataset.balloonTail!==undefined){const balloon=currentPanel().dialogue[Number(input.dataset.balloonTail)].balloon;if(input.checked)balloon.tail={x:Math.max(0,Math.min(1,balloon.x-.08)),y:Math.max(0,Math.min(1,balloon.y+balloon.h*.8))};else delete balloon.tail;render();}
   if(input.id==='asset-lock'){const p=currentPanel(),asset=state.manifest.panels?.[p.id]?.stages?.segment?.file;if(input.checked&&!p.asset.file&&!asset){input.checked=false;toast('ロックするカットがありません',true);return;}p.asset.locked=input.checked;if(input.checked)p.asset.file??=asset;updateDraft();}
   if(input.dataset.field==='layout_id'||input.dataset.field==='background.type')render();
 });
-$('#import-json').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const master=expandCompositionPresets(JSON.parse(await file.text()),draft);draft=master;pageId=draft.pages[0].id;selected=currentPage().panels[0].id;sourceText='';render();toast('台本パックを読み込みました。コミットで保存できます。');}catch(error){toast(error.message,true);}event.target.value='';};
+$('#import-json').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const master=expandCompositionPresets(JSON.parse(await file.text()),draft);draft=master;pageId=draft.pages[0].id;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;sourceText='';render();toast('台本パックを読み込みました。コミットで保存できます。');}catch(error){toast(error.message,true);}event.target.value='';};
 $('#import-asset').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const transparent=['character','character-layer','sfx'].includes(assetRole),normalized=await imageAsPNG(file,!transparent),role=transparent?'character':'background',response=await fetch('/api/asset?role='+role,{method:'POST',headers:{'Content-Type':'image/png'},body:normalized.body}),asset=await response.json();if(!response.ok)throw new Error(asset.error);const panel=currentPanel();if(assetRole==='character'){panel.asset={source:'manual',locked:true,file:asset.file};if(panel.background?.composite)panel.background={type:'white'};}else if(assetRole==='character-layer'){const layer=editableLayers(panel).find(item=>item.id===assetTarget);if(!layer)throw new Error('人物レイヤーが見つかりません');if(layer.source==='primary')panel.asset={source:'manual',locked:true,file:asset.file};else layer.asset=asset.file;}else if(assetRole==='sfx'){const sfx=(panel.sfx??[]).find(item=>item.id===assetTarget);if(!sfx)throw new Error('効果音が見つかりません');sfx.image=asset.file;}else if(assetRole==='composite'){panel.background={type:'image',file:asset.file,composite:true};panel.effects=[];}else panel.background={...panel.background,type:'image',file:asset.file,composite:false};render();toast(transparent?(normalized.converted?'透過画像をRGBA PNGへ変換して取り込みました':'透過PNGを取り込みました'):assetRole==='composite'?'背景込み画像を完成コマとして取り込みました':normalized.converted?'背景画像をPNGへ変換して取り込みました':'背景PNGを取り込みました');}catch(error){toast(error.message,true);}event.target.value='';assetTarget=null;};
 $('#batch-import-folder').onchange=async event=>{try{const files=event.target.files;if(files?.length)await processBatchFiles(files);}catch(error){toast(error.message,true);}event.target.value='';};
 $('#batch-import-files').onchange=async event=>{try{const files=event.target.files;if(files?.length)await processBatchFiles(files);}catch(error){toast(error.message,true);}event.target.value='';};
-document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='s'){event.preventDefault();if(changed()&&!$('#modal').open)commitModal();}});
+document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='s'){event.preventDefault();if(changed()&&!$('#modal').open)commitModal();}else if(event.key==='Escape'&&quickInspectorVisible&&!$('#modal').open){quickInspectorVisible=false;renderQuickInspector();}});
 window.addEventListener('beforeunload',event=>{if(changed()){event.preventDefault();event.returnValue='';}});
 try{setState(await api('/api/state'));render();if(state.job.running)startPolling();if(!uiMode)setTimeout(onboardingModal,100);}catch(error){$('#app').innerHTML=`<div class="loading-screen"><span class="brand-mark">m</span><p class="inline-error">${esc(error.message)}</p><button onclick="location.reload()">再読み込み</button></div>`;}

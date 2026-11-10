@@ -102,10 +102,11 @@ def inputs(master, page, panel, stage, settings):
         return {**({'composition': page['composition']} if 'composition' in page else {}), 'layout_id': page['layout_id'], 'layout': panel['layout'], 'layers': panel.get('layers'), 'background_transform': panel.get('background', {}).get('transform'), 'legacy_effect': panel.get('effects') if isinstance(panel.get('effects'), str) else None, 'manual_override': panel.get('manual_override', False), 'balloons': [{'id': d['id'], 'balloon': d['balloon']} for d in panel['dialogue']], 'sfx': [{k: s[k] for k in ['id', 'x', 'y', 'w', 'h', 'rotation']} for s in panel.get('sfx', [])]}
     if stage == 'text':
         text_items = panel['dialogue'] + panel.get('sfx', [])
-        return {'dialogue': panel['dialogue'], 'sfx': [{k: s.get(k) for k in ['id', 'text', 'image', 'font_family', 'color']} for s in panel.get('sfx', [])], 'style': master['style']['text'], 'locales': {language: {item['id']: translations[item['id']] for item in text_items if item['id'] in translations} for language, translations in master.get('locales', {}).items()}}
+        dialogue_inputs = [{k: v for k, v in d.items() if k != 'direction_note'} for d in panel['dialogue']]
+        return {'dialogue': dialogue_inputs, 'sfx': [{k: s.get(k) for k in ['id', 'text', 'image', 'font_family', 'color']} for s in panel.get('sfx', [])], 'style': master['style']['text'], 'locales': {language: {item['id']: translations[item['id']] for item in text_items if item['id'] in translations} for language, translations in master.get('locales', {}).items()}}
     if stage == 'web':
         return {'motion': panel.get('motion', []), 'effects': panel.get('effects', []) if isinstance(panel.get('effects', []), list) else []}
-    return {'renderer_version': 2, 'page_size': master['page_size']}
+    return {'renderer_version': 3, 'page_size': master['page_size']}
 
 
 def hashes_for(master, page, panel, settings):

@@ -131,14 +131,7 @@
           "background": {
             "type": "image",
             "file": "/assets/p001_01.png",
-            "composite": true,
-            "transform": {
-              "x": 0,
-              "y": 0,
-              "scale": 1,
-              "flip": false,
-              "z": 0
-            }
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
@@ -1484,38 +1477,62 @@
         "tree": {
           "t": "split",
           "dir": "h",
-          "a": 0.5,
-          "b": 0.5,
+          "a": 0.5373076923076923,
+          "b": 0.5057142857142858,
           "c": [
             {
               "t": "split",
-              "dir": "v",
-              "a": 0.4980769230769231,
-              "b": 0.34807692307692306,
+              "dir": "h",
+              "a": 0.6910879735218081,
+              "b": 0.6110376062356452,
               "c": [
                 {
-                  "t": "leaf",
-                  "panel_id": "p_8db149a8"
+                  "t": "split",
+                  "dir": "h",
+                  "a": 0.5,
+                  "b": 0.98,
+                  "c": [
+                    {
+                      "t": "split",
+                      "dir": "v",
+                      "a": 0.27115384615384613,
+                      "b": 0.5,
+                      "c": [
+                        {
+                          "t": "leaf",
+                          "panel_id": "p_c6afaf6e"
+                        },
+                        {
+                          "t": "leaf",
+                          "panel_id": "p005_01"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "leaf",
+                      "panel_id": "p_0ce96d52"
+                    }
+                  ]
                 },
                 {
                   "t": "leaf",
-                  "panel_id": "p_eb618eeb"
+                  "panel_id": "p_15323fb4"
                 }
               ]
             },
             {
               "t": "split",
-              "dir": "v",
-              "a": 0.5826923076923077,
-              "b": 0.8269230769230769,
+              "dir": "h",
+              "a": 0.28,
+              "b": 0.5183575880342879,
               "c": [
                 {
                   "t": "leaf",
-                  "panel_id": "p_f1765390"
+                  "panel_id": "p005_02"
                 },
                 {
                   "t": "leaf",
-                  "panel_id": "p_c4c31c66"
+                  "panel_id": "p005_03"
                 }
               ]
             }
@@ -1524,15 +1541,15 @@
       },
       "panels": [
         {
-          "id": "p_eb618eeb",
-          "direction": "",
+          "id": "p005_01",
+          "direction": "店主の言葉に、魔王が真剣な眼差しでノートを見つめながら頑なに拒絶する。",
           "visual": {
             "character": "maou",
             "shot": "medium",
-            "pose": "deflating and shrinking down with tiny embarrassed voice, then screeching in panic",
-            "expression": "hilariously flustered shouting",
-            "prompt": "Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject",
-            "seed": 10504,
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10501,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
@@ -1550,52 +1567,55 @@
             "x": 0.5,
             "y": 0,
             "scale": 1,
-            "flip": false
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0,
+              "w": 0.48,
+              "h": 0.38
+            }
           },
           "background": {
             "type": "image",
-            "file": "/assets/manual_ade4312bc3699a21ddd3.png",
-            "composite": true,
-            "transform": {
-              "x": -0.07,
-              "y": -0.02,
-              "scale": 1.85,
-              "flip": false,
-              "z": 0
-            }
+            "file": "/assets/p005_01.png",
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
           "dialogue": [
             {
-              "id": "d_3d25a3f4",
+              "id": "p005_01_d01",
               "speaker": "shopkeeper",
               "text": "でも、その箱は今日中に片づけたいんだよ",
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.8,
-                "y": 0,
-                "w": 0.2,
-                "h": 0.6,
-                "shape": "ellipse"
+                "x": 0.84,
+                "y": 0.1400835391724704,
+                "w": 0.16,
+                "h": 0.63,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.7,
+                  "y": 0.6
+                }
               }
             },
             {
-              "id": "d_300e7da2",
+              "id": "p005_01_d02",
               "speaker": "maou",
               "text": "ならぬ！ 我が盟友が現れるまでは、ここを動けぬ！",
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.022238805970149267,
-                "y": 0.07001301744337411,
-                "w": 0.35,
-                "h": 0.6,
+                "x": 0.13226174892841558,
+                "y": 0,
+                "w": 0.18,
+                "h": 0.68,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.39597014925373136,
-                  "y": 0.17511064826868006
+                  "x": 0.4519230769230769,
+                  "y": 0.36047778709136624
                 }
               }
             }
@@ -1605,19 +1625,18 @@
             "source": "generated",
             "locked": false,
             "file": null
-          },
-          "motion": []
+          }
         },
         {
-          "id": "p_8db149a8",
+          "id": "p_c6afaf6e",
           "direction": "",
           "visual": {
             "character": "maou",
             "shot": "medium",
-            "pose": "deflating and shrinking down with tiny embarrassed voice, then screeching in panic",
-            "expression": "hilariously flustered shouting",
-            "prompt": "Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject",
-            "seed": 10505,
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
@@ -1638,39 +1657,11 @@
             "flip": false
           },
           "background": {
-            "type": "image",
-            "file": "/assets/manual_ab4552388d568786bcbc.png",
-            "composite": true,
-            "transform": {
-              "x": -0.11,
-              "y": -0.16,
-              "scale": 1.4,
-              "flip": false,
-              "z": 0
-            }
+            "type": "white"
           },
-          "effects": [],
+          "effects": "none",
           "manual_override": false,
-          "dialogue": [
-            {
-              "id": "d_8496d4f8",
-              "speaker": "maou",
-              "text": "この者が、我に約束したのだ。\n必ず迎えに来ると――",
-              "direction": "vertical",
-              "type": "speech",
-              "balloon": {
-                "x": 0,
-                "y": 0,
-                "w": 0.2,
-                "h": 0.6,
-                "shape": "ellipse",
-                "tail": {
-                  "x": 0.4666666666666667,
-                  "y": 0.10232057623882668
-                }
-              }
-            }
-          ],
+          "dialogue": [],
           "sfx": [],
           "asset": {
             "source": "generated",
@@ -1680,15 +1671,15 @@
           "motion": []
         },
         {
-          "id": "p_c4c31c66",
+          "id": "p_0ce96d52",
           "direction": "",
           "visual": {
             "character": "maou",
             "shot": "medium",
-            "pose": "deflating and shrinking down with tiny embarrassed voice, then screeching in panic",
-            "expression": "hilariously flustered shouting",
-            "prompt": "Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject",
-            "seed": 10504,
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
@@ -1703,104 +1694,35 @@
           },
           "layout": {
             "slot": 3,
-            "x": 0.47,
+            "x": 0.5,
             "y": 0,
-            "scale": 0.65,
+            "scale": 1,
             "flip": false
           },
           "background": {
-            "type": "image",
-            "file": "/assets/manual_faa5546da45c3ef2d1af.png",
-            "composite": true,
-            "transform": {
-              "x": -0.06,
-              "y": 0.26,
-              "scale": 2.2,
-              "flip": false,
-              "z": 0
-            }
+            "type": "white"
           },
-          "effects": [],
+          "effects": "none",
           "manual_override": false,
-          "dialogue": [
-            {
-              "id": "d_c5571a7c",
-              "speaker": "maou",
-              "text": "……団員も、その人が来るのを待ってるんですか？",
-              "direction": "vertical",
-              "type": "speech",
-              "balloon": {
-                "x": 0.698891539732061,
-                "y": 0,
-                "w": 0.26,
-                "h": 0.48,
-                "shape": "ellipse"
-              }
-            },
-            {
-              "id": "d_58eb3a5e",
-              "speaker": "maou",
-              "text": "団員は、まだ我ひとりだ……",
-              "direction": "vertical",
-              "type": "speech",
-              "balloon": {
-                "x": 0.7711733944974769,
-                "y": 0.54,
-                "w": 0.2,
-                "h": 0.46,
-                "shape": "ellipse",
-                "tail": {
-                  "x": 0.5990089924756836,
-                  "y": 0.8432237595427123
-                }
-              }
-            }
-          ],
+          "dialogue": [],
           "sfx": [],
           "asset": {
             "source": "generated",
             "locked": false,
             "file": null
           },
-          "motion": [],
-          "layers": [
-            {
-              "id": "background",
-              "type": "background",
-              "transform": {
-                "x": 0,
-                "y": 0,
-                "scale": 1,
-                "flip": false,
-                "z": 0
-              }
-            },
-            {
-              "id": "character_primary",
-              "type": "character",
-              "character_id": "maou",
-              "source": "primary",
-              "asset": null,
-              "transform": {
-                "x": 0.47,
-                "y": 0,
-                "scale": 0.65,
-                "flip": false,
-                "z": 1
-              }
-            }
-          ]
+          "motion": []
         },
         {
-          "id": "p_f1765390",
+          "id": "p_15323fb4",
           "direction": "",
           "visual": {
             "character": "maou",
             "shot": "medium",
-            "pose": "deflating and shrinking down with tiny embarrassed voice, then screeching in panic",
-            "expression": "hilariously flustered shouting",
-            "prompt": "Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject",
-            "seed": 10505,
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
@@ -1817,57 +1739,81 @@
             "slot": 4,
             "x": 0.5,
             "y": 0,
-            "scale": 0.65,
+            "scale": 1,
             "flip": false
           },
           "background": {
-            "type": "image",
-            "file": "/assets/manual_161fde844d23ef94cc31.png",
-            "composite": true,
-            "transform": {
-              "x": 0.02,
-              "y": 0.21,
-              "scale": 1.65,
-              "flip": false,
-              "z": 0
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          },
+          "motion": []
+        },
+        {
+          "id": "p005_02",
+          "direction": "魔王が自らの手でノートの表紙を開く。中には魔王と制服の少年の絵、『大人になっても、必ず迎えに来る』の文字。",
+          "visual": {
+            "character": "maou",
+            "shot": "closeup",
+            "pose": "tiny hands carefully opening worn notebook pages, pointing finger at illustration",
+            "expression": "reverent and hopeful",
+            "prompt": "Foreground maou only, pages of old middle school notebook opened, amateur drawing of demon lord alongside uniformed boy labeled 'Demon Lord Ally' with handwritten promise, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0.5,
+              "h": 0.38
             }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p005_02.png",
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
           "dialogue": [
             {
-              "id": "d_6e8d72e5",
-              "speaker": "aoi",
-              "text": "……ああ、だから募集してたんですね",
-              "direction": "vertical",
-              "type": "speech",
-              "balloon": {
-                "x": 0.7533241607044578,
-                "y": 0.4,
-                "w": 0.2,
-                "h": 0.6,
-                "shape": "ellipse",
-                "tail": {
-                  "x": 1,
-                  "y": 0.5104350187246136
-                }
-              }
-            },
-            {
-              "id": "d_798cfd5c",
+              "id": "p005_02_d01",
               "speaker": "maou",
-              "text": "最後まで言うなァッ！",
+              "text": "この者が、我に約束したのだ。\n必ず迎えに来ると――",
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.07,
-                "y": 0.12,
-                "w": 0.2,
-                "h": 0.6,
+                "x": 0.4461538461538462,
+                "y": 0.2707947886468643,
+                "w": 0.45,
+                "h": 0.65,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.34518436984039624,
-                  "y": 0.5666753449622494
+                  "x": 0.3,
+                  "y": 0.75
                 }
               }
             }
@@ -1877,8 +1823,130 @@
             "source": "generated",
             "locked": false,
             "file": null
+          }
+        },
+        {
+          "id": "p005_03",
+          "direction": "ナオの鋭い質問に、魔王の声が急激に小さくなり、最後に図星を指されて叫ぶ大ゴマ。",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "deflating and shrinking down with tiny embarrassed voice, then screeching in panic",
+            "expression": "hilariously flustered shouting",
+            "prompt": "Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10503,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
           },
-          "motion": []
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.4,
+              "w": 1,
+              "h": 0.6
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p005_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_03_d01",
+              "speaker": "nao",
+              "text": "……団員も、その人が来るのを待ってるんですか？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.75,
+                "y": 0.08,
+                "w": 0.2,
+                "h": 0.5,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.8,
+                  "y": 0.6
+                }
+              }
+            },
+            {
+              "id": "p005_03_d02",
+              "speaker": "maou",
+              "text": "団員は、まだ我ひとりだ……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.52,
+                "y": 0.18,
+                "w": 0.18,
+                "h": 0.5,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.7
+                }
+              }
+            },
+            {
+              "id": "p005_03_d03",
+              "speaker": "nao",
+              "text": "……ああ、だから募集してたんですね",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.32,
+                "y": 0.22,
+                "w": 0.18,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.35,
+                  "y": 0.75
+                }
+              }
+            },
+            {
+              "id": "p005_03_d04",
+              "speaker": "maou",
+              "text": "最後まで言うなァッ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.15,
+                "w": 0.22,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.15,
+                  "y": 0.8
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
         }
       ]
     },
@@ -1981,14 +2049,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0,
-                "y": 0.017357344326318074,
-                "w": 0.43,
-                "h": 0.59,
+                "x": 0.35,
+                "y": 0.06,
+                "w": 0.55,
+                "h": 0.82,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.475594874923734,
-                  "y": 0.39870904751573005
+                  "x": 0.5,
+                  "y": 0.85
                 }
               }
             }
@@ -2038,14 +2106,7 @@
           "background": {
             "type": "image",
             "file": "/assets/p006_02.png",
-            "composite": true,
-            "transform": {
-              "x": 0.1,
-              "y": 0.2,
-              "scale": 1.7,
-              "flip": false,
-              "z": 0
-            }
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
@@ -2057,10 +2118,10 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.7,
-                "y": 0.3785463224126709,
+                "x": 0.65,
+                "y": 0.08,
                 "w": 0.3,
-                "h": 0.37,
+                "h": 0.6,
                 "shape": "ellipse",
                 "tail": {
                   "x": 0.6,
@@ -2075,14 +2136,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.4517876754118365,
-                "y": 0.06114124538945542,
-                "w": 0.2,
-                "h": 0.21,
+                "x": 0.32,
+                "y": 0.2,
+                "w": 0.28,
+                "h": 0.5,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.7758389261744967,
-                  "y": 0.20565198524625733
+                  "x": 0.4,
+                  "y": 0.65
                 }
               }
             },
@@ -2093,14 +2154,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.2159548505186089,
-                "y": 0.18824039921891955,
-                "w": 0.18,
-                "h": 0.29,
+                "x": 0.05,
+                "y": 0.4,
+                "w": 0.25,
+                "h": 0.45,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.2001220256253813,
-                  "y": 0.17927967021045776
+                  "x": 0,
+                  "y": 0.7
                 }
               }
             }
@@ -2162,14 +2223,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.5800000000000001,
-                "y": 0.4,
+                "x": 0.5,
+                "y": 0.1,
                 "w": 0.42,
                 "h": 0.6,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.7635753508236729,
-                  "y": 0.37021045779995654
+                  "x": 0.5,
+                  "y": 0.7
                 }
               }
             }
@@ -2178,8 +2239,8 @@
             {
               "id": "p006_03_sfx01",
               "text": "スゥゥ……",
-              "x": 0.026784624771201956,
-              "y": 0.6353330440442613,
+              "x": 0.1,
+              "y": 0.25,
               "w": 0.35,
               "h": 0.2,
               "rotation": -8,
@@ -2230,14 +2291,7 @@
           "background": {
             "type": "image",
             "file": "/assets/p006_04.png",
-            "composite": true,
-            "transform": {
-              "x": 0,
-              "y": 0,
-              "scale": 1,
-              "flip": false,
-              "z": 0
-            }
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
@@ -2249,14 +2303,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.6427394752898109,
-                "y": 0.1737296593621176,
-                "w": 0.31,
-                "h": 0.48,
+                "x": 0.48,
+                "y": 0.08,
+                "w": 0.45,
+                "h": 0.7,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.6196461256863941,
-                  "y": 0.35425254935994793
+                  "x": 0.4,
+                  "y": 0.75
                 }
               }
             },
@@ -2267,8 +2321,8 @@
               "direction": "vertical",
               "type": "thought",
               "balloon": {
-                "x": 0.03607077486272117,
-                "y": 0.3159579084400087,
+                "x": 0.08,
+                "y": 0.25,
                 "w": 0.35,
                 "h": 0.65,
                 "shape": "thought"
@@ -2294,8 +2348,8 @@
         "tree": {
           "t": "split",
           "dir": "h",
-          "a": 0.2955506667024388,
-          "b": 0.4535202425348107,
+          "a": 0.22,
+          "b": 0.22,
           "c": [
             {
               "t": "leaf",
@@ -2359,14 +2413,7 @@
           "background": {
             "type": "image",
             "file": "/assets/p007_01.png",
-            "composite": true,
-            "transform": {
-              "x": -0.02,
-              "y": 0.57,
-              "scale": 2.2,
-              "flip": false,
-              "z": 0
-            }
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
@@ -2378,14 +2425,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.7772728553185096,
+                "x": 0.81,
                 "y": 0,
-                "w": 0.17,
-                "h": 0.52,
+                "w": 0.19,
+                "h": 0.74,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.683566401554988,
-                  "y": 0.415704131648828
+                  "x": 0.6076923076923078,
+                  "y": 0.46319999999999995
                 }
               }
             },
@@ -2396,10 +2443,10 @@
               "direction": "vertical",
               "type": "narration",
               "balloon": {
-                "x": 0.15167827899639424,
-                "y": 0.03572421161501743,
-                "w": 0.16,
-                "h": 0.7,
+                "x": 0.04923076923076923,
+                "y": 0.07319999999999999,
+                "w": 0.14,
+                "h": 0.87,
                 "shape": "box"
               }
             }
@@ -2449,14 +2496,7 @@
           "background": {
             "type": "image",
             "file": "/assets/p007_02.png",
-            "composite": true,
-            "transform": {
-              "x": -0.26,
-              "y": 1.03,
-              "scale": 5,
-              "flip": false,
-              "z": 0
-            }
+            "composite": true
           },
           "effects": [],
           "manual_override": false,
@@ -2468,14 +2508,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.7286712646484376,
-                "y": 0,
-                "w": 0.17,
-                "h": 1,
+                "x": 0.4,
+                "y": 0.06,
+                "w": 0.52,
+                "h": 0.72,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.8185314471905047,
-                  "y": 0.7868785636147843
+                  "x": 0.35,
+                  "y": 0.8
                 }
               }
             },
@@ -2486,14 +2526,14 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.054545475886418275,
-                "y": 0.2959252475878806,
+                "x": 0.1,
+                "y": 0.25,
                 "w": 0.25,
                 "h": 0.4,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.368881108210637,
-                  "y": 0.7508969589092324
+                  "x": 0,
+                  "y": 0.6
                 }
               }
             }
@@ -2555,10 +2595,10 @@
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.68,
-                "y": 0.06,
-                "w": 0.25,
-                "h": 0.65,
+                "x": 0.8126923076923077,
+                "y": 0.2614299036369288,
+                "w": 0.16,
+                "h": 0.44,
                 "shape": "ellipse",
                 "tail": {
                   "x": 0.65,
@@ -2575,8 +2615,8 @@
               "balloon": {
                 "x": 0.38,
                 "y": 0.18,
-                "w": 0.25,
-                "h": 0.58,
+                "w": 0.13,
+                "h": 0.37,
                 "shape": "ellipse",
                 "tail": {
                   "x": 0.35,
@@ -2611,8 +2651,7 @@
   ],
   "locales": {
     "en": {
-      "p002_03_sfx01": "RiRIRIRI",
-      "d_3d25a3f4": ""
+      "p002_03_sfx01": "RiRIRIRI"
     }
   }
 }

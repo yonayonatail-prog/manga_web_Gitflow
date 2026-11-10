@@ -5,3 +5,6 @@ node_modules/
 .venv*/
 *.log
 .env
+*.pt
+gemini-suite-*/
+漫画教師データ/

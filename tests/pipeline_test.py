@@ -62,6 +62,47 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(dirty['p001_03'], {'text', 'render'})
         self.assertFalse(dirty['p001_01'] | dirty['p001_02'])
 
+    def test_balloon_shape_and_tail_do_not_trigger_image_generation(self):
+        modified = copy.deepcopy(self.master)
+        modified['pages'][0]['panels'][0]['dialogue'][0]['balloon']['shape'] = 'jagged'
+        modified['pages'][0]['panels'][0]['dialogue'][0]['balloon']['tail'] = {'x': 0.45, 'y': 0.65, 'style': 'curved'}
+        validate(modified)
+        dirty = self.dirty(modified)
+        self.assertEqual(dirty['p001_01'], {'layout', 'text', 'render'})
+        self.assertFalse(dirty['p001_02'] | dirty['p001_03'])
+
+    def test_direction_note_does_not_trigger_rebuild_or_visual_prompt(self):
+        note = '本心を隠しているため、セリフは丁寧だが吹き出しは小さく圧迫感を出す'
+        modified = copy.deepcopy(self.master)
+        modified['pages'][0]['panels'][0]['dialogue'][0]['direction_note'] = note
+        validate(modified)
+        graph = plan(modified, self.settings, self.manifest, self.output)
+        self.assertEqual(graph['dirty_count'], 0)
+        self.assertFalse(self.dirty(modified)['p001_01'])
+
+        vp_before = visual_plan(self.master, self.master['pages'][0], self.master['pages'][0]['panels'][0], self.settings)
+        vp_after = visual_plan(modified, modified['pages'][0], modified['pages'][0]['panels'][0], self.settings)
+        self.assertEqual(vp_before, vp_after)
+        self.assertNotIn(note, vp_after['visual_prompt'])
+        self.assertNotIn(note, vp_after['negative_prompt'])
+
+        note_build_dir = self.base / 'note-build'
+        source_note = self.base / 'note-master.json'
+        write_json(source_note, self.master)
+        with contextlib.redirect_stdout(io.StringIO()):
+            first = run_build(source_note, note_build_dir, self.settings, revision='rev1')
+        modified['pages'][0]['panels'][0]['dialogue'][0]['direction_note'] = note
+        write_json(source_note, modified)
+        events_buf = io.StringIO()
+        with contextlib.redirect_stdout(events_buf):
+            second = run_build(source_note, note_build_dir, self.settings, revision='rev2')
+        events = [json.loads(line) for line in events_buf.getvalue().splitlines() if line.strip()]
+        self.assertTrue(events)
+        self.assertTrue(all(ev['action'] == 'unchanged' for ev in events))
+        self.assertEqual(first['panels'], second['panels'])
+        self.assertIn(note, (note_build_dir / 'viewer/master.json').read_text(encoding='utf-8'))
+        self.assertNotIn(note, (note_build_dir / 'viewer/index.html').read_text(encoding='utf-8'))
+
     def test_translation_only_rebuild_is_local(self):
         modified = copy.deepcopy(self.master)
         modified['locales']['en']['d001_02'] = 'Sure. What is it?'
@@ -148,7 +189,7 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(broken)
         broken = copy.deepcopy(self.master)
-        broken['pages'][0]['panels'][0]['dialogue'][0]['balloon']['x'] = 1
+        broken['pages'][0]['panels'][0]['dialogue'][0]['balloon']['x'] = 9
         with self.assertRaises(ValueError):
             validate(broken)
 
