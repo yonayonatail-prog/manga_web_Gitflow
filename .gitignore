@@ -4,7 +4,11 @@ __pycache__/
 node_modules/
 .venv*/
 *.log
-.env
+.env*
 *.pt
+*.bak
+*.zip
 gemini-suite-*/
 漫画教師データ/
+*manga-artifact*
+

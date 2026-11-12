@@ -4,6 +4,7 @@ import { computePanelGeometry } from './panel-geometry.mjs';
 export const STAGES=['script','visual','raw','line','segment','background','layout','text','web','render'];
 export const BALLOON_SHAPES=['ellipse','thought','cloud','box','rounded','double_box','jagged','flash','burst','wavy','dashed','none'];
 export const TAIL_STYLES=['none','triangle','curved','dots','zigzag'];
+export const FONT_WEIGHTS=[300,400,500,700,900];
 export const LABELS={script:'脚本',visual:'演出',raw:'生成',line:'線',segment:'抜き',background:'背景',layout:'配置',text:'文字',web:'Web演出',render:'出力'};
 export const DEPS={script:[],visual:['script'],raw:['visual'],line:['raw'],segment:['line'],background:[],layout:[],text:[],web:[],render:['segment','background','layout','text','web']};
 export const LAYOUTS={
@@ -54,7 +55,7 @@ export function stageInput(master,page,panel,stage,settings={}) {
     case 'segment':return panel.asset?.locked ? {manual:panel.asset} : {segment:panel.segment,adapter:settings.mode,workflow:settings.workflows?.segment};
     case 'background':return {background:panel.background,adapter:settings.mode,workflow:settings.workflows?.background};
     case 'layout':return {...(page.composition===undefined?{}:{composition:page.composition}),layout_id:page.layout_id,layout:panel.layout,layers:panel.layers,background_transform:panel.background?.transform,legacy_effect:typeof panel.effects==='string'?panel.effects:undefined,balloons:panel.dialogue.map(d=>({id:d.id,balloon:d.balloon})),sfx:(panel.sfx??[]).map(s=>({id:s.id,x:s.x,y:s.y,w:s.w,h:s.h,rotation:s.rotation})),manual_override:panel.manual_override};
-    case 'text':return {dialogue:panel.dialogue.map(({direction_note:_,...rest})=>rest),sfx:(panel.sfx??[]).map(({id,text,image,font_family,color})=>({id,text,image,font_family,color})),style:master.style.text,locales:Object.fromEntries(Object.entries(master.locales??{}).map(([language,map])=>[language,Object.fromEntries([...panel.dialogue,...(panel.sfx??[])].filter(item=>map[item.id]!==undefined).map(item=>[item.id,map[item.id]]))]))};
+    case 'text':return {dialogue:panel.dialogue.map(({direction_note:_,...rest})=>rest),sfx:(panel.sfx??[]).map(({id,text,image,font_family,color,font_size,font_weight})=>({id,text,image,font_family,color,...(font_size!==undefined?{font_size}:{}),...(font_weight!==undefined?{font_weight}:{})})),style:master.style.text,locales:Object.fromEntries(Object.entries(master.locales??{}).map(([language,map])=>[language,Object.fromEntries([...panel.dialogue,...(panel.sfx??[])].filter(item=>map[item.id]!==undefined).map(item=>[item.id,map[item.id]]))]))};
     case 'web':return {motion:panel.motion??[],effects:Array.isArray(panel.effects)?panel.effects:[]};
     case 'render':return {renderer_version:3,pageSize:master.page_size};
   }
@@ -68,6 +69,7 @@ export function validateMaster(master) {
   required(Array.isArray(master.scenes)&&Array.isArray(master.characters),'scenes / characters が必要です');
   required(master.style?.visual&&master.style?.text,'style.visual / style.text が必要です');
   required(finite(master.style.text.font_size,8,80)&&finite(master.style.text.line_height,1,3),'文字サイズ・行間が範囲外です');
+  if(master.style.text.font_weight!==undefined)required(finite(master.style.text.font_weight,100,900),'文字の太さは100〜900で指定してください');
   required(['serif','sans-serif'].includes(master.style.text.font_family),'font_familyはserif / sans-serifで指定してください');
   if(master.locales!==undefined){required(master.locales&&typeof master.locales==='object'&&!Array.isArray(master.locales),'localesは言語コードをキーにしたオブジェクトにしてください');for(const map of Object.values(master.locales)){required(map&&typeof map==='object'&&!Array.isArray(map)&&Object.values(map).every(text=>typeof text==='string'),'翻訳はdialogue IDをキーにした文字列にしてください');}}
   required(finite(master.page_size?.width,200,4000)&&finite(master.page_size?.height,200,6000),'page_size は width / height が必要です');
@@ -137,6 +139,8 @@ export function validateMaster(master) {
         if(d.direction_note!==undefined)required(typeof d.direction_note==='string'&&d.direction_note.length<=2000,'演出意図（制作メモ）は2000文字以内の文字列にしてください');
         required(['vertical','horizontal'].includes(d.direction),'台詞のdirectionが不正です');
         required(['speech','thought','narration'].includes(d.type),'台詞のtypeが不正です');
+        if(d.font_size!==undefined)required(finite(d.font_size,8,120),'台詞の文字サイズは8〜120で指定してください');
+        if(d.font_weight!==undefined)required(finite(d.font_weight,100,900),'台詞の文字の太さは100〜900で指定してください');
         required(master.characters.some(c=>c.id===d.speaker),'speakerが見つかりません');
         required(d.balloon&&finite(d.balloon.x,-2,2)&&finite(d.balloon.y,-2,2)&&finite(d.balloon.w,.01,2)&&finite(d.balloon.h,.01,2),'吹き出しの座標が範囲外です');
         required(BALLOON_SHAPES.includes(d.balloon.shape),'吹き出しshapeが不正です');
@@ -152,6 +156,8 @@ export function validateMaster(master) {
           if(sfx.image!==null&&sfx.image!==undefined)required(/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(sfx.image),'効果音画像は読み込み済みPNGにしてください');
           required(finite(sfx.x,-2,2)&&finite(sfx.y,-2,2)&&finite(sfx.w,.01,2)&&finite(sfx.h,.01,2),'効果音の座標が範囲外です');
           required(finite(sfx.rotation,-180,180)&&['rock','reggae','gothic','rampart'].includes(sfx.font_family),'効果音の回転または書体が不正です');
+          if(sfx.font_size!==undefined)required(finite(sfx.font_size,8,240),'効果音の文字サイズは8〜240で指定してください');
+          if(sfx.font_weight!==undefined)required(finite(sfx.font_weight,100,900),'効果音の文字の太さは100〜900で指定してください');
         }
       }
       if(panel.asset?.file)required(/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(panel.asset.file),'asset.fileは読み込み済みPNGのパスが必要です');

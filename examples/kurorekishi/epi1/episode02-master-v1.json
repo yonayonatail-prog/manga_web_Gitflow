@@ -1,0 +1,3692 @@
+{
+  "schema_version": "1.0",
+  "title": "黒歴史回収課",
+  "subtitle": "第2話 先輩の指導",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no text, no speech bubbles, no panel borders baked into imagery",
+    "text": {
+      "font_size": 19,
+      "line_height": 1.32,
+      "font_family": "sans-serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "nao",
+      "name": "ナオ",
+      "prompt": "Japanese young man in early 20s, short neat black hair, dark eyes, polite and earnest appearance, wearing dark business casual suit jacket and crisp white shirt, clean monochrome manga lineart"
+    },
+    {
+      "id": "numata",
+      "name": "沼田英雄",
+      "prompt": "Middle-aged Japanese man, shoulder-length straight black hair, half-closed sleepy eyes, wearing black turtleneck sweater and gray trousers, trying to look cool and dignified, clean monochrome manga lineart"
+    },
+    {
+      "id": "aoi",
+      "name": "白瀬葵",
+      "prompt": "Japanese woman in late 20s, gentle warm smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot charm at chest, calm soothing demeanor, clean monochrome manga lineart"
+    },
+    {
+      "id": "receptionist",
+      "name": "受付担当者",
+      "prompt": "Japanese office receptionist in neat clean business suit or office uniform, calm composed polite expression, clean monochrome manga lineart"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_p001",
+      "name": "黒歴史回収課の事務室（配属二日目の朝）",
+      "direction": "前段: 第1話で二重線を引いたはずの報告書が、翌朝になっても直らず受付から差し戻されてきたところ。葵は朝から別件で席を外している。 / 位置(intro): 戻ってきた報告書の事情と、窓際の先輩・沼田英雄による「無言で回転椅子一周→半周戻り」の初対面を提示する / 引き: 椅子の失敗を無言でなかったことにした沼田が、堂々と先輩風を吹かせ始める"
+    },
+    {
+      "id": "scene_p002",
+      "name": "黒歴史回収課の事務室（沼田のデスク）",
+      "direction": "前段: 椅子の失態をスルーして先輩として名乗った沼田が、ナオの持つ差し戻し報告書に目を留めた。 / 位置(setup): 「肩書きに振り回されるな」と見当違いの説教をした沼田が新用紙を書かせるが、目の前で銀色の文字に書き換わってしまう / 引き: 勝手に銀文字へ変化した用紙を、二人が呆然と見つめたまま次ページへ"
+    },
+    {
+      "id": "scene_p003",
+      "name": "黒歴史回収課の事務室（指導の空回り1）",
+      "direction": "前段: 新しい用紙に書いた「黒歴史回収課」が、目の前で銀色の「漆黒騎士団・副団長」へ書き換わってしまった。 / 位置(comedic_turn): 「想定内」と言い訳する沼田の指示で二重線を引いた結果、銀色文字が二行へ増える悪化を招く / 引き: 一行から二行へ増えた銀文字を前に、白背景で「悪化した。」と急冷する"
+    },
+    {
+      "id": "scene_p004",
+      "name": "黒歴史回収課の事務室（赤いスタンプと四枚の報告書）",
+      "direction": "前段: 二重線で消す指導が裏目に出て、銀色の副団長が二行に増えてしまった。それでも沼田は引っ込みがつかなくなる。 / 位置(escalation): 沼田が赤い『訂正済』スタンプを連打して泥沼化し、気づけば机に四枚の漆黒騎士団報告書が並ぶ / 引き: 沼田が三枚目の白紙まで引き寄せた瞬間、ナオはついに「受付に確認してきます」と止める"
+    },
+    {
+      "id": "scene_p005",
+      "name": "事務室〜支局受付窓口",
+      "direction": "前段: 報告書が増え続けるのを止めるため、ナオは「受付に確認してきます」と宣言した。 / 位置(transition): 沼田の無言の葛藤からの保身承認と、受付窓口でのあっさりとした解決を描く / 引き: 納得して別紙を受け取ったナオが、事務室へ戻るとそこには葵が帰ってきている"
+    },
+    {
+      "id": "scene_p006",
+      "name": "黒歴史回収課の事務室（葵の帰還とまさかの大逆転）",
+      "direction": "前段: 受付で「現象の記録としてそのまま保管し別紙を書く」という解決策を得て、ナオが事務室へ戻ってきた。 / 位置(comedic_turn): 戻った葵が、沼田の失敗作である4枚の報告書を「訂正後の変化記録」として悪意なく高く評価し、沼田だけがすっかり得意になる / 引き: さっきまでの焦りを忘れて「経験の差」を語る沼田に、ナオは呆れつつ別紙を書き始める"
+    },
+    {
+      "id": "scene_p007",
+      "name": "黒歴史回収課の事務室（最終オチ）",
+      "direction": "前段: 無事に処理方針が決まり、ナオは別紙に経緯を書き始める。その隣で沼田は得意げに指導論を語り続けていた。 / 位置(resolution): 沼田が小声で「顧問とか、ないの？」と尋ねて朝から肩書きに執着していた本音が露呈し、第2話を締めくくる / 引き: いつか顧問になった先輩を見たら魔王はどんな顔をするだろうと想像し、部署に染まり始めるナオで終幕"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "scene_p001",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "[配属二日目と戻ってきた報告書の提示] 二重線が引かれたままの報告書用紙と付箋（画像に文字は焼き込まない） / 第1話の結末が原因で報告書が返ってきた状況を1コマに圧縮し、即座に本題へ入る",
+          "visual": {
+            "character": "nao",
+            "shot": "closeup",
+            "pose": "holding returned report form with double-strikethrough mark and sticky note attached",
+            "expression": "weary exasperated sigh (hands and shoulder frame)",
+            "prompt": "Foreground nao only, close-up of young man's hands holding returned paper report sheet with blank sticky note attached at top corner, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200101,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 576
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 1.0,
+              "h": 0.24
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "morning office desk surface with paper form showing blank ruled boxes and blank sticky note without legible text, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_01_01",
+              "speaker": "nao",
+              "text": "二重線で消したはずの\n『漆黒騎士団・副団長』は、\n朝になっても消えていなかった。",
+              "direction_note": "[配属二日目と戻ってきた報告書の提示] / 第1話からの繋がり説明 / 第1話の結末が原因で報告書が返ってきた状況を1コマに圧縮し、即座に本題へ入る",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.69,
+                "y": 0.06,
+                "w": 0.27,
+                "h": 0.8,
+                "shape": "box"
+              }
+            },
+            {
+              "id": "d001_01_02",
+              "speaker": "nao",
+              "text": "付箋：『所属部署を正式名称で\nご記入ください』",
+              "direction_note": "[配属二日目と戻ってきた報告書の提示] / 受付からの差し戻し付箋 / 第1話の結末が原因で報告書が返ってきた状況を1コマに圧縮し、即座に本題へ入る",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.36,
+                "y": 0.14,
+                "w": 0.27,
+                "h": 0.72,
+                "shape": "double_box"
+              }
+            },
+            {
+              "id": "d001_01_03",
+              "speaker": "nao",
+              "text": "いや、僕だってそうしたい。",
+              "direction_note": "[配属二日目と戻ってきた報告書の提示] / 心のツッコミ / 第1話の結末が原因で報告書が返ってきた状況を1コマに圧縮し、即座に本題へ入る",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.24,
+                "w": 0.26,
+                "h": 0.56,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_02",
+          "direction": "[謎の男性先輩の登場] 配属二日目朝の事務室。葵の席は空で、窓際に沼田が一人座っている / 背を向けて気取った返事をする沼田を見せ、回転椅子ギャグのフリを仕込む",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "entering morning office holding report paper while senior colleague sits facing window with back turned in swivel chair",
+            "expression": "polite alert morning greeting",
+            "prompt": "Foreground nao only, young Japanese man stepping inside morning office bowing politely with report sheet in hand, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200102,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.256,
+              "w": 0.491,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "quiet morning office room, empty colleague desk, sunlit window with swivel chair facing away showing silhouette back, monochrome manga background, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_02_01",
+              "speaker": "nao",
+              "text": "黒歴史回収課、配属二日目。\n葵さんは朝からノートの確認で\n不在らしい。",
+              "direction_note": "[謎の男性先輩の登場] / 心の中の状況確認 / 背を向けて気取った返事をする沼田を見せ、回転椅子ギャグのフリを仕込む",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.05,
+                "w": 0.26,
+                "h": 0.64,
+                "shape": "rounded"
+              }
+            },
+            {
+              "id": "d001_02_02",
+              "speaker": "nao",
+              "text": "おはようございます。\n昨日配属されたナオです",
+              "direction_note": "[謎の男性先輩の登場] / 元気で丁寧な挨拶 / 背を向けて気取った返事をする沼田を見せ、回転椅子ギャグのフリを仕込む",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.38,
+                "y": 0.08,
+                "w": 0.26,
+                "h": 0.62,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.34,
+                  "y": 0.74,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d001_02_03",
+              "speaker": "numata",
+              "text": "……ああ。君が",
+              "direction_note": "[謎の男性先輩の登場] / 重厚に気取った低い声 / 背を向けて気取った返事をする沼田を見せ、回転椅子ギャグのフリを仕込む",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.44,
+                "w": 0.24,
+                "h": 0.48,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.3,
+                  "y": 0.66,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_03",
+          "direction": "[回転椅子が勢いよく一周してしまう失敗] 事務室の窓際、回転する椅子 / セリフ無しで回転椅子が一周する様子を絵と回転矢印感あるSFXで見せる",
+          "visual": {
+            "character": "numata",
+            "shot": "wide",
+            "pose": "resting one hand on swivel chair armrest to turn slowly, unintentionally spinning full 360 degrees rapidly",
+            "expression": "brief blurred spin motion in chair",
+            "prompt": "Foreground numata only, middle-aged man in black turtleneck and gray trousers seated in office swivel chair spinning rapidly a full circle with coat-like motion blur lines, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200103,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.256,
+              "w": 0.491,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": [
+            {
+              "id": "ef_ep2_p1_03",
+              "preset": "speed",
+              "intensity": 0.6
+            }
+          ],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "sfx001_03_01",
+              "text": "シュルルッ！",
+              "image": null,
+              "x": 0.14,
+              "y": 0.12,
+              "w": 0.36,
+              "h": 0.26,
+              "rotation": -14,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_04",
+          "direction": "[元の位置に戻ってしまった気まずい無言の間] 白抜きの間（静まり返った事務室） / 完全無言（セリフ・SFXゼロ）の白抜きコマで「一周して元に戻った」シュールな沈黙を味わわせる",
+          "visual": {
+            "character": "numata",
+            "shot": "wide",
+            "pose": "stopped neatly right back at original position facing completely away from nao in awkward stillness",
+            "expression": "silent motionless back view",
+            "prompt": "Foreground numata only, middle-aged man with shoulder-length black hair sitting completely still in swivel chair facing fully away, awkward dead silence from behind, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200104,
+            "model": "workflow_default",
+            "width": 640,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.74,
+              "y": 0.552,
+              "w": 0.26,
+              "h": 0.448
+            }
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_05",
+          "direction": "[無言で半周だけ回って正対＆内心ツッコミ] 窓辺のデスク / 禁止台詞「こっちに回ってくれる」を一切使わず、無言の半周正対とナオの内心フラッシュツッコミで第1の笑いの山を決める",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "calmly rotating final half-turn without speaking to face nao directly, acting as if nothing happened",
+            "expression": "cool half-closed sleepy eyes pretending total composure",
+            "prompt": "Foreground numata only, middle-aged man with shoulder-length black hair and half-closed sleepy eyes calmly facing forward in swivel chair with composed dignified pose, black turtleneck, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200105,
+            "model": "workflow_default",
+            "width": 640,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.4,
+              "y": 0.552,
+              "w": 0.322,
+              "h": 0.448
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office window desk behind swivel chair, quiet morning daylight, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_05_01",
+              "speaker": "nao",
+              "text": "……今の一周、何だったんだ。",
+              "direction_note": "[無言で半周だけ回って正対＆内心ツッコミ] / ウニフラッシュ気味の素早い心のツッコミ / 禁止台詞「こっちに回ってくれる」を一切使わず、無言の半周正対とナオの内心フラッシュツッコミで第1の笑いの山を決める",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.08,
+                "w": 0.44,
+                "h": 0.42,
+                "shape": "flash"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx001_05_01",
+              "text": "スゥ…",
+              "image": null,
+              "x": 0.6,
+              "y": 0.66,
+              "w": 0.28,
+              "h": 0.22,
+              "rotation": -4,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_06",
+          "direction": "[沼田英雄の自己紹介と保身] 事務室内 / 何事もなかったように満足げにうなずく沼田と、大人の対応で合わせるナオの関係性を確定する",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "crossing arms and nodding approvingly as nao bows politely",
+            "expression": "self-satisfied senior poise",
+            "prompt": "Foreground numata only, middle-aged man in black turtleneck nodding with smug dignified poise and half-closed eyes, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200106,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.552,
+              "w": 0.382,
+              "h": 0.448
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office interior desk side, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_06_01",
+              "speaker": "numata",
+              "text": "僕が君の先輩、沼田英雄だ。\nまあ、分からないことがあれば\n何でも聞きなさい",
+              "direction_note": "[沼田英雄の自己紹介と保身] / 尊大な先輩風 / 何事もなかったように満足げにうなずく沼田と、大人の対応で合わせるナオの関係性を確定する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.54,
+                "y": 0.05,
+                "w": 0.42,
+                "h": 0.56,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.64,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d001_06_02",
+              "speaker": "nao",
+              "text": "よろしくお願いします",
+              "direction_note": "[沼田英雄の自己紹介と保身] / 素直な挨拶 / 何事もなかったように満足げにうなずく沼田と、大人の対応で合わせるナオの関係性を確定する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.26,
+                "w": 0.32,
+                "h": 0.42,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.36,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d001_06_03",
+              "speaker": "nao",
+              "text": "どうやら椅子の件は\nなかったことになったらしい。",
+              "direction_note": "[沼田英雄の自己紹介と保身] / 呆れた心の締め / 何事もなかったように満足げにうなずく沼田と、大人の対応で合わせるナオの関係性を確定する",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.7,
+                "w": 0.46,
+                "h": 0.26,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_002",
+      "scene_id": "scene_p002",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p002_01",
+          "direction": "[報告書の受け渡し] 沼田のデスク周辺 / 同じ書類を挟む二人の対立軸（正しく出したいナオ vs 有能に見られたい沼田）を立ち上げる",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "extending one hand casually from swivel chair while nao hands over returned paper form",
+            "expression": "casual poised senior look",
+            "prompt": "Foreground numata only, middle-aged man in black turtleneck sitting in swivel chair reaching out one hand casually to receive paper sheet, half-closed eyes, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200201,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk corner and window light, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d002_01_01",
+              "speaker": "numata",
+              "text": "それで、朝から何を\n持っているの？",
+              "direction_note": "[報告書の受け渡し] / 鷹揚な問いかけ / 同じ書類を挟む二人の対立軸（正しく出したいナオ vs 有能に見られたい沼田）を立ち上げる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.66,
+                "y": 0.06,
+                "w": 0.28,
+                "h": 0.64,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.54,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d002_01_02",
+              "speaker": "nao",
+              "text": "昨日の報告書が\n戻ってきまして",
+              "direction_note": "[報告書の受け渡し] / 丁寧な相談 / 同じ書類を挟む二人の対立軸（正しく出したいナオ vs 有能に見られたい沼田）を立ち上げる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.16,
+                "w": 0.28,
+                "h": 0.66,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.34,
+                  "y": 0.66,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_02",
+          "direction": "[所属欄の確認と現象説明] 手元の報告書用紙 / 怪異現象の説明をナオから聞いたのに、次コマで沼田が全然的外れな説教を始める落差への準備",
+          "visual": {
+            "character": "numata",
+            "shot": "closeup",
+            "pose": "holding paper form closer as half-closed eyes pause on affiliation line",
+            "expression": "narrowed contemplative gaze",
+            "prompt": "Foreground numata only, close-up of middle-aged man with shoulder-length black hair peering down at paper sheet with half-closed sleepy eyes, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200202,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "paper document edge held near chest, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d002_02_01",
+              "speaker": "numata",
+              "text": "ほう……\n『漆黒騎士団・副団長』？",
+              "direction_note": "[所属欄の確認と現象説明] / 意味ありげな呟き / 怪異現象の説明をナオから聞いたのに、次コマで沼田が全然的外れな説教を始める落差への準備",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.66,
+                "y": 0.05,
+                "w": 0.29,
+                "h": 0.68,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.55,
+                  "y": 0.62,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d002_02_02",
+              "speaker": "nao",
+              "text": "はい。それが勝手に\n書き換わるんです",
+              "direction_note": "[所属欄の確認と現象説明] / 事実の説明 / 怪異現象の説明をナオから聞いたのに、次コマで沼田が全然的外れな説教を始める落差への準備",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.16,
+                "w": 0.28,
+                "h": 0.66,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.34,
+                  "y": 0.66,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_03",
+          "direction": "[見当違いの社会人論] 劇画風トーンの抽象背景 / 「肩書きを欲しがっている」と勝手に誤解して格好よく説教するズレを強調する",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "leaning deep back into swivel chair looking upward in theatrical lecturing pose",
+            "expression": "pompous dramatic lecturing face",
+            "prompt": "Foreground numata only, middle-aged man in black turtleneck leaning far back in swivel chair striking pompous philosophical pose, dramatic shading, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200203,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.286,
+              "w": 0.491,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "tone",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d002_03_01",
+              "speaker": "numata",
+              "text": "君ねえ。\n社会人は、肩書きに振り回されちゃ\nいけない。特に新人のうちはね",
+              "direction_note": "[見当違いの社会人論] / ドヤ顔の的外れな説教 / 「肩書きを欲しがっている」と勝手に誤解して格好よく説教するズレを強調する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.06,
+                "w": 0.32,
+                "h": 0.8,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.52,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_04",
+          "direction": "[噛み合わない返答と謎の理解] 白抜きの間 / 「分かってるよ」の全く分かっていなさを、枠なしツッコミで一刀両断する",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "waving both hands in flustered correction while senior nods smugly with closed eyes",
+            "expression": "earnest flustered confusion",
+            "prompt": "Foreground nao only, young Japanese man waving hands slightly in polite flustered denial, confused eyes, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200204,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.286,
+              "w": 0.491,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d002_04_01",
+              "speaker": "nao",
+              "text": "いえ、肩書きが欲しい\nわけじゃなくて",
+              "direction_note": "[噛み合わない返答と謎の理解] / 必死の否定 / 「分かってるよ」の全く分かっていなさを、枠なしツッコミで一刀両断する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.05,
+                "w": 0.28,
+                "h": 0.58,
+                "shape": "wavy",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d002_04_02",
+              "speaker": "numata",
+              "text": "分かってるよ。\nだから僕が教えてあげるんだ",
+              "direction_note": "[噛み合わない返答と謎の理解] / 妙に自信満々 / 「分かってるよ」の全く分かっていなさを、枠なしツッコミで一刀両断する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.36,
+                "y": 0.06,
+                "w": 0.28,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.42,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d002_04_03",
+              "speaker": "nao",
+              "text": "何を分かっているのかは分からない。",
+              "direction_note": "[噛み合わない返答と謎の理解] / 冷静な心のツッコミ / 「分かってるよ」の全く分かっていなさを、枠なしツッコミで一刀両断する",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.66,
+                "w": 0.38,
+                "h": 0.28,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_05",
+          "direction": "[新しい用紙への記入] デスク上の新しい報告書用紙 / いったん普通に書けたように見せて「よし。」と溜めた直後、次コマで怪異を発動させる",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "sliding crisp blank form onto desk while nao leans over carefully writing with pen",
+            "expression": "focused careful writing",
+            "prompt": "Foreground nao only, young Japanese man leaning forward writing slowly and carefully with pen on fresh blank report sheet, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200205,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.582,
+              "w": 0.491,
+              "h": 0.418
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk top with fresh blank paper form without text, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d002_05_01",
+              "speaker": "numata",
+              "text": "まず、新しい用紙を\n使ってごらん",
+              "direction_note": "[新しい用紙への記入] / 師匠ぶった指示 / いったん普通に書けたように見せて「よし。」と溜めた直後、次コマで怪異を発動させる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.05,
+                "w": 0.27,
+                "h": 0.56,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.54,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d002_05_02",
+              "speaker": "nao",
+              "text": "所属欄にゆっくりと書いた。\n『黒歴史回収課』",
+              "direction_note": "[新しい用紙への記入] / 丁寧な記入の心の声 / いったん普通に書けたように見せて「よし。」と溜めた直後、次コマで怪異を発動させる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.08,
+                "w": 0.3,
+                "h": 0.58,
+                "shape": "rounded"
+              }
+            },
+            {
+              "id": "d002_05_03",
+              "speaker": "nao",
+              "text": "よし。",
+              "direction_note": "[新しい用紙への記入] / 一瞬の安堵 / いったん普通に書けたように見せて「よし。」と溜めた直後、次コマで怪異を発動させる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.7,
+                "w": 0.2,
+                "h": 0.24,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.28,
+                  "y": 0.78,
+                  "style": "dots"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx002_05_01",
+              "text": "カリカリ…",
+              "image": null,
+              "x": 0.42,
+              "y": 0.7,
+              "w": 0.28,
+              "h": 0.18,
+              "rotation": -6,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_06",
+          "direction": "[銀色文字への怪異変化（めくり引き）] デスク上の報告書、黒い線が薄れ銀色に光り変わる演出（文字は画像内に描かない） / 二人が見つめるまま銀文字の変化でページを切り、次ページ右上1コマ目の沼田の反応へのめくり引きを作る",
+          "visual": {
+            "character": "nao",
+            "shot": "closeup",
+            "pose": "staring side-by-side downward as fresh paper form gleams with metallic silver glow",
+            "expression": "frozen intense stare",
+            "prompt": "Foreground nao only, young Japanese man's tense hands and lower chin leaning closely over glowing paper form on desk as faint silver shimmer rises, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200206,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.582,
+              "w": 0.491,
+              "h": 0.418
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "close-up report paper surface with fading dark mark replaced by shimmering metallic silver line without legible text, eerie tone shading, monochrome manga background, no people, no text"
+          },
+          "effects": "tone",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d002_06_01",
+              "speaker": "nao",
+              "text": "その瞬間、黒い文字がすうっと薄れ\n銀色に変わった。\n『漆黒騎士団・副団長』",
+              "direction_note": "[銀色文字への怪異変化（めくり引き）] / 怪異の再発動 / 二人が見つめるまま銀文字の変化でページを切り、次ページ右上1コマ目の沼田の反応へのめくり引きを作る",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.06,
+                "w": 0.36,
+                "h": 0.68,
+                "shape": "double_box"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx002_06_01",
+              "text": "スゥッ…キラッ",
+              "image": null,
+              "x": 0.52,
+              "y": 0.66,
+              "w": 0.4,
+              "h": 0.22,
+              "rotation": -8,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_003",
+      "scene_id": "scene_p003",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p003_01",
+          "direction": "[めくり即リアクションの「想定内」ポーズ] 事務室内 / 驚愕せずに「確認できたね」とスカすボケの妙な落ち着きをめくり1コマ目に置く",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "holding up newly transformed sheet toward senior while senior nods once calmly",
+            "expression": "deadpan disbelief vs forced calm nod",
+            "prompt": "Foreground numata only, middle-aged man with half-closed sleepy eyes nodding once with overly calm composure, black turtleneck, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200301,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk space, clean simple lines, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d003_01_01",
+              "speaker": "nao",
+              "text": "……ね？",
+              "direction_note": "[めくり即リアクションの「想定内」ポーズ] / 淡々とした確認 / 驚愕せずに「確認できたね」とスカすボケの妙な落ち着きをめくり1コマ目に置く",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.06,
+                "w": 0.22,
+                "h": 0.52,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.62,
+                  "y": 0.66,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d003_01_02",
+              "speaker": "numata",
+              "text": "うん。確認できたね",
+              "direction_note": "[めくり即リアクションの「想定内」ポーズ] / 平静を装った声 / 驚愕せずに「確認できたね」とスカすボケの妙な落ち着きをめくり1コマ目に置く",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.14,
+                "w": 0.28,
+                "h": 0.64,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.34,
+                  "y": 0.62,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_02",
+          "direction": "[見え透いた言い訳と即ツッコミ] 事務室内 / flash思考枠でキレのある即断ツッコミを入れ、沼田の小物感（弱さ・保身）を確定させる",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "touching chin calmly pretending everything went according to plan as nao glares suspiciously",
+            "expression": "smug bluffing composure",
+            "prompt": "Foreground numata only, middle-aged man touching chin knowingly with half-closed eyes pretending everything was intentional, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200302,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d003_02_01",
+              "speaker": "numata",
+              "text": "こういうことも想定して、\nまず書かせたんだよ",
+              "direction_note": "[見え透いた言い訳と即ツッコミ] / 苦しい後付け説明 / flash思考枠でキレのある即断ツッコミを入れ、沼田の小物感（弱さ・保身）を確定させる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.66,
+                "y": 0.06,
+                "w": 0.3,
+                "h": 0.66,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.54,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d003_02_02",
+              "speaker": "nao",
+              "text": "絶対うそだ。",
+              "direction_note": "[見え透いた言い訳と即ツッコミ] / ウニフラッシュの即断ツッコミ / flash思考枠でキレのある即断ツッコミを入れ、沼田の小物感（弱さ・保身）を確定させる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.14,
+                "w": 0.28,
+                "h": 0.58,
+                "shape": "flash"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_03",
+          "direction": "[二重線指示と成長論のズレ] 事務室内 / 「昨日より成長してるだろう」という無意味な名言と直後の素朴な正論ツッコミの落差を畳み掛ける",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "raising one index finger pompously to preach growth while nao stares in deadpan incredulity",
+            "expression": "self-important lecturing vs tired disbelief",
+            "prompt": "Foreground numata only, middle-aged man raising index finger solemnly preaching nonsense wisdom with half-closed eyes, black turtleneck, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200303,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 576
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.266,
+              "w": 1.0,
+              "h": 0.29
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office workspace wall behind characters, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d003_03_01",
+              "speaker": "numata",
+              "text": "では、上から二重線を引いて、\n正式名称を書いてみよう",
+              "direction_note": "[二重線指示と成長論のズレ] / したり顔の指導 / 「昨日より成長してるだろう」という無意味な名言と直後の素朴な正論ツッコミの落差を畳み掛ける",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.74,
+                "y": 0.05,
+                "w": 0.23,
+                "h": 0.72,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.62,
+                  "y": 0.56,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d003_03_02",
+              "speaker": "nao",
+              "text": "昨日もやりました",
+              "direction_note": "[二重線指示と成長論のズレ] / 素早い事実ツッコミ / 「昨日より成長してるだろう」という無意味な名言と直後の素朴な正論ツッコミの落差を畳み掛ける",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.54,
+                "y": 0.28,
+                "w": 0.18,
+                "h": 0.62,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.78,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d003_03_03",
+              "speaker": "numata",
+              "text": "昨日は昨日。今日の君は\n昨日より一日成長してるだろう？",
+              "direction_note": "[二重線指示と成長論のズレ] / もっともらしい無意味名言 / 「昨日より成長してるだろう」という無意味な名言と直後の素朴な正論ツッコミの落差を畳み掛ける",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.27,
+                "y": 0.06,
+                "w": 0.24,
+                "h": 0.74,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.38,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d003_03_04",
+              "speaker": "nao",
+              "text": "成長と怪異に何の関係があるんだ。",
+              "direction_note": "[二重線指示と成長論のズレ] / 鋭い心のツッコミ / 「昨日より成長してるだろう」という無意味な名言と直後の素朴な正論ツッコミの落差を畳み掛ける",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.03,
+                "y": 0.18,
+                "w": 0.22,
+                "h": 0.68,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_04",
+          "direction": "[実験実行と数秒の溜め] 机の上の報告書 / 実行から数秒間の沈黙を無言コマで取り、次の悪化オチのインパクトを跳ね上げる",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "drawing double line and writing below while senior watches expectantly with crossed arms",
+            "expression": "skeptical anticipation",
+            "prompt": "Foreground nao only, young Japanese man finishing writing on paper form and laying pen down to wait while watching cautiously, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200304,
+            "model": "workflow_default",
+            "width": 640,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.7,
+              "y": 0.572,
+              "w": 0.3,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk surface with paper form and pen, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "sfx003_04_01",
+              "text": "カキカキ… ジッ…",
+              "image": null,
+              "x": 0.1,
+              "y": 0.14,
+              "w": 0.76,
+              "h": 0.2,
+              "rotation": -5,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_05",
+          "direction": "[二行への増殖結果] 銀色のラインが二行に増えた報告書用紙のクローズアップ（文字は画像内に描かない） / double_box で二行に増えた事実をそのまま並べて視覚的な可笑しさを出す",
+          "visual": {
+            "character": "nao",
+            "shot": "closeup",
+            "pose": "looking closely at sheet as two gleaming lines appear in affiliation section",
+            "expression": "frozen eye widening",
+            "prompt": "Foreground nao only, close-up of young man's shocked eyes and hands looking down at paper sheet with two glowing metallic lines, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200305,
+            "model": "workflow_default",
+            "width": 640,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.33,
+              "y": 0.572,
+              "w": 0.352,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "close-up report sheet with double strikethrough and two shimmering silver lines without legible text, monochrome manga background, no people, no text"
+          },
+          "effects": [
+            {
+              "id": "ef_ep2_p3_05",
+              "preset": "focus",
+              "intensity": 0.6,
+              "center": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d003_05_01",
+              "speaker": "nao",
+              "text": "数秒後、銀色の文字が二行になった。\n『漆黒騎士団・副団長』\n『漆黒騎士団・副団長』",
+              "direction_note": "[二行への増殖結果] / 容赦ない増殖事実 / double_box で二行に増えた事実をそのまま並べて視覚的な可笑しさを出す",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.06,
+                "w": 0.48,
+                "h": 0.62,
+                "shape": "double_box"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx003_05_01",
+              "text": "キラキラッ",
+              "image": null,
+              "x": 0.44,
+              "y": 0.7,
+              "w": 0.48,
+              "h": 0.2,
+              "rotation": -6,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_06",
+          "direction": "[白背景スンッ急冷「悪化した。」] 真っ白な無背景（急冷のスンッ落差） / surreal-gagの「白背景スンッ急冷」を使い、一行の「悪化した。」だけで鮮やかにオチを落とす",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "standing rigidly side-by-side staring blankly down at desk in stark white freeze",
+            "expression": "utterly deadpan silence",
+            "prompt": "Foreground nao only, young Japanese man standing stiffly staring down blankly with tiny dot eyes in stark white comic freeze, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200306,
+            "model": "workflow_default",
+            "width": 640,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.572,
+              "w": 0.312,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d003_06_01",
+              "speaker": "nao",
+              "text": "悪化した。",
+              "direction_note": "[白背景スンッ急冷「悪化した。」] / 白背景の極小乾いたツッコミ / surreal-gagの「白背景スンッ急冷」を使い、一行の「悪化した。」だけで鮮やかにオチを落とす",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.36,
+                "h": 0.34,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_004",
+      "scene_id": "scene_p004",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p004_01",
+          "direction": "[赤いスタンプの投入] デスクと赤い事務スタンプの衝撃 / 切り札のようにスタンプを押す勢いと、大したことのない『訂正済』のギャップを作る",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "pulling red office stamp from desk drawer and slamming it firmly down onto paper",
+            "expression": "triumphant trump-card grin",
+            "prompt": "Foreground numata only, middle-aged man in black turtleneck firmly stamping red rubber stamp down onto desk paper with confident dramatic flair, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200401,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "desk surface with open drawer and red office stamp impact, monochrome manga background, no people, no text"
+          },
+          "effects": [
+            {
+              "id": "ef_ep2_p4_01",
+              "preset": "focus",
+              "intensity": 0.55,
+              "center": {
+                "x": 0.5,
+                "y": 0.55
+              }
+            }
+          ],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d004_01_01",
+              "speaker": "numata",
+              "text": "こういう時のために、\nちゃんとあるんだよ",
+              "direction_note": "[赤いスタンプの投入] / 秘密兵器を出したつもり / 切り札のようにスタンプを押す勢いと、大したことのない『訂正済』のギャップを作る",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.05,
+                "w": 0.28,
+                "h": 0.66,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d004_01_02",
+              "speaker": "nao",
+              "text": "力強く押された文字は『訂正済』。",
+              "direction_note": "[赤いスタンプの投入] / スタンプの内容 / 切り札のようにスタンプを押す勢いと、大したことのない『訂正済』のギャップを作る",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.14,
+                "w": 0.28,
+                "h": 0.66,
+                "shape": "double_box"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx004_01_01",
+              "text": "バンッ！",
+              "image": null,
+              "x": 0.38,
+              "y": 0.66,
+              "w": 0.28,
+              "h": 0.26,
+              "rotation": -12,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_02",
+          "direction": "[効かないスタンプの連打] 銀色の文字が消えないままスタンプが重なっていく用紙（文字は画像内に描かない） / 「『訂正済』『訂正済』それでも銀色の副団長は二人いる」というシュールな文字対比を見せる",
+          "visual": {
+            "character": "numata",
+            "shot": "closeup",
+            "pose": "pressing stamp down a second time firmly onto unchanged silver lines on paper",
+            "expression": "tightening determined grip",
+            "prompt": "Foreground numata only, close-up of man's hand slamming office rubber stamp onto paper form again over faint glowing lines, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200402,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "report sheet with two bright red blank rectangular stamp marks over two untouched silver lines without legible text, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d004_02_01",
+              "speaker": "nao",
+              "text": "『訂正済』『訂正済』",
+              "direction_note": "[効かないスタンプの連打] / 重ねて押された赤いスタンプ印字の認識 / 「『訂正済』『訂正済』それでも銀色の副団長は二人いる」というシュールな文字対比を見せる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.06,
+                "w": 0.3,
+                "h": 0.64,
+                "shape": "double_box"
+              }
+            },
+            {
+              "id": "d004_02_02",
+              "speaker": "nao",
+              "text": "それでも銀色の副団長は二人いる。",
+              "direction_note": "[効かないスタンプの連打] / 乾いた心のツッコミ / 「『訂正済』『訂正済』それでも銀色の副団長は二人いる」というシュールな文字対比を見せる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.18,
+                "w": 0.3,
+                "h": 0.62,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx004_02_01",
+              "text": "ドンッ！",
+              "image": null,
+              "x": 0.36,
+              "y": 0.62,
+              "w": 0.26,
+              "h": 0.26,
+              "rotation": -8,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_03",
+          "direction": "[額に汗がにじむ苦しい強がり] 縦線トーンの気まずい背景 / 「押す場所が違うんだ」という現実逃避と額の汗で沼田の弱さ・必死さを可愛く見せる",
+          "visual": {
+            "character": "numata",
+            "shot": "closeup",
+            "pose": "gripping rubber stamp tightly with visible beads of sweat forming on forehead",
+            "expression": "sweating stubborn pride",
+            "prompt": "Foreground numata only, close-up of middle-aged man with shoulder-length black hair sweating visibly on forehead while stubbornly gripping stamp, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200403,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.58,
+              "y": 0.286,
+              "w": 0.42,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "tone",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d004_03_01",
+              "speaker": "nao",
+              "text": "先輩",
+              "direction_note": "[額に汗がにじむ苦しい強がり] / 静かに止める呼びかけ / 「押す場所が違うんだ」という現実逃避と額の汗で沼田の弱さ・必死さを可愛く見せる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.06,
+                "w": 0.22,
+                "h": 0.44,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.66,
+                  "y": 0.62,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d004_03_02",
+              "speaker": "numata",
+              "text": "分かってる。\n押す場所が違うんだ",
+              "direction_note": "[額に汗がにじむ苦しい強がり] / プライドの意地 / 「押す場所が違うんだ」という現実逃避と額の汗で沼田の弱さ・必死さを可愛く見せる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.12,
+                "w": 0.32,
+                "h": 0.66,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.4,
+                  "y": 0.6,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx004_03_01",
+              "text": "タラ…",
+              "image": null,
+              "x": 0.62,
+              "y": 0.66,
+              "w": 0.26,
+              "h": 0.22,
+              "rotation": -5,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_04",
+          "direction": "[葵への連絡提案をプライドで却下] 事務デスク / 葵に頼りたくないだけの保身を「自分で考える力」と言い換える滑稽さを強調する",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "stopping hand mid-air momentarily at mention of aoi before resuming stamp lecture",
+            "expression": "defensive pride masked as mentor advice",
+            "prompt": "Foreground numata only, middle-aged man freezing mid-motion holding rubber stamp then lecturing stiffly to defend pride, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200404,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.286,
+              "w": 0.562,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk corner with desk telephone visible in corner, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d004_04_01",
+              "speaker": "nao",
+              "text": "いったん葵さんに連絡して\n聞いてみますか？",
+              "direction_note": "[葵への連絡提案をプライドで却下] / 穏やかな解決提案 / 葵に頼りたくないだけの保身を「自分で考える力」と言い換える滑稽さを強調する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.05,
+                "w": 0.25,
+                "h": 0.66,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.64,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d004_04_02",
+              "speaker": "numata",
+              "text": "君、それはよくないな",
+              "direction_note": "[葵への連絡提案をプライドで却下] / 急な真面目風阻止 / 葵に頼りたくないだけの保身を「自分で考える力」と言い換える滑稽さを強調する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.48,
+                "y": 0.08,
+                "w": 0.22,
+                "h": 0.58,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.48,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d004_04_03",
+              "speaker": "nao",
+              "text": "何がですか？",
+              "direction_note": "[葵への連絡提案をプライドで却下] / 素朴な疑問 / 葵に頼りたくないだけの保身を「自分で考える力」と言い換える滑稽さを強調する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.28,
+                "y": 0.54,
+                "w": 0.18,
+                "h": 0.38,
+                "shape": "none"
+              }
+            },
+            {
+              "id": "d004_04_04",
+              "speaker": "numata",
+              "text": "何でもすぐ人に聞くと、\n自分で考える力が育たないよ",
+              "direction_note": "[葵への連絡提案をプライドで却下] / 保身のための説教 / 葵に頼りたくないだけの保身を「自分で考える力」と言い換える滑稽さを強調する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.03,
+                "y": 0.08,
+                "w": 0.24,
+                "h": 0.74,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.3,
+                  "y": 0.64,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx004_04_01",
+              "text": "ドンッ！",
+              "image": null,
+              "x": 0.5,
+              "y": 0.7,
+              "w": 0.22,
+              "h": 0.22,
+              "rotation": -12,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_05",
+          "direction": "[机に並んだ四枚の漆黒騎士団報告書] 『訂正済』だらけの報告書が四枚ずらりと並んだ広いデスク（文字は画像内に描かない） / 「増えた」状況を4枚の並びとして俯瞰で見せ、第2の笑いの山を視覚的に完成させる",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "looking down helplessly at desk covered in four stamped report sheets while senior reaches for fifth blank sheet",
+            "expression": "overwhelmed disbelief",
+            "prompt": "Foreground nao only, young Japanese man staring down helplessly across office desk spread with four stamped report forms, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200405,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.46,
+              "y": 0.572,
+              "w": 0.54,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "high-angle desk top lined with four stamped paper report forms side-by-side without legible text, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d004_05_01",
+              "speaker": "nao",
+              "text": "気づけば机に『訂正済』の報告書が四枚。\n二枚は僕、残り二枚は先輩の手本。\n全部、所属が漆黒騎士団になっている。",
+              "direction_note": "[机に並んだ四枚の漆黒騎士団報告書] / エスカレーションの視覚的総括 / 「増えた」状況を4枚の並びとして俯瞰で見せ、第2の笑いの山を視覚的に完成させる",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.06,
+                "w": 0.38,
+                "h": 0.68,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_06",
+          "direction": "[三枚目引き寄せへのストップ宣言] 事務室デスク / 三枚目の白紙を引き寄せた時点で止めるナオの切実さで、次ページの沼田の切り返しを受けやすくする",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "standing up decisively to stop senior from pulling a third blank form",
+            "expression": "firm urgent intervention",
+            "prompt": "Foreground nao only, young Japanese man standing up firmly holding hand out to stop more blank paper forms, earnest serious look, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200406,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.572,
+              "w": 0.442,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk edge with stack of fresh blank forms, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d004_06_01",
+              "speaker": "nao",
+              "text": "先輩。僕、受付に\n確認してきます",
+              "direction_note": "[三枚目引き寄せへのストップ宣言] / 決意のストップ / 三枚目の白紙を引き寄せた時点で止めるナオの切実さで、次ページの沼田の切り返しを受けやすくする",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.05,
+                "w": 0.32,
+                "h": 0.58,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.54,
+                  "y": 0.56,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d004_06_02",
+              "speaker": "numata",
+              "text": "……ん？",
+              "direction_note": "[三枚目引き寄せへのストップ宣言] / 素の間の抜けた返事 / 三枚目の白紙を引き寄せた時点で止めるナオの切実さで、次ページの沼田の切り返しを受けやすくする",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.38,
+                "y": 0.54,
+                "w": 0.2,
+                "h": 0.38,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.42,
+                  "y": 0.88,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d004_06_03",
+              "speaker": "nao",
+              "text": "このままだと、\nどんどん増えるので",
+              "direction_note": "[三枚目引き寄せへのストップ宣言] / 正直で止めざるを得ない理由 / 三枚目の白紙を引き寄せた時点で止めるナオの切実さで、次ページの沼田の切り返しを受けやすくする",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.14,
+                "w": 0.3,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.36,
+                  "y": 0.64,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx004_06_01",
+              "text": "スッ…",
+              "image": null,
+              "x": 0.66,
+              "y": 0.68,
+              "w": 0.24,
+              "h": 0.18,
+              "rotation": -4,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_005",
+      "scene_id": "scene_p005",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p005_01",
+          "direction": "[沼田の視線往復（僕→銀文字→僕）] 机の上の銀色文字の気配（視線の往来） / 「僕を見た→銀文字を見た→もう一度僕を見た」という視線の間を無言コマでじっくり見せる",
+          "visual": {
+            "character": "numata",
+            "shot": "closeup",
+            "pose": "glancing silently between nao, silver writing on desk, and nao again",
+            "expression": "silent calculating half-closed eyes",
+            "prompt": "Foreground numata only, close-up of middle-aged man glancing thoughtfully between young colleague and desk paper in silent internal face-saving debate, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200501,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.56,
+              "y": 0.0,
+              "w": 0.44,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "sfx005_01_01",
+              "text": "チラッ… ジッ…",
+              "image": null,
+              "x": 0.08,
+              "y": 0.68,
+              "w": 0.36,
+              "h": 0.2,
+              "rotation": -4,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_02",
+          "direction": "[現場判断への見事な乗っかり] 白抜きのシンプルな背景 / 人の案を「現場判断」と言い換えて自分の手柄風に受け入れる沼田への、乾いたツッコミを置く",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "nodding magnanimously as if granting executive approval while nao bows out wryly",
+            "expression": "benevolent boss act",
+            "prompt": "Foreground numata only, middle-aged man in black turtleneck nodding sagely like a generous mentor approving the idea, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200502,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.542,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d005_02_01",
+              "speaker": "numata",
+              "text": "そうだね。現場判断も大事だ",
+              "direction_note": "[現場判断への見事な乗っかり] / あたかも許可を与えたような声 / 人の案を「現場判断」と言い換えて自分の手柄風に受け入れる沼田への、乾いたツッコミを置く",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.06,
+                "w": 0.31,
+                "h": 0.64,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.52,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d005_02_02",
+              "speaker": "nao",
+              "text": "今のは誰の判断だったのだろう。",
+              "direction_note": "[現場判断への見事な乗っかり] / 静かな心のツッコミ / 人の案を「現場判断」と言い換えて自分の手柄風に受け入れる沼田への、乾いたツッコミを置く",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.26,
+                "w": 0.34,
+                "h": 0.54,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_03",
+          "direction": "[受付窓口でのあっさり解決] 支局の明るい受付カウンター / これまでの苦労が嘘のように受付であっさり解決策が出る落差を見せる",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "nodding matter-of-factly behind municipal reception counter while handing over separate attachment sheet",
+            "expression": "calm efficient professionalism",
+            "prompt": "Foreground receptionist only, neat office reception staff behind bright counter nodding matter-of-factly while handing out supplementary blank form, calm friendly smile, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200503,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 576
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.286,
+              "w": 1.0,
+              "h": 0.35
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "bright tidy branch reception counter window with document trays, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d005_03_01",
+              "speaker": "receptionist",
+              "text": "異常現象が続いているんですね。\n正式名称を無理に書き直さず、\nこの用紙はそのまま保管して\n別紙に経緯を書いてください",
+              "direction_note": "[受付窓口でのあっさり解決] / 慣れた実務的回答 / これまでの苦労が嘘のように受付であっさり解決策が出る落差を見せる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.66,
+                "y": 0.06,
+                "w": 0.3,
+                "h": 0.8,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_04",
+          "direction": "[納得できる合理的理由の確認] 受付カウンター / 「現象の記録にもなりますから」という一言が、次のページの4枚添付ギャグへの見事な伏線になる",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "blinking in pleasant surprise across counter while receptionist smiles calmly",
+            "expression": "relieved surprised understanding",
+            "prompt": "Foreground nao only, young Japanese man blinking in pleasant relieved surprise while holding supplementary report form at counter, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200504,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.652,
+              "w": 0.491,
+              "h": 0.348
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "reception counter top with form sheets, clean monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d005_04_01",
+              "speaker": "nao",
+              "text": "それでいいんですか？",
+              "direction_note": "[納得できる合理的理由の確認] / 拍子抜けの確認 / 「現象の記録にもなりますから」という一言が、次のページの4枚添付ギャグへの見事な伏線になる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.06,
+                "w": 0.27,
+                "h": 0.58,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d005_04_02",
+              "speaker": "receptionist",
+              "text": "現象の記録にもなりますから",
+              "direction_note": "[納得できる合理的理由の確認] / プロらしい一言 / 「現象の記録にもなりますから」という一言が、次のページの4枚添付ギャグへの見事な伏線になる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.16,
+                "w": 0.28,
+                "h": 0.66,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.36,
+                  "y": 0.62,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_05",
+          "direction": "[別紙を受け取って戻る安堵] 3階の庁舎廊下 / 一度ほっとした気持ちで事務室へ戻る流れを作り、次ページの大逆転ギャグへ渡す",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "walking back down third-floor hallway holding supplementary sheet with relieved wry expression",
+            "expression": "relieved sensible satisfaction",
+            "prompt": "Foreground nao only, young Japanese man walking along quiet corridor holding clean supplementary sheet with relieved wry smile, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200505,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.652,
+              "w": 0.491,
+              "h": 0.348
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "quiet third-floor government building corridor, daylight through side windows, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d005_05_01",
+              "speaker": "nao",
+              "text": "なるほど。少なくとも、\n四枚の報告書に『訂正済』を押すよりは\n納得できた。",
+              "direction_note": "[別紙を受け取って戻る安堵] / しみじみとした納得 / 一度ほっとした気持ちで事務室へ戻る流れを作り、次ページの大逆転ギャグへ渡す",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.08,
+                "w": 0.33,
+                "h": 0.72,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.52,
+                  "y": 0.68,
+                  "style": "dots"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_006",
+      "scene_id": "scene_p006",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p006_01",
+          "direction": "[葵の帰還と解決報告] 朝の光が差す事務室 / 葵の親切・有能さを自然に示し、次のやり取りの土台を作る",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "greeting returning nao gently from office desk with warm apologetic smile",
+            "expression": "warm welcoming relief",
+            "prompt": "Foreground aoi only, Japanese woman sitting back at office desk greeting colleague warmly with gentle apologetic smile, beige cardigan and retro mascot lanyard, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200601,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "morning office desk room with sunny window, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d006_01_01",
+              "speaker": "aoi",
+              "text": "どうでした？",
+              "direction_note": "[葵の帰還と解決報告] / 気遣う問いかけ / 葵の親切・有能さを自然に示し、次のやり取りの土台を作る",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.05,
+                "w": 0.24,
+                "h": 0.46,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.58,
+                  "y": 0.54,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d006_01_02",
+              "speaker": "nao",
+              "text": "別紙に経緯を書けば\nいいそうです",
+              "direction_note": "[葵の帰還と解決報告] / ほっとした報告 / 葵の親切・有能さを自然に示し、次のやり取りの土台を作る",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.38,
+                "y": 0.14,
+                "w": 0.26,
+                "h": 0.62,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.42,
+                  "y": 0.78,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d006_01_03",
+              "speaker": "aoi",
+              "text": "ああ、よかった。\nすみません、朝は席を外していて",
+              "direction_note": "[葵の帰還と解決報告] / 丁寧な気配り / 葵の親切・有能さを自然に示し、次のやり取りの土台を作る",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.08,
+                "w": 0.28,
+                "h": 0.72,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.34,
+                  "y": 0.62,
+                  "style": "curved"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_02",
+          "direction": "[ナオの気遣いと沼田の咳払いフォロー] 事務室内 / 失敗を「新人教育」と言い換えて保身する沼田のキャラをしっかり立てる",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "clearing throat quietly behind hand while jumping smoothly onto the solution as planned mentor training",
+            "expression": "sly quick face-saving poise",
+            "prompt": "Foreground numata only, middle-aged man clearing throat discreetly behind hand then speaking smoothly as if all trials were intentional training, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200602,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk corner, clean monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d006_02_01",
+              "speaker": "nao",
+              "text": "いえ。先輩にもいろいろ\n教えていただきました",
+              "direction_note": "[ナオの気遣いと沼田の咳払いフォロー] / 角を立てない気遣い / 失敗を「新人教育」と言い換えて保身する沼田のキャラをしっかり立てる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.66,
+                "y": 0.06,
+                "w": 0.29,
+                "h": 0.62,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.64,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d006_02_02",
+              "speaker": "numata",
+              "text": "まあ、僕もちょうどそういう\n方向で考えていたんだけどね。\n新人の勉強になるよう試してみたわけ",
+              "direction_note": "[ナオの気遣いと沼田の咳払いフォロー] / 咳払い混じりの嘘フォロー / 失敗を「新人教育」と言い換えて保身する沼田のキャラをしっかり立てる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.08,
+                "w": 0.32,
+                "h": 0.8,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.38,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx006_02_01",
+              "text": "コホン",
+              "image": null,
+              "x": 0.44,
+              "y": 0.68,
+              "w": 0.22,
+              "h": 0.2,
+              "rotation": -5,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_03",
+          "direction": "[机上の四枚への葵のひらめき] まだ四枚の報告書が広がったままのデスク / 葵がまったく悪意も皮肉もなく実務に活かそうとする様子と、本人さえ驚く沼田の対比を描く",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "nodding earnestly and noticing the four spread-out report sheets with genuine practical insight",
+            "expression": "sincere bright realization",
+            "prompt": "Foreground aoi only, Japanese woman nodding genuinely and looking down brightly at four spread report sheets on desk with sincere practical inspiration, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200603,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.509,
+              "y": 0.286,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk spread with four stamped report sheets without legible text, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d006_03_01",
+              "speaker": "aoi",
+              "text": "そうなんですね",
+              "direction_note": "[机上の四枚への葵のひらめき] / 嫌味のない素直な受け止め / 葵がまったく悪意も皮肉もなく実務に活かそうとする様子と、本人さえ驚く沼田の対比を描く",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.05,
+                "w": 0.23,
+                "h": 0.48,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.58,
+                  "y": 0.54,
+                  "style": "curved"
+                }
+              }
+            },
+            {
+              "id": "d006_03_02",
+              "speaker": "aoi",
+              "text": "じゃあ、この四枚も現象の記録として\n添付できますね",
+              "direction_note": "[机上の四枚への葵のひらめき] / 純粋な実務的発見 / 葵がまったく悪意も皮肉もなく実務に活かそうとする様子と、本人さえ驚く沼田の対比を描く",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.38,
+                "y": 0.06,
+                "w": 0.29,
+                "h": 0.72,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.44,
+                  "y": 0.68,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d006_03_03",
+              "speaker": "numata",
+              "text": "……え？",
+              "direction_note": "[机上の四枚への葵のひらめき] / 素に戻った驚き / 葵がまったく悪意も皮肉もなく実務に活かそうとする様子と、本人さえ驚く沼田の対比を描く",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.48,
+                "w": 0.22,
+                "h": 0.42,
+                "shape": "wavy",
+                "tail": {
+                  "x": 0.3,
+                  "y": 0.76,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_04",
+          "direction": "[実務記録としての昇華と感謝] 綺麗に重ねられる四枚の報告書 / 葵が本当に助かる資料として評価するからこそ、先輩を冷笑する展開にならず温かく可笑しい逆転になる",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "neatly stacking the four report sheets together and offering heartfelt thanks",
+            "expression": "earnest warm gratitude",
+            "prompt": "Foreground aoi only, Japanese woman neatly tapping and aligning stack of four paper sheets on desk with warm sincere thank-you smile, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200604,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.286,
+              "w": 0.491,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "neatly aligned paper stack on desk, soft warm daylight, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d006_04_01",
+              "speaker": "aoi",
+              "text": "訂正した後、どう変化するのか\n分かりますから。\n先輩が試してくださったんですね。\nありがとうございます。助かります",
+              "direction_note": "[実務記録としての昇華と感謝] / まっすぐで誠実な感謝 / 葵が本当に助かる資料として評価するからこそ、先輩を冷笑する展開にならず温かく可笑しい逆転になる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.05,
+                "w": 0.32,
+                "h": 0.84,
+                "shape": "rounded",
+                "tail": {
+                  "x": 0.52,
+                  "y": 0.56,
+                  "style": "curved"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx006_04_01",
+              "text": "トントン",
+              "image": null,
+              "x": 0.08,
+              "y": 0.64,
+              "w": 0.26,
+              "h": 0.22,
+              "rotation": -6,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_05",
+          "direction": "[先輩の背筋が伸びる得意満面オチ] 謎の爽やかな光・スクリーントーン / あおり構図と爽やかトーンで完全に調子を取り戻した沼田をデカく描き、第3の笑いの山を爆発させる",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "straightening posture tall in chair, crossing arms proudly with sparkling smugness",
+            "expression": "shameless beaming veteran smugness",
+            "prompt": "Foreground numata only, middle-aged man with shoulder-length black hair straightening back proudly with arms crossed and smugly radiant half-closed eyes, black turtleneck, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200605,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.42,
+              "y": 0.572,
+              "w": 0.58,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": [
+            {
+              "id": "ef_ep2_p6_05",
+              "preset": "tone",
+              "intensity": 0.6
+            }
+          ],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d006_05_01",
+              "speaker": "numata",
+              "text": "まあね。経験の差っていうのは、\nこういうところに出るから",
+              "direction_note": "[先輩の背筋が伸びる得意満面オチ] / すっかり調子に乗ったキメ台詞 / あおり構図と爽やかトーンで完全に調子を取り戻した沼田をデカく描き、第3の笑いの山を爆発させる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.66,
+                "y": 0.06,
+                "w": 0.3,
+                "h": 0.7,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.54,
+                  "y": 0.56,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx006_05_01",
+              "text": "シャキーン",
+              "image": null,
+              "x": 0.06,
+              "y": 0.14,
+              "w": 0.3,
+              "h": 0.24,
+              "rotation": -10,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_06",
+          "direction": "[ナオの静かなツッコミと別紙記入開始] 白抜きの落ち着いたデスク周り / 最終ページのオチへ向けて一度落ち着かせつつ、別紙記入という動作へ繋ぐ",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "sitting at desk holding supplementary paper and pen, looking side-eye in dry resignation",
+            "expression": "dry amused acceptance",
+            "prompt": "Foreground nao only, young Japanese man sitting at desk holding pen ready to write on clean paper form, dry amused side glance, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200606,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.572,
+              "w": 0.402,
+              "h": 0.428
+            }
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d006_06_01",
+              "speaker": "nao",
+              "text": "妙なところで結果だけは出している。",
+              "direction_note": "[ナオの静かなツッコミと別紙記入開始] / 白背景の乾いた納得 / 最終ページのオチへ向けて一度落ち着かせつつ、別紙記入という動作へ繋ぐ",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.08,
+                "y": 0.08,
+                "w": 0.46,
+                "h": 0.56,
+                "shape": "none"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_007",
+      "scene_id": "scene_p007",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p007_01",
+          "direction": "[ひとしきりの指導語り] 落ち着いた事務室 / 調子よく喋っていた沼田が次のコマで急に声を落とす落差の準備",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "writing calmly at desk while senior gestures enthusiastically beside him lecturing about mentorship",
+            "expression": "cheerful rambling mentor vs calm note-taker",
+            "prompt": "Foreground numata only, middle-aged man gesturing cheerfully in office chair while lecturing at length to colleague beside him, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200701,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.46,
+              "y": 0.0,
+              "w": 0.54,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desks with pens and forms in warm daytime light, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d007_01_01",
+              "speaker": "nao",
+              "text": "僕が別紙に経緯を書き始める隣で、\n先輩はひとしきり指導について語っていたが――",
+              "direction_note": "[ひとしきりの指導語り] / 平和な経過のブリッジ / 調子よく喋っていた沼田が次のコマで急に声を落とす落差の準備",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.06,
+                "w": 0.28,
+                "h": 0.72,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx007_01_01",
+              "text": "ゴニョゴニョ…",
+              "image": null,
+              "x": 0.06,
+              "y": 0.64,
+              "w": 0.32,
+              "h": 0.2,
+              "rotation": -4,
+              "font_family": "gothic",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_02",
+          "direction": "[急に声を落とす切り出し] 事務室デスク / 破線フキダシ(dashed)で声のトーンを急に落とした秘密っぽさ・気まずさを表現する",
+          "visual": {
+            "character": "numata",
+            "shot": "medium",
+            "pose": "leaning chair quietly closer to nao, lowering voice discreetly",
+            "expression": "unexpectedly serious discreet curiosity",
+            "prompt": "Foreground numata only, middle-aged man leaning closer toward neighbor lowering his voice conspiratorially, half-closed eyes unexpectedly serious, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200702,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.442,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "office desk divider corner, quiet focus, monochrome manga background, no people, no text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d007_02_01",
+              "speaker": "numata",
+              "text": "ところでさ、君",
+              "direction_note": "[急に声を落とす切り出し] / 声を落とした切り出し / 破線フキダシ(dashed)で声のトーンを急に落とした秘密っぽさ・気まずさを表現する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.08,
+                "w": 0.3,
+                "h": 0.56,
+                "shape": "dashed",
+                "tail": {
+                  "x": 0.52,
+                  "y": 0.62,
+                  "style": "curved"
+                }
+              }
+            },
+            {
+              "id": "d007_02_02",
+              "speaker": "nao",
+              "text": "はい？",
+              "direction_note": "[急に声を落とす切り出し] / 素直な返事 / 破線フキダシ(dashed)で声のトーンを急に落とした秘密っぽさ・気まずさを表現する",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.42,
+                "w": 0.22,
+                "h": 0.44,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.32,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_03",
+          "direction": "[核心の質問「顧問とか、ないの？」] 事務室内 / 「顧問とか、ないの？」を破線小声で出し、第4の笑いの山である「先輩の肩書きへの執着」を露呈させる",
+          "visual": {
+            "character": "numata",
+            "shot": "closeup",
+            "pose": "glancing sideways slightly while whispering question with suspiciously keen personal interest",
+            "expression": "deadpan feigned nonchalance hiding intense curiosity",
+            "prompt": "Foreground numata only, close-up of middle-aged man glancing subtly aside with feigned nonchalance while whispering intensely curious question, shoulder-length black hair, black turtleneck, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200703,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 768
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.4,
+              "y": 0.296,
+              "w": 0.6,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d007_03_01",
+              "speaker": "numata",
+              "text": "その騎士団、団長の下が\n副団長ってことだよね",
+              "direction_note": "[核心の質問「顧問とか、ないの？」] / 探るような確認 / 「顧問とか、ないの？」を破線小声で出し、第4の笑いの山である「先輩の肩書きへの執着」を露呈させる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.06,
+                "w": 0.26,
+                "h": 0.68,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.56,
+                  "y": 0.58,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d007_03_02",
+              "speaker": "nao",
+              "text": "たぶん",
+              "direction_note": "[核心の質問「顧問とか、ないの？」] / 軽い返事 / 「顧問とか、ないの？」を破線小声で出し、第4の笑いの山である「先輩の肩書きへの執着」を露呈させる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.42,
+                "y": 0.52,
+                "w": 0.18,
+                "h": 0.38,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.38,
+                  "y": 0.84,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "d007_03_03",
+              "speaker": "numata",
+              "text": "……顧問とか、ないの？",
+              "direction_note": "[核心の質問「顧問とか、ないの？」] / 本音が漏れた小声 / 「顧問とか、ないの？」を破線小声で出し、第4の笑いの山である「先輩の肩書きへの執着」を露呈させる",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.14,
+                "w": 0.28,
+                "h": 0.64,
+                "shape": "dashed",
+                "tail": {
+                  "x": 0.36,
+                  "y": 0.62,
+                  "style": "curved"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_04",
+          "direction": "[ペンがピタッと止まる無言の間] 白抜きのシンプルな間と別紙の隅 / 台詞なしでペンが止まる間を取り、読者が一拍置いて「そういうことか！」と笑えるタイミングを作る",
+          "visual": {
+            "character": "nao",
+            "shot": "closeup",
+            "pose": "freezing mid-sentence with pen stopped dead above supplementary paper",
+            "expression": "stunned dot-eyed freeze",
+            "prompt": "Foreground nao only, close-up of young man's stunned expression and hand holding pen frozen mid-air right above blank lined paper, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200704,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 896
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.296,
+              "w": 0.382,
+              "h": 0.28
+            }
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "sfx007_04_01",
+              "text": "ピタッ",
+              "image": null,
+              "x": 0.08,
+              "y": 0.14,
+              "w": 0.3,
+              "h": 0.24,
+              "rotation": -10,
+              "font_family": "rock",
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_05",
+          "direction": "[オチの理解と部署への馴染み（終幕）] 居心地のよさが漂い始めた黒歴史回収課の事務室全景（魔王本人は登場させない） / 魔王は新規再登場させず、3人がそれぞれの距離感でいる事務室の引きとナオの心境変化で温かく第2話を完結させる",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "glancing sideways with wry fond smile at senior sipping tea nonchalantly in background and aoi tidying files peacefully",
+            "expression": "fond amused wry smile",
+            "prompt": "Foreground nao only, young Japanese man sitting at office desk smiling wryly with fond amusement while glancing toward colleagues in cozy office, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 200705,
+            "model": "workflow_default",
+            "width": 1024,
+            "height": 576
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.0,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.592,
+              "w": 1.0,
+              "h": 0.408
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "cozy quiet municipal office interior with distant silhouettes of senior sipping teacup looking away and female colleague organizing papers at desk, warm peaceful atmosphere, monochrome manga background, no legible text"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d007_05_01",
+              "speaker": "nao",
+              "text": "なるほど。先輩は朝からずっと、\nそこが気になっていたらしい。",
+              "direction_note": "[オチの理解と部署への馴染み（終幕）] / 腑に落ちた心のツッコミ / 魔王は新規再登場させず、3人がそれぞれの距離感でいる事務室の引きとナオの心境変化で温かく第2話を完結させる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.06,
+                "w": 0.24,
+                "h": 0.66,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.62,
+                  "y": 0.68,
+                  "style": "dots"
+                }
+              }
+            },
+            {
+              "id": "d007_05_02",
+              "speaker": "nao",
+              "text": "こんな人が顧問になったら、\n魔王はどんな顔をするだろう。\n少しだけ見てみたいと思ってしまった。",
+              "direction_note": "[オチの理解と部署への馴染み（終幕）] / 穏やかな想像の心の声 / 魔王は新規再登場させず、3人がそれぞれの距離感でいる事務室の引きとナオの心境変化で温かく第2話を完結させる",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.44,
+                "y": 0.08,
+                "w": 0.24,
+                "h": 0.74,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.46,
+                  "y": 0.78,
+                  "style": "dots"
+                }
+              }
+            },
+            {
+              "id": "d007_05_03",
+              "speaker": "nao",
+              "text": "……僕も、この部署に\n染まり始めているのかもしれない。",
+              "direction_note": "[オチの理解と部署への馴染み（終幕）] / 第2話の締めくくり / 魔王は新規再登場させず、3人がそれぞれの距離感でいる事務室の引きとナオの心境変化で温かく第2話を完結させる",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.22,
+                "w": 0.24,
+                "h": 0.68,
+                "shape": "double_box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    }
+  ]
+}

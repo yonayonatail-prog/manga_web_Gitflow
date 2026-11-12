@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "character_id": "nao",
+  "character_name": "ナオ",
+  "summary": {
+    "total_candidate_panels": 50,
+    "accepted_count": 22,
+    "rejected_count": 28,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "bucket_overflow": 25,
+      "severe_cropping": 1,
+      "character_occlusion": 2
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "front__upper_body": 4,
+      "front__close_up": 4,
+      "three_quarter__upper_body": 1,
+      "front__full_body": 4,
+      "back__full_body": 4,
+      "back__upper_body": 2,
+      "three_quarter__full_body": 1,
+      "side__full_body": 2
+    },
+    "by_expression": {
+      "neutral": 18,
+      "serious_tense": 1,
+      "smile": 1,
+      "comic_surprised": 2
+    }
+  },
+  "readiness": {
+    "status": "ready_for_training",
+    "target_min_images": 15,
+    "shortfall_count": 0,
+    "reason": "有効画像が22枚揃っており、必須アングルも充足しています。そのままColabでSDXL LoRA学習を開始できます。"
+  },
+  "missing_slots": [],
+  "recommended_actions": [
+    "Colab学習時は datasets/character_nao/images/（または Studio の nao-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

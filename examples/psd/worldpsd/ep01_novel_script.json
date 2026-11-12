@@ -1,0 +1,2790 @@
+{
+  "schema_version": "1.0",
+  "title": "WORLD.psd 第1話「私、きれい？」",
+  "source_novel_excerpt": "wordpsd_1.md（WORLD.psd 第1話「私、きれい？」脚本 リライト版 / 企画書 v0.3）",
+  "characters": [
+    {
+      "id": "mio",
+      "name": "久遠 澪",
+      "role": "主人公・東京大学新入生（18歳）・知性99（観察特化）／不運",
+      "appearance_jp": "18歳の日本人男子大学生。年相応の自然な黒髪、落ち着いた私服（春物のカジュアルジャケットにインナーとジーンズ）。観察時には鋭くなるが普段は小賢しさと情けなさが同居する目元",
+      "personality_note": "地方の神童だった自尊心と東大での劣等感の間で他人を冷笑する。「親ガチャ」と毒づくが根は小心で憎めない一面もある"
+    },
+    {
+      "id": "emi",
+      "name": "咲間 エミ",
+      "role": "ヒロイン・元昭和の口裂け女（特殊Raster個体）",
+      "appearance_jp": "若い日本人女性。白い医療用マスク、闇夜でも目立つ真っ赤な靴、レトロさと現代感が混ざる女性的な装い。マスクの下の口元には黒い糸のジグザグ縫合（正体露見前は見せない）。覚醒時は背丈ほどの巨大な真紅の外科剪刀を持つ",
+      "personality_note": "前世の恋人ジョージを探し続ける一途さと、怖がられた瞬間に「偽物は殺していい」と殺意へ振り切れる狂気が同居する"
+    },
+    {
+      "id": "nagi",
+      "name": "白波瀬 凪",
+      "role": "Second Space役所職員（容姿極振り・転生待機40年目）",
+      "appearance_jp": "端正な顔立ちをした若い中性的な青年。シンプルで清潔感のある現代的な行政職員風の服装。常に無表情に近い涼しい顔だが、目の奥には事務処理に疲弊した気だるさがあり、空中の半透明UIパネルを操作する",
+      "personality_note": "規則と手続き・窓口主義を重んじる生真面目な事務官。怪異の殺人も許可しないが、始末書の枚数を一番気にしている"
+    },
+    {
+      "id": "student_a",
+      "name": "学生A",
+      "role": "東大新歓の同級生（悪意なく恵まれた層）",
+      "appearance_jp": "18〜19歳の日本人男子大学生。垢抜けた私服、屈託のない明るい笑顔",
+      "personality_note": "悪意もマウント意識もなく自然に親切だが、幼少期からの共通の人脈を持っている"
+    },
+    {
+      "id": "student_b",
+      "name": "学生B",
+      "role": "東大新歓の同級生",
+      "appearance_jp": "18〜19歳の日本人男子大学生。自然な私服姿で会話に混ざる",
+      "personality_note": "気さくで冗談めかして返す普通の学生"
+    },
+    {
+      "id": "student_c",
+      "name": "学生C",
+      "role": "東大新歓の同級生",
+      "appearance_jp": "18〜19歳の日本人大学生。私服姿でグラスを傾けている",
+      "personality_note": "親の会社など家庭背景を自然な日常会話として話す"
+    },
+    {
+      "id": "system",
+      "name": "端末UI／ログ",
+      "role": "WORLDシステムオーバーレイ表示",
+      "appearance_jp": "半透明のレイヤーパネルや端末上のデジタルUI文字列（人物生成には登場させず、別レイヤーの枠として扱う）",
+      "personality_note": "専門用語を台詞で説明させず、客観的なシステムログとして事実を突きつける"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "scene_name": "夜の濡れた路地（コールドオープン）",
+      "context_before": "4月の夜、東大の新入生歓迎会からの帰り道。劣等感を抱えたまま寮近くの裏路地を一人で歩いていた久遠澪。",
+      "story_position": {
+        "beat": "intro",
+        "summary": "「親ガチャ」の毒づきからの壮絶かつ情けない水たまり顔面落下で掴みを作り、30分前へ巻き戻す",
+        "page_end_hook": "静止画に被さる「30分前」のテロップで新入生歓迎会の回想へ繋ぐ"
+      },
+      "pacing_note": "コールドオープンはテンポ良く1ページで転倒オチまで落とし、無言と擬音の衝撃の直後に時刻テロップを置く",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "夜道での自棄な導入",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "ポケットに手を突っ込み、路上の空き缶を睨みながら不貞腐れて歩く",
+                "expression_jp": "むっつり唇を尖らせた卑屈な顔（‘へ‘）"
+              }
+            ],
+            "background_jp": "街灯の光が反射する濡れた夜のアスファルト路地と水たまり、転がる空き缶",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "結局さぁ、この世って\n全部ガチャだよねえ！",
+              "tone_hint": "僻みと自棄が混じった軽薄な吐き捨て",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "濡れた夜の路地と「全部ガチャ」の台詞で主人公のひねくれた現状を一発で提示する"
+        },
+        {
+          "panel": 2,
+          "story_role": "空き缶キックのアクション",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "軸足を踏ん張り、右足で路上の空き缶を思い切り蹴り上げる",
+                "expression_jp": "鬱憤を晴らすような勢い"
+              }
+            ],
+            "background_jp": "夜の路地、宙へ派手に弾け飛ぶ空き缶",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "カンッ！",
+              "nuance": "空き缶を力いっぱい蹴り飛ばす乾いた金属音"
+            }
+          ],
+          "direction_intent": "無言のアクション小コマで勢いを見せ、直後の空振り転倒のフリにする"
+        },
+        {
+          "panel": 3,
+          "story_role": "足が空を切る失態",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "蹴り上げた足が滑り、濡れた地面につまずいて前のめりにバランスを失う",
+                "expression_jp": "目が丸くなり情けなく焦る"
+              }
+            ],
+            "background_jp": "濡れたアスファルトと足元の大きな水たまり",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ツルッ",
+              "nuance": "濡れた路面で足が滑る瞬間"
+            }
+          ],
+          "direction_intent": "転落直前の情けない体勢を挟み、水たまり落下の衝撃を強める"
+        },
+        {
+          "panel": 4,
+          "story_role": "顔面水たまり落下のオチ",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "路上の水たまりに顔面から真っ逆さまに突っ込み、水しぶきを上げる",
+                "expression_jp": "顔が水面に埋まって見えない無様さ"
+              }
+            ],
+            "background_jp": "夜の街灯を映した水たまりと派手に跳ねる水しぶき",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ばしゃっ",
+              "nuance": "顔面から水たまりへ落ちる重い水音"
+            }
+          ],
+          "direction_intent": "大ゴマの無言スラップスティックで不運な主人公像を視覚的に刻む"
+        },
+        {
+          "panel": 5,
+          "story_role": "静止と時間軸の巻き戻し",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "水たまりに顔面を突っ込んだ体勢のまま動かず静止している",
+                "expression_jp": "うつ伏せで脱力した背中"
+              }
+            ],
+            "background_jp": "静まり返った夜の路地、街灯の明かり",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "narrator",
+              "type": "narration",
+              "text": "30分前",
+              "tone_hint": "状況転換テロップ（四角枠）",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "動きがピタッと止まった静止カットに「30分前」を被せ、回想へ切り替える"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "scene_name": "東京大学・新入生歓迎会（居酒屋貸切〜店の前）",
+      "context_before": "水たまり転倒の30分前。澪は新歓の居酒屋で周囲の学生たちの会話に囲まれていた。",
+      "story_position": {
+        "beat": "setup",
+        "summary": "悪意のない親切と「共有してきた十数年」の落差による澪の劣等感・冷笑の背景を描く",
+        "page_end_hook": "タクシーで去る同級生を見送り「親ガチャ」と呟いた瞬間、現在の路地へ戻る"
+      },
+      "pacing_note": "居酒屋内の隔絶感を背景トーンの対比で見せ、見下しを一切描かずに居心地の悪さだけを立てる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "地方の神童だった過去と期待の提示",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "居酒屋の貸切席の隅に座り、ジョッキを前に少し硬い姿勢で周囲を見ている",
+                "expression_jp": "場になじめない警戒と期待の入り混じった目"
+              }
+            ],
+            "background_jp": "東京大学の新入生歓迎会が行われている賑やかな居酒屋の貸切座敷",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "narration",
+              "text": "地方の高校で神童と呼ばれていた。\nここでようやく自分と同じレベルの\n人間に会える、と思っていた。",
+              "tone_hint": "回想のモノローグ（二重枠）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ガヤガヤ",
+              "nuance": "歓迎会の雑踏・BGM的な談笑"
+            }
+          ],
+          "direction_intent": "二重枠の回想モノローグで澪が東大へ抱いていた期待を端的に示す"
+        },
+        {
+          "panel": 2,
+          "story_role": "隣テーブルの自然な人脈会話",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "student_a",
+                "pose_jp": "楽しそうに笑いながら隣の学生を指さす",
+                "expression_jp": "無邪気で親しげな笑顔"
+              },
+              {
+                "id": "student_b",
+                "pose_jp": "グラスを掲げて苦笑いで手を振る",
+                "expression_jp": "屈託のない笑顔"
+              }
+            ],
+            "background_jp": "隣のテーブルで肩を組むように親しく盛り上がる学生たち",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "student_a",
+              "type": "speech",
+              "text": "え、お前も○○小だったの？",
+              "tone_hint": "自然な弾む声",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "student_b",
+              "type": "speech",
+              "text": "久しぶり！ 高校違ったもんな",
+              "tone_hint": "気さくな再会",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "student_c",
+              "type": "speech",
+              "text": "そういえば親父の会社の件、\nどうなった？",
+              "tone_hint": "日常的な身内話",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 4,
+              "speaker": "student_b",
+              "type": "speech",
+              "text": "いや、あれ俺の会社じゃないからｗ",
+              "tone_hint": "軽い笑い交じり",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "誰も偉そうにしていない日常会話そのものが、地方出身の澪との埋めがたい前提の差を浮かび上がらせる"
+        },
+        {
+          "panel": 3,
+          "story_role": "悪意のない親切が却って刺さる瞬間",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "student_a",
+                "pose_jp": "澪の席の方へ振り返り、親切に笑顔で話しかける",
+                "expression_jp": "感じの良い爽やかな笑顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "少し背を丸め、おしぼりを握って視線を固くする",
+                "expression_jp": "口元を曲げた無言（‘へ‘）"
+              }
+            ],
+            "background_jp": "学生たちの背後にだけ柔らかい思い出のトーンが重なり、澪の背後は完全な無地の白",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "…………",
+              "tone_hint": "無言の居心地の悪さ",
+              "balloon_shape_hint": "none",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "student_a",
+              "type": "speech",
+              "text": "久遠くんだっけ？ どこ出身？\n今度みんなで飯行こうよ",
+              "tone_hint": "純粋に親切な誘い",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「見下し禁止」を守りつつ、背景の積み重なりと澪側の空白のコントラストで隔絶を描く"
+        },
+        {
+          "panel": 4,
+          "story_role": "自己防衛としての屈折の言語化",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "愛想笑いを浮かべかけ、目が笑っていない",
+                "expression_jp": "自尊心が傷ついた引きつり笑い"
+              }
+            ],
+            "background_jp": "白い余白",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "narration",
+              "text": "誰も俺を見下していない。\nそれが、かえって堪える。",
+              "tone_hint": "痛みを伴う心の整理",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "澪がひねくれてしまう理由を簡潔な内省として挟む"
+        },
+        {
+          "panel": 5,
+          "story_role": "店先での別れと経済格差の視覚化",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "student_a",
+                "pose_jp": "店の前に止まったタクシーの後部座席に乗り込みながら手を振る",
+                "expression_jp": "明るい笑顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "歩道に一人立ち、ぎこちなく片手を軽く上げて見送る",
+                "expression_jp": "苦笑いと取り残され感"
+              }
+            ],
+            "background_jp": "居酒屋の店先の夜道、次々と停まり発車する複数のタクシー",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "student_a",
+              "type": "speech",
+              "text": "じゃあ、また明日！",
+              "tone_hint": "気さくな別れ際",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "あ、はい、また……",
+              "tone_hint": "力のない引きつり声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "当たり前のようにタクシーで帰っていく同級生たちと、歩いて寮へ帰る澪の対比"
+        },
+        {
+          "panel": 6,
+          "story_role": "コールドオープンへ繋がる捨て台詞",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "遠ざかる車の光を見送りながら背中を丸めて立ち止まる",
+                "expression_jp": "むっつり口を尖らせた卑屈顔（‘へ‘）"
+              }
+            ],
+            "background_jp": "遠ざかるタクシーのテールランプが伸びる暗い通り",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "……はいはい、\n親ガチャ親ガチャ",
+              "tone_hint": "小声の悪態・冷笑",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「親ガチャ」の台詞で冒頭1コマ目と接続し、現在の路地へ戻る準備を完了する"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "scene_name": "寮の裏手の路地（遭遇〜タイトルカット）",
+      "context_before": "新歓から戻り、缶を蹴って水たまりに落ちた現在時刻の路地へ画面が戻る。",
+      "story_position": {
+        "beat": "inciting",
+        "summary": "坂を上る缶の怪異（観察1）から赤い靴・白いマスクの少女と遭遇し、「私、きれい？」でタイトルカットを叩き込む",
+        "page_end_hook": "ノイズ混じりの「WORLD.psd」タイトルカットの後、エミとの戦慄の問答へ"
+      },
+      "pacing_note": "前半で観察1の静かな違和感を作り、下段の「私、きれい？」とタイトルカットで空気を完全にホラーへ反転させる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "現在時間への復帰",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "水たまりから手をついて顔を起こし、泥水を拭って顔をしかめる",
+                "expression_jp": "痛みに顔を歪めつつ呆然"
+              }
+            ],
+            "background_jp": "夜の濡れた路地、水たまり",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "いってぇ……",
+              "tone_hint": "うめくような素の声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "コールドオープンの転倒直後へ一瞬で視点を引き戻す"
+        },
+        {
+          "panel": 2,
+          "story_role": "★観察1：物理法則に反して坂を上る缶",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "地面に這いつくばったまま、目の前の缶を追って視線だけが鋭く動く",
+                "expression_jp": "一瞬だけ困惑と観察の目つき"
+              }
+            ],
+            "background_jp": "明らかに奥に向かって上り坂になっている濡れた路地。転がる空き缶が坂を上り、画面奥に立つ何者かの足元でピタッと止まる",
+            "effect_hint": "なし"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "カラカラ……",
+              "nuance": "アスファルトを転がり、不自然に止まる缶の音"
+            }
+          ],
+          "direction_intent": "★観察1：説明台詞に頼らず、下り坂なのに缶が坂を上って足元に止まった視覚的違和感を澪の視線で捉える"
+        },
+        {
+          "panel": 3,
+          "story_role": "反射的な平謝り",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "人の足元にぶつかったと気づき、四つん這いのまま頭を下げて慌てふためく",
+                "expression_jp": "怯えと焦りの情けない謝罪顔"
+              }
+            ],
+            "background_jp": "路上の水たまりの縁",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "ひいぃ！\nすんませんすんません！",
+              "tone_hint": "早口で情けない平謝り",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "小市民的な平謝りで恐怖直前の油断と温度差を作る"
+        },
+        {
+          "panel": 4,
+          "story_role": "赤い靴と白いマスクの出現",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "足元に空き缶を止めたまま、真紅の靴を揃えて静かに見下ろし立っている。白いマスク着用",
+                "expression_jp": "マスク越しに窺えない不気味な静けさ"
+              }
+            ],
+            "background_jp": "街灯の逆光に浮かぶ暗い夜の路地、足元の赤い靴だけが異様に映える",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……ねえ",
+              "tone_hint": "低く囁くような呼びかけ",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "地面に座り込んだ澪の視線そのままのあおり構図で、赤い靴と白いマスクの不気味さを強調"
+        },
+        {
+          "panel": 5,
+          "story_role": "象徴的な問いと画面ノイズ",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "白いマスクをつけたまま顔を少し傾け、真っ直ぐこちらを見つめる",
+                "expression_jp": "瞳だけが切実かつ異様に澄んでいる"
+              }
+            ],
+            "background_jp": "走る一瞬のデジタルノイズと暗がり",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "私、きれい？",
+              "tone_hint": "静かで逃げ場のない問い",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ブツッ",
+              "nuance": "視界が一瞬ノイズで乱れる電子音"
+            }
+          ],
+          "direction_intent": "「私、きれい？」の直後にノイズ「ブツッ」を重ね、世界の性質（データ世界）をほのめかす"
+        },
+        {
+          "panel": 6,
+          "story_role": "タイトルカット",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "夜の路地の奥に赤い靴を履いて佇む",
+                "expression_jp": "マスク姿のまま静止"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "手前の路上に座り込んだまま顔を上げている",
+                "expression_jp": "驚愕と戸惑い"
+              }
+            ],
+            "background_jp": "暗い路地裏に月光と街灯が落ちる静謐かつ不穏な二人の対峙構図",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "narrator",
+              "type": "narration",
+              "text": "WORLD.psd",
+              "tone_hint": "第1話タイトルロゴ表示",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "約0:50地点でのタイトルカット。日常から怪異の世界へ踏み込んだ境界線を示す"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "scene_name": "寮の裏手の路地（観察2・胸元への目線とマスク外し）",
+      "context_before": "夜の路地で白いマスクの少女エミに「私、きれい？」と問われ、タイトルカットが入った直後。",
+      "story_position": {
+        "beat": "escalation",
+        "summary": "澪の観察（黒い糸）と俗物的な目線（胸元）のギャップから、エミがマスクを外す緊迫の極みへ持っていく",
+        "page_end_hook": "マスクが外れ、黒い糸で縫い合わされたジグザグの傷口があらわになったところで次ページへ"
+      },
+      "pacing_note": "小さな観察カットと胸元を見る俗っぽさで一瞬緊張を緩め、最後のマスク外しで一気に凍りつかせる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "常識的な困惑と二度目の問い",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "座り込んだまま片手を浮かせて苦笑いで言い返す",
+                "expression_jp": "困惑した引きつり笑い"
+              },
+              {
+                "id": "emi",
+                "pose_jp": "一歩も引かず見下ろしている",
+                "expression_jp": "一切瞬きしない無表情"
+              }
+            ],
+            "background_jp": "暗い路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "え……？ いや、その、\n見えないですし。マスクで",
+              "tone_hint": "正論だが引き気味の返答",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "私、きれい？",
+              "tone_hint": "同じ温度のまま繰り返す圧力",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "会話が噛み合わない恐怖を同じフレーズの反復で作る"
+        },
+        {
+          "panel": 2,
+          "story_role": "★観察2：マスクの縁からの黒い糸",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "超アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "顔面・白いマスクの縁のクローズアップ。布の隙間から頬に向かって黒い縫合糸のようなものがわずかにのぞいている",
+                "expression_jp": "目元だけが冷たく光る"
+              }
+            ],
+            "background_jp": "暗い背景",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "なんだこの子。\n様子がおかしいな……",
+              "tone_hint": "警戒する心の声",
+              "balloon_shape_hint": "thought",
+              "tail_style_hint": "dots"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "★観察2：澪の視線がマスクの縁の黒い糸を捉える。後の裂傷展開への伏線"
+        },
+        {
+          "panel": 3,
+          "story_role": "不謹慎な視線移動と即答",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "ふと視線をエミの胸元に落とし、頬を緩めてお調子者の親指を立てそうな調子で即答する",
+                "expression_jp": "下心丸出しのぎこちない営業スマイル"
+              }
+            ],
+            "background_jp": "路地裏（エミのシルエットの胸元あたりをチラ見する構図）",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "綺麗です。最高です",
+              "tone_hint": "雑に褒めちぎる調子の良さ",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "危機感の薄さと俗物的な反応を混ぜ、後半の謝罪「胸、見てました」へのフリを仕込む"
+        },
+        {
+          "panel": 4,
+          "story_role": "エミの急変と涙ながらの懇願",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "急に大粒の涙を浮かべ、しゃがみ込んで澪の両腕に必死に縋りつく",
+                "expression_jp": "涙に濡れた切実で危うい懇願の瞳"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "突然縋りつかれてのけぞる",
+                "expression_jp": "予想外の展開に戸惑い"
+              }
+            ],
+            "background_jp": "暗いアスファルトの路地",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……ほんと？",
+              "tone_hint": "震える涙声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "このマスクを外しても、\nもう一度きれいって\n言ってくれる？",
+              "tone_hint": "縋りつくような切迫した問い",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "単なる怪物ではなく「愛されたいと願う悲痛さ」を一瞬で見せ、読者の感情を揺さぶる"
+        },
+        {
+          "panel": 5,
+          "story_role": "取り繕う返答",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "縋りつくエミの近さにドギマギしながら、適当に頷いてしまう",
+                "expression_jp": "焦りと引きつった愛想笑い"
+              }
+            ],
+            "background_jp": "路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "はい、あの、外しても。\n関係ないです",
+              "tone_hint": "軽く引き受けてしまった返事",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "取り返しがつかない約束を口にしてしまう瞬間"
+        },
+        {
+          "panel": 6,
+          "story_role": "マスクを外しジグザグの傷が露出",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "白い指先でゆっくりとマスクの片紐を外す。露出した口元は黒い糸でジグザグに荒く縫い合わされている",
+                "expression_jp": "縋るような目元と無残な縫い目の対比"
+              }
+            ],
+            "background_jp": "暗がりの中、エミの顔だけが浮かび上がる",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "スッ……",
+              "nuance": "マスクがゆっくりと外れる静かな衣擦れ"
+            }
+          ],
+          "direction_intent": "ページ末でマスクが外れ、縫い合わされた口元を見せてめくりへの最大の緊張を作る"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "scene_name": "寮の裏手の路地（口裂け開裂〜真紅の外科剪刀）",
+      "context_before": "マスクの下から、黒い糸で縫い合わされた口元が露出した瞬間。",
+      "story_position": {
+        "beat": "climax",
+        "summary": "縫合糸が弾け口が裂け、澪が目を逸らしたことで「偽物」判定と殺意が確定し、巨大な真紅の外科剪刀が出現する",
+        "page_end_hook": "「にせものぉぉ！！！」の絶叫とともに巨大剪刀が現れ、殺戮の追走劇へめくる"
+      },
+      "pacing_note": "めくり直後のホラー開裂を大ゴマで叩きつけ、「目を逸らした」という明確な判定理由から殺意へ繋げる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "最後の確認",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "超アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "縫い合わされた口元をぴくりと震わせながら、澪を覗き込む",
+                "expression_jp": "期待と狂気がギリギリで均衡する瞳"
+              }
+            ],
+            "background_jp": "黒ベースの暗がり",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ワタシ……\nキレイ？",
+              "tone_hint": "縫い目の隙間から漏れる掠れた声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "糸が弾ける直前の極限のアップ"
+        },
+        {
+          "panel": 2,
+          "story_role": "縫合糸の破断と口裂け",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "口元の黒い糸が次々と弾けちぎれ、口角が両耳の下まで裂けて顎に向かって不自然に大きく開く",
+                "expression_jp": "人間離れした怪異としての貌"
+              }
+            ],
+            "background_jp": "黒い稲妻めいたノイズと荒い集中線",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ブツッ ブツブツッ",
+              "nuance": "糸が立て続けにちぎれる生々しい音"
+            }
+          ],
+          "direction_intent": "ホラーの視覚的ピーク。セリフを置かず破断音だけで見せる"
+        },
+        {
+          "panel": 3,
+          "story_role": "恐怖による視線逸らし",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "腰を抜かして尻もちをつき、恐怖に顔を引きつらせて反射的に顔を横へそらす",
+                "expression_jp": "血の気が引いた純粋な恐怖"
+              }
+            ],
+            "background_jp": "濡れた路面の白抜き",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "ひっ……！",
+              "tone_hint": "喉から漏れた短い悲鳴",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「思わず目を逸らしてしまう」という、エミが偽物認定する決定打を明確に描く"
+        },
+        {
+          "panel": 4,
+          "story_role": "静かな失望と判定理由の指摘",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "裂けた口を閉じかけ、光の消えた瞳で目を逸らした澪を見つめる",
+                "expression_jp": "一切の温もりが消えた冷たい絶望"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "顔を横に向けたまま、気配に気づいて硬直する",
+                "expression_jp": "青ざめた戸惑い"
+              }
+            ],
+            "background_jp": "黒いベタ背景",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "thought",
+              "text": "…………",
+              "tone_hint": "冷え切った沈黙",
+              "balloon_shape_hint": "none",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "今、目、逸らしたね",
+              "tone_hint": "氷のように低く静かな指摘",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "えっ……？",
+              "tone_hint": "掠れた動揺",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "リライト方針通り「今、目、逸らしたね」で偽物認定の理由をくっきりさせる"
+        },
+        {
+          "panel": 5,
+          "story_role": "ジョージへの執着と偽物認定",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "肩を震わせて立ち上がり、澪を指さすように見下ろす",
+                "expression_jp": "悲しみから激昂へ急転する歪んだ顔"
+              }
+            ],
+            "background_jp": "暗がり",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "やっぱり、あなたじゃなかった",
+              "tone_hint": "深い失望",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ジョージは……\n私を見てくれたのに",
+              "tone_hint": "怨念と一途さが混じる",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "にせもの",
+              "tone_hint": "低く張り詰めた殺意の呟き",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「ジョージ」という謎の名前を初めて出し、エミの行動原理と怒りの段階を積み上げる"
+        },
+        {
+          "panel": 6,
+          "story_role": "巨大な真紅の外科剪刀の顕現",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "闇の中から自身の背丈ほどもある巨大な真紅の外科剪刀を出現させ、振りかざして咆哮する",
+                "expression_jp": "口が耳まで裂けたままの狂気の絶叫"
+              }
+            ],
+            "background_jp": "闇夜を裂く集中線と、真紅の刃だけが異様に際立つコントラスト",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "にせもの、にせもの、\nにせものぉぉ！！！",
+              "tone_hint": "路地に響き渡る絶叫",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ジャキィィン！！",
+              "nuance": "巨大な金属の鋏が出現し噛み合う音"
+            }
+          ],
+          "direction_intent": "武器の巨大さと狂気の爆発を大ゴマのあおり構図で見せ、ページめくりの絶望を演出"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "scene_name": "寮の裏手の路地（逃走・スマホ回収・無音の違和感）",
+      "context_before": "巨大な真紅の外科剪刀を出現させたエミが、澪を偽物と断じて襲いかかる。",
+      "story_position": {
+        "beat": "escalation",
+        "summary": "電灯を切り裂く圧倒的な威力と、澪の「情けない1（スマホ回収）」および「観察3（誰も反応しない無音の異常）」を描く",
+        "page_end_hook": "逃走の先に誰も助けの来ない闇の行き止まりが待ち受け、次ページの月下の死刑執行へ"
+      },
+      "pacing_note": "7コマ構成で斬撃の怖さ・スマホを拾う情けなさ・音の消失の不気味さを息継ぐ暇なく連続させる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "理不尽への悲鳴",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "座り込んだまま両手を前に出して後ずさる",
+                "expression_jp": "涙目で必死のパニック顔"
+              }
+            ],
+            "background_jp": "夜の路地裏",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "えっ、えっ、なんで！？\n俺、なんかしました！？",
+              "tone_hint": "パニックの絶叫",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "理不尽な殺意に対する一般大学生の素の反応"
+        },
+        {
+          "panel": 2,
+          "story_role": "二刀流の剪刀振り下ろし",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "巨大な外科剪刀の軸を外して左右の二振りの刃に分け、両手に構えて振り下ろす",
+                "expression_jp": "血走った目で澪を睨みつける"
+              }
+            ],
+            "background_jp": "夜の路地、激しいスピード線",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "私を見ろォ！！！",
+              "tone_hint": "激しい怒号",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "うそつき！",
+              "tone_hint": "斬撃と重なる叫び",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "鋏を両手に持ち替えて攻撃する戦闘モーションをはっきり描く"
+        },
+        {
+          "panel": 3,
+          "story_role": "電灯の切断",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "斜め",
+            "characters": [],
+            "background_jp": "路地脇の金属製の街灯柱が、真剣で斬った竹のようにスパッと斜めにズレて崩れ落ち、明かりが消える",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "スパァッ",
+              "nuance": "金属の街灯が一瞬で斜めに断ち切られる鋭い音"
+            }
+          ],
+          "direction_intent": "主人公に当たらなくとも「当たれば即死」の威力を電灯切断で一発証明する"
+        },
+        {
+          "panel": 4,
+          "story_role": "脱兎の逃走開始",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "息を呑んで飛び上がり、腰が抜けかけながらも地面を蹴って駆け出す",
+                "expression_jp": "魂が抜けるような恐怖顔"
+              }
+            ],
+            "background_jp": "暗くなり始める路地",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "ヒュッ……！",
+              "tone_hint": "息を呑む悲鳴",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "恐怖で体が跳ねて逃げる一瞬を切り取る"
+        },
+        {
+          "panel": 5,
+          "story_role": "♥情けない1：落としたスマホを戻って拾う",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "全力で走っていたのに、道に落ちた自分のスマホを一度通り過ぎてから慌ててUターンして拾い上げ、再び逃げる（動きの残像軌跡）",
+                "expression_jp": "必死なのに小市民的にスマホを手放せない焦り顔"
+              }
+            ],
+            "background_jp": "暗い路地裏の路面と落ちたスマートフォン",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ダダダッ",
+              "nuance": "慌ただしく行きつ戻りつする足音"
+            }
+          ],
+          "direction_intent": "♥情けない1：命の危機でもスマホを拾いに戻ってしまう現代っ子の情けなくも人間味のある行動"
+        },
+        {
+          "panel": 6,
+          "story_role": "二本目の電灯切断と叫び",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "暗くなっていく路地を振り返りながら喉を枯らして走り叫ぶ",
+                "expression_jp": "半泣きの必死顔"
+              },
+              {
+                "id": "emi",
+                "pose_jp": "背後の闇の中で二本目の街灯を斬り倒し、狂気のまま迫り来る",
+                "expression_jp": "闇に浮かぶ赤い靴と裂けた笑顔"
+              }
+            ],
+            "background_jp": "二本目の電灯も消え真っ暗になりゆく寮の周りの無人の路地",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "だ、だれか！！\nだれかー！！",
+              "tone_hint": "助けを求める絶叫",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "うそつき！\nうそつき！！",
+              "tone_hint": "背後から迫る執拗な怒号",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "助けを呼ぶ大声と、物理的に明かりが奪われていく追走の緊迫感"
+        },
+        {
+          "panel": 7,
+          "story_role": "★観察3：周囲の完全な無音・無反応への気付き",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "走りながらハッと顔を上げ、すぐ横の学生寮の窓列を見上げる",
+                "expression_jp": "寒気に襲われたように冷たく凍りつく目"
+              }
+            ],
+            "background_jp": "すぐ脇に建つ学生寮の多数の暗い窓。一つも明かりが点かず誰も覗かない。遠くの車の音や街の気配すら完全に遮断された静寂",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "……なんで、誰も",
+              "tone_hint": "背筋が凍る気づき（閃き・フラッシュ）",
+              "balloon_shape_hint": "flash",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "★観察3：これだけ叫んで街灯が倒れても周囲が一切反応せず音すら消えている（＝レイヤー隔離）異常への気づき"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "scene_name": "寮裏の行き止まり（月下の処刑〜凪の割り込み）",
+      "context_before": "誰の助けも届かない隔離された闇の中を走った澪だが、ついに寮裏の袋小路に追い詰められてしまう。",
+      "story_position": {
+        "beat": "climax",
+        "summary": "月明かりに照らされた巨大剪刀が迫るスローモーションと澪の情けない白状・白目失神の直前、Second Spaceのレイヤーパネルが割り込む",
+        "page_end_hook": "「SECOND SPACE / ACCESS GRANTED」の割り込みを受け、次ページで凪が降り立つ"
+      },
+      "pacing_note": "4コマ（斜め分割想定）で「行き止まりの恐怖→白状→白目失神→システム割り込み」をスローモーションから一息に繋ぐ",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "行き止まりと月下のスローモーション剪刀",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "路地の月を背負い、再び合体させた巨大な真紅の外科剪刀を高く振りかざして澪の上へ迫る",
+                "expression_jp": "月光に照らされた不気味で美しい怪異のシルエット"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "行き止まりのコンクリ壁を背にぺたんと座り込み、迫る刃を見上げて硬直する",
+                "expression_jp": "絶望に引きつった顔"
+              }
+            ],
+            "background_jp": "街灯の消えた真っ暗な行き止まりの壁、背後で煌々と輝く満月が剪刀の切っ先を白く鋭く撫でる",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ヒュオォ……",
+              "nuance": "スローモーションで空気を裂きながら降りてくる巨大な刃の風切り音"
+            }
+          ],
+          "direction_intent": "スローモーションで月明かりが刃の切っ先を撫でる第1話屈指の美麗かつ恐怖の見せ場"
+        },
+        {
+          "panel": 2,
+          "story_role": "♥情けない2：死の直前の嘘の白状",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "迫りくる刃を目の前に、両手を合わせて涙と鼻水まみれで頭を下げる",
+                "expression_jp": "情けないほど取り乱して目をぎゅっと瞑る泣き顔"
+              }
+            ],
+            "background_jp": "迫る白い刃の影が顔に落ちる",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "す、すいません……\n胸、見てました……\n嘘つきました……ごめんなさい……",
+              "tone_hint": "震える声でのみっともない懺悔",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "♥情けない2：カッコつけずに死に際で本音の嘘を白状する人間臭さとブラックユーモア"
+        },
+        {
+          "panel": 3,
+          "story_role": "白目失神",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "言い終える直前に限界を迎え、白目をむいてガクンと地面に倒れ込む",
+                "expression_jp": "完全に気を失った白目気絶顔"
+              }
+            ],
+            "background_jp": "白飛びのショック表現",
+            "effect_hint": "なし"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ガクッ",
+              "nuance": "糸が切れたように意識を失って倒れる音"
+            }
+          ],
+          "direction_intent": "刃が到達する直前に気絶させることで、後段の凪の戦闘に主人公が口出ししない自然な状態を作る"
+        },
+        {
+          "panel": 4,
+          "story_role": "Second Spaceレイヤーパネルの割り込み",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "振り下ろした剪刀の目の前の空間に突如幾何学的な境界ウィンドウが割り込み、動きが一瞬止まる",
+                "expression_jp": "驚いて見開かれた目"
+              }
+            ],
+            "background_jp": "空間に亀裂のように開く半透明のデジタルレイヤーパネル（文字自体は画像に含めず光の枠として描写）",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "SECOND SPACE / ACCESS GRANTED",
+              "tone_hint": "システム割り込み通知（二重枠・横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ピィン！",
+              "nuance": "レイヤーパネルが空間に展開される電子的な起動音"
+            }
+          ],
+          "direction_intent": "世界がデータで出来ていることを明示する「SECOND SPACE」パネル展開で次ページの凪登場へ引き込む"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "scene_name": "寮裏の路地（凪の介入とOPACITY 0%透過）",
+      "context_before": "失神した澪へ刃が振り下ろされる寸前、空間に「SECOND SPACE / ACCESS GRANTED」のパネルが開いた。",
+      "story_position": {
+        "beat": "comedic_turn",
+        "summary": "役所職員・白波瀬凪が事務的態度で介入し、エミの「私、きれい？」を事務却下した上でOpacity 0%で刃を透過する",
+        "page_end_hook": "凪に攻撃が効かないと知ったエミが「だったら、あいつを殺す！！」と標的を澪へ戻す"
+      },
+      "pacing_note": "凄惨な殺人未遂の場に「窓口を通してください」というお役所トークが噛み合わない温度差を際立たせる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "白波瀬凪の登場",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "半透明のレイヤー空間から静かに歩み出て、眠り込んだ澪とエミを交互に見る",
+                "expression_jp": "容姿端麗だが完全に業務疲れした冷静な眼差し"
+              }
+            ],
+            "background_jp": "宙に淡く光るレイヤー枠が残る夜の路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……対象を確認。\n現世への無許可干渉を\n検知しました",
+              "tone_hint": "抑揚の乏しい業務報告口調",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "また旧式の怪異ですか……",
+              "tone_hint": "控えめなため息交じりの愚痴",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "美形な外見と「残業続きの事務職員」な内面のギャップを一言で確立する"
+        },
+        {
+          "panel": 2,
+          "story_role": "殺意と法規の噛み合わない応酬",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "剪刀を構えたまま、割り込んだ凪を怒鳴りつける",
+                "expression_jp": "邪魔者への剥き出しの敵意"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "ポケットに片手を入れたまま姿勢を変えず返す",
+                "expression_jp": "一切動じない事務的な無表情"
+              }
+            ],
+            "background_jp": "夜の路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "邪魔しないでよ。\nそいつ、にせものなの！",
+              "tone_hint": "尖った叫び",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "事情は存じませんが、\n殺人は認められません",
+              "tone_hint": "淡々とした定型却下",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "感情的な怪異と規則オンリーの事務官の噛み合わなさでブラックコメディの味を出す"
+        },
+        {
+          "panel": 3,
+          "story_role": "「私、きれい？」への事務的回答拒否",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "顔面を突き出して問いを浴びせる",
+                "expression_jp": "必死の睨み"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "視線すら大きく動かさず淡々と返す",
+                "expression_jp": "涼しい真顔"
+              }
+            ],
+            "background_jp": "二分割の対峙背景",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "私、きれい？",
+              "tone_hint": "試すような問い",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "その質問には\n回答義務がありません",
+              "tone_hint": "お役所マニュアル通りの返答",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "口裂け女の必殺質問を「回答義務がありません」で無効化する名場面"
+        },
+        {
+          "panel": 4,
+          "story_role": "OPACITY 0%による攻撃透過",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "振り下ろした真紅の外科剪刀が凪の肩口から真っ二つに斬り下ろす軌跡を描く",
+                "expression_jp": "振り抜く勢い"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "一歩も避けず直立したまま、体が半透明のゴースト状態になって刃を完全にすり抜けさせる",
+                "expression_jp": "微動だにしない静かな顔"
+              }
+            ],
+            "background_jp": "夜の路地裏、刃の残像が走る",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "OPACITY : 100% → 0%",
+              "tone_hint": "能力ステータス表示（二重枠・横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "スッ……",
+              "nuance": "実体をすり抜ける無音の空振り"
+            }
+          ],
+          "direction_intent": "台詞で「透過能力だ」と言わせず、UI表記「OPACITY : 100% → 0%」と半透明描写だけで能力ルールを理解させる"
+        },
+        {
+          "panel": 5,
+          "story_role": "窓口手続きの催促",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "実体に戻り、表情を変えずに淡々と案内する",
+                "expression_jp": "疲れた常識人の顔"
+              }
+            ],
+            "background_jp": "路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……ですから、\n窓口を通してください",
+              "tone_hint": "呆れ混じりの丁寧語",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "刃が通った直後に「窓口を通してください」で脱力させる"
+        },
+        {
+          "panel": 6,
+          "story_role": "二度目の横薙ぎ透過",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "激昂して剪刀を真横に薙ぎ払う",
+                "expression_jp": "怒り狂った表情"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "凪の首を刃が抵抗なく通過していく中、平然と相手を見る",
+                "expression_jp": "冷めた目"
+              }
+            ],
+            "background_jp": "夜の路地裏",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "うるさい！！",
+              "tone_hint": "怒声",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "ですから、無駄ですって",
+              "tone_hint": "少し面倒そうな事務口調",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "凪が肉体攻撃では絶対に倒せないことを定着させ、エミの標的転換を促す"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "scene_name": "寮裏の路地（LOCAL MASK展開とエミの執念）",
+      "context_before": "凪への攻撃が完全に透過されると悟ったエミが、方針を変える。",
+      "story_position": {
+        "beat": "escalation",
+        "summary": "エミが倒れた澪へ突進し、凪が「LOCAL MASK」で防護結界を張って受け止めつつ、エミの狂信的な主張と衝突する",
+        "page_end_hook": "結界へ刃を押し込み続けるエミの力が、想定外の異常干渉を引き起こし始める"
+      },
+      "pacing_note": "LOCAL MASKの四角い境界が火花を散らすビジュアル大ゴマを軸に、エミの悲痛な思い込みを開示する",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "標的の澪への再突進",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "凪を無視して翻り、地面に気絶して倒れている澪めがけて巨大剪刀を振り上げて突進する",
+                "expression_jp": "殺意に満ちた必死の顔"
+              }
+            ],
+            "background_jp": "暗いアスファルト、奥で気絶している澪",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "だったら、あいつを殺す！！",
+              "tone_hint": "叫び",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "守るべき一般人へと危機が直結する切迫した動き"
+        },
+        {
+          "panel": 2,
+          "story_role": "凪の指操作とMASK起動",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "珍しく一瞬表情を険しくし、空中に向けて素早く指を滑らせる",
+                "expression_jp": "緊迫した集中"
+              }
+            ],
+            "background_jp": "指先に追従する光の軌跡",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……っ！",
+              "tone_hint": "短い息呑み",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "system",
+              "type": "narration",
+              "text": "LOCAL MASK : ENABLED",
+              "tone_hint": "システム状態ログ（横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "グラフィック編集の「マスク選択」操作そのもので結界を作る演出"
+        },
+        {
+          "panel": 3,
+          "story_role": "四角いMASK結界と火花衝突",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "全力で剪刀を振り下ろし、結界の面に阻まれて体勢を止められる",
+                "expression_jp": "歯を食いしばって力む顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "四角い結界の内側で無傷のまま気絶して横たわっている",
+                "expression_jp": "意識不明"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "少し離れた位置で結界の維持操作をしながら制止を命じる",
+                "expression_jp": "凛とした行政官の表情"
+              }
+            ],
+            "background_jp": "澪を中心に空間へ浮かび上がるくっきりとした四角いマスク境界線、衝突点で散る激しい火花",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "これ以上の現世への干渉は\n許可できません。\n大人しくしてください",
+              "tone_hint": "毅然とした職務命令",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ガギィィン！！",
+              "nuance": "刃と結界が激突し火花が弾ける金属音"
+            }
+          ],
+          "direction_intent": "「LOCAL MASK」が視覚的な四角い領域バリアとして機能するアクションの見せ場"
+        },
+        {
+          "panel": 4,
+          "story_role": "ジョージの名前の引っかかり",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "結界に刃を押し付けたまま涙目で叫び返す",
+                "expression_jp": "必死で取り乱した涙顔"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "その名前を聞いて僅かに眉を上げる",
+                "expression_jp": "疑問を感じた静かな顔"
+              }
+            ],
+            "background_jp": "路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "なんでよ！！",
+              "tone_hint": "泣き叫び",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ジョージなら\n怖がらないもん！！",
+              "tone_hint": "子どものように縋る叫び",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……ジョージ？",
+              "tone_hint": "引っかかりの呟き",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "固有名詞「ジョージ」に凪が初めて関心を向ける"
+        },
+        {
+          "panel": 5,
+          "story_role": "歪んだ純愛と「偽物は殺していい」の論理",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "涙をこぼしながら、結界の先の澪を睨んで剪刀に体重を乗せる",
+                "expression_jp": "一途な愛情と狂信が絡み合った危うい顔"
+              }
+            ],
+            "background_jp": "飛び散る小さな火花",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "私のこと愛してくれるって、\nずっと信じてたの！",
+              "tone_hint": "切実な悲痛",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "でもこいつ、怖がった！！\nだから偽物！！\n偽物は殺していいの！！",
+              "tone_hint": "自分を納得させるような狂気",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "口裂け女としてのルールとジョージへの愛が歪んで直結しているエミの内面を吐き出させる"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "scene_name": "寮裏の路地（異常干渉とENTITY RECORD照会）",
+      "context_before": "エミが「偽物は殺していい」と叫びながら、LOCAL MASKの境界へさらに強く剪刀を押し込んでいる。",
+      "story_position": {
+        "beat": "escalation",
+        "summary": "Maskへの異常干渉から凪がエミの個体記録を照会し、「処理済み（Raster）の怪異にVector干渉が起きている」異常を発見する",
+        "page_end_hook": "エミの正体に違和感を抱いた凪が、続けて被害者・澪の魂照会へ移る"
+      },
+      "pacing_note": "設定用語はすべてUIパネル「WORLD / ENTITY RECORD」に任せ、エミ自身の「戸惑い」でVector強制力を暗示する",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "Maskへの亀裂と未知の警告",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "警告パネルの点滅に目を見開き、境界に走る亀裂を見る",
+                "expression_jp": "想定外の事態に焦りがよぎる"
+              }
+            ],
+            "background_jp": "剪刀の先端が食い込み、ギギギと亀裂が走り始める四角い結界境界",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "WARNING : UNKNOWN INTERFERENCE",
+              "tone_hint": "異常干渉アラート（横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "thought",
+              "text": "……！",
+              "tone_hint": "鋭い衝撃の気付き",
+              "balloon_shape_hint": "flash",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ギギギ……",
+              "nuance": "空間の境界が軋んで亀裂が入る不穏な音"
+            }
+          ],
+          "direction_intent": "単なる物理力では破れないはずのMaskが軋む異常をシステム警告で見せる"
+        },
+        {
+          "panel": 2,
+          "story_role": "定義の強制力に対するエミ自身の微かな戸惑い",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "刃を押し込みながら、ふと一瞬だけ自分の行動に戸惑うように視線を揺らす",
+                "expression_jp": "何か別の力に背中を押されているような迷い"
+              }
+            ],
+            "background_jp": "暗い路地、微かなノイズ線",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "だって……そういうお話でしょ？\n口裂け女は、そうするんでしょ？",
+              "tone_hint": "自分自身に問いかけるような少し虚ろな声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「Vectorに操られている」と説明するのではなく、本人すら「そういうお話だから」と疑問を挟む名セリフで概念干渉を表現"
+        },
+        {
+          "panel": 3,
+          "story_role": "Mask縮小による刃先のみの拘束",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "指を狭め、Maskの領域を澪の周囲から「剪刀の刃先を包むだけの極小範囲」へ瞬時に縮小する",
+                "expression_jp": "素早く冷静に対処を切り替えた判断顔"
+              },
+              {
+                "id": "emi",
+                "pose_jp": "刃の先端だけが小さな四角い結界に挟まって停止し、身体自体は領域の外で動けるまま踏ん張る",
+                "expression_jp": "刃が抜けず苛立つ顔"
+              }
+            ],
+            "background_jp": "刃先に凝縮した小さな四角いMask領域と、背後に無防備に残る澪",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "攻撃は止められますが……\nあなた自身は、こちらの管轄外ですか",
+              "tone_hint": "検証しつつ呟く冷静な分析",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "攻撃（刃）だけをMaskし、本人が領域外で自由に動ける仕様がラストの展開にも効いてくる"
+        },
+        {
+          "panel": 4,
+          "story_role": "端末操作によるレコード照会",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "刃を取られたまま睨みつける",
+                "expression_jp": "苛立ちの怒り顔"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "エミへ軽く手をかざし、空中に管理端末ウィンドウを展開する",
+                "expression_jp": "淡々とした事務対応"
+              }
+            ],
+            "background_jp": "夜の路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "邪魔するなぁ！！",
+              "tone_hint": "苛立った怒声",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……少し黙っていただけませんか。\nあなたの個体記録を確認します",
+              "tone_hint": "少し苛立ちを隠さない丁寧語",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "喧嘩を一旦打ち切って業務照会へ入る事務官らしさ"
+        },
+        {
+          "panel": 5,
+          "story_role": "個体記録UIパネルの開示",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "半透明ホログラム端末を前に立ち、画面の異常警告を見つめている",
+                "expression_jp": "眉間にわずかな皺が寄る"
+              }
+            ],
+            "background_jp": "夜空を背に宙に浮かぶ管理端末の枠フレーム（文字はUIレイヤーで表示）",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "WORLD / ENTITY RECORD\nNAME : 咲間 エミ\nORIGIN : KUCHISAKE_ONNA\nTYPE : RASTER\nLAYER : LIVING\nWARNING : VECTOR INFLUENCE DETECTED",
+              "tone_hint": "個体データベース画面（横書き）",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "世界観設定（Raster/Living/Vector干渉）を台詞にせず端末画面そのもので読者へ渡す"
+        },
+        {
+          "panel": 6,
+          "story_role": "処理済みのはずという疑問とエミの沈黙",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "記録から目を離し、エミを真っ直ぐ見る",
+                "expression_jp": "不審に思う冷静な目"
+              },
+              {
+                "id": "emi",
+                "pose_jp": "視線を伏せ、唇をきゅっと噛み締めて押し黙る",
+                "expression_jp": "何かを隠すように苦しげな沈黙"
+              }
+            ],
+            "background_jp": "路地裏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……おかしいですね。\nあなたは、もう処理済みの\nはずでは？",
+              "tone_hint": "静かな追及",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "thought",
+              "text": "…………",
+              "tone_hint": "唇を噛む無言",
+              "balloon_shape_hint": "none",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "エミの過去に「除霊（処理）」が絡んでいる謎を残し、次は被害者の照会へ移る"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "scene_name": "寮裏の路地（緊急魂照会：久世譲治の判明）",
+      "context_before": "エミの記録に不審点を抱いた凪が、そのまま被害者である澪側の情報も確認し始める。",
+      "story_position": {
+        "beat": "climax",
+        "summary": "EMERGENCY SOUL INQUIRYにより澪の前世が「久世 譲治」だと判明し、エミの殺意が一瞬で崩れ落ちる",
+        "page_end_hook": "真実を知ったエミが「……ジョージ……？」と震えたまさにその瞬間、世界の裏側で何かが起動する"
+      },
+      "pacing_note": "4コマ均等に近い対話交換（dialogue_exchange）で「照会→判明と凪の素の驚き→剪刀落下→確認の震え」を噛み締める",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "被害者・久遠澪への魂照会開始",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "気絶している澪の方へ端末を向け、照会コマンドを入力する",
+                "expression_jp": "事務的な独り言の顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "路上に伸びて眠ったまま",
+                "expression_jp": "気絶中"
+              }
+            ],
+            "background_jp": "澪へ伸びるスキャン光と端末フレーム",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "被害者の方の情報も、\n確認しておきますか",
+              "tone_hint": "何気ない独り言",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 2,
+              "speaker": "system",
+              "type": "narration",
+              "text": "EMERGENCY SOUL INQUIRY\nCURRENT LIFE : 久遠 澪（18）\nPREVIOUS LIFE : 照会中……",
+              "tone_hint": "緊急魂照会UI（横書き）",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 3,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "久遠澪、18歳。現世の生者。\n前世は……",
+              "tone_hint": "画面を読み上げる声",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "何気ない手続きの延長線上でとんでもない真実に辿り着くフリ"
+        },
+        {
+          "panel": 2,
+          "story_role": "前世「久世 譲治」の判明と両者の呆然",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "画面に表示された名前を見て動きがピタッと止まり、目を丸くしてエミと澪を交互に見る",
+                "expression_jp": "普段の冷静さが消えた素の驚き"
+              },
+              {
+                "id": "emi",
+                "pose_jp": "凪の視線と声に、ハッと呼吸を止める",
+                "expression_jp": "信じられないものを見たような呆然"
+              }
+            ],
+            "background_jp": "端末の光が照らす二人の顔",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "PREVIOUS LIFE : 久世 譲治",
+              "tone_hint": "照会結果ハイライト（二重枠・横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "…………え？",
+              "tone_hint": "素の間の抜けた声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……あれ。この人、\nあなたが探している……",
+              "tone_hint": "確認するような戸惑い",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 4,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "…………え？",
+              "tone_hint": "呆然とした吐息",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 5,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "久世譲治。\nこの方の前世名です",
+              "tone_hint": "事実を告げる声",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「久世譲治」の名前が出た瞬間、敵対していた凪とエミが同じトーンで「……え？」と固まる対比"
+        },
+        {
+          "panel": 3,
+          "story_role": "剪刀の落下と殺意の消滅",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "震える手から力が抜け、真紅の外科剪刀が指先から滑り落ちてアスファルトに転がる",
+                "expression_jp": "魂が抜けたように虚ろで儚い顔"
+              }
+            ],
+            "background_jp": "濡れた路面に落ちた巨大な真紅の鋏",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "…………ジョージ？",
+              "tone_hint": "震えて消え入りそうな小声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "カラン……",
+              "nuance": "巨大な鋏が地面に落ちる重い金属音"
+            }
+          ],
+          "direction_intent": "武器が手から離れる＝攻撃意思の完全な喪失を明確に示す"
+        },
+        {
+          "panel": 4,
+          "story_role": "倒れた澪を見つめる確信と震え",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "倒れた澪を見下ろし、信じられない奇跡を確かめるように両手を胸元に当てる",
+                "expression_jp": "涙を浮かべた震える微笑み（恋する乙女の顔）"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "端末画面を見直しながら頷く",
+                "expression_jp": "間違いようのない事実を確認する真顔"
+              }
+            ],
+            "background_jp": "静まり返った路地裏",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……本当に？",
+              "tone_hint": "震える囁き",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "魂の記録上は、\n間違いありません",
+              "tone_hint": "誠実な事務的回答",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……うそ",
+              "tone_hint": "感極まった呟き",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 4,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……ジョージ……？",
+              "tone_hint": "感涙の呼びかけ",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "怪異の恐怖から一転し、「ずっと探していた愛しい人を見つけた少女」としてのエミの純愛を見せ、次ページの激変へ繋ぐ"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "scene_name": "寮裏の路地（謎のSCRIPTログ・都内32体発生・連れ去り・始末書オチ）",
+      "context_before": "久遠澪の前世が久世譲治であると確認された、まさにその直後。凪の端末の隅に異変が生じる。",
+      "story_position": {
+        "beat": "resolution",
+        "summary": "魂照会直後の伏線ログ「SCRIPT EXECUTED」から都内32体の令和口裂け女が発生し、その混乱に乗じてエミが澪を抱き上げて連れ去り、凪の「始末書」オチで第1話を閉じる",
+        "page_end_hook": "謎の実行者、都内同時多発事件、拉致された澪という大きな引きを残して第2話へ続く"
+      },
+      "pacing_note": "7コマで「不穏な伏線ログ→都内地図のパニック→素手でMaskを通過する抜け穴→連れ去りと始末書の脱力オチ」を一気に畳み切る",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "核心的伏線：魂照会アクセスをトリガーとした謎の実行ログ",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "アイレベル",
+            "characters": [],
+            "background_jp": "端末画面の端のズーム。凪の視線は別のアラートに向いており、このログには気づいていない",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "SOUL RECORD ACCESSED\n↓\nSCRIPT EXECUTED : KUCHISAKE_ONNA\nREQUESTED BY : ████████",
+              "tone_hint": "伏線ログ・画面隅で強調表示（二重枠・横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "読者にだけ「魂照会直後に伏せ字の何者かがScriptを実行した」と気づかせる重要伏線（凪は気づかない）"
+        },
+        {
+          "panel": 2,
+          "story_role": "新規Instance検知の警告",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "別のメイン画面に飛び込んできた赤い緊急警告へ視線を奪われ、思わず素っ頓狂な声を上げる",
+                "expression_jp": "目が点になった困惑"
+              }
+            ],
+            "background_jp": "端末の赤い警戒光が顔を照らす",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "WARNING : NEW INSTANCES DETECTED",
+              "tone_hint": "警告メッセージ（横書き）",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……は？",
+              "tone_hint": "完全に虚を突かれた呟き",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ピピピッ！",
+              "nuance": "連続アラート音"
+            }
+          ],
+          "direction_intent": "凪がメイン警報に目を向けたため、Panel 1のログを見逃す理由を自然に繋ぐ"
+        },
+        {
+          "panel": 3,
+          "story_role": "都内地図上での32体同時多発",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "両手で端末を操作しながら都内地図の異常増殖を呆然と見つめる",
+                "expression_jp": "冷静さを失い冷や汗が伝う焦り顔"
+              }
+            ],
+            "background_jp": "東京都心の地図上に赤い光点が1から8、17、32へと爆発的に増え続けるホログラム",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "VECTOR : KUCHISAKE_ONNA\nACTIVE INSTANCES : 1 → 8 → 17 → 32",
+              "tone_hint": "増殖ログ（横書き）",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "ちょ、ちょっと待ってください！\n何体いるんですかこれ！？",
+              "tone_hint": "敬語のままパニックになる焦り",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "一人の怪異騒ぎが都市規模の同時多発怪異事件へ一気にスケールアップする"
+        },
+        {
+          "panel": 4,
+          "story_role": "素手のエミがMask境界を通り抜ける",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "剪刀を手放し完全に素手のまま、澪を囲む（あるいは残っていた）Mask境界へ歩み寄り、すっと身体を通過させる",
+                "expression_jp": "澪だけを見つめる穏やかで恍惚とした顔"
+              },
+              {
+                "id": "nagi",
+                "pose_jp": "画面から顔を上げて慌てて手を伸ばすが、ルール上止められず狼狽える",
+                "expression_jp": "しまったと目を見開く"
+              }
+            ],
+            "background_jp": "エミの素手の身体を素通りさせる半透明の境界線",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……ジョージ",
+              "tone_hint": "愛おしさだけの囁き",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……あっ！ 攻撃ではないので、\nこちらでは止められ……\n待ちなさい！！",
+              "tone_hint": "規則の盲点を突かれた焦り叫び",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "スゥ……",
+              "nuance": "敵意のない接触を境界が素通りさせる音"
+            }
+          ],
+          "direction_intent": "リライト版（wordpsd_1.md）の「攻撃ではないので素手のエミを止められない」仕様を忠実に描画"
+        },
+        {
+          "panel": 5,
+          "story_role": "澪を抱き上げて連れ去る",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "気絶している澪を軽々と腕に抱き上げ、満面の幸せそうな笑顔で凪の方を振り返る",
+                "expression_jp": "ハートが飛びそうな恋する笑顔（ただし口元の雰囲気はヤンデレ）"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "白目をむいたままエミの腕の中でぐったり抱えられている",
+                "expression_jp": "まだ完全に気絶中"
+              }
+            ],
+            "background_jp": "夜の路地裏、背景が滲み始める",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……迎えに来たよ、\nジョージ♡",
+              "tone_hint": "甘く危険な勝利宣言",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "ちょっと！！\nその人を置いて……！",
+              "tone_hint": "慌てふためく制止",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "ホラーの加害者が一夜にして「お姫様抱っこで連れ去るヤンデレ彼女」へ反転する第1話最大の落差"
+        },
+        {
+          "panel": 6,
+          "story_role": "多重市民被害アラートと逃走許容",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "鳴り響く致命的警報に一瞬視線を引き戻され、舌打ちしそうに歯を噛む",
+                "expression_jp": "板挟みで頭を抱えたくなる焦燥"
+              }
+            ],
+            "background_jp": "緊急警報の枠が重なる",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "CRITICAL : MULTIPLE CIVILIAN CASUALTIES",
+              "tone_hint": "最優先緊急警報（ギザギザ枠・横書き）",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "……っ、もう！！",
+              "tone_hint": "思わず漏れた愚痴と苛立ち",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "凪が二人を追いきれない緊急理由を明確にする"
+        },
+        {
+          "panel": 7,
+          "story_role": "誰もいない路地と「始末書」のオチ",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "nagi",
+                "pose_jp": "顔を上げたときにはもう誰もおらず、街灯の切れた暗い路地にぽつんと一人立ち尽くし、静かに天を仰ぐ",
+                "expression_jp": "現実逃避気味の虚無と疲労が滲む顔"
+              }
+            ],
+            "background_jp": "二人が消え去った空っぽの夜の路地、静まり返った暗がり",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "nagi",
+              "type": "thought",
+              "text": "…………",
+              "tone_hint": "静まり返った絶望の間",
+              "balloon_shape_hint": "none",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "nagi",
+              "type": "speech",
+              "text": "…………始末書、\n何枚ですかこれ",
+              "tone_hint": "乾いた脱力の呟き",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 3,
+              "speaker": "narrator",
+              "type": "narration",
+              "text": "第1話 END",
+              "tone_hint": "エピソード締め括り（横書き）",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "緊迫した怪異パニックの直後に「始末書何枚ですか」で一気に事務コメディの温度へ落として第1話を締める"
+        }
+      ]
+    }
+  ]
+}

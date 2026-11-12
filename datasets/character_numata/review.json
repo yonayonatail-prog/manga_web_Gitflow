@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "character_id": "numata",
+  "character_name": "沼田英雄",
+  "summary": {
+    "total_candidate_panels": 33,
+    "accepted_count": 16,
+    "rejected_count": 17,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "bucket_overflow": 10,
+      "severe_cropping": 5,
+      "character_occlusion": 2
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "back__upper_body": 1,
+      "back__close_up": 1,
+      "three_quarter__full_body": 2,
+      "back__full_body": 2,
+      "front__full_body": 2,
+      "front__upper_body": 4,
+      "front__close_up": 2,
+      "side__full_body": 2
+    },
+    "by_expression": {
+      "neutral": 11,
+      "serious_tense": 2,
+      "comic_surprised": 2,
+      "smile": 1
+    }
+  },
+  "readiness": {
+    "status": "ready_for_training",
+    "target_min_images": 15,
+    "shortfall_count": 0,
+    "reason": "有効画像が16枚揃っており、必須アングルも充足しています。そのままColabでSDXL LoRA学習を開始できます。"
+  },
+  "missing_slots": [],
+  "recommended_actions": [
+    "Colab学習時は datasets/character_numata/images/（または Studio の numata-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

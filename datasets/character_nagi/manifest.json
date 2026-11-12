@@ -1,0 +1,967 @@
+{
+  "schema_version": "1.0",
+  "character_id": "nagi",
+  "character_name": "白波瀬 凪",
+  "trigger_word": "nagi",
+  "generated_at": "2026-11-12T00:08:38.323936+00:00",
+  "source_script_path": "examples/psd/ep1/ep01_master_rev1.json",
+  "source_script_hash": "5875e29bcd57cc7f56c89d92fb4f8aada8dd9874fc6045df3f8bb683679b858d",
+  "source_revision_id": null,
+  "resolution_policy": {
+    "min_long_edge_px": 512,
+    "rescue_long_edge_px": 448,
+    "max_long_edge_px": 1024,
+    "target_train_resolution": 768
+  },
+  "items": [
+    {
+      "candidate_id": "p008_01_nagi",
+      "panel_id": "p008_01",
+      "page_id": "page_009",
+      "source_image_path": "examples/psd/ep1/ep01_p008_01.jpg",
+      "source_image_sha256": "bb21bbfb29b2fedb373a0f5e834930efaa7fc6dfff108d074f52618f42dc3231",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 81800,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 1760,
+        "h": 2372,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 760,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2372
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "31c7cb4b4b494931",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p008_01_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p008_02_nagi",
+      "panel_id": "p008_02",
+      "page_id": "page_009",
+      "source_image_path": "examples/psd/ep1/ep01_p008_02.jpg",
+      "source_image_sha256": "ba38b89d3802096ee896bfb605008e0df02b2da0600e3a8472721d859df94291",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 81801,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 2432,
+        "h": 1728,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 728,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2432
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "92274ded2c4dcccc",
+        "nearest_neighbor_id": "charsheet_04-back_nagi",
+        "nearest_neighbor_similarity": 0.0849
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0001.png",
+      "caption": "nagi, front view, upper body, bust shot, neutral expression, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "p010_01_nagi",
+      "panel_id": "p010_01",
+      "page_id": "page_012",
+      "source_image_path": "examples/psd/ep1/ep01_p010_01.jpg",
+      "source_image_sha256": "a4e9a5d185f72dc179531d84e5ac4b68fa90635aa0ab37bb98e80cc998cf89e7",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82010,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 2400,
+        "h": 1792,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 765,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2400
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "067653135d095d1d",
+        "nearest_neighbor_id": "p008_02_nagi",
+        "nearest_neighbor_similarity": 0.1129
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0002.png",
+      "caption": "nagi, front view, upper body, bust shot, neutral expression, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "p010_03_nagi",
+      "panel_id": "p010_03",
+      "page_id": "page_012",
+      "source_image_path": "examples/psd/ep1/ep01_p010_03.jpg",
+      "source_image_sha256": "9258ea0236e644dae8826cea549e22385a1d492556a3a82f9dc2c5aada3be664",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82000,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 2400,
+        "h": 1792,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 765,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2400
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "38319aaed2b68c8b",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "close_up",
+        "expression": "comic_surprised",
+        "tags": [
+          "surprised"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p010_03_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p010_04_nagi",
+      "panel_id": "p010_04",
+      "page_id": "page_012",
+      "source_image_path": "examples/psd/ep1/ep01_p010_04.jpg",
+      "source_image_sha256": "18ec2aadefe66b6ea4286fc4d414dd34da0aa30312e57a4485698475588978cc",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82003,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 2304,
+        "h": 1824,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 811,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2304
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "a3b53687868687cf",
+        "nearest_neighbor_id": "p008_02_nagi",
+        "nearest_neighbor_similarity": 0.1578
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0003.png",
+      "caption": "nagi, front view, upper body, bust shot, neutral expression, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "p011_01_nagi",
+      "panel_id": "p011_01",
+      "page_id": "page_013",
+      "source_image_path": "examples/psd/ep1/ep01_p011_01.jpg",
+      "source_image_sha256": "43ca4e45fbcb1c11d5cda06f7416781dd31fb2236fa6b0fe8ef2e847917030ee",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82100,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 1792,
+        "h": 2400,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 765,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2400
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "656098ac078d4c07",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p011_01_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p011_02_nagi",
+      "panel_id": "p011_02",
+      "page_id": "page_013",
+      "source_image_path": "examples/psd/ep1/ep01_p011_02.jpg",
+      "source_image_sha256": "db65e910ff9a512ba91a8ec89c203f0ae1a147ab044efeca9877dd2224c9a003",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82101,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 23,
+        "y": 0,
+        "w": 1746,
+        "h": 2400,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 745,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2400
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "ec929e8c9c9a8084",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "comic_surprised",
+        "tags": [
+          "surprised"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p011_02_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p012_02_nagi",
+      "panel_id": "p012_02",
+      "page_id": "page_014",
+      "source_image_path": "examples/psd/ep1/ep01_p012_02.jpg",
+      "source_image_sha256": "0149cd1b064d25013f2f23b8de9118902cb6b5cf89f374d38743b79dd96bc061",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82201,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 2752,
+        "h": 1536,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 572,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2752
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "88ecac94968e9612",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p012_02_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p012_03_nagi",
+      "panel_id": "p012_03",
+      "page_id": "page_014",
+      "source_image_path": "examples/psd/ep1/ep01_p012_03.jpg",
+      "source_image_sha256": "c3b69956f32863c36e9e60c3f4ea24fcd490d1778e4c35eb1004d25829bf3b6d",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82202,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 1264,
+        "h": 848,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 687,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1264
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "0f253ccd53273b33",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "close_up",
+        "expression": "comic_surprised",
+        "tags": [
+          "surprised"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p012_03_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p012_06_nagi",
+      "panel_id": "p012_06",
+      "page_id": "page_014",
+      "source_image_path": "examples/psd/ep1/ep01_p012_06.jpg",
+      "source_image_sha256": "c025b17893641290e102fe3285ff7a8bbe44c044450d45b5bce9f1e478f68aab",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82205,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 896,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 765,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1200
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "4062585a62313121",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "close_up",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p012_06_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "p012_07_nagi",
+      "panel_id": "p012_07",
+      "page_id": "page_014",
+      "source_image_path": "examples/psd/ep1/ep01_p012_07.jpg",
+      "source_image_sha256": "4f30cedc224c9c3ca87254aaef4c7977e410ee38ed730c3e05d1e55950459d4e",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 82206,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 1584,
+        "h": 672,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 1024,
+        "height": 434,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1584
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "3232323232170e0e",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "no_character_in_panel"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p012_07_nagi.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "charsheet_02-left_nagi",
+      "panel_id": "charsheet_02-left",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/02-left.jpg",
+      "source_image_sha256": "20985940a87c682589b43aa1b6b813f8414982291097f4d26e883873bf747d51",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 02-left from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 652,
+        "y": 85,
+        "w": 391,
+        "h": 2443,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 164,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2443
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "90c6c68ed86cb4e4",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "side",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "left side view",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0004.png",
+      "caption": "nagi, side view, profile, full body, neutral expression, left side view, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_03-right_nagi",
+      "panel_id": "charsheet_03-right",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/03-right.jpg",
+      "source_image_sha256": "89efac7b026bd1c74ae2c6a112fb21165aba18b7dd6a3c66241e7004344dc037",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 03-right from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 677,
+        "y": 123,
+        "w": 364,
+        "h": 2405,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 155,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2405
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "c2583c9eccd9d2f0",
+        "nearest_neighbor_id": "charsheet_02-left_nagi",
+        "nearest_neighbor_similarity": 0.3544
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "side",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "right side view",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0005.png",
+      "caption": "nagi, side view, profile, full body, neutral expression, right side view, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_04-back_nagi",
+      "panel_id": "charsheet_04-back",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/04-back.jpg",
+      "source_image_sha256": "fa0061456d2d03584892ca7f541a8c0568c415319f4706a647c7890f00494632",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 04-back from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 332,
+        "y": 153,
+        "w": 744,
+        "h": 2861,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 266,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2861
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "68f0f4eccccccccc",
+        "nearest_neighbor_id": "charsheet_03-right_nagi",
+        "nearest_neighbor_similarity": 0.2621
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "back",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0006.png",
+      "caption": "nagi, from behind, back view, full body, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_01-front_nagi",
+      "panel_id": "charsheet_01-front",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/01-front.jpg",
+      "source_image_sha256": "6fd0c3534c6d3dc693f9b0e8741fef96430171137c68e8cdb65aebb1dccc556d",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 01-front from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 489,
+        "y": 97,
+        "w": 557,
+        "h": 2633,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 217,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2633
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "e8d49696e8cccccc",
+        "nearest_neighbor_id": "charsheet_04-back_nagi",
+        "nearest_neighbor_similarity": 0.6462
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing",
+          "arms at sides"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0007.png",
+      "caption": "nagi, front view, full body, neutral expression, standing, arms at sides, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_05a-expr-blank_nagi",
+      "panel_id": "charsheet_05a-expr-blank",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/05a-expr-blank.jpg",
+      "source_image_sha256": "4291995e89c859357f5283329613c7a85cb75a4bf3e65851e91fcc19f60f6235",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05a-expr-blank from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 418,
+        "y": 192,
+        "w": 1183,
+        "h": 1856,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 653,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1856
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "7468f0d4d0d4d4d4",
+        "nearest_neighbor_id": "charsheet_03-right_nagi",
+        "nearest_neighbor_similarity": 0.3913
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "neutral",
+        "tags": [
+          "expressionless",
+          "neutral expression",
+          "looking at viewer"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0008.png",
+      "caption": "nagi, front view, upper body, bust shot, expressionless, neutral expression, looking at viewer, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_05b-expr-smile_nagi",
+      "panel_id": "charsheet_05b-expr-smile",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/05b-expr-smile.jpg",
+      "source_image_sha256": "a7056604fb88e2e71218088195b1bbd4cfc6324f47c91c92ac74725d55f02aa7",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05b-expr-smile from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 514,
+        "y": 223,
+        "w": 1048,
+        "h": 1825,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 588,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1825
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "e4d860e4a4e0a6a4",
+        "nearest_neighbor_id": "charsheet_05a-expr-blank_nagi",
+        "nearest_neighbor_similarity": 0.5926
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "smile",
+        "tags": [
+          "smile",
+          "closed mouth",
+          "looking at viewer"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0009.png",
+      "caption": "nagi, front view, upper body, bust shot, smile, closed mouth, looking at viewer, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_05d-expr-glare_nagi",
+      "panel_id": "charsheet_05d-expr-glare",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/nagi/05d-expr-glare.jpg",
+      "source_image_sha256": "5e38279adf963f211e6d69816aa1c6ffc28d0531ce161b68273b9b97b135386d",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05d-expr-glare from build/characters/nagi"
+      },
+      "crop_bbox": {
+        "x": 345,
+        "y": 192,
+        "w": 1385,
+        "h": 1856,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 764,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1856
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "f4f8cc68d4d4b2b2",
+        "nearest_neighbor_id": "charsheet_05a-expr-blank_nagi",
+        "nearest_neighbor_similarity": 0.5095
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "serious_tense",
+        "tags": [
+          "glare",
+          "serious",
+          "chin down"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0010.png",
+      "caption": "nagi, front view, upper body, bust shot, glare, serious, chin down, monochrome, greyscale, screentone, sharp lineart, white background"
+    }
+  ]
+}

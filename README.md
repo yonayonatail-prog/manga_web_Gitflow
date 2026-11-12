@@ -103,6 +103,16 @@ python build.py examples/live/master.json --config config/local.json --output bu
 
 キャラ別LoRA/OpenPose/ControlNetは任意のAPI workflowをここに差し替えて接続します。対応する値は`panel.visual.parameters`（例`{"lora_name":"yui.safetensors"}`）と`panel.visual.references`（例`{"pose_image":"/assets/pose_reference.png"}`）へ指定します。参照PNGはビルドの`assets/`に置きます。参照・パラメーター変更も生成工程の依存ハッシュに含まれます。同梱のベースworkflow自体にはLoRA/OpenPoseモデルを組み込んでいません。
 
+### StudioでワークフローとLoRAを管理する
+
+Studio の歯車から **ComfyUI・LoRA** を開きます。
+
+1. **ワークフロー**で工程またはキャラクターを選び、同梱設定を読み込むか、ComfyUI の **Export (API)** で書き出した JSON を選びます。`bindings` と `outputs` を確認して保存します。制作ビルドを ComfyUI に切り替える際は未設定の工程にローカル用の設定を補います。ビルドメニューの Comfy QA は従来どおり `config/local.json` を使います。
+2. **Colab学習**で `build/characters/<ID>/dataset/` の画像と同名の `.txt` を ZIP にまとめ、ノートブックと一緒に保存します。ZIP を自分の Drive の `MangaGitflow/input/` に置き、Colab でノートブックを開いて GPU を選びます。ノートブックは [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0) と [sd-scripts](https://github.com/kohya-ss/sd-scripts/blob/v0.10.2/docs/train_SDXL-en.md) を使います。
+3. Drive の `MangaGitflow/output/<OUTPUT_NAME>/` に保存された `.safetensors` を、接続先の `models/loras/` に置きます。Studio の **LoRA** で一覧を更新し、モデル強度とキャラクターを選んで割り当てます。同梱の Animagine XL 人物ワークフローには、必要に応じてモデル専用の LoRA ノードを追加します。キャプションのトリガーは生成時のポジティブプロンプトへ入れます。
+
+学習ノートブックは SDXL 向けです。学習の開始は Colab 上で行い、GPU の利用枠は割り当て状況に依存します。[Colab FAQ](https://research.google.com/colaboratory/faq.html)
+
 背景を実生成するときは`background: {"type":"image","prompt":"empty classroom, ..."}`と指定します。背景PNGの手動読み込みも可能です。CSS背景には生成モデルを呼びません。
 
 Plannerは`config/builder.json`の`planner.enabled: true`と`api_base`/`model`で有効にします。llama.cpp/SGLangのOpenAI互換`/v1/chat/completions`へ接続し、`build/prompts/`に派生JSONを出力します。認証する場合は`key_env`に環境変数名だけを書き、キー本体は環境変数に設定してください。モデル名は起動したサーバーのものを指定します。
@@ -192,6 +202,5 @@ Studioの「台本パックを読み込む」と「作品データ → JSONを�
 [MediBang・画面作り](https://medibangpaint.com/use/2021/09/mangatutorialforbeginners06/)、
 [ジャンプSQ.・マンガの極意](https://jumpsq.shueisha.co.jp/contents/manganogokui7/interview4.html)。
 
-同じページIDの台本を再取り込みすると、編集中の台本にある展開済みのツリーを引き継ぎます。
-入力にプリセットや別のツリーが含まれていても既存のコマ割りが優先されます。
-既存ツリーとコマIDの集合が一致しない場合は取り込みを拒否します。
+同じ作品・話数でコマID構成が一致するプリセットページを再取り込みすると、編集中の台本にある展開済みのツリーを引き継ぎます。
+別の話数・作品や、カスタム矩形（`layout.rect`）・別コマ数の構成、明示的な `tree` を持つ台本を読み込む場合は新しい構成としてそのまま取り込みます。

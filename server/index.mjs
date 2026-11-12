@@ -9,6 +9,7 @@ import { validateMaster, stableJSON } from '../shared/model.mjs';
 import { extractExplicitDirectionNotes } from '../shared/semantic-diff.mjs';
 import { inspectPNG } from './png.mjs';
 import { zip } from './zip.mjs';
+import { listTrainingDatasets, trainingZip, setWorkflowLora } from './comfy-studio.mjs';
 import { exportViewer } from '../scripts/export.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -64,6 +65,7 @@ function builderError(result,fallback='Builder failed'){
 }
 async function python(args,options){const result=await runPython(args,options);if(result.code!==0)throw builderError(result);return result.stdout;}
 let busy=false,job={running:false,error:null},cachedPlan=null;
+let writingSettings=false;
 async function refreshPlan(){cachedPlan=JSON.parse(await python(['--plan']));return cachedPlan;}
 function parseJSONOutput(text){
   const trimmed=String(text??'').trim();if(!trimmed)throw new Error('Builder returned empty output');
@@ -185,9 +187,62 @@ async function jobView(modeFallback){
   const inferredOutcome=!running&&statusFresh&&status.started_at&&status.running===false?(status.error?'failed':'success'):null;
   return {running,operation:job.operation??'rebuild',panel,progress_panel:job.progress_panel??(statusFresh?status.panel_id:null)??null,mode:job.mode??modeFallback??null,stage:stage??null,outcome:job.outcome??inferredOutcome,exit_code:job.exit_code??null,error:error?sanitizeText(error):null,output:job.output??rel(outputDir),events:sanitizeEvents(events),plan:job.plan?sanitizeValue(job.plan):null,result:job.result?sanitizeText(job.result,1000):null,started_at:job.started_at??(statusFresh?status.started_at??null:null),finished_at:job.finished_at??(statusFresh?status.finished_at??null:null)};
 }
+const LORA_EXCLUDED_MOBS = new Set([
+  'shopkeeper', 'old_woman', 'old-woman', 'receptionist', 'system', 'unknown',
+  'student_a', 'student_b', 'student_c', 'friend_a', 'friend_b',
+  'newscaster', 'victim_office', 'victim_student', 'victim_couple_girl',
+  'narrator', 'telop', 'caption', 'sfx', 'bg', 'background'
+]);
+
+async function checkLoraReadiness(master) {
+  const characters = master?.characters ?? [];
+  const lorasDir = resolve('C:/works/comfy/models/loras');
+  const buildCharDir = join(BUILD, 'characters');
+  const targetChars = characters.filter(c => c.id && !LORA_EXCLUDED_MOBS.has(c.id));
+  const charStatus = [];
+
+  for (const c of targetChars) {
+    const cid = c.id;
+    let hasLora = false;
+    let loraFile = null;
+    const candidates = [
+      join(lorasDir, `${cid}_sdxl_v1.safetensors`),
+      join(lorasDir, `${cid}.safetensors`),
+      join(buildCharDir, cid, `${cid}_sdxl_v1.safetensors`),
+      join(buildCharDir, cid, `${cid}.safetensors`),
+    ];
+    for (const cand of candidates) {
+      if (existsSync(cand)) {
+        hasLora = true;
+        loraFile = basename(cand);
+        break;
+      }
+    }
+    charStatus.push({
+      id: cid,
+      name: c.name || cid,
+      ready: hasLora,
+      lora_file: loraFile,
+    });
+  }
+
+  const missing = charStatus.filter(c => !c.ready).map(c => c.name);
+  const allReady = charStatus.length > 0 && missing.length === 0;
+
+  return {
+    all_ready: allReady,
+    characters: charStatus,
+    missing,
+    summary: allReady
+      ? `全主要キャラクター（${charStatus.map(c => c.name).join('・')}）のLoRA準備完了`
+      : `LoRA未完了: ${missing.join('・')}`
+  };
+}
+
 async function state(){
   const [master,manifest,settings,history,head]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json'))]);
-  return {master,manifest,settings,history,head,plan:cachedPlan,job:await jobView(settings?.mode)};
+  const lora_readiness = await checkLoraReadiness(master);
+  return {master,manifest,settings,history,head,plan:cachedPlan,job:await jobView(settings?.mode),lora_readiness};
 }
 async function recordEdits(revision, edits=[], master=null){
   if(!Array.isArray(edits)||edits.length===0)return;
@@ -339,18 +394,119 @@ function validateSettings(settings){
   }
   return settings;
 }
+const WORKFLOW_STAGES=['raw','line','segment','background'];
+const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+async function studioWorkflowGraph(spec){
+  const file=workflowFileFor(spec,'ワークフロー');
+  const graph=file?await readJSON(file):spec.workflow;
+  if(!isRecord(graph)||!Object.keys(graph).length||Object.values(graph).some(node=>!isRecord(node)||typeof node.class_type!=='string'||!isRecord(node.inputs))){
+    throw new Error('ComfyUIの「Export (API)」形式のワークフローを指定してください');
+  }
+  assertNoPaidNodes(graph,'ワークフロー');
+  if(!isRecord(spec.bindings))throw new Error('bindingsはJSONオブジェクトで指定してください');
+  for(const [key,targets] of Object.entries(spec.bindings)){
+    const addresses=Array.isArray(targets)?targets:[targets];
+    if(!addresses.length)throw new Error(`bindings の接続先がありません (${key})`);
+    for(const address of addresses){
+      const match=typeof address==='string'&&address.match(/^([^.]+)\.(.+)$/);
+      if(!match||!Object.hasOwn(graph,match[1])||!Object.hasOwn(graph[match[1]].inputs,match[2]))throw new Error(`bindings の接続先が見つかりません (${key} → ${address})`);
+    }
+  }
+  const outputs=spec.outputs??{image:spec.output_node};
+  if(!isRecord(outputs)||!Object.hasOwn(outputs,'image')||Object.values(outputs).some(id=>!['string','number'].includes(typeof id)||!Object.hasOwn(graph,id))){
+    throw new Error('outputs.image と出力先のノードIDを確認してください');
+  }
+  return graph;
+}
+async function comfyLoras(settings){
+  const address=settings.comfy_url;
+  assertLocalUrl(address,'ComfyUI URL');
+  const endpoint=new URL(address);
+  endpoint.pathname=endpoint.pathname.replace(/\/+$/,'')+'/models/loras';
+  endpoint.search='';endpoint.hash='';
+  const response=await fetch(endpoint,{signal:AbortSignal.timeout(5000),redirect:'error'}).catch(()=>{
+    throw new Error('ComfyUIに接続できません。起動状態と接続先を確認してください');
+  });
+  if(!response.ok)throw new Error('ComfyUI HTTP '+response.status);
+  const models=await response.json();
+  if(!Array.isArray(models))throw new Error('ComfyUIからLoRA一覧を取得できませんでした');
+  return [...new Set(models.filter(name=>typeof name==='string'&&/\.safetensors$/i.test(name)))].sort();
+}
+async function localWorkflowPreset(){return await readJSON(LOCAL_CONFIG)??await readJSON(join(ROOT,'config/local.json'));}
+async function saveSettings(settings){
+  await atomicJSON(CONFIG,validateSettings(settings));
+  await refreshPlan();
+  return state();
+}
+async function updateStudioWorkflow(data){
+  const settings=await readJSON(CONFIG);
+  if(data.mode==='mock'||data.mode==='comfy'){
+    if(data.mode==='comfy'){
+      settings.workflows??={};
+      for(const [stage,spec] of Object.entries((await localWorkflowPreset()).workflows)){
+        if(Object.hasOwn(settings.workflows,stage))continue;
+        await studioWorkflowGraph(spec);
+        settings.workflows[stage]=spec;
+      }
+    }
+    settings.mode=data.mode;
+    return saveSettings(settings);
+  }
+  const character=data.scope==='characters';
+  const scope=character?'characters':'workflows';
+  const target=settings[scope]??={};
+  const key=data.key;
+  const allowed=character?(await readJSON(MASTER)).characters.some(item=>item.id===key):data.scope==='workflows'&&WORKFLOW_STAGES.includes(key);
+  if(!allowed||typeof key!=='string'||['__proto__','constructor','prototype'].includes(key))throw new Error('工程または保存済みのキャラクターを選択してください');
+  if(data.lora!==undefined){
+    if(!character)throw new Error('LoRAの割り当て先にはキャラクターを選択してください');
+    const spec=Object.hasOwn(target,key)?target[key]:settings.workflows?.raw;
+    if(!spec)throw new Error('先に人物生成ワークフローを設定してください');
+    const graph=await studioWorkflowGraph(spec);
+    if(!(await comfyLoras(settings)).includes(data.lora))throw new Error('LoRAがComfyUIに見つかりません');
+    target[key]=setWorkflowLora(spec,graph,data.lora,data.strength);
+  }else if(data.spec===null){
+    if(!character)throw new Error('人物以外の工程は別のワークフローに差し替えてください');
+    delete target[key];
+  }else{
+    await studioWorkflowGraph(data.spec);
+    target[key]=data.spec;
+  }
+  return saveSettings(settings);
+}
 async function body(req){let length=0;const chunks=[];for await(const chunk of req){length+=chunk.length;if(length>24*1024*1024)throw new Error('ファイルは24MB以内にしてください');chunks.push(chunk);}return Buffer.concat(chunks);}
 function send(res,data,code=200){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 function safePath(base,path){const file=resolve(base,'.'+path);if(file!==base&&!file.startsWith(base+sep))throw new Error('Invalid path');return file;}
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.svg':'image/svg+xml'};
 async function serveFile(res,file){const content=await readFile(file);res.writeHead(200,{'Content-Type':TYPES[extname(file)]??'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});res.end(content);}
 async function collectFiles(dir,prefix=''){const files={};for(const entry of await readdir(dir,{withFileTypes:true})){const name=prefix+entry.name;if(entry.isDirectory())Object.assign(files,await collectFiles(join(dir,entry.name),name+'/'));else files[name]=await readFile(join(dir,entry.name));}return files;}
+let localTrainingState = { running: false, character: null, started_at: null, error: null, result: null };
+
+function startLocalLoraTraining(charId, steps = 600) {
+  if (localTrainingState.running) throw new Error('別のキャラクターLoRAが学習中です');
+  localTrainingState = { running: true, character: charId, steps, started_at: Date.now(), error: null, result: null };
+  const child = spawn('python', ['scripts/train_character_lora.py', '--character', charId, '--steps', String(steps)], {
+    cwd: ROOT,
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+  child.on('close', code => {
+    localTrainingState.running = false;
+    localTrainingState.finished_at = Date.now();
+    if (code === 0) {
+      localTrainingState.result = `${charId}_sdxl_v1.safetensors の学習が完了しました`;
+    } else {
+      localTrainingState.error = `学習エラー (終了コード ${code})`;
+    }
+  });
+}
+
 async function route(req,res){
   const url=new URL(req.url,'http://localhost');const path=decodeURIComponent(url.pathname);
   if(req.method==='POST') {
     const origin=req.headers.origin;
     if(origin&&new URL(origin).host!==req.headers.host)return send(res,{error:'Origin mismatch'},403);
     if(busy)return send(res,{error:'ビルド中です。完了してから操作してください'},409);
+    if(writingSettings)return send(res,{error:'接続設定を保存中です。完了してから操作してください'},409);
   }
   if(path==='/api/state'&&req.method==='GET')return send(res,await state());
   if(path==='/api/commit'&&req.method==='POST'){
@@ -413,8 +569,39 @@ async function route(req,res){
     return send(res,{started:true,operation,panel:panelId,mode:'comfy',output:rel(QA_COMFY)},202);
   }
   if(path==='/api/logs'&&req.method==='GET')return send(res,await readLogs(url.searchParams.get('target')??'build'));
-  if(path==='/api/settings'&&req.method==='POST'){
-    const settings=validateSettings(JSON.parse((await body(req)).toString()));await atomicJSON(CONFIG,settings);await refreshPlan();return send(res,await state());
+  if(['/api/settings','/api/comfy/workflows'].includes(path)&&req.method==='POST'){
+    writingSettings=true;
+    try{
+      const data=JSON.parse((await body(req)).toString());
+      return send(res,await (path==='/api/settings'?saveSettings(data):updateStudioWorkflow(data)));
+    }finally{writingSettings=false;}
+  }
+  if(path==='/api/comfy/workflows'&&req.method==='GET')return send(res,{
+    local:(await readJSON(join(ROOT,'config/local.json'))).workflows,
+    klein:(await readJSON(join(ROOT,'config/klein4.json'))).workflows,
+  });
+  if(path==='/api/comfy/loras'&&req.method==='GET')return send(res,{models:await comfyLoras(await readJSON(CONFIG))});
+  if(path==='/api/lora/readiness'&&req.method==='GET')return send(res,await checkLoraReadiness(await readJSON(MASTER)));
+  if(path==='/api/lora/train-local'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString());
+    const charId=data.character;
+    if(!charId)throw new Error('キャラクターIDが必要です');
+    startLocalLoraTraining(charId,data.steps??600);
+    return send(res,{started:true,character:charId});
+  }
+  if(path==='/api/lora/train-local/status'&&req.method==='GET'){
+    return send(res,localTrainingState);
+  }
+  if(path==='/api/lora/datasets'&&req.method==='GET')return send(res,await listTrainingDatasets(BUILD));
+  if(path==='/api/lora/dataset'&&req.method==='GET'){
+    const id=url.searchParams.get('id'),archive=await trainingZip(BUILD,id);
+    res.writeHead(200,{'Content-Type':'application/zip','Content-Disposition':`attachment; filename="${id}-dataset.zip"`,'Cache-Control':'no-store'});
+    return res.end(archive);
+  }
+  if(path==='/api/lora/notebook'&&req.method==='GET'){
+    const notebook=await readFile(join(ROOT,'training/sdxl-lora.ipynb'));
+    res.writeHead(200,{'Content-Type':'application/x-ipynb+json','Content-Disposition':'attachment; filename="manga-sdxl-lora.ipynb"','Cache-Control':'no-store'});
+    return res.end(notebook);
   }
   if(path==='/api/local-config'&&req.method==='GET')return send(res,await readJSON(join(ROOT,'config/local.json'),{}));
   if(path==='/api/connection'&&req.method==='POST'){
@@ -439,7 +626,7 @@ async function route(req,res){
   }
   if(path.startsWith('/assets/'))return serveFile(res,safePath(join(BUILD,'assets'),path.slice(7)));
   if(path==='/live'||path.startsWith('/live/'))return serveFile(res,safePath(join(BUILD,'live/viewer'),path==='/live'||path==='/live/'?'/index.html':path.slice(5)));
-  if(path.startsWith('/viewer/'))return serveFile(res,safePath(join(BUILD,'viewer'),path.slice(7)==='/'?'/index.html':path.slice(7)));
+  if(path==='/viewer'||path.startsWith('/viewer/'))return serveFile(res,safePath(join(BUILD,'viewer'),(path==='/viewer'||path==='/viewer/')?'/index.html':path.slice(7)));
   if(path.startsWith('/shared/'))return serveFile(res,safePath(join(ROOT,'shared'),path.slice(7)));
   if(path.startsWith('/api/'))return send(res,{error:'Not found'},404);
   return serveFile(res,safePath(join(ROOT,'public'),path==='/'?'/index.html':path));

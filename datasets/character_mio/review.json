@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "character_id": "mio",
+  "character_name": "久遠 澪",
+  "summary": {
+    "total_candidate_panels": 32,
+    "accepted_count": 13,
+    "rejected_count": 19,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "no_character_in_panel": 18,
+      "manual_exclude_panel": 1
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "back__close_up": 1,
+      "front__upper_body": 5,
+      "front__close_up": 1,
+      "side__full_body": 2,
+      "back__full_body": 2,
+      "three_quarter__full_body": 1,
+      "front__full_body": 1
+    },
+    "by_expression": {
+      "smile": 2,
+      "comic_surprised": 2,
+      "neutral": 8,
+      "serious_tense": 1
+    }
+  },
+  "readiness": {
+    "status": "needs_augmentation",
+    "target_min_images": 15,
+    "shortfall_count": 2,
+    "reason": "第1話から13枚の有効画像が得られました（目標15枚まで残り2枚、不足バケット2箇所）。ベストな採用コマを種画像にして manga-character-sheet で不足角度を追加生成すると安定します。"
+  },
+  "missing_slots": [
+    {
+      "angle": "three_quarter",
+      "shot": "upper_body",
+      "current_count": 1,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "07-front-quarter",
+        "08-back-quarter"
+      ]
+    },
+    {
+      "angle": "front",
+      "shot": "full_body",
+      "current_count": 1,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "01-front"
+      ]
+    }
+  ],
+  "recommended_actions": [
+    "node skills/manga-character-sheet/tools/charsheet_gen.mjs --id mio --source datasets/character_mio/images/0001.png --style mono --only 07-front-quarter,08-back-quarter,01-front",
+    "Colab学習時は datasets/character_mio/images/（または Studio の mio-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

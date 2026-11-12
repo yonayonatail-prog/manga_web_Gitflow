@@ -1,9 +1,11 @@
 import { isReferenceURL } from '/shared/reference-url.mjs';
 import { expandCompositionPresets } from '/shared/composition-presets.mjs';
+import { planBatchAssetMatches } from '/shared/batch-match.mjs';
 import { mountBoundaryEditor } from './boundary-editor.mjs';
+import { openComfyStudio } from './comfy-studio.mjs';
 import { STAGES, LABELS, LAYOUTS, downstream, stageInput, stableJSON, validateMaster, allPanels, panelLayers, staticEffect } from '/shared/model.mjs';
 import { analyzeSemanticDiff, SKILL_CATEGORIES, PRESET_TAGS } from '/shared/semantic-diff.mjs';
-import { renderPage, renderReader } from '/shared/renderer.mjs';
+import { renderPage, renderReader, renderPageToCanvas, renderVerticalStripToCanvas, canvasToBlob, buildStoredZip } from '/shared/renderer.mjs';
 import { BALLOON_SHAPE_META, TAIL_STYLE_META, balloonIconHTML, normalizeBalloonShape, resolveTailStyle, suggestSpeakerTail } from '/shared/balloon-svg.mjs';
 import { TUTORIAL_STEPS, BEGINNER_GUIDES, TECH_GUIDES, createBrainstormPrompt, createPanelPrompt } from '/guides.mjs';
 
@@ -50,6 +52,19 @@ function effectList(panel=currentPanel()) {
 function setPath(object,path,value){const parts=path.split('.');let target=object;for(const part of parts.slice(0,-1))target=target[part];target[parts.at(-1)]=value;}
 function valuePath(object,path){return path.split('.').reduce((value,key)=>value?.[key],object);}
 function setState(next,preserveDraft=false){state=next;if(!preserveDraft)draft=structuredClone(state.master);pageId=draft.pages.some(p=>p.id===pageId)?pageId:draft.pages[0].id;selected=currentPage().panels.some(p=>p.id===selected)?selected:currentPage().panels[0].id;}
+function applyMasterPack(rawText,toastMessage){
+  const master=expandCompositionPresets(JSON.parse(String(rawText).replace(/^\uFEFF/,'')),draft);
+  draft=master;
+  sourceText='';
+  pageId=draft.pages[0].id;
+  selected=currentPage().panels[0].id;
+  activeItem=null;
+  quickInspectorVisible=false;
+  motionTarget=null;
+  if(locale!=='ja'&&!Object.hasOwn(draft.locales??{},locale))locale='ja';
+  render();
+  toast(toastMessage);
+}
 function statuses(panel=currentPanel()) {
   const server=state.plan?.panels?.[panel.id]??{},result={};
   STAGES.forEach(s=>result[s]=server[s]?.status??'dirty');
@@ -62,8 +77,8 @@ function statuses(panel=currentPanel()) {
   return result;
 }
 function options(list,current){return list.map(([value,label])=>`<option value="${esc(value)}" ${value===current?'selected':''}>${esc(label)}</option>`).join('');}
-function field(label,path,{type='text',values,rows,step,min,max,scope='panel',help,placeholder}={}) {
-  const object=scope==='master'?draft:scope==='page'?currentPage():currentPanel(),value=valuePath(object,path),attrs=`data-field="${esc(path)}" data-scope="${scope}"`;
+function field(label,path,{type='text',values,rows,step,min,max,scope='panel',help,placeholder,defaultValue,valueType}={}) {
+  const object=scope==='master'?draft:scope==='page'?currentPage():currentPanel(),rawValue=valuePath(object,path),value=rawValue!==undefined?rawValue:defaultValue,attrs=`data-field="${esc(path)}" data-scope="${scope}"${valueType?` data-value-type="${esc(valueType)}"`:''}`;
   const placeholderAttr=placeholder!==undefined?` placeholder="${esc(placeholder)}"`:'';
   let input;
   if(values&&value!==undefined&&!values.some(([option])=>option===value))values=[[value,value],...values];
@@ -74,14 +89,14 @@ function field(label,path,{type='text',values,rows,step,min,max,scope='panel',he
 }
 function sidebar(){
   const nav=[['name','file','ネーム'],['editor','grid','素材配置'],['reader','book','漫画を読む'],['docs','help','使い方ガイド'],...(advanced()?[['source','code','作品データ'],['history','history','保存履歴']]:[])];
-  return `<aside class="sidebar"><div class="workspace-label">${icon('layers')} ${advanced()?'WORKSPACE':'MY STUDIO'}</div><nav class="navigation" aria-label="作業表示">${nav.map(([id,i,label])=>`<button class="nav-item ${view===id?'active':''}" data-view="${id}">${icon(i)}${label}${id==='history'?`<span class="badge">${state.history.length}</span>`:''}</button>`).join('')}</nav><div class="sidebar-heading"><span>PAGES · ${String(draft.pages.length).padStart(2,'0')}</span><button class="quiet small" data-action="add-page" title="ページを追加" aria-label="ページを追加">${icon('plus')}</button><button class="quiet small" data-action="delete-page" ${draft.pages.length<=1?'disabled':''} title="選択ページを削除" aria-label="選択ページを削除">${icon('trash')}</button></div><div>${draft.pages.map((page,index)=>`<button class="page-item ${page.id===pageId?'active':''}" data-page="${page.id}"><div class="page-item-head"><span>Page ${String(index+1).padStart(2,'0')}</span><span class="muted">${page.panels.length}コマ</span></div><div class="page-layout-name">${esc(view==='name'?(draft.scenes.find(scene=>scene.id===page.scene_id)?.name??page.scene_id):LAYOUTS[page.layout_id].name)}</div><div class="mini-slots">${page.panels.map((p,i)=>`<span style="height:${25+i*6}px">${i+1}</span>`).join('')}</div></button>${page.id===pageId?`<div class="panel-list">${page.panels.map(p=>`<button class="panel-nav ${selected===p.id?'active':''}" data-panel="${p.id}"><span class="num">${String(p.layout.slot).padStart(2,'0')}</span><span>${esc(draft.characters.find(c=>c.id===p.visual.character)?.name)} · ${{medium:'ミディアム',closeup:'クローズアップ',extreme_closeup:'表情アップ',wide:'ロング'}[p.visual.shot]??esc(p.visual.shot)}</span><span class="state-mark dot ${Object.values(statuses(p)).includes('dirty')?'dirty':''}"></span></button>`).join('')}</div>`:''}`).join('')}</div><div class="sidebar-footer"><div class="project-card"><div class="mono">${icon('commit')} ${advanced()?`revision ${state.head.number} <span style="margin-left:auto">${state.head.id.slice(0,7)}</span>`:`保存ポイント ${state.head.number}`}</div><p>${advanced()?'作品データを編集して保存。<br>必要な工程だけ、もう一度。':'編集内容は保存履歴から<br>いつでも戻せます。'}</p></div><button class="quiet small" data-action="import-json" style="margin-top:10px">${icon('upload')} ${advanced()?'台本パック':'作品データ'}を読み込む</button><button class="quiet small" data-action="batch-import-assets" style="margin-top:6px">${icon('layers')} 画像を一括取り込み</button></div></aside>`;
+  return `<aside class="sidebar"><div class="workspace-label">${icon('layers')} ${advanced()?'WORKSPACE':'MY STUDIO'}</div><nav class="navigation" aria-label="作業表示">${nav.map(([id,i,label])=>`<button class="nav-item ${view===id?'active':''}" data-view="${id}">${icon(i)}${label}${id==='history'?`<span class="badge">${state.history.length}</span>`:''}</button>${id==='reader'?`<button class="nav-item" data-action="open-viewer-window" title="別窓のシングルページで開く（全体スクロールキャプチャ用）">${icon('book')}漫画を読む（別窓）<span class="badge">↗</span></button>`:''}`).join('')}</nav><div class="sidebar-heading"><span>PAGES · ${String(draft.pages.length).padStart(2,'0')}</span><button class="quiet small" data-action="add-page" title="ページを追加" aria-label="ページを追加">${icon('plus')}</button><button class="quiet small" data-action="delete-page" ${draft.pages.length<=1?'disabled':''} title="選択ページを削除" aria-label="選択ページを削除">${icon('trash')}</button></div><div>${draft.pages.map((page,index)=>`<button class="page-item ${page.id===pageId?'active':''}" data-page="${page.id}"><div class="page-item-head"><span>Page ${String(index+1).padStart(2,'0')}</span><span class="muted">${page.panels.length}コマ</span></div><div class="page-layout-name">${esc(view==='name'?(draft.scenes.find(scene=>scene.id===page.scene_id)?.name??page.scene_id):LAYOUTS[page.layout_id].name)}</div><div class="mini-slots">${page.panels.map((p,i)=>`<span style="height:${25+i*6}px">${i+1}</span>`).join('')}</div></button>${page.id===pageId?`<div class="panel-list">${page.panels.map(p=>`<button class="panel-nav ${selected===p.id?'active':''}" data-panel="${p.id}"><span class="num">${String(p.layout.slot).padStart(2,'0')}</span><span>${esc(draft.characters.find(c=>c.id===p.visual.character)?.name)} · ${{medium:'ミディアム',closeup:'クローズアップ',extreme_closeup:'表情アップ',wide:'ロング'}[p.visual.shot]??esc(p.visual.shot)}</span><span class="state-mark dot ${Object.values(statuses(p)).includes('dirty')?'dirty':''}"></span></button>`).join('')}</div>`:''}`).join('')}</div><div class="sidebar-footer"><div class="project-card"><div class="mono">${icon('commit')} ${advanced()?`revision ${state.head.number} <span style="margin-left:auto">${state.head.id.slice(0,7)}</span>`:`保存ポイント ${state.head.number}`}</div><p>${advanced()?'作品データを編集して保存。<br>必要な工程だけ、もう一度。':'編集内容は保存履歴から<br>いつでも戻せます。'}</p></div><button class="quiet small" data-action="import-json" style="margin-top:10px">${icon('upload')} ${advanced()?'台本パック':'作品データ'}を読み込む</button><button class="quiet small" data-action="batch-import-assets" style="margin-top:6px">${icon('layers')} 画像を一括取り込み</button></div></aside>`;
 }
 let showNameDirections=false;
 function isPageEditor(){return view==='name'||view==='editor';}
 function toolbar(){
   const title={name:'ネーム',editor:'素材配置',reader:'漫画を読む',source:'作品データ',history:'保存履歴',docs:'使い方ガイド'}[view];
   const mobile=[['name','ネーム'],['editor','素材配置'],['reader','読む'],['docs','ガイド'],...(advanced()?[['source','データ'],['history','履歴']]:[])];
-  return `<div class="workspace-toolbar"><div><h2>${title}</h2><div class="sub">${isPageEditor()?`Page ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} ／ 漫画の組版`:view==='docs'?'はじめての1ページから技術仕様まで':advanced()?'MASTER → BUILD → WEB MANGA':'作品を読者の目で確認'}</div></div><div class="toolbar-tools">${isPageEditor()?`<div class="layer-toolbar">${[['background','背景'],['character','人物'],['effects','効果'],['balloon','吹出'],['text','文字']].map(([id,label])=>`<button class="layer-toggle ${layers.has(id)?'active':''}" data-layer-toggle="${id}" title="${label}の表示を切り替え">${label}</button>`).join('')}</div><button class="quiet small" data-action="zoom-out" aria-label="縮小">−</button><span class="pill">${zoom}%</span><button class="quiet small" data-action="zoom-in" aria-label="拡大">＋</button>`:''}${view==='reader'?`<select id="reader-locale" class="pill" aria-label="言語">${options([['ja','日本語'],...Object.keys(draft.locales??{}).map(id=>[id,id==='en'?'English':id])],locale)}</select><button class="quiet small" data-action="reader-scroll" title="縦スクロール">${icon('phone')}</button><button class="quiet small" data-action="transcript" title="台詞を表示">${icon('file')}</button>`:''}${view==='name'?`<button class="small" data-action="name-directions" aria-pressed="${showNameDirections}">ト書き</button>`:''}${['editor','reader'].includes(view)?`<button class="small ${motionPreview?'primary':''}" data-action="motion-preview">${icon('play')} ${motionPreview?'動きを停止':'動きをプレビュー'}</button>`:''}<button class="quiet small mobile-inspector-toggle" data-action="toggle-inspector" title="コマの編集">${icon('layers')}</button><select class="pill mobile-inspector-toggle" id="mobile-view" aria-label="表示">${options(mobile,view)}</select></div></div>`;
+  return `<div class="workspace-toolbar"><div><h2>${title}</h2><div class="sub">${isPageEditor()?`Page ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} ／ 漫画の組版`:view==='docs'?'はじめての1ページから技術仕様まで':advanced()?'MASTER → BUILD → WEB MANGA':'作品を読者の目で確認'}</div></div><div class="toolbar-tools">${isPageEditor()?`<div class="layer-toolbar">${[['background','背景'],['character','人物'],['effects','効果'],['balloon','吹出'],['text','文字']].map(([id,label])=>`<button class="layer-toggle ${layers.has(id)?'active':''}" data-layer-toggle="${id}" title="${label}の表示を切り替え">${label}</button>`).join('')}</div><button class="quiet small" data-action="zoom-out" aria-label="縮小">−</button><span class="pill">${zoom}%</span><button class="quiet small" data-action="zoom-in" aria-label="拡大">＋</button>`:''}${view==='reader'?`<select id="reader-locale" class="pill" aria-label="言語">${options([['ja','日本語'],...Object.keys(draft.locales??{}).map(id=>[id,id==='en'?'English':id])],locale)}</select><button class="quiet small" data-action="reader-scroll" title="縦スクロール">${icon('phone')}</button><button class="quiet small" data-action="transcript" title="台詞を表示">${icon('file')}</button><button class="small" data-action="open-viewer-window" title="別窓のシングルページで開く（全体スクロールキャプチャ用）">別窓で開く ↗</button><button class="small primary" data-action="export-images" title="Web表示のまま縦長PNGやKindle用連番PNGとして保存">${icon('download')} 画像で保存</button>`:''}${view==='name'?`<button class="small" data-action="name-directions" aria-pressed="${showNameDirections}">ト書き</button>`:''}${['editor','reader'].includes(view)?`<button class="small ${motionPreview?'primary':''}" data-action="motion-preview">${icon('play')} ${motionPreview?'動きを停止':'動きをプレビュー'}</button>`:''}<button class="quiet small mobile-inspector-toggle" data-action="toggle-inspector" title="コマの編集">${icon('layers')}</button><select class="pill mobile-inspector-toggle" id="mobile-view" aria-label="表示">${options(mobile,view)}</select></div></div>`;
 }
 function buildStrip(){
   if(!advanced())return `<footer class="build-strip friendly-status"><div><span class="eyebrow">反映状況</span><strong>${changed()?'保存していない変更があります':state.job.running?'変更を反映しています…':state.plan?.dirty_count?'反映待ちの変更があります':'作品は最新です'}</strong><small>${changed()?'先に保存ポイントを作ると、あとからこの状態へ戻せます。':state.job.running?'このまま画面を開いてお待ちください。':state.plan?.dirty_count?'「変更を反映」を押すと、必要な部分だけ更新します。':'台詞・画像・配置が読み画面に反映されています。'}</small></div><button class="primary" data-action="build" ${state.job.running?'disabled':''}>${icon('play')} ${state.job.running?'反映中…':'変更を反映'}</button></footer>`;
@@ -102,7 +117,10 @@ function defaultLogTarget(job=state.job){
 }
 function buildMenuButtonsHTML(){
   const running=state.job.running,unsaved=changed(),panel=currentPanel()?.id??'',disabled=running?'disabled':'';
-  return `<div class="build-menu-grid"><button data-build-op="validate" ${disabled}><strong>Validate</strong><small>--validate · 正本を検証</small></button><button data-build-op="plan" ${disabled}><strong>Plan</strong><small>--plan · 実行計画を取得</small></button><button data-build-op="mock" ${disabled||unsaved?'disabled':''} title="${unsaved?'未保存の変更があります。先に保存してください':''}"><strong>Mock</strong><small>--mock · build/qa-mock</small></button><button data-build-op="comfy" ${disabled||unsaved?'disabled':''} title="${unsaved?'未保存の変更があります。先に保存してください':'選択中のコマをローカルComfyUIで生成'}"><strong>Comfy</strong><small>--panel ${esc(panel||'未選択')} · build/qa-comfy</small></button></div><div class="build-log-controls"><label for="build-log-target">ログ</label><select id="build-log-target">${options([['build','Studio Build'],['mock','QA Mock'],['comfy','QA Comfy']],buildLogTarget)}</select><button class="small" data-build-logs="1">${icon('file')} 表示</button><span class="help-text">Validate / Plan は読み取り専用。Mock / Comfy は正本とrevisionを変更しません。</span></div>`;
+  const lora=state.lora_readiness;
+  const loraBadge=lora?`<div class="lora-readiness-banner ${lora.all_ready?'clean':'warning'}" style="margin-bottom:12px;padding:8px 12px;border-radius:6px;font-size:12px;background:${lora.all_ready?'#1a3a2a':'#3a2a1a'};border:1px solid ${lora.all_ready?'#2e7d32':'#e65100'};color:${lora.all_ready?'#a5d6a7':'#ffcc80'}">${lora.all_ready?'✨ '+esc(lora.summary)+'（ComfyUI生成が可能です）':'⚠️ '+esc(lora.summary)+'（LoRA学習を完了するとComfyUI生成が可能になります）'}</div>`:'';
+  const comfyTitle=unsaved?'未保存の変更があります。先に保存してください':(lora&&!lora.all_ready?`LoRAが未完成です: ${lora.missing.join('・')}`:'選択中のコマをローカルComfyUIで生成');
+  return `${loraBadge}<div class="build-menu-grid"><button data-build-op="validate" ${disabled}><strong>Validate</strong><small>--validate · 正本を検証</small></button><button data-build-op="plan" ${disabled}><strong>Plan</strong><small>--plan · 実行計画を取得</small></button><button data-build-op="mock" ${disabled||unsaved?'disabled':''} title="${unsaved?'未保存の変更があります。先に保存してください':''}"><strong>Mock</strong><small>--mock · build/qa-mock</small></button><button data-build-op="comfy" ${disabled||unsaved?'disabled':''} title="${esc(comfyTitle)}"><strong>Comfy</strong><small>--panel ${esc(panel||'未選択')} · build/qa-comfy</small></button></div><div class="build-log-controls"><label for="build-log-target">ログ</label><select id="build-log-target">${options([['build','Studio Build'],['mock','QA Mock'],['comfy','QA Comfy']],buildLogTarget)}</select><button class="small" data-build-logs="1">${icon('file')} 表示</button><span class="help-text">Validate / Plan は読み取り専用。Mock / Comfy は正本とrevisionを変更しません。</span></div>`;
 }
 function planSummaryHTML(plan,label){
   const panels=Object.entries(plan?.panels??{});
@@ -272,9 +290,153 @@ function aimBalloonTailToSpeaker(panel,dialogue){
   const curStyle=resolveTailStyle(dialogue.balloon);
   dialogue.balloon.tail={x:target.x,y:target.y,style:curStyle!=='none'?curStyle:(normalizeBalloonShape(dialogue.balloon.shape)==='thought'?'dots':'triangle')};
 }
+const FONT_WEIGHT_OPTIONS=[[300,'細'],[400,'標準'],[500,'中太'],[700,'太'],[900,'極太']];
+const DEFAULT_SFX_FONT_SIZE=56;
+const DEFAULT_SFX_FONT_WEIGHT=900;
+function weightLabel(weight){
+  const found=FONT_WEIGHT_OPTIONS.find(([value])=>value===Number(weight));
+  return found?found[1]:String(weight);
+}
+function typographyConfig(kind,item){
+  if(kind==='dialogue'){
+    const baseSize=Number(draft.style?.text?.font_size??16);
+    const baseWeight=Number(draft.style?.text?.font_weight??400);
+    return {
+      min:8,max:120,sliderMin:8,sliderMax:80,
+      isCustomSize:item.font_size!==undefined,
+      size:item.font_size??baseSize,
+      sizeBadge:item.font_size!==undefined?`${item.font_size}px`:`全体標準 (${baseSize}px)`,
+      resetSizeLabel:'標準に戻す',
+      isCustomWeight:item.font_weight!==undefined,
+      weight:item.font_weight??baseWeight,
+      weightBadge:item.font_weight!==undefined?`${weightLabel(item.font_weight)} (${item.font_weight})`:`全体標準 (${weightLabel(baseWeight)})`,
+      resetWeightLabel:'標準に戻す'
+    };
+  }
+  return {
+    min:8,max:240,sliderMin:12,sliderMax:200,
+    isCustomSize:item.font_size!==undefined,
+    size:item.font_size??DEFAULT_SFX_FONT_SIZE,
+    sizeBadge:item.font_size!==undefined?`${item.font_size}px`:`自動 (${DEFAULT_SFX_FONT_SIZE}px)`,
+    resetSizeLabel:'自動に戻す',
+    isCustomWeight:item.font_weight!==undefined,
+    weight:item.font_weight??DEFAULT_SFX_FONT_WEIGHT,
+    weightBadge:item.font_weight!==undefined?`${weightLabel(item.font_weight)} (${item.font_weight})`:`既定 (${weightLabel(DEFAULT_SFX_FONT_WEIGHT)})`,
+    resetWeightLabel:'既定に戻す'
+  };
+}
+function typographyControlsHTML(kind,item,surface='quick'){
+  const cfg=typographyConfig(kind,item);
+  const idAttr=esc(item.id),kindAttr=esc(kind);
+  const wrapClass=surface==='quick'?'quick-field typo-controls':'field typo-controls';
+  const labelClass=surface==='quick'?'quick-field-label':'field-title';
+  const targetName=kind==='dialogue'?'セリフ':'オノマトペ';
+  return `
+    <div class="${wrapClass}">
+      <div class="${labelClass} typo-head">
+        <span>文字の大きさ</span>
+        <span class="typo-head-meta">
+          <span class="typo-badge mono" data-typo-size-badge="1" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}">${esc(cfg.sizeBadge)}</span>
+          <button type="button" class="quiet small typo-reset-btn" data-typo-reset="size" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}" ${cfg.isCustomSize?'':'hidden'}>${cfg.resetSizeLabel}</button>
+        </span>
+      </div>
+      <div class="size-control-row">
+        <input type="range" min="${cfg.sliderMin}" max="${cfg.sliderMax}" step="1" value="${Math.max(cfg.sliderMin,Math.min(cfg.sliderMax,Number(cfg.size)))}" data-typo-size-input="range" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}" aria-label="${targetName}の文字の大きさ（スライダー）">
+        <input type="number" class="size-number-input" min="${cfg.min}" max="${cfg.max}" step="1" value="${cfg.size}" data-typo-size-input="number" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}" aria-label="${targetName}の文字の大きさ（数値）">
+      </div>
+    </div>
+    <div class="${wrapClass}">
+      <div class="${labelClass} typo-head">
+        <span>文字の太さ</span>
+        <span class="typo-head-meta">
+          <span class="typo-badge" data-typo-weight-badge="1" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}">${esc(cfg.weightBadge)}</span>
+          <button type="button" class="quiet small typo-reset-btn" data-typo-reset="weight" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}" ${cfg.isCustomWeight?'':'hidden'}>${cfg.resetWeightLabel}</button>
+        </span>
+      </div>
+      <div class="quick-btn-group typo-weight-group" role="group" aria-label="${targetName}の文字の太さ">
+        ${FONT_WEIGHT_OPTIONS.map(([w,label])=>`<button type="button" class="quick-btn${Number(cfg.weight)===w?' active':''}" data-typo-weight="${w}" data-typo-kind="${kindAttr}" data-typo-id="${idAttr}" title="${label} (${w})">${label}</button>`).join('')}
+      </div>
+    </div>`;
+}
+function findTypographyItem(kind,id,panel=currentPanel()){
+  return kind==='dialogue'?(panel.dialogue??[]).find(item=>item.id===id):(panel.sfx??[]).find(item=>item.id===id);
+}
+function syncTypographySizeDOM(kind,id,item){
+  const cfg=typographyConfig(kind,item);
+  const sel=`[data-typo-kind="${CSS.escape(kind)}"][data-typo-id="${CSS.escape(id)}"]`;
+  document.querySelectorAll(`[data-typo-size-input="range"]${sel}`).forEach(el=>{
+    if(document.activeElement!==el)el.value=Math.max(cfg.sliderMin,Math.min(cfg.sliderMax,Number(cfg.size)));
+  });
+  document.querySelectorAll(`[data-typo-size-input="number"]${sel}`).forEach(el=>{
+    if(document.activeElement!==el)el.value=cfg.size;
+  });
+  document.querySelectorAll(`[data-typo-size-badge]${sel}`).forEach(el=>{el.textContent=cfg.sizeBadge;});
+  document.querySelectorAll(`[data-typo-reset="size"]${sel}`).forEach(el=>{el.hidden=!cfg.isCustomSize;});
+}
+function handleTypographyClick(button){
+  const kind=button.dataset.typoKind,id=button.dataset.typoId;
+  if(!kind||!id)return false;
+  const panel=currentPanel(),item=findTypographyItem(kind,id,panel);
+  if(!item)return false;
+  if(button.dataset.typoWeight!==undefined){
+    item.font_weight=Number(button.dataset.typoWeight);
+    activeItem={type:kind,id,panelId:panel.id};
+    render();return true;
+  }
+  if(button.dataset.typoReset==='size'){
+    delete item.font_size;
+    activeItem={type:kind,id,panelId:panel.id};
+    render();return true;
+  }
+  if(button.dataset.typoReset==='weight'){
+    delete item.font_weight;
+    activeItem={type:kind,id,panelId:panel.id};
+    render();return true;
+  }
+  return false;
+}
+function handleTypographyInput(input,fromQuick=false){
+  const role=input.dataset.typoSizeInput;
+  if(!role)return false;
+  const kind=input.dataset.typoKind,id=input.dataset.typoId;
+  const panel=currentPanel(),item=findTypographyItem(kind,id,panel);
+  if(!item)return true;
+  const cfg=typographyConfig(kind,item);
+  const raw=input.value.trim(),parsed=Number(raw);
+  if(raw===''||!Number.isFinite(parsed))return true;
+  if(role==='number'&&(parsed<cfg.min||parsed>cfg.max))return true;
+  item.font_size=Math.max(cfg.min,Math.min(cfg.max,parsed));
+  if(!fromQuick)activeItem={type:kind,id,panelId:panel.id};
+  syncTypographySizeDOM(kind,id,item);
+  updateDraft();
+  if(!fromQuick){updateActiveScopeElements();updateActiveCardStyles();if(quickInspectorVisible)renderQuickInspector();}
+  return true;
+}
+function handleTypographyChange(input,fromQuick=false){
+  const role=input.dataset.typoSizeInput;
+  if(!role)return false;
+  const kind=input.dataset.typoKind,id=input.dataset.typoId;
+  const panel=currentPanel(),item=findTypographyItem(kind,id,panel);
+  if(!item)return true;
+  const cfg=typographyConfig(kind,item);
+  const raw=input.value.trim(),parsed=Number(raw);
+  if(role==='number'){
+    if(raw===''||!Number.isFinite(parsed)){
+      input.value=cfg.size;
+    }else{
+      const clamped=Math.max(cfg.min,Math.min(cfg.max,parsed));
+      item.font_size=clamped;
+      input.value=clamped;
+    }
+  }
+  syncTypographySizeDOM(kind,id,item);
+  updateDraft();
+  if(!fromQuick&&quickInspectorVisible)renderQuickInspector();
+  return true;
+}
 function inspector(){const panel=currentPanel(),stages=state.manifest.panels?.[panel.id]?.stages??{},chars=characterLayers(panel);let content='';
   if(tab==='direction')content=`<div class="section-label">演出・ビジュアル <span class="eyebrow">VISUAL</span></div>${field('コマの演出意図','direction',{rows:3})}${field('主役（生成対象）','visual.character',{values:draft.characters.map(c=>[c.id,c.name])})}<div class="field-row">${field('ショット','visual.shot',{values:[['wide','ロング'],['medium','ミディアム'],['closeup','クローズアップ'],['extreme_closeup','表情アップ'],['low_angle','あおり'],['overhead','俯瞰'],['dynamic','動きのある構図'],['establishing','状況説明']]})}${field('表情','visual.expression',{values:[['hesitate','ためらい'],['serious','真剣'],['surprised','驚き'],['smile','微笑み'],['sad','悲しみ']]})}</div>${field('ポーズ','visual.pose',{rows:2})}<div class="prompt-maker"><div><strong>${icon('spark')} このコマの絵を作る</strong><p>Gemini用は背景込みJPG、詳細／GPT用は透過人物素材です。</p></div><select id="prompt-format" aria-label="画像指示の形式">${options([['short','短い指示（透過）'],['detailed','詳細指示（透過）'],['gemini','Gemini用（背景込みJPG）'],['gpt','GPT用（透過）']],promptFormat)}</select><button class="small primary" data-action="copy-panel-prompt">指示をコピー</button></div><div class="advanced-only">${field('ビジュアルプロンプト','visual.prompt',{rows:3})}<div class="field-row">${field('Seed','visual.seed',{type:'number',min:0,step:1})}${field('線幅','line.width',{type:'number',min:.2,max:4,step:.1})}</div><p class="help-text">表情の変更は演出から、線幅の変更は線処理から再ビルドします。</p><button class="small" data-action="global-line">${icon('layers')} 全コマの線幅を揃える</button></div><div class="inspector-rule"></div><div class="dialogue-card scope-card${isCardSelected('background','background',panel.id)?' active-card':''}" data-card-type="background" data-card-id="background" data-card-panel="${esc(panel.id)}"><div class="section-label">背景・静止効果</div>${field('背景','background.type',{values:[['school','放課後の教室'],['tone','スクリーントーン'],['white','白'],['gradient','淡いグラデーション'],['night','夜'],['image','背景PNG']]})}<label class="field"><span class="field-title">効果</span><select data-static-effect>${options([['none','なし'],['focus','集中線'],['speed','スピード線'],['tone','トーン']],staticEffect(panel))}</select></label><label class="field ${view==='name'?'':'advanced-only'}"><span class="field-title">背景の生成プロンプト（任意）</span><textarea data-field="background.prompt" data-scope="panel" rows="2">${esc(panel.background.prompt??'')}</textarea></label><button class="small" data-action="upload-background">${icon('upload')} 背景画像を読み込む</button></div>`;
-  if(tab==='dialogue')content=`<div class="section-label">台詞・吹き出し <span class="eyebrow">DIALOGUE</span></div>${panel.dialogue.map((d,i)=>`<div class="dialogue-card${isCardSelected('dialogue',d.id,panel.id)?' active-card':''}" data-card-type="dialogue" data-card-id="${esc(d.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${advanced()?esc(d.id):`台詞 ${i+1}`}</span><button class="quiet small" data-delete-dialogue="${i}" title="台詞を削除">${icon('trash')}</button></div>${field('話者',`dialogue.${i}.speaker`,{values:draft.characters.map(c=>[c.id,c.name])})}${field('日本語の台詞',`dialogue.${i}.text`,{rows:4})}<div class="field-row">${field('文字の向き',`dialogue.${i}.direction`,{values:[['vertical','縦書き'],['horizontal','横書き']]})}${field('意味分類',`dialogue.${i}.type`,{values:[['speech','通常の会話'],['thought','心の声'],['narration','ナレーション']]})}</div><div class="field"><span class="field-title">吹き出しの形</span>${balloonShapePickerHTML(d,'data-right-dialogue-shape',i)}</div>${balloonTailControlsHTML(d,'data-right-tail-style',i,'data-right-tail-aim',i)}${field('演出意図（制作メモ）',`dialogue.${i}.direction_note`,{rows:2,placeholder:'例：本心を隠しているため、セリフは丁寧だが吹き出しは小さく圧迫感を出す'})}<label class="field"><span class="field-title">English（原文は残ります）</span><textarea data-translation="${d.id}" rows="3">${esc(draft.locales?.en?.[d.id]??'')}</textarea></label><div class="field-row advanced-only">${field('横位置 (X)',`dialogue.${i}.balloon.x`,{type:'number',min:-2,max:2,step:.01})}${field('縦位置 (Y)',`dialogue.${i}.balloon.y`,{type:'number',min:-2,max:2,step:.01})}</div><div class="field-row advanced-only">${field('幅',`dialogue.${i}.balloon.w`,{type:'number',min:.05,max:2,step:.01})}${field('高さ',`dialogue.${i}.balloon.h`,{type:'number',min:.05,max:2,step:.01})}</div></div>`).join('')}<button class="small" data-action="add-dialogue">${icon('plus')} 台詞を追加</button><div class="inspector-rule"></div><div class="section-label">効果音・オノマトペ <span class="eyebrow">SFX</span></div>${(panel.sfx??[]).map((s,i)=>`<div class="dialogue-card${isCardSelected('sfx',s.id,panel.id)?' active-card':''}" data-card-type="sfx" data-card-id="${esc(s.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${advanced()?esc(s.id):`効果音 ${i+1}`}</span><button class="quiet small" data-delete-sfx="${i}">${icon('trash')}</button></div>${field('日本語',`sfx.${i}.text`)}<label class="field"><span class="field-title">English</span><input data-translation="${s.id}" value="${esc(draft.locales?.en?.[s.id]??'')}"></label>${field('書体',`sfx.${i}.font_family`,{values:[['rock','勢い'],['reggae','不穏'],['gothic','太字'],['rampart','縁取り']]})}<div class="field-row">${field('幅',`sfx.${i}.w`,{type:'number',min:.05,max:1,step:.01})}${field('回転',`sfx.${i}.rotation`,{type:'number',min:-180,max:180,step:1})}</div><button class="small" data-upload-sfx="${s.id}">${icon('upload')} ${s.image?'透過画像を差し替え':'特別な透過画像を使う'}</button></div>`).join('')}<button class="small" data-action="add-sfx">${icon('plus')} 効果音を追加</button><div class="inspector-rule"></div>${field('文字サイズ（作品全体）','style.text.font_size',{type:'number',min:8,max:80,step:1,scope:'master'})}<p class="help-text">吹き出し・効果音はプレビュー上でドラッグできます。ルビは「｜漢字《かんじ》」で指定。台詞と効果音の翻訳は同じ仕組みで保存されます。</p>`;
+  if(tab==='dialogue')content=`<div class="section-label">台詞・吹き出し <span class="eyebrow">DIALOGUE</span></div>${panel.dialogue.map((d,i)=>`<div class="dialogue-card${isCardSelected('dialogue',d.id,panel.id)?' active-card':''}" data-card-type="dialogue" data-card-id="${esc(d.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${advanced()?esc(d.id):`台詞 ${i+1}`}</span><button class="quiet small" data-delete-dialogue="${i}" title="台詞を削除">${icon('trash')}</button></div>${field('話者',`dialogue.${i}.speaker`,{values:draft.characters.map(c=>[c.id,c.name])})}${field('日本語の台詞',`dialogue.${i}.text`,{rows:4})}<div class="field-row">${field('文字の向き',`dialogue.${i}.direction`,{values:[['vertical','縦書き'],['horizontal','横書き']]})}${field('意味分類',`dialogue.${i}.type`,{values:[['speech','通常の会話'],['thought','心の声'],['narration','ナレーション']]})}</div>${typographyControlsHTML('dialogue',d,'right')}<div class="field"><span class="field-title">吹き出しの形</span>${balloonShapePickerHTML(d,'data-right-dialogue-shape',i)}</div>${balloonTailControlsHTML(d,'data-right-tail-style',i,'data-right-tail-aim',i)}${field('演出意図（制作メモ）',`dialogue.${i}.direction_note`,{rows:2,placeholder:'例：本心を隠しているため、セリフは丁寧だが吹き出しは小さく圧迫感を出す'})}<label class="field"><span class="field-title">English（原文は残ります）</span><textarea data-translation="${d.id}" rows="3">${esc(draft.locales?.en?.[d.id]??'')}</textarea></label><div class="field-row advanced-only">${field('横位置 (X)',`dialogue.${i}.balloon.x`,{type:'number',min:-2,max:2,step:.01})}${field('縦位置 (Y)',`dialogue.${i}.balloon.y`,{type:'number',min:-2,max:2,step:.01})}</div><div class="field-row advanced-only">${field('幅',`dialogue.${i}.balloon.w`,{type:'number',min:.03,max:2,step:.01})}${field('高さ',`dialogue.${i}.balloon.h`,{type:'number',min:.03,max:2,step:.01})}</div></div>`).join('')}<button class="small" data-action="add-dialogue">${icon('plus')} 台詞を追加</button><div class="inspector-rule"></div><div class="section-label">効果音・オノマトペ <span class="eyebrow">SFX</span></div>${(panel.sfx??[]).map((s,i)=>`<div class="dialogue-card${isCardSelected('sfx',s.id,panel.id)?' active-card':''}" data-card-type="sfx" data-card-id="${esc(s.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${advanced()?esc(s.id):`効果音 ${i+1}`}</span><button class="quiet small" data-delete-sfx="${i}">${icon('trash')}</button></div>${field('日本語',`sfx.${i}.text`)}<label class="field"><span class="field-title">English</span><input data-translation="${s.id}" value="${esc(draft.locales?.en?.[s.id]??'')}"></label>${field('書体',`sfx.${i}.font_family`,{values:[['rock','勢い'],['reggae','不穏'],['gothic','太字'],['rampart','縁取り']]})}${typographyControlsHTML('sfx',s,'right')}<div class="field-row">${field('回転',`sfx.${i}.rotation`,{type:'number',min:-180,max:180,step:1})}${field('幅',`sfx.${i}.w`,{type:'number',min:.03,max:2,step:.01})}</div><div class="field-row advanced-only">${field('横位置 (X)',`sfx.${i}.x`,{type:'number',min:-2,max:2,step:.01})}${field('縦位置 (Y)',`sfx.${i}.y`,{type:'number',min:-2,max:2,step:.01})}</div><div class="advanced-only">${field('高さ',`sfx.${i}.h`,{type:'number',min:.03,max:2,step:.01})}</div><button class="small" data-upload-sfx="${s.id}">${icon('upload')} ${s.image?'透過画像を差し替え':'特別な透過画像を使う'}</button></div>`).join('')}<button class="small" data-action="add-sfx">${icon('plus')} 効果音を追加</button><div class="inspector-rule"></div><div class="field-row">${field('文字サイズ（作品全体）','style.text.font_size',{type:'number',min:8,max:80,step:1,scope:'master'})}${field('文字の太さ（作品全体）','style.text.font_weight',{values:FONT_WEIGHT_OPTIONS.map(([w,label])=>[w,`${label} (${w})`]),scope:'master',defaultValue:400,valueType:'number'})}</div><p class="help-text">吹き出し・効果音はプレビュー上でドラッグ移動や選択枠のハンドルでサイズ調整ができます。ルビは「｜漢字《かんじ》」で指定。台詞と効果音の翻訳は同じ仕組みで保存されます。</p>`;
   if(tab==='layout'){
     const bgT=panel.background?.transform??{x:0,y:0,scale:1,flip:false,z:0};
     const isImageBg=panel.background?.type==='image'||panel.background?.composite===true;
@@ -410,6 +572,7 @@ function quickInspectorHTML(){
           <button type="button" class="quick-btn ${dialogue.direction==='horizontal'?'active':''}" data-quick-dialogue-dir="${esc(dialogue.id)}" data-dir="horizontal">横書き</button>
         </div>
       </div>
+      ${typographyControlsHTML('dialogue',dialogue,'quick')}
       <div class="quick-field">
         <span class="quick-field-label">吹き出しの形</span>
         ${balloonShapePickerHTML(dialogue,'data-quick-dialogue-shape',dialogue.id)}
@@ -421,7 +584,7 @@ function quickInspectorHTML(){
       </label>
       <div class="quick-inspector-footer">
         <button type="button" class="quiet small danger" data-delete-dialogue="${index}">${icon('trash')} 削除</button>
-        <span class="quick-hint">ドラッグ移動可 · ルビ：｜漢字《かんじ》</span>
+        <span class="quick-hint">枠ハンドルで拡大縮小可 · ルビ：｜漢字《かんじ》</span>
       </div>`;
   }else if(activeItem.type==='character'){
     const layers=panelLayers(panel);
@@ -476,6 +639,8 @@ function quickInspectorHTML(){
           <input type="number" min="-180" max="180" step="1" data-quick-sfx-field="${index}" data-sfx-key="rotation" value="${sfx.rotation}">
         </label>
       </div>
+      ${typographyControlsHTML('sfx',sfx,'quick')}
+      <div class="quick-hint">ドラッグ移動・枠ハンドルで拡大縮小（Shiftで比率維持）</div>
       <div class="quick-inspector-footer">
         <button type="button" class="quiet small danger" data-delete-sfx="${index}">${icon('trash')} 削除</button>
         <button type="button" class="small" data-upload-sfx="${esc(sfx.id)}">${icon('upload')} 画像</button>
@@ -537,6 +702,8 @@ function quickInspectorHTML(){
   </div>`;
 }
 function renderQuickInspector(force=false){
+  const prevQib=$('#quick-inspector .quick-inspector-body');
+  const prevScroll=prevQib?prevQib.scrollTop:0;
   const root=ensureQuickInspectorRoot();
   const activeElement=document.activeElement;
   const inside=Boolean(activeElement&&root.contains(activeElement));
@@ -549,6 +716,10 @@ function renderQuickInspector(force=false){
   }
   root.innerHTML=quickInspectorHTML();
   setupQuickInspectorDrag();
+  if(prevScroll>0){
+    const nextQib=$('#quick-inspector .quick-inspector-body');
+    if(nextQib)nextQib.scrollTop=prevScroll;
+  }
   if(force&&focusAttr){
     const restored=root.querySelector(`[${focusAttr[0]}="${CSS.escape(focusAttr[1])}"]`);
     restored?.focus();
@@ -571,10 +742,69 @@ function setupQuickInspectorDrag(){
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);
   });
 }
-function render(){cleanup.forEach(fn=>fn());cleanup=[];const open=$('.app-shell')?.classList.contains('inspector-open');
-  $('#app').innerHTML=`<div class="app-shell ${view==='name'?'name-mode':''} ${!isPageEditor()?'wide':''} ${view==='docs'?'content-only':''} ${advanced()?'advanced-mode':'simple-mode'} ${open?'inspector-open':''}"><header class="app-header"><div class="brand"><span class="brand-mark">m</span><div><div class="brand-name">manga gitflow</div><div class="brand-sub">EDITABLE MANGA STUDIO.</div></div></div><span class="header-divider"></span><div class="header-project">${icon('book')}<strong>${esc(draft.title)}</strong><span class="pill">第1話</span></div><div class="header-status"><span class="dot ${changed()?'dirty':''}"></span>${changed()?'編集中':'保存済み'}</div><div class="header-actions"><button class="quiet" data-action="tutorial" aria-label="チュートリアル" title="チュートリアル">${icon('help')}</button><button class="quiet" id="settings" data-action="settings" aria-label="表示設定" title="表示設定">${icon('settings')}</button><button class="small" data-action="export" ${state.job.running?'disabled':''}>${icon('download')}<span class="export-label">書き出し</span></button><button class="small" data-action="commit" ${!changed()||state.job.running?'disabled':''}>${icon('commit')} ${advanced()?'コミット':'保存ポイント'}</button><button class="primary small" data-action="build" ${state.job.running?'disabled':''}>${icon('play')} ${state.job.running?(advanced()?'ビルド中…':'反映中…'):(advanced()?'再ビルド':'変更を反映')}</button></div></header>${sidebar()}<main class="main-workspace">${toolbar()}<div id="view-content" style="display:flex;flex:1;flex-direction:column;min-height:0"></div></main>${inspector()}${buildStrip()}</div>`;
-  renderContent();
+const savedWorkspaceScrollByPage = new Map();
+let savedSidebarScroll = 0;
+let savedInspectorScroll = 0;
+let savedQuickInspectorScroll = 0;
+let isRestoringScroll = false;
+
+function captureScrollState(){
+  if(isRestoringScroll)return;
+  const ws=$('.main-workspace');
+  if(ws&&pageId)savedWorkspaceScrollByPage.set(pageId,{top:ws.scrollTop,left:ws.scrollLeft});
+  const sb=$('.sidebar');
+  if(sb)savedSidebarScroll=sb.scrollTop;
+  const ins=$('.inspector-body')||$('.inspector');
+  if(ins)savedInspectorScroll=ins.scrollTop;
+  const qib=$('.quick-inspector-body');
+  if(qib)savedQuickInspectorScroll=qib.scrollTop;
+}
+
+function restoreScrollState(){
+  isRestoringScroll=true;
+  try {
+    const ws=$('.main-workspace');
+    if(ws&&pageId&&savedWorkspaceScrollByPage.has(pageId)){
+      const pos=savedWorkspaceScrollByPage.get(pageId);
+      if(pos){ws.scrollTop=pos.top;ws.scrollLeft=pos.left;}
+    }
+    const sb=$('.sidebar');
+    if(sb&&savedSidebarScroll>0)sb.scrollTop=savedSidebarScroll;
+    const ins=$('.inspector-body')||$('.inspector');
+    if(ins&&savedInspectorScroll>0)ins.scrollTop=savedInspectorScroll;
+    const qib=$('.quick-inspector-body');
+    if(qib&&savedQuickInspectorScroll>0)qib.scrollTop=savedQuickInspectorScroll;
+  } finally {
+    queueMicrotask(()=>{isRestoringScroll=false;});
+  }
+}
+
+function scheduleRestoreScrollState(){
+  restoreScrollState();
+  requestAnimationFrame(restoreScrollState);
+}
+
+document.addEventListener('scroll',event=>{
+  if(isRestoringScroll)return;
+  const target=event.target;
+  if(!target||!(target instanceof HTMLElement))return;
+  if(target.classList?.contains('main-workspace')&&pageId){
+    savedWorkspaceScrollByPage.set(pageId,{top:target.scrollTop,left:target.scrollLeft});
+  }else if(target.classList?.contains('sidebar')){
+    savedSidebarScroll=target.scrollTop;
+  }else if(target.classList?.contains('inspector-body')||target.classList?.contains('inspector')){
+    savedInspectorScroll=target.scrollTop;
+  }else if(target.classList?.contains('quick-inspector-body')){
+    savedQuickInspectorScroll=target.scrollTop;
+  }
+},true);
+function render(){
+  captureScrollState();
+  cleanup.forEach(fn=>fn());cleanup=[];const open=$('.app-shell')?.classList.contains('inspector-open');
+  $('#app').innerHTML=`<div class="app-shell ${view==='name'?'name-mode':''} ${!isPageEditor()?'wide':''} ${view==='docs'?'content-only':''} ${advanced()?'advanced-mode':'simple-mode'} ${open?'inspector-open':''}"><header class="app-header"><div class="brand"><span class="brand-mark">m</span><div><div class="brand-name">manga gitflow</div><div class="brand-sub">EDITABLE MANGA STUDIO.</div></div></div><span class="header-divider"></span><div class="header-project">${icon('book')}<strong>${esc(draft.title)}</strong><span class="pill">${esc(draft.subtitle||'第1話')}</span></div><div class="header-status"><span class="dot ${changed()?'dirty':''}"></span>${changed()?'編集中':'保存済み'}</div><div class="header-actions"><button class="quiet" data-action="tutorial" aria-label="チュートリアル" title="チュートリアル">${icon('help')}</button><button class="quiet" id="settings" data-action="settings" aria-label="表示設定" title="表示設定">${icon('settings')}</button><button class="small" data-action="export-images" title="Web表示のまま縦長PNG（赤入れレビュー用）や連番PNG（Kindle用）を書き出します">${icon('download')}<span class="export-label">画像書き出し</span></button><button class="small" data-action="export" ${state.job.running?'disabled':''} title="Web漫画HTML一式と透過PNGをZIPで書き出し">${icon('download')}<span class="export-label">Web書き出し</span></button><button class="small" data-action="commit" ${!changed()||state.job.running?'disabled':''}>${icon('commit')} ${advanced()?'コミット':'保存ポイント'}</button><button class="primary small" data-action="build" ${state.job.running?'disabled':''}>${icon('play')} ${state.job.running?(advanced()?'ビルド中…':'反映中…'):(advanced()?'再ビルド':'変更を反映')}</button></div></header>${sidebar()}<main class="main-workspace">${toolbar()}<div id="view-content" style="display:flex;flex:1;flex-direction:column;min-height:0"></div></main>${inspector()}${buildStrip()}</div>`;
+  renderContent({fromRender:true});
   renderQuickInspector();
+  scheduleRestoreScrollState();
 }
 function guideCard(guide){return `<article class="guide-card" id="guide-${esc(guide.id)}"><div class="guide-number">${esc(guide.number)}</div><div class="guide-copy"><p class="eyebrow">${esc(guide.summary)}</p><h2>${esc(guide.title)}</h2>${guide.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${guide.checklist?`<ul class="guide-checklist">${guide.checklist.map(item=>`<li>${icon('check')}<span>${esc(item)}</span></li>`).join('')}</ul>`:''}${guide.callout?`<aside class="guide-callout">${icon('spark')}<strong>${esc(guide.callout)}</strong></aside>`:''}${guide.template?`<button class="small guide-copy-button" data-copy-template="${esc(guide.template)}">${icon('file')} ${guide.template==='brainstorm'?'AIへの依頼文':'選択中のコマの画像指示'}をコピー</button>`:''}${guide.code?`<pre><code>${esc(guide.code)}</code></pre>`:''}</div></article>`;}
 function docsView(){
@@ -582,7 +812,12 @@ function docsView(){
   return `<div class="docs-view"><section class="docs-hero"><div><p class="eyebrow">MANGA GITFLOW GUIDE</p><h1>画像を、直し続けられる<br>漫画作品にする。</h1><p>一枚絵を作る速さではなく、台詞・翻訳・コマ構成をあとから育てられること。このガイドは最初の1ページから制作基盤の運用まで案内します。</p><div class="docs-hero-actions"><button class="primary" data-action="tutorial">${icon('play')} 4コマ完成チュートリアル</button><button data-docs-audience="${docsAudience==='beginner'?'technical':'beginner'}">${docsAudience==='beginner'?'技術者向けを見る':'初心者向けに戻る'} ${icon('arrow')}</button></div></div><div class="docs-hero-art" aria-hidden="true"><div class="hero-panel hero-panel-one"><span>1</span><i></i></div><div class="hero-panel hero-panel-two"><span>2</span><b>...</b></div><div class="hero-panel hero-panel-three"><span>3</span><em>!</em></div><div class="hero-panel hero-panel-four"><span>4</span><strong>つづく</strong></div></div></section><div class="docs-layout"><aside class="docs-toc"><p class="eyebrow">${docsAudience==='beginner'?'はじめての方':'TECHNICAL REFERENCE'}</p>${guides.map(g=>`<a href="#guide-${esc(g.id)}"><span>${esc(g.number)}</span>${esc(g.title)}</a>`).join('')}<div class="docs-mode-note"><strong>今の表示</strong><span>${advanced()?'仕組みを見ながら作る':'作品づくりに集中'}</span><button class="quiet small" data-action="settings">変更する</button></div></aside><section class="docs-content"><div class="docs-section-heading"><span>${docsAudience==='beginner'?'BEGINNER PATH':'TECHNICAL PATH'}</span><strong>${guides.length} chapters</strong></div>${guides.map(guideCard).join('')}<footer class="docs-footer"><span class="brand-mark">m</span><div><strong>迷ったら、まず1ページ。</strong><p>使い方はいつでも左の「使い方ガイド」から読み直せます。</p></div><button class="primary" data-view="editor">作品へ戻る</button></footer></section></div></div>`;
 }
 function startInteractive(container){let disposed=false,stop;cleanup.push(()=>{disposed=true;stop?.();});import('/shared/interactive.mjs').then(({mountInteractive})=>mountInteractive(container,draft)).then(result=>{if(disposed)result?.();else stop=result;}).catch(error=>{motionPreview=false;toast('Web演出を開始できませんでした: '+error.message,true);});}
-function renderContent(){cleanup.forEach(fn=>fn());cleanup=[];const el=$('#view-content');if(!el)return;
+function renderContent(opts={}){
+  if(!opts.fromRender)captureScrollState();
+  cleanup.forEach(fn=>fn());cleanup=[];const el=$('#view-content');if(!el)return;
+  const prevHeight=el.offsetHeight;
+  if(prevHeight>0)el.style.minHeight=`${prevHeight}px`;
+  try {
   if(isPageEditor()) {
     const nameMode=view==='name';
     el.innerHTML=`<div class="stage-area editor-view"><div class="page-meta"><h3>${esc(draft.subtitle??'第1話')}</h3>${nameMode?`<p>${esc(draft.scenes.find(scene=>scene.id===currentPage().scene_id)?.direction??'')}</p>`:''}<span>PAGE ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} · ${draft.page_size.width} × ${draft.page_size.height}</span></div><div class="paper" style="width:${zoom}%;max-width:${570*zoom/100}px">${nameMode?'':`<div class="paper-header"><div class="paper-title">${esc(draft.title)}</div><div class="paper-subtitle">AFTER SCHOOL, BEFORE WORDS.</div></div>`}<div id="page-canvas"></div><div class="paper-footer">— ${String(draft.pages.indexOf(currentPage())+1).padStart(2,'0')} —</div></div><div class="preview-note">${nameMode?'コマを選択して右側で編集':'コマを選んで編集'} · 画像・人物・吹き出しをクリックして直接編集・ドラッグ配置<br>${state.settings.mode==='mock'?'サンプルモード · オリジナルのテスト素材を使用':`ComfyUI · ${esc(state.settings.comfy_url)}`}</div></div>`;
@@ -600,9 +835,11 @@ function renderContent(){cleanup.forEach(fn=>fn());cleanup=[];const el=$('#view-
       onBackgroundMove:(id,v)=>{const p=currentPage().panels.find(p=>p.id===id);p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};p.background.transform.x=Math.max(-2,Math.min(2,Math.round(v.x*100)/100));p.background.transform.y=Math.max(-2,Math.min(2,Math.round(v.y*100)/100));selected=id;activeItem={type:'background',id:'background',panelId:id};render();},
       onCharacterMove:(id,layerId,v)=>{const p=currentPage().panels.find(p=>p.id===id),x=Math.max(-2,Math.min(2,Math.round(v.x*100)/100)),y=Math.max(-2,Math.min(2,Math.round(v.y*100)/100));if(p.layers){const layer=p.layers.find(item=>item.id===layerId);layer.transform.x=x;layer.transform.y=y;if(layer.source==='primary'){p.layout.x=x;p.layout.y=y;}}else{p.layout.x=x;p.layout.y=y;}selected=id;activeItem={type:'character',id:layerId,panelId:id};render();},
       onBalloonMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.dialogue.find(d=>d.id===id).balloon,v);selected=pid;activeItem={type:'dialogue',id,panelId:pid};render();},
+      onBalloonResize:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.dialogue.find(d=>d.id===id).balloon,v);selected=pid;activeItem={type:'dialogue',id,panelId:pid};render();},
       onBalloonTailMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);const d=p.dialogue.find(d=>d.id===id);d.balloon.tail={...(d.balloon.tail??{}),...v};selected=pid;activeItem={type:'dialogue',id,panelId:pid};render();},
       onEffectCenterMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);p.effects.find(item=>item.id===id).center=v;selected=pid;activeItem={type:'effect',id,panelId:pid};render();},
-      onSfxMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.sfx.find(item=>item.id===id),v);selected=pid;activeItem={type:'sfx',id,panelId:pid};render();}
+      onSfxMove:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.sfx.find(item=>item.id===id),v);selected=pid;activeItem={type:'sfx',id,panelId:pid};render();},
+      onSfxResize:(pid,id,v)=>{const p=currentPage().panels.find(p=>p.id===pid);Object.assign(p.sfx.find(item=>item.id===id),v);selected=pid;activeItem={type:'sfx',id,panelId:pid};render();}
     });cleanup.push(result.destroy);
     const stageArea=$('.stage-area');
     if(stageArea){
@@ -647,11 +884,15 @@ function renderContent(){cleanup.forEach(fn=>fn());cleanup=[];const el=$('#view-
   } else if(view==='docs') {
     el.innerHTML=docsView();
   }
+  } finally {
+    el.style.minHeight='';
+    scheduleRestoreScrollState();
+  }
 }
 function applyLayers(){const area=$('.editor-view');if(area)for(const name of ['background','character','effects','balloon','text'])area.classList.toggle('hide-'+name,!layers.has(name));}
 function updateDraft({renderPreview=true}={}){if(view==='name')console.debug('[name edit]',{pageId,panelId:selected});const header=$('.header-status');if(header)header.innerHTML=changed()?'<span class="dot dirty"></span>編集中':'<span class="dot"></span>保存済み';$('[data-action=commit]').disabled=!changed()||state.job.running;const strip=$('.build-strip');strip.outerHTML=buildStrip();if(renderPreview)renderContent();}
 function changes(a,b,prefix=''){let result=[];if(stableJSON(a)===stableJSON(b))return result;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const key of new Set([...Object.keys(a),...Object.keys(b)]))result.push(...changes(a[key],b[key],prefix?prefix+'.'+key:key));}else result.push({path:prefix,before:a,after:b});return result;}
-function modal(html){const dialog=$('#modal');dialog.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dialog.close());return dialog;}
+function modal(html){const dialog=$('#modal');dialog.ondragover=null;dialog.ondrop=null;dialog.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dialog.close());return dialog;}
 function modalHeading(title){return `<div class="modal-heading"><h2>${title}</h2><button class="quiet" data-close aria-label="閉じる">${icon('close')}</button></div>`;}
 async function copyText(text,message='コピーしました'){
   if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);
@@ -663,9 +904,19 @@ function onboardingModal(){
   const dialog=modal(`<div class="onboarding"><div class="onboarding-brand"><span class="brand-mark">m</span><span>はじめまして</span></div><p class="eyebrow">WELCOME TO MANGA GITFLOW</p><h1>どんなふうに漫画を<br>作りたいですか？</h1><p class="onboarding-lead">設定はあとからいつでも変更できます。Gitの経験ではなく、今見たい情報の量で選んでください。</p><div class="mode-cards"><button class="mode-card recommended" data-onboarding-mode="simple"><span class="mode-tag">おすすめ</span>${icon('spark')}<strong>作品づくりに集中したい</strong><small>AIと壁打ちして始め、難しい設定を隠し、必要な操作だけ案内します。</small><span class="mode-link">この表示で始める ${icon('arrow')}</span></button><button class="mode-card" data-onboarding-mode="advanced">${icon('code')}<strong>仕組みを見ながら作りたい</strong><small>作品データ、反映状況、保存履歴、JSON、接続設定を確認できます。</small><span class="mode-link">詳細表示で始める ${icon('arrow')}</span></button></div></div>`);
   dialog.querySelectorAll('[data-onboarding-mode]').forEach(button=>button.onclick=()=>{const mode=button.dataset.onboardingMode;dialog.close();chooseUiMode(mode);setTimeout(()=>tutorialModal(0),120);});
 }
+function comfyStudioModal(){
+  openComfyStudio({modal,heading:modalHeading,esc,options,api,notify:toast,
+    getSettings:()=>state.settings,characters:state.master.characters,characterId:currentPanel()?.visual.character,
+    onSettings:next=>{setState(next,true);render();}});
+}
 function settingsModal(){
   const dialog=modal(`${modalHeading('表示と制作環境')}<p class="help-text">Gitの経験ではなく、制作中に見たい情報の量を選びます。作品データはどちらも同じです。</p><div class="mode-cards compact"><button class="mode-card ${!advanced()?'selected':''}" data-ui-mode="simple">${icon('spark')}<strong>作品づくりに集中</strong><small>内部用語と反映工程を隠して、必要な操作だけ表示します。</small></button><button class="mode-card ${advanced()?'selected':''}" data-ui-mode="advanced">${icon('code')}<strong>仕組みを見ながら作る</strong><small>作品データ、保存履歴、反映工程と接続設定を表示します。</small></button></div>${advanced()?`<div class="settings-technical"><div><strong>生成環境の接続</strong><p>ComfyUI・Planner・workflowの詳細設定です。</p></div><button class="small" id="open-connection-settings">接続設定を開く ${icon('arrow')}</button></div>`:''}<div class="modal-actions"><button class="primary" data-close>閉じる</button></div>`);
   dialog.querySelectorAll('[data-ui-mode]').forEach(button=>button.onclick=()=>{const mode=button.dataset.uiMode;dialog.close();chooseUiMode(mode);toast(mode==='advanced'?'詳細表示に切り替えました':'かんたん表示に切り替えました');});
+  const comfyButton=document.createElement('button');
+  comfyButton.className='small';
+  comfyButton.textContent='ComfyUI・LoRA';
+  comfyButton.onclick=comfyStudioModal;
+  dialog.querySelector('.modal-actions').prepend(comfyButton);
   dialog.querySelector('#open-connection-settings')?.addEventListener('click',()=>{dialog.close();connectionSettingsModal();});
 }
 function tutorialModal(step=tutorialStep){
@@ -804,6 +1055,7 @@ async function commitModal(after){
         <input class="commit-message" id="overall-intent" placeholder="作品全体に対する演出意図や修正方針があれば記入（任意）">
       </label>
       ${panelsHTML}
+      <p class="inline-error" id="commit-error" role="alert" style="margin:8px 0 0;display:none"></p>
       <div class="modal-actions" style="margin-top:10px">
         <button data-close>キャンセル</button>
         <button class="primary" id="save-commit">${icon('commit')} ${advanced()?'コミットして知見を蓄積':'保存して知見を記録'}${after?(advanced()?'してビルド':'して反映'):''}</button>
@@ -855,6 +1107,8 @@ async function commitModal(after){
 
   $('#save-commit').onclick=async()=>{
     const button=$('#save-commit');
+    const errorEl=$('#commit-error');
+    if(errorEl){errorEl.textContent='';errorEl.style.display='none';}
     button.disabled=true;
     try {
       const overallIntent=$('#overall-intent')?.value?.trim()||'';
@@ -916,6 +1170,7 @@ async function commitModal(after){
         : `保存ポイントを作成しました · ${edits.length}コマの意図を記録`);
       if(after)await after();
     }catch(error){
+      if(errorEl){errorEl.textContent=error.message;errorEl.style.display='block';errorEl.scrollIntoView({block:'nearest'});}
       toast(error.message,true);
       button.disabled=false;
     }
@@ -933,13 +1188,15 @@ async function connectionSettingsModal(){const dialog=modal(`${modalHeading('ビ
 }
 async function getFilesFromDataTransfer(dataTransfer){
   const files=[];const items=dataTransfer?.items;
-  if(!items)return Array.from(dataTransfer?.files??[]);
+  if(!items||!items.length)return Array.from(dataTransfer?.files??[]);
   async function traverse(entry){
-    if(entry.isFile){const file=await new Promise((resolve,reject)=>entry.file(resolve,reject));files.push(file);}
-    else if(entry.isDirectory){
+    if(entry.isFile){
+      try{const file=await new Promise((resolve,reject)=>entry.file(resolve,reject));files.push(file);}catch{}
+    }else if(entry.isDirectory){
       const reader=entry.createReader();
       const readBatch=async()=>{
-        const batch=await new Promise((resolve,reject)=>reader.readEntries(resolve,reject));
+        let batch=[];
+        try{batch=await new Promise((resolve,reject)=>reader.readEntries(resolve,reject));}catch{return;}
         if(batch.length>0){for(const child of batch)await traverse(child);await readBatch();}
       };
       await readBatch();
@@ -948,65 +1205,196 @@ async function getFilesFromDataTransfer(dataTransfer){
   const promises=[];
   for(let i=0;i<items.length;i++){
     const item=items[i];
+    if(item.kind&&item.kind!=='file')continue;
     if(item.webkitGetAsEntry){const entry=item.webkitGetAsEntry();if(entry){promises.push(traverse(entry));continue;}}
     const file=item.getAsFile();if(file)files.push(file);
   }
-  await Promise.all(promises);
+  await Promise.allSettled(promises);
+  if(!files.length&&dataTransfer?.files?.length)return Array.from(dataTransfer.files);
   return files;
+}
+function setBatchStatus(message,isError=false){
+  const statusEl=$('#batch-status');
+  if(!statusEl)return;
+  statusEl.textContent=message;
+  statusEl.className=isError?'inline-error':'help-text';
 }
 async function processBatchFiles(fileList){
   const files=Array.from(fileList??[]);if(!files.length)return;
-  const panelMap=new Map();
-  for(const page of draft.pages)for(const p of page.panels)panelMap.set(p.id.toLowerCase(),p);
-  const matchCandidates=[];const skippedDerivatives=[];const unmatched=[];
-  for(const file of files){
-    const name=file.name,dot=name.lastIndexOf('.');
-    if(dot===-1)continue;
-    const ext=name.slice(dot).toLowerCase();
-    if(!['.jpg','.jpeg','.png','.webp'].includes(ext))continue;
-    const base=name.slice(0,dot);
-    if(base.includes('_clean_bg')||base.includes('_manual_mask')||base.includes('_sam_')||base.includes('_mask')||base.startsWith('debug_')){
-      skippedDerivatives.push(name);continue;
-    }
-    const panel=panelMap.get(base.toLowerCase());
-    if(panel)matchCandidates.push({file,base,panel});else unmatched.push(name);
+  const plan=planBatchAssetMatches(files,draft);
+  const matchCandidates=plan.matches;
+  if(!matchCandidates.length){
+    setBatchStatus(plan.errorMessage,true);
+    toast(plan.errorMessage,true);
+    return;
   }
-  if(!matchCandidates.length){toast('マッチするコマIDの画像が見つかりませんでした',true);return;}
+  setBatchStatus('');
   const progressBox=$('#batch-progress'),progressBar=$('#batch-progress-bar'),progressText=$('#batch-progress-text');
+  const btnFolder=$('#btn-batch-folder'),btnFiles=$('#btn-batch-files');
+  if(btnFolder)btnFolder.disabled=true;
+  if(btnFiles)btnFiles.disabled=true;
   if(progressBox)progressBox.style.display='block';
   let successCount=0;const errors=[];
-  for(let i=0;i<matchCandidates.length;i++){
-    const {file,base,panel}=matchCandidates[i];
-    if(progressText)progressText.textContent=`変換・取り込み中: ${file.name} (${i+1}/${matchCandidates.length})`;
-    if(progressBar)progressBar.style.width=`${Math.round(((i+1)/matchCandidates.length)*100)}%`;
-    try{
-      const normalized=await imageAsPNG(file,true);
-      const targetName=`${base}.png`;
-      const response=await fetch(`/api/asset?role=background&name=${encodeURIComponent(targetName)}`,{method:'POST',headers:{'Content-Type':'image/png'},body:normalized.body});
-      const asset=await response.json();
-      if(!response.ok)throw new Error(asset.error??'アップロード失敗');
-      panel.background={type:'image',file:asset.file,composite:true};
-      panel.effects=[];
-      successCount++;
-    }catch(err){errors.push(`${file.name}: ${err.message}`);}
+  try{
+    for(let i=0;i<matchCandidates.length;i++){
+      const {file,targetName,panel}=matchCandidates[i];
+      if(progressText)progressText.textContent=`変換・取り込み中: ${file.name} (${i+1}/${matchCandidates.length})`;
+      if(progressBar)progressBar.style.width=`${Math.round(((i+1)/matchCandidates.length)*100)}%`;
+      try{
+        const normalized=await imageAsPNG(file,true);
+        const response=await fetch(`/api/asset?role=background&name=${encodeURIComponent(targetName)}`,{method:'POST',headers:{'Content-Type':'image/png'},body:normalized.body});
+        const asset=await response.json();
+        if(!response.ok)throw new Error(asset.error??'アップロード失敗');
+        panel.background={type:'image',file:asset.file,composite:true};
+        panel.effects=[];
+        successCount++;
+      }catch(err){errors.push(`${file.name}: ${err.message}`);}
+    }
+    render();
+    const dialog=$('#modal');if(dialog?.open)dialog.close();
+    if(errors.length)toast(`${successCount}コマを取り込みましたが、${errors.length}件のエラーがありました`,true);
+    else toast(`${successCount}コマの完成画像を一括取り込みしました`);
+  }finally{
+    if(btnFolder)btnFolder.disabled=false;
+    if(btnFiles)btnFiles.disabled=false;
   }
-  render();
-  const dialog=$('#modal');if(dialog?.open)dialog.close();
-  if(errors.length)toast(`${successCount}コマを取り込みましたが、${errors.length}件のエラーがありました`,true);
-  else toast(`${successCount}コマの完成画像を一括取り込みしました`);
 }
 function batchImportModal(){
-  const dialog=modal(`${modalHeading('画像の一括取り込み')}<p class="help-text" style="margin-bottom:12px">フォルダまたは複数の画像ファイルを選択してください。<br>ファイル名（例: <code>p001_01.jpg</code>）と一致するコマIDに完成コマ（背景込み画像）として自動で流し込みます。<br><small class="muted">※ <code>_clean_bg</code> や <code>_mask</code> などの派生素材は自動で除外されます。</small></p><div class="batch-drop-zone" id="batch-drop-zone"><div class="batch-drop-icon">${icon('layers')}</div><strong>画像フォルダやファイルをここにドロップ</strong><p class="help-text" style="margin:6px 0 14px">または下のボタンから選択</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="primary" id="btn-batch-folder">${icon('upload')} フォルダを選択</button><button type="button" class="secondary" id="btn-batch-files">${icon('upload')} 複数ファイルを選択</button></div></div><div id="batch-progress" style="display:none;margin-top:16px"><div class="progress-bar-container"><div class="progress-bar-fill" id="batch-progress-bar" style="width:0%"></div></div><div id="batch-progress-text" class="help-text" style="text-align:center;margin-top:8px">処理中...</div></div><div class="modal-actions" style="margin-top:20px"><button data-close>キャンセル</button></div>`);
+  const dialog=modal(`${modalHeading('画像の一括取り込み')}<p class="help-text" style="margin-bottom:12px">フォルダまたは複数の画像ファイルを選択してください。<br>ファイル名（例: <code>p001_01.jpg</code> / <code>ep01_p001_01.jpg</code>）と一致するコマIDに完成コマ（背景込み画像）として自動で流し込みます。<br><small class="muted">※ <code>_clean_bg</code> や <code>_mask</code> などの派生素材は自動で除外されます。</small></p><div class="batch-drop-zone" id="batch-drop-zone"><div class="batch-drop-icon">${icon('layers')}</div><strong>画像フォルダやファイルをここにドロップ</strong><p class="help-text" style="margin:6px 0 14px">または下のボタンから選択</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="primary" id="btn-batch-folder">${icon('upload')} フォルダを選択</button><button type="button" class="secondary" id="btn-batch-files">${icon('upload')} 複数ファイルを選択</button></div></div><div id="batch-progress" style="display:none;margin-top:16px"><div class="progress-bar-container"><div class="progress-bar-fill" id="batch-progress-bar" style="width:0%"></div></div><div id="batch-progress-text" class="help-text" style="text-align:center;margin-top:8px">処理中...</div></div><div id="batch-status" class="help-text" style="margin-top:10px" role="status" aria-live="polite"></div><div class="modal-actions" style="margin-top:20px"><button data-close>キャンセル</button></div>`);
   const dropZone=$('#batch-drop-zone'),btnFolder=$('#btn-batch-folder'),btnFiles=$('#btn-batch-files'),inputFolder=$('#batch-import-folder'),inputFiles=$('#batch-import-files');
   if(btnFolder&&inputFolder)btnFolder.onclick=()=>inputFolder.click();
   if(btnFiles&&inputFiles)btnFiles.onclick=()=>inputFiles.click();
+  const handleDrop=async e=>{
+    e.preventDefault();e.stopPropagation();
+    dropZone?.classList.remove('dragover');
+    try{
+      const files=await getFilesFromDataTransfer(e.dataTransfer);
+      if(!files.length){
+        const msg='ドロップされた画像ファイルを取得できませんでした。「フォルダを選択」または「複数ファイルを選択」をお試しください。';
+        setBatchStatus(msg,true);toast(msg,true);return;
+      }
+      await processBatchFiles(files);
+    }catch(err){
+      const msg='ドロップファイルの読み込み失敗: '+err.message;
+      setBatchStatus(msg,true);toast(msg,true);
+    }
+  };
   if(dropZone){
-    ['dragenter','dragover'].forEach(n=>dropZone.addEventListener(n,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.add('dragover');}));
-    ['dragleave','drop'].forEach(n=>dropZone.addEventListener(n,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.remove('dragover');}));
-    dropZone.addEventListener('drop',async e=>{
-      try{const files=await getFilesFromDataTransfer(e.dataTransfer);if(files.length)await processBatchFiles(files);}catch(err){toast('ドロップファイルの読み込み失敗: '+err.message,true);}
-    });
+    let dragDepth=0;
+    dropZone.addEventListener('dragenter',e=>{e.preventDefault();e.stopPropagation();dragDepth++;dropZone.classList.add('dragover');});
+    dropZone.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();dropZone.classList.add('dragover');});
+    dropZone.addEventListener('dragleave',e=>{e.preventDefault();e.stopPropagation();dragDepth=Math.max(0,dragDepth-1);if(!dragDepth||!dropZone.contains(e.relatedTarget))dropZone.classList.remove('dragover');});
+    dropZone.addEventListener('drop',e=>{dragDepth=0;handleDrop(e);});
   }
+  dialog.ondragover=e=>{e.preventDefault();dropZone?.classList.add('dragover');};
+  dialog.ondrop=handleDrop;
+}
+function triggerDownloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function safeExportBasename(title){
+  return String(title||'manga').replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,'').slice(0,48)||'manga';
+}
+function exportImagesModal(){
+  const W=Number(draft.page_size?.width)||800,H=Number(draft.page_size?.height)||1100;
+  const pageIdx=draft.pages.indexOf(currentPage())+1;
+  const langs=[['ja','日本語'],...Object.keys(draft.locales??{}).map(id=>[id,id==='en'?'English':id])];
+  const dialog=modal(`${modalHeading('ページ画像の書き出し（レビュー・Kindle用）')}
+    <p class="help-text" style="margin-bottom:14px">Webで見たままの組版（背景・人物・効果線・吹き出し・縦書きセリフ・ルビ・効果音）を1枚の完成画像（PNG）としてレンダリングします。<br>スクロールキャプチャ拡張機能を使わずに赤入れレビュー用の縦長画像を作ったり、Kindle Unlimited（KDP）入稿用の連番ページ画像を一括出力できます。</p>
+    <div class="field-row" style="margin-bottom:16px">
+      <label class="field" style="margin:0"><span class="field-title">出力解像度</span>
+        <select id="img-export-scale">
+          <option value="2" selected>高画質 2x (${W*2} × ${H*2} px · Kindle / 入稿推奨)</option>
+          <option value="1">標準 1x (${W} × ${H} px · 軽量レビュー用)</option>
+        </select>
+      </label>
+      <label class="field" style="margin:0"><span class="field-title">セリフ言語</span>
+        <select id="img-export-locale">${options(langs,locale)}</select>
+      </label>
+    </div>
+    <div class="stack-buttons" style="gap:10px">
+      <button type="button" class="primary" id="btn-export-strip" style="padding:12px 16px;justify-content:space-between">
+        <span>${icon('download')} <strong>全ページ縦連結PNGを保存</strong>（レビュー・赤入れ描き込み用 1枚画像）</span>
+        <span class="mono" style="font-size:11px;opacity:.9">全${draft.pages.length}ページ連結</span>
+      </button>
+      <button type="button" id="btn-export-pages-zip" style="padding:12px 16px;justify-content:space-between">
+        <span>${icon('download')} <strong>全ページ連番PNGをZIPで保存</strong>（Kindle Unlimited / KDP入稿用）</span>
+        <span class="mono" style="font-size:11px;color:var(--muted)">page_001.png 〜 page_${String(draft.pages.length).padStart(3,'0')}.png</span>
+      </button>
+      <button type="button" id="btn-export-current-page" style="padding:11px 16px;justify-content:space-between">
+        <span>${icon('file')} <strong>現在のページ（Page ${String(pageIdx).padStart(2,'0')}）だけPNGで保存</strong></span>
+        <span class="mono" style="font-size:11px;color:var(--muted)">page_${String(pageIdx).padStart(3,'0')}.png</span>
+      </button>
+    </div>
+    <div id="img-export-status" class="help-text" style="margin-top:12px;text-align:center" role="status" aria-live="polite"></div>
+    <div class="modal-actions"><button type="button" data-close>閉じる</button></div>`);
+
+  const setBusy=(busyState,msg='')=>{
+    ['#btn-export-strip','#btn-export-pages-zip','#btn-export-current-page'].forEach(sel=>{
+      const btn=dialog.querySelector(sel);if(btn)btn.disabled=busyState;
+    });
+    const st=dialog.querySelector('#img-export-status');
+    if(st)st.textContent=msg;
+  };
+  const getOpts=()=>({
+    scale:Number(dialog.querySelector('#img-export-scale')?.value)||2,
+    locale:dialog.querySelector('#img-export-locale')?.value||'ja'
+  });
+
+  dialog.querySelector('#btn-export-strip').onclick=async()=>{
+    const opts=getOpts(),base=safeExportBasename(draft.title);
+    setBusy(true,`全${draft.pages.length}ページを縦連結レンダリングしています…`);
+    try{
+      const canvas=await renderVerticalStripToCanvas(draft,state.manifest,opts);
+      const blob=await canvasToBlob(canvas,'image/png');
+      triggerDownloadBlob(blob,`${base}_strip_${opts.locale}.png`);
+      setBusy(false,`縦連結PNG（${canvas.width}×${canvas.height}px）を保存しました。`);
+      toast('全ページ縦連結PNGを保存しました');
+    }catch(error){
+      setBusy(false,'エラー: '+error.message);
+      toast(error.message,true);
+    }
+  };
+
+  dialog.querySelector('#btn-export-pages-zip').onclick=async()=>{
+    const opts=getOpts(),base=safeExportBasename(draft.title);
+    setBusy(true,`全${draft.pages.length}ページの連番PNGを生成しています…`);
+    try{
+      const files={};
+      for(let i=0;i<draft.pages.length;i++){
+        setBusy(true,`レンダリング中: Page ${i+1} / ${draft.pages.length}…`);
+        const canvas=await renderPageToCanvas(draft,draft.pages[i],state.manifest,opts);
+        const blob=await canvasToBlob(canvas,'image/png');
+        files[`page_${String(i+1).padStart(3,'0')}.png`]=new Uint8Array(await blob.arrayBuffer());
+      }
+      const zipBytes=buildStoredZip(files);
+      triggerDownloadBlob(new Blob([zipBytes],{type:'application/zip'}),`${base}_pages_${opts.locale}.zip`);
+      setBusy(false,`全${draft.pages.length}ページの連番PNG（ZIP）を保存しました。`);
+      toast(`全${draft.pages.length}ページの連番PNGをZIPで保存しました`);
+    }catch(error){
+      setBusy(false,'エラー: '+error.message);
+      toast(error.message,true);
+    }
+  };
+
+  dialog.querySelector('#btn-export-current-page').onclick=async()=>{
+    const opts=getOpts(),base=safeExportBasename(draft.title);
+    setBusy(true,`Page ${String(pageIdx).padStart(2,'0')} をレンダリングしています…`);
+    try{
+      const canvas=await renderPageToCanvas(draft,currentPage(),state.manifest,opts);
+      const blob=await canvasToBlob(canvas,'image/png');
+      triggerDownloadBlob(blob,`${base}_page_${String(pageIdx).padStart(3,'0')}.png`);
+      setBusy(false,`Page ${String(pageIdx).padStart(2,'0')}（${canvas.width}×${canvas.height}px）を保存しました。`);
+      toast(`Page ${String(pageIdx).padStart(2,'0')} のPNGを保存しました`);
+    }catch(error){
+      setBusy(false,'エラー: '+error.message);
+      toast(error.message,true);
+    }
+  };
 }
 const panelLeaf=panel=>({t:'leaf',panel_id:panel.id});
 
@@ -1170,6 +1558,7 @@ function bindQuickInspectorEvents(root){
         if(d){aimBalloonTailToSpeaker(p,d);updateDraft();render();}
         return;
       }
+      if(handleTypographyClick(button))return;
       if(button.dataset.deleteDialogue!==undefined){
         const removed=currentPanel().dialogue.splice(Number(button.dataset.deleteDialogue),1)[0];
         for(const map of Object.values(draft.locales??{}))delete map[removed.id];
@@ -1201,6 +1590,7 @@ function bindQuickInspectorEvents(root){
   });
   root.addEventListener('input',event=>{
     const input=event.target;
+    if(handleTypographyInput(input,true))return;
     if(input.dataset.quickDialogueText){
       const p=currentPanel(),d=p.dialogue.find(item=>item.id===input.dataset.quickDialogueText);
       if(d){
@@ -1293,6 +1683,7 @@ function bindQuickInspectorEvents(root){
   });
   root.addEventListener('change',event=>{
     const input=event.target;
+    if(handleTypographyChange(input,true))return;
     if(input.dataset.quickDialogueSpeaker){
       const d=currentPanel().dialogue.find(item=>item.id===input.dataset.quickDialogueSpeaker);
       if(d){d.speaker=input.value;updateDraft();render();renderQuickInspector(true);}
@@ -1344,7 +1735,7 @@ $('#app').addEventListener('click',async event=>{
     if(button.dataset.view){view=button.dataset.view;render();return;}
     if(button.dataset.docsAudience){docsAudience=button.dataset.docsAudience;renderContent();return;}
     if(button.dataset.copyTemplate){const text=button.dataset.copyTemplate==='brainstorm'?createBrainstormPrompt(draft):createPanelPrompt(draft,currentPage(),currentPanel(),promptFormat);await copyText(text,button.dataset.copyTemplate==='brainstorm'?'AIへの依頼文をコピーしました':'画像用の指示をコピーしました');return;}
-    if(button.dataset.page){pageId=button.dataset.page;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;if(!isPageEditor())view='name';render();return;}
+    if(button.dataset.page){if(button.dataset.page!==pageId)savedWorkspaceScrollByPage.delete(button.dataset.page);pageId=button.dataset.page;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;if(!isPageEditor())view='name';render();return;}
     if(button.dataset.panel){selected=button.dataset.panel;activeItem={type:'panel',id:selected,panelId:selected};quickInspectorVisible=false;if(!isPageEditor())view='name';render();return;}
     if(button.dataset.tab){tab=button.dataset.tab;render();return;}
     if(button.dataset.layerToggle){const name=button.dataset.layerToggle;layers.has(name)?layers.delete(name):layers.add(name);button.classList.toggle('active',layers.has(name));applyLayers();return;}
@@ -1352,6 +1743,7 @@ $('#app').addEventListener('click',async event=>{
     if(button.dataset.rightDialogueShape!==undefined){const p=currentPanel(),d=p.dialogue[Number(button.dataset.rightDialogueShape)];if(d){applyBalloonShape(d,button.dataset.shape);activeItem={type:'dialogue',id:d.id,panelId:p.id};updateDraft();render();}return;}
     if(button.dataset.rightTailStyle!==undefined){const p=currentPanel(),d=p.dialogue[Number(button.dataset.rightTailStyle)];if(d){applyBalloonTailStyle(p,d,button.dataset.tailStyle);activeItem={type:'dialogue',id:d.id,panelId:p.id};updateDraft();render();}return;}
     if(button.dataset.rightTailAim!==undefined){const p=currentPanel(),d=p.dialogue[Number(button.dataset.rightTailAim)];if(d){aimBalloonTailToSpeaker(p,d);activeItem={type:'dialogue',id:d.id,panelId:p.id};updateDraft();render();}return;}
+    if(handleTypographyClick(button))return;
     if(button.dataset.deleteDialogue!==undefined){const removed=currentPanel().dialogue.splice(Number(button.dataset.deleteDialogue),1)[0];for(const map of Object.values(draft.locales??{}))delete map[removed.id];if(activeItem?.type==='dialogue'&&activeItem?.id===removed.id){activeItem=null;quickInspectorVisible=false;}render();return;}
     if(button.dataset.deleteSfx!==undefined){const removed=(currentPanel().sfx??[]).splice(Number(button.dataset.deleteSfx),1)[0];for(const map of Object.values(draft.locales??{}))delete map[removed.id];if(activeItem?.type==='sfx'&&activeItem?.id===removed.id){activeItem=null;quickInspectorVisible=false;}render();return;}
     if(button.dataset.uploadSfx){openAssetPicker('sfx',button.dataset.uploadSfx);return;}
@@ -1380,6 +1772,8 @@ $('#app').addEventListener('click',async event=>{
       case 'settings':await settingsModal();break;
       case 'tutorial':tutorialModal(Number.isFinite(tutorialStep)&&tutorialStep<TUTORIAL_STEPS.length?tutorialStep:0);break;
       case 'copy-panel-prompt':await copyText(createPanelPrompt(draft,currentPage(),currentPanel(),promptFormat),'このコマの画像用指示をコピーしました');break;
+      case 'export-images':exportImagesModal();break;
+      case 'open-viewer-window':window.open('/viewer/','_blank');break;
       case 'export':if(changed()||state.plan.dirty_count){toast('正本をコミットしてビルドした後に書き出せます',true);break;}window.location.href='/api/export';toast('Web漫画と透過PNGをZIPで書き出します');break;
       case 'zoom-out':zoom=Math.max(50,zoom-10);render();break;
       case 'zoom-in':zoom=Math.min(160,zoom+10);render();break;
@@ -1415,7 +1809,7 @@ $('#app').addEventListener('click',async event=>{
       case 'upload-character':openAssetPicker('character');break;
       case 'upload-background':openAssetPicker('background');break;
       case 'upload-composite':openAssetPicker('composite');break;
-      case 'apply-source':{const master=expandCompositionPresets(JSON.parse($('#source-editor').value),draft);draft=master;sourceText='';pageId=draft.pages[0].id;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;render();toast('JSONの変更を反映しました。コミットで保存できます。');break;}
+      case 'apply-source':applyMasterPack($('#source-editor').value,'JSONの変更を反映しました。コミットで保存できます。');break;
       case 'global-line':for(const {panel}of allPanels(draft))panel.line.width=currentPanel().line.width;render();toast('全コマに線幅を反映しました');break;
       case 'reset-background-transform':{const p=currentPanel();p.background.transform={x:0,y:0,scale:1,flip:false,z:0};render();toast('コマ画像の配置を初期化しました');break;}
       case 'add-panel':{const page=currentPage();if(page.composition)break;const p=newPanel(currentPanel(),page.panels.length+1);page.panels.push(p);customSlots(page);selected=p.id;activeItem={type:'panel',id:p.id,panelId:p.id};quickInspectorVisible=false;render();break;}
@@ -1445,7 +1839,7 @@ $('#app').addEventListener('click',async event=>{
         break;
       }
       case 'add-dialogue':{const p=currentPanel();if(p.dialogue.length>=10)throw new Error('台詞は1コマ10件までです');const id='d_'+crypto.randomUUID().slice(0,8);p.dialogue.push({id,speaker:p.visual.character,text:'新しい台詞',direction:'vertical',type:'speech',balloon:{x:.07,y:.12,w:.2,h:.6,shape:'ellipse'}});activeItem={type:'dialogue',id,panelId:p.id};quickInspectorVisible=true;render();scrollToActiveCard();requestAnimationFrame(()=>{const ta=document.querySelector('#quick-inspector-root .quick-textarea');if(ta){ta.focus();ta.select();}});break;}
-      case 'add-sfx':{const p=currentPanel();p.sfx??=[];if(p.sfx.length>=20)throw new Error('効果音は1コマ20件までです');const id='sfx_'+crypto.randomUUID().slice(0,8);p.sfx.push({id,text:'ドン',image:null,x:.08,y:.12,w:.28,h:.2,rotation:-8,font_family:'rock',color:'#1d1d1d'});activeItem={type:'sfx',id,panelId:p.id};render();scrollToActiveCard();break;}
+      case 'add-sfx':{const p=currentPanel();p.sfx??=[];if(p.sfx.length>=20)throw new Error('効果音は1コマ20件までです');const id='sfx_'+crypto.randomUUID().slice(0,8);p.sfx.push({id,text:'ドン',image:null,x:.08,y:.12,w:.28,h:.2,rotation:-8,font_family:'rock',font_size:DEFAULT_SFX_FONT_SIZE,font_weight:DEFAULT_SFX_FONT_WEIGHT,color:'#1d1d1d'});activeItem={type:'sfx',id,panelId:p.id};render();scrollToActiveCard();break;}
       case 'add-character-layer':{const p=currentPanel(),list=editableLayers(p),used=new Set(list.map(layer=>layer.character_id)),character=draft.characters.find(c=>!used.has(c.id))??draft.characters[0];const id='character_'+crypto.randomUUID().slice(0,8);list.push({id,type:'character',character_id:character.id,source:'manual',asset:null,transform:{x:.45,y:0,scale:1,flip:false}});activeItem={type:'character',id,panelId:p.id};render();scrollToActiveCard();break;}
       case 'add-effect':{const id='effect_'+crypto.randomUUID().slice(0,8);effectList().push({id,preset:'dust',intensity:.5,center:{x:.5,y:.5}});activeItem={type:'effect',id,panelId:currentPanel().id};render();scrollToActiveCard();break;}
     }
@@ -1453,6 +1847,7 @@ $('#app').addEventListener('click',async event=>{
 });
 $('#app').addEventListener('input',event=>{
   const input=event.target;
+  if(handleTypographyInput(input,false))return;
   if(input.id==='source-editor'){sourceText=input.value;return;}
   if(input.dataset.translation){draft.locales??={};draft.locales.en??={};draft.locales.en[input.dataset.translation]=input.value;updateDraft();return;}
   if(input.dataset.backgroundTransform){const p=currentPanel();p.background.transform??={x:0,y:0,scale:1,flip:false,z:0};const key=input.dataset.transformKey;p.background.transform[key]=input.type==='checkbox'?input.checked:Number(input.value);if(input.type==='range')input.closest('.field').querySelector('.range-value').textContent=Number(input.value).toFixed(2);updateDraft();if(quickInspectorVisible)renderQuickInspector();return;}
@@ -1464,7 +1859,10 @@ $('#app').addEventListener('input',event=>{
   if(input.dataset.staticEffect!==undefined){const effects=effectList().filter(effect=>!['focus','speed','tone'].includes(effect.preset));if(input.value!=='none')effects.unshift({id:'effect_'+crypto.randomUUID().slice(0,8),preset:input.value,intensity:.5,center:{x:.5,y:.5}});currentPanel().effects=effects;render();return;}
   const path=input.dataset.field;if(!path)return;
   const object=input.dataset.scope==='master'?draft:input.dataset.scope==='page'?currentPage():currentPanel();
-  const value=input.type==='checkbox'?input.checked:['number','range'].includes(input.type)?Number(input.value):input.value;
+  const isNum=['number','range'].includes(input.type)||input.dataset.valueType==='number';
+  if(isNum&&(input.value.trim()===''||!Number.isFinite(Number(input.value))))return;
+  if(path==='style.text.font_size'){const n=Number(input.value);if(n<8||n>80)return;}
+  const value=input.type==='checkbox'?input.checked:isNum?Number(input.value):input.value;
   const isDirectionNote=path.endsWith('.direction_note');
   if(isDirectionNote&&value===''){
     const parts=path.split('.');let target=object;for(const part of parts.slice(0,-1))target=target[part];
@@ -1480,17 +1878,24 @@ $('#app').addEventListener('input',event=>{
 });
 $('#app').addEventListener('change',event=>{
   const input=event.target;
+  if(handleTypographyChange(input,false))return;
   if(input.id==='reader-locale'){locale=input.value;renderContent();}
   if(input.id==='mobile-view'){view=input.value;render();}
   if(input.id==='prompt-format'){promptFormat=input.value;}
   if(input.id==='motion-target'){motionTarget=input.value;render();}
   if(input.id==='asset-lock'){const p=currentPanel(),asset=state.manifest.panels?.[p.id]?.stages?.segment?.file;if(input.checked&&!p.asset.file&&!asset){input.checked=false;toast('ロックするカットがありません',true);return;}p.asset.locked=input.checked;if(input.checked)p.asset.file??=asset;updateDraft();}
-  if(input.dataset.field==='layout_id'||input.dataset.field==='background.type')render();
+  if(input.dataset.field==='style.text.font_size'){
+    const raw=input.value.trim(),parsed=Number(raw);
+    const clamped=raw===''||!Number.isFinite(parsed)?Number(draft.style.text.font_size??16):Math.max(8,Math.min(80,parsed));
+    draft.style.text.font_size=clamped;input.value=clamped;render();return;
+  }
+  if(input.dataset.field==='layout_id'||input.dataset.field==='background.type'||input.dataset.field==='style.text.font_weight')render();
 });
-$('#import-json').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const master=expandCompositionPresets(JSON.parse(await file.text()),draft);draft=master;pageId=draft.pages[0].id;selected=currentPage().panels[0].id;activeItem=null;quickInspectorVisible=false;sourceText='';render();toast('台本パックを読み込みました。コミットで保存できます。');}catch(error){toast(error.message,true);}event.target.value='';};
+$('#import-json').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;applyMasterPack(await file.text(),'台本パックを読み込みました。コミットで保存できます。');}catch(error){toast(error.message,true);}event.target.value='';};
 $('#import-asset').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;const transparent=['character','character-layer','sfx'].includes(assetRole),normalized=await imageAsPNG(file,!transparent),role=transparent?'character':'background',response=await fetch('/api/asset?role='+role,{method:'POST',headers:{'Content-Type':'image/png'},body:normalized.body}),asset=await response.json();if(!response.ok)throw new Error(asset.error);const panel=currentPanel();if(assetRole==='character'){panel.asset={source:'manual',locked:true,file:asset.file};if(panel.background?.composite)panel.background={type:'white'};}else if(assetRole==='character-layer'){const layer=editableLayers(panel).find(item=>item.id===assetTarget);if(!layer)throw new Error('人物レイヤーが見つかりません');if(layer.source==='primary')panel.asset={source:'manual',locked:true,file:asset.file};else layer.asset=asset.file;}else if(assetRole==='sfx'){const sfx=(panel.sfx??[]).find(item=>item.id===assetTarget);if(!sfx)throw new Error('効果音が見つかりません');sfx.image=asset.file;}else if(assetRole==='composite'){panel.background={type:'image',file:asset.file,composite:true};panel.effects=[];}else panel.background={...panel.background,type:'image',file:asset.file,composite:false};render();toast(transparent?(normalized.converted?'透過画像をRGBA PNGへ変換して取り込みました':'透過PNGを取り込みました'):assetRole==='composite'?'背景込み画像を完成コマとして取り込みました':normalized.converted?'背景画像をPNGへ変換して取り込みました':'背景PNGを取り込みました');}catch(error){toast(error.message,true);}event.target.value='';assetTarget=null;};
-$('#batch-import-folder').onchange=async event=>{try{const files=event.target.files;if(files?.length)await processBatchFiles(files);}catch(error){toast(error.message,true);}event.target.value='';};
-$('#batch-import-files').onchange=async event=>{try{const files=event.target.files;if(files?.length)await processBatchFiles(files);}catch(error){toast(error.message,true);}event.target.value='';};
+const handleBatchInputChange=async event=>{const files=Array.from(event.target.files??[]);event.target.value='';try{if(files.length)await processBatchFiles(files);}catch(error){setBatchStatus(error.message,true);toast(error.message,true);}};
+$('#batch-import-folder').onchange=handleBatchInputChange;
+$('#batch-import-files').onchange=handleBatchInputChange;
 document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='s'){event.preventDefault();if(changed()&&!$('#modal').open)commitModal();}else if(event.key==='Escape'&&quickInspectorVisible&&!$('#modal').open){quickInspectorVisible=false;renderQuickInspector();}});
 window.addEventListener('beforeunload',event=>{if(changed()){event.preventDefault();event.returnValue='';}});
 try{setState(await api('/api/state'));render();if(state.job.running)startPolling();if(!uiMode)setTimeout(onboardingModal,100);}catch(error){$('#app').innerHTML=`<div class="loading-screen"><span class="brand-mark">m</span><p class="inline-error">${esc(error.message)}</p><button onclick="location.reload()">再読み込み</button></div>`;}

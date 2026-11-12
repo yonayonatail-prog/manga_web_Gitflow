@@ -613,6 +613,13 @@ def to_master_skeleton(doc):
 
 
 def main():
+    # Windows の既定 stdout は cp932 なので、参考パターン中の「·」などが
+    # UnicodeEncodeError になる。UnicodeEncodeError は ValueError の派生なので
+    # 下の except ValueError に吸われて "[PATTERN ERROR]" として exit 2 してしまう。
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     ap = argparse.ArgumentParser(description="小説→日本語漫画台本スキル用ツール")
     sub = ap.add_subparsers(dest="cmd", required=True)
 

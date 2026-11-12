@@ -1,0 +1,26 @@
+{
+  "id": "blackdress",
+  "note": "黒ドレス＋大バサミの女性。① identity と ② style は 10/20/21 を連結し、③ は cut ごとに差し替える。caption は LoRA 素材化するときの可変要素のみ（正体は書かない）。",
+  "identity": "10-identity.txt",
+  "styles": {
+    "mono": "20-style-mono.txt",
+    "color": "21-style-color.txt"
+  },
+  "defaultStyle": "mono",
+  "styleSuffix": "monochrome, greyscale, screentone, sharp lineart",
+  "cuts": [
+    { "id": "01-front", "file": "31-front.txt", "stage": 1, "refs": ["source"], "aspect": "2:3", "role": "front", "caption": "front view, full body, standing, arms at sides" },
+    { "id": "02-left",  "file": "32-left.txt",  "stage": 1, "refs": ["source"], "aspect": "2:3", "role": "left", "caption": "from side, left side view, full body, standing" },
+    { "id": "03-right", "file": "33-right.txt", "stage": 1, "refs": ["source"], "aspect": "2:3", "role": "right", "caption": "from side, right side view, full body, standing" },
+    { "id": "04-back",  "file": "34-back.txt",  "stage": 1, "refs": ["source"], "aspect": "2:3", "role": "back", "caption": "from behind, back view, full body, standing" },
+    { "id": "07-front-quarter", "file": "37-front-quarter.txt", "stage": 2, "refs": ["source", "front"], "aspect": "2:3", "role": "quarter", "caption": "three-quarter view, full body, standing, arms at sides" },
+    { "id": "08-back-quarter",  "file": "38-back-quarter.txt",  "stage": 2, "refs": ["source", "back"],  "aspect": "2:3", "role": "quarter", "caption": "three-quarter view from behind, full body, standing" },
+    { "id": "05a-expr-blank", "file": "35a-expr-blank.txt", "stage": 2, "refs": ["source", "front"], "aspect": "1:1", "role": "expression", "caption": "bust shot, expressionless, empty stare" },
+    { "id": "05b-expr-smile", "file": "35b-expr-smile.txt", "stage": 2, "refs": ["source", "front"], "aspect": "1:1", "role": "expression", "caption": "bust shot, closed mouth, sinister smile" },
+    { "id": "05c-expr-laugh", "file": "35c-expr-laugh.txt", "stage": 2, "refs": ["source", "front"], "aspect": "1:1", "role": "expression", "caption": "bust shot, open mouth, manic laughter" },
+    { "id": "05d-expr-glare", "file": "35d-expr-glare.txt", "stage": 2, "refs": ["source", "front"], "aspect": "1:1", "role": "expression", "caption": "bust shot, chin down, cold glare" },
+    { "id": "05e-expr-dazed", "file": "35e-expr-dazed.txt", "stage": 2, "refs": ["source", "front"], "aspect": "1:1", "role": "expression", "caption": "bust shot, blank stare, mouth slightly open, dumbfounded" },
+    { "id": "06-scissors", "file": "36-scissors.txt", "stage": 2, "refs": ["source", "front", "back"], "aspect": "2:3", "role": "prop", "caption": "full body, holding giant scissors, standing" }
+  ],
+  "compose": { "file": "90-compose-sheet.txt", "refs": ["01-front", "02-left", "03-right", "04-back", "06-scissors", "05a-expr-blank", "05b-expr-smile", "05c-expr-laugh", "05d-expr-glare"] }
+}

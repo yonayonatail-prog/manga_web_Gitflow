@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "character_id": "nao",
+  "character_name": "ナオ",
+  "summary": {
+    "total_candidate_panels": 22,
+    "accepted_count": 16,
+    "rejected_count": 6,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "severe_cropping": 1,
+      "bucket_overflow": 5
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "back__full_body": 2,
+      "back__upper_body": 2,
+      "front__close_up": 4,
+      "front__upper_body": 3,
+      "front__full_body": 4,
+      "three_quarter__full_body": 1
+    },
+    "by_expression": {
+      "neutral": 11,
+      "smile": 2,
+      "comic_surprised": 2,
+      "serious_tense": 1
+    }
+  },
+  "readiness": {
+    "status": "needs_augmentation",
+    "target_min_images": 15,
+    "shortfall_count": 0,
+    "reason": "第1話から16枚の有効画像が得られました（目標15枚まで残り0枚、不足バケット2箇所）。ベストな採用コマを種画像にして manga-character-sheet で不足角度を追加生成すると安定します。"
+  },
+  "missing_slots": [
+    {
+      "angle": "three_quarter",
+      "shot": "upper_body",
+      "current_count": 0,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "37-front-quarter"
+      ]
+    },
+    {
+      "angle": "side",
+      "shot": "upper_body",
+      "current_count": 0,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "02-left",
+        "03-right"
+      ]
+    }
+  ],
+  "recommended_actions": [
+    "node skills/manga-character-sheet/tools/charsheet_gen.mjs --id nao --source datasets/character_nao/images/0001.png --style mono --only 37-front-quarter,02-left,03-right",
+    "Colab学習時は datasets/character_nao/images/（または Studio の nao-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

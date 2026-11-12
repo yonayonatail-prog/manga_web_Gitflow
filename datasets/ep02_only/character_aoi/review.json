@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "character_id": "aoi",
+  "character_name": "白瀬葵",
+  "summary": {
+    "total_candidate_panels": 3,
+    "accepted_count": 2,
+    "rejected_count": 1,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "severe_cropping": 1
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "three_quarter__upper_body": 1,
+      "front__upper_body": 1
+    },
+    "by_expression": {
+      "smile": 1,
+      "comic_surprised": 1
+    }
+  },
+  "readiness": {
+    "status": "insufficient_source",
+    "target_min_images": 15,
+    "shortfall_count": 13,
+    "reason": "第1話からの有効画像が2枚のみです（登場コマ数3）。ベストな1コマを種画像にして manga-character-sheet で三面図・表情シート一式を生成して学習データ化することを推奨します。"
+  },
+  "missing_slots": [
+    {
+      "angle": "front",
+      "shot": "upper_body",
+      "current_count": 1,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "01-front",
+        "05a-expr-blank",
+        "05b-expr-smile"
+      ]
+    },
+    {
+      "angle": "three_quarter",
+      "shot": "upper_body",
+      "current_count": 1,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "37-front-quarter"
+      ]
+    },
+    {
+      "angle": "side",
+      "shot": "upper_body",
+      "current_count": 0,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "02-left",
+        "03-right"
+      ]
+    },
+    {
+      "angle": "front",
+      "shot": "full_body",
+      "current_count": 0,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "01-front"
+      ]
+    },
+    {
+      "angle": "back",
+      "shot": "full_body",
+      "current_count": 0,
+      "recommended_min": 1,
+      "charsheet_cut_ids": [
+        "04-back"
+      ]
+    }
+  ],
+  "recommended_actions": [
+    "node skills/manga-character-sheet/tools/charsheet_gen.mjs --id aoi --source datasets/character_aoi/images/0001.png --style mono --only 01-front,05a-expr-blank,05b-expr-smile,37-front-quarter,02-left,03-right,04-back",
+    "Colab学習時は datasets/character_aoi/images/（または Studio の aoi-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

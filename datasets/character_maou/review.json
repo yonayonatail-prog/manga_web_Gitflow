@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "character_id": "maou",
+  "character_name": "魔王",
+  "summary": {
+    "total_candidate_panels": 21,
+    "accepted_count": 18,
+    "rejected_count": 3,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "severe_cropping": 1,
+      "near_duplicate": 1,
+      "character_occlusion": 1
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "front__full_body": 4,
+      "front__upper_body": 4,
+      "three_quarter__upper_body": 1,
+      "three_quarter__close_up": 4,
+      "side__full_body": 2,
+      "back__full_body": 2,
+      "three_quarter__full_body": 1
+    },
+    "by_expression": {
+      "serious_tense": 3,
+      "smile": 3,
+      "comic_surprised": 2,
+      "neutral": 10
+    }
+  },
+  "readiness": {
+    "status": "ready_for_training",
+    "target_min_images": 15,
+    "shortfall_count": 0,
+    "reason": "有効画像が18枚揃っており、必須アングルも充足しています。そのままColabでSDXL LoRA学習を開始できます。"
+  },
+  "missing_slots": [],
+  "recommended_actions": [
+    "Colab学習時は datasets/character_maou/images/（または Studio の maou-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

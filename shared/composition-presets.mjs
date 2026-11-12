@@ -19,22 +19,40 @@ function bindPanels(node, panels) {
   return {...node, c:node.c.map(child => bindPanels(child, panels))};
 }
 
+function sameEpisode(master, previousMaster) {
+  return Boolean(
+    previousMaster &&
+    previousMaster.title === master?.title &&
+    (previousMaster.subtitle ?? '') === (master?.subtitle ?? '')
+  );
+}
+
+function samePanelIds(previous, page) {
+  if (!Array.isArray(previous?.panels) || !Array.isArray(page?.panels)) return false;
+  if (page.panels.length !== previous.panels.length) return false;
+  const previousIds = new Set(previous.panels.map(panel => panel.id));
+  const incomingIds = new Set(page.panels.map(panel => panel.id));
+  return incomingIds.size === previousIds.size && [...incomingIds].every(id => previousIds.has(id));
+}
+
 export function expandCompositionPresets(master, previousMaster) {
-  const previousPages = new Map(previousMaster?.pages.map(page => [page.id, page]));
+  const previousPages = sameEpisode(master, previousMaster)
+    ? new Map(previousMaster.pages?.map(page => [page.id, page]))
+    : new Map();
   if (!Array.isArray(master?.pages)) return validateMaster(master);
   const pages = master.pages.map(page => {
     const previous = previousPages.get(page.id);
-    if (previous?.composition?.tree) {
-      const previousIds = new Set(previous.panels.map(panel => panel.id));
-      const incomingIds = new Set(page.panels?.map(panel => panel.id));
-      if (page.panels?.length !== previousIds.size || incomingIds.size !== previousIds.size ||
-          [...incomingIds].some(id => !previousIds.has(id))) {
-        throw new Error(`${page.id}: コマIDの構成が変わったため、既存の分割ツリーを引き継げません`);
-      }
+    const composition = page.composition;
+    if (
+      previous?.composition?.tree &&
+      composition &&
+      typeof composition === 'object' &&
+      !Object.hasOwn(composition, 'tree') &&
+      samePanelIds(previous, page)
+    ) {
       return {...page, layout_id:previous.layout_id, composition:structuredClone(previous.composition)};
     }
-    const composition = page.composition;
-    if (!composition || !Object.hasOwn(composition, 'preset_id') || Object.hasOwn(composition, 'tree')) return page;
+    if (!composition || typeof composition !== 'object' || !Object.hasOwn(composition, 'preset_id') || Object.hasOwn(composition, 'tree')) return page;
     const id = composition.preset_id;
     const preset = typeof id === 'string' && Object.hasOwn(COMPOSITION_PRESETS, id) && COMPOSITION_PRESETS[id];
     if (!preset) throw new Error(`${page.id}: 未知のコマ割りプリセット ${id}`);

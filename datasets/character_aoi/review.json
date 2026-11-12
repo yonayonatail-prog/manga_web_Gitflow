@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "character_id": "aoi",
+  "character_name": "白瀬葵",
+  "summary": {
+    "total_candidate_panels": 16,
+    "accepted_count": 8,
+    "rejected_count": 8,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "bucket_overflow": 5,
+      "severe_cropping": 3,
+      "character_occlusion": 1
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "front__full_body": 2,
+      "front__upper_body": 4,
+      "front__close_up": 1,
+      "three_quarter__upper_body": 1
+    },
+    "by_expression": {
+      "neutral": 2,
+      "smile": 6
+    }
+  },
+  "readiness": {
+    "status": "needs_augmentation",
+    "target_min_images": 15,
+    "shortfall_count": 7,
+    "reason": "第1話から8枚の有効画像が得られました（目標15枚まで残り7枚、不足バケット3箇所）。ベストな採用コマを種画像にして manga-character-sheet で不足角度を追加生成すると安定します。"
+  },
+  "missing_slots": [
+    {
+      "angle": "three_quarter",
+      "shot": "upper_body",
+      "current_count": 1,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "07-front-quarter",
+        "08-back-quarter"
+      ]
+    },
+    {
+      "angle": "side",
+      "shot": "full_body",
+      "current_count": 0,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "02-left",
+        "03-right"
+      ]
+    },
+    {
+      "angle": "back",
+      "shot": "full_body",
+      "current_count": 0,
+      "recommended_min": 1,
+      "charsheet_cut_ids": [
+        "04-back"
+      ]
+    }
+  ],
+  "recommended_actions": [
+    "node skills/manga-character-sheet/tools/charsheet_gen.mjs --id aoi --source datasets/character_aoi/images/0001.png --style mono --only 07-front-quarter,08-back-quarter,02-left,03-right,04-back",
+    "Colab学習時は datasets/character_aoi/images/（または Studio の aoi-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manga-gitflow.local/schemas/lora-dataset-review.schema.json",
+  "title": "Manga Panel to LoRA Dataset Coverage Review",
+  "description": "Summarizes accepted image count, rejection breakdown, angle x shot coverage matrix, and recommended Gemini character-sheet gap-filling actions.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "character_id",
+    "summary",
+    "coverage_matrix",
+    "readiness",
+    "missing_slots",
+    "recommended_actions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "character_id": {
+      "type": "string"
+    },
+    "character_name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_candidate_panels",
+        "accepted_count",
+        "rejected_count",
+        "rejection_breakdown",
+        "rescue_resolution_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_candidate_panels": { "type": "integer", "minimum": 0 },
+        "accepted_count": { "type": "integer", "minimum": 0 },
+        "rejected_count": { "type": "integer", "minimum": 0 },
+        "rescue_resolution_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of accepted images in the 448px-511px rescue band"
+        },
+        "rejection_breakdown": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "coverage_matrix": {
+      "type": "object",
+      "required": ["by_angle_and_shot", "by_expression"],
+      "additionalProperties": false,
+      "properties": {
+        "by_angle_and_shot": {
+          "type": "object",
+          "description": "Keys formatted as '<angle>__<shot>', e.g. 'front__upper_body'",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_expression": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "required": ["status", "target_min_images", "shortfall_count", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ready_for_training", "needs_augmentation", "insufficient_source"]
+        },
+        "target_min_images": { "type": "integer", "default": 15 },
+        "shortfall_count": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string" }
+      }
+    },
+    "missing_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["angle", "shot", "current_count", "recommended_min", "charsheet_cut_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "angle": { "type": "string" },
+          "shot": { "type": "string" },
+          "current_count": { "type": "integer", "minimum": 0 },
+          "recommended_min": { "type": "integer", "minimum": 1 },
+          "charsheet_cut_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Corresponding cut IDs in skills/manga-character-sheet (e.g. 01-front, 02-left, 03-right, 04-back)"
+          }
+        }
+      }
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

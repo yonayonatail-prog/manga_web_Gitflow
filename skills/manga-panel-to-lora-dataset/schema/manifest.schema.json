@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manga-gitflow.local/schemas/lora-dataset-manifest.schema.json",
+  "title": "Manga Panel to LoRA Dataset Manifest",
+  "description": "Tracks provenance, extraction bounding boxes, quality checks, captions, and acceptance status for every candidate character crop extracted from manga panels.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "character_id",
+    "trigger_word",
+    "generated_at",
+    "source_script_path",
+    "source_script_hash",
+    "resolution_policy",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "character_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "character_name": {
+      "type": "string"
+    },
+    "trigger_word": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_script_path": {
+      "type": "string"
+    },
+    "source_script_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_revision_id": {
+      "type": ["string", "null"]
+    },
+    "resolution_policy": {
+      "type": "object",
+      "required": ["min_long_edge_px", "rescue_long_edge_px", "max_long_edge_px", "target_train_resolution"],
+      "additionalProperties": false,
+      "properties": {
+        "min_long_edge_px": { "type": "integer", "default": 512 },
+        "rescue_long_edge_px": { "type": "integer", "default": 448 },
+        "max_long_edge_px": { "type": "integer", "default": 1024 },
+        "target_train_resolution": { "type": "integer", "enum": [512, 768, 1024], "default": 768 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "panel_id",
+          "page_id",
+          "source_image_path",
+          "source_image_sha256",
+          "source_layer_type",
+          "provenance",
+          "crop_bbox",
+          "extracted_size",
+          "status",
+          "quality_metrics",
+          "rejection_reasons",
+          "taxonomy",
+          "output_file",
+          "caption"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "panel_id": { "type": "string" },
+          "page_id": { "type": "string" },
+          "source_image_path": { "type": "string" },
+          "source_image_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_layer_type": {
+            "type": "string",
+            "enum": ["foreground_rgba", "composited_panel", "character_sheet_supplement"]
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["origin_type", "training_consent", "license_note"],
+            "additionalProperties": false,
+            "properties": {
+              "origin_type": {
+                "type": "string",
+                "enum": ["comfyui_generated", "gemini_generated", "hand_drawn", "imported_asset", "unknown"]
+              },
+              "model_name": { "type": ["string", "null"] },
+              "seed": { "type": ["integer", "null"] },
+              "training_consent": {
+                "type": "string",
+                "enum": ["allow", "restricted", "unknown"]
+              },
+              "license_note": { "type": "string" }
+            }
+          },
+          "crop_bbox": {
+            "type": "object",
+            "required": ["x", "y", "w", "h", "padding_ratio"],
+            "additionalProperties": false,
+            "properties": {
+              "x": { "type": "integer", "minimum": 0 },
+              "y": { "type": "integer", "minimum": 0 },
+              "w": { "type": "integer", "minimum": 1 },
+              "h": { "type": "integer", "minimum": 1 },
+              "padding_ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          },
+          "extracted_size": {
+            "type": "object",
+            "required": ["width", "height", "long_edge_px", "resized_from_long_edge_px"],
+            "additionalProperties": false,
+            "properties": {
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "long_edge_px": { "type": "integer", "minimum": 1 },
+              "resized_from_long_edge_px": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["accepted", "rejected"]
+          },
+          "quality_metrics": {
+            "type": "object",
+            "required": [
+              "segmentation_confidence",
+              "face_detected",
+              "face_confidence",
+              "balloon_overlap_ratio",
+              "head_crop_ratio",
+              "character_occlusion_iou",
+              "phash"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "segmentation_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+              "face_detected": { "type": "boolean" },
+              "face_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+              "balloon_overlap_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+              "head_crop_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+              "character_occlusion_iou": { "type": "number", "minimum": 0, "maximum": 1 },
+              "phash": { "type": "string" },
+              "nearest_neighbor_id": { "type": ["string", "null"] },
+              "nearest_neighbor_similarity": { "type": ["number", "null"] }
+            }
+          },
+          "rejection_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "license_not_allowed",
+                "low_segmentation_confidence",
+                "low_resolution",
+                "face_missing_or_unclear",
+                "balloon_overlap",
+                "severe_cropping",
+                "character_occlusion",
+                "effect_noise",
+                "near_duplicate",
+                "bucket_overflow",
+                "manual_reject"
+              ]
+            }
+          },
+          "taxonomy": {
+            "type": "object",
+            "required": ["angle", "shot", "expression", "tags"],
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "type": "string",
+                "enum": ["front", "three_quarter", "side", "back", "unknown"]
+              },
+              "shot": {
+                "type": "string",
+                "enum": ["close_up", "upper_body", "full_body", "unknown"]
+              },
+              "expression": {
+                "type": "string",
+                "enum": ["neutral", "smile", "serious_tense", "comic_surprised", "other"]
+              },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "output_file": {
+            "type": "string",
+            "description": "Relative path such as images/0001.png or rejected/p001_02_nao.png"
+          },
+          "caption": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    }
+  }
+}

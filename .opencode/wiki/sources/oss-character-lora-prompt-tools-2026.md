@@ -24,8 +24,8 @@ lastReviewed: 2026-11-10
 
 | 層 | 役割 | 代表OSS | モデル非依存度 |
 |---|---|---|---|
-| ① プロンプト生成層 | キャラ仕様 → 角度/表情ごとのプロンプト文字列 | [[entities/comfyui-identity-forge\|Identity Forge Turnaround]]、[[entities/prompt-generation-models\|TIPO / DART / DanTagGen]] | **高い**（文字列を出すだけ） |
-| ② データセット生成層 | 参照1枚 → 24枚のショット計画 + キャプション + 学習config | [[entities/dataset-deviser\|Dataset Deviser]]、CharForge | 中（生成エンジンは要選択） |
+| ① プロンプト生成層 | キャラ仕様 → 角度/表情ごとのプロンプト文字列 | [[entities/comfyui-identity-forge|Identity Forge Turnaround]]、[[entities/prompt-generation-models|TIPO / DART / DanTagGen]] | **高い**（文字列を出すだけ） |
+| ② データセット生成層 | 参照1枚 → 24枚のショット計画 + キャプション + 学習config | [[entities/dataset-deviser|Dataset Deviser]]、CharForge | 中（生成エンジンは要選択） |
 | ③ 漫画白黒の前処理層 | コマ切り出し・文字消し・線画正規化・網点 | manga-finetuning、AnyLine / MangaLine、MangaScreen | **高い**（画像処理） |
 
 「モデルをあまり選ばない」という要求に対しては、**①を文字列（プロンプト）で受ける**のが正解。

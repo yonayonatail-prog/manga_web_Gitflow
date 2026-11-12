@@ -120,7 +120,7 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
   const allExplicitIntents = [];
   const byCategory = { name_layout: 0, visual_direction: 0, prompt_generation: 0, none: 0 };
 
-  // 全体レベルの差分（タイトルなど）
+  // 全体レベルの差分（タイトル・全体文字設定など）
   if (oldMaster.title !== newMaster.title) {
     globalDiffs.push({
       path: 'title',
@@ -133,6 +133,32 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
       summary: `タイトル: 「${oldMaster.title}」 → 「${newMaster.title}」`
     });
     byCategory.none++;
+  }
+  if (oldMaster.style?.text?.font_size !== newMaster.style?.text?.font_size) {
+    globalDiffs.push({
+      path: 'style.text.font_size',
+      label: '全体文字サイズ',
+      skillCategory: 'name_layout',
+      origin: 'inferred_from_diff',
+      inferred: true,
+      before: oldMaster.style?.text?.font_size ?? null,
+      after: newMaster.style?.text?.font_size ?? null,
+      summary: `全体文字サイズ: ${oldMaster.style?.text?.font_size ?? '-'}px → ${newMaster.style?.text?.font_size ?? '-'}px`
+    });
+    byCategory.name_layout++;
+  }
+  if ((oldMaster.style?.text?.font_weight ?? 400) !== (newMaster.style?.text?.font_weight ?? 400)) {
+    globalDiffs.push({
+      path: 'style.text.font_weight',
+      label: '全体文字の太さ',
+      skillCategory: 'name_layout',
+      origin: 'inferred_from_diff',
+      inferred: true,
+      before: oldMaster.style?.text?.font_weight ?? 400,
+      after: newMaster.style?.text?.font_weight ?? 400,
+      summary: `全体文字の太さ: ${oldMaster.style?.text?.font_weight ?? 400} → ${newMaster.style?.text?.font_weight ?? 400}`
+    });
+    byCategory.name_layout++;
   }
 
   // ページ・コマごとの差分抽出
@@ -297,6 +323,34 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
             });
           }
 
+          if (oldD.font_size !== newD.font_size) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.dialogue.${dIndex}.font_size`,
+              field: 'dialogue_font_size',
+              label: 'セリフ文字サイズ',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: oldD.font_size ?? null,
+              after: newD.font_size ?? null,
+              summary: `セリフ文字サイズ: ${oldD.font_size ?? '標準'} → ${newD.font_size ?? '標準'}`
+            });
+          }
+
+          if (oldD.font_weight !== newD.font_weight) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.dialogue.${dIndex}.font_weight`,
+              field: 'dialogue_font_weight',
+              label: 'セリフ文字の太さ',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: oldD.font_weight ?? null,
+              after: newD.font_weight ?? null,
+              summary: `セリフ文字の太さ: ${oldD.font_weight ?? '標準'} → ${newD.font_weight ?? '標準'}`
+            });
+          }
+
           // フキダシ配置（レガシー互換）
           const oldPos = oldD.balloon?.position;
           const newPos = newD.balloon?.position;
@@ -395,6 +449,105 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
               summary: newNote.trim()
                 ? `演出意図メモ: 「${newNote.slice(0, 40)}${newNote.length > 40 ? '…' : ''}」`
                 : '演出意図メモを削除'
+            });
+          }
+        });
+
+        // 1b. オノマトペ・効果音 (name_layout)
+        const oldSfxList = oldPanel?.sfx ?? [];
+        const newSfxList = newPanel.sfx ?? [];
+        if (oldSfxList.length !== newSfxList.length) {
+          diffs.push({
+            path: `pages.${pageIndex}.panels.${panelIndex}.sfx`,
+            field: 'sfx_count',
+            label: '効果音数',
+            skillCategory: 'name_layout',
+            origin: 'inferred_from_diff',
+            inferred: true,
+            before: oldSfxList.length,
+            after: newSfxList.length,
+            summary: `効果音数: ${oldSfxList.length}件 → ${newSfxList.length}件`
+          });
+        }
+        newSfxList.forEach((newS, sIndex) => {
+          const oldS = oldSfxList.find(os => os.id === newS.id) ?? (oldSfxList[sIndex] && !newSfxList.some(ns => ns.id === oldSfxList[sIndex].id) ? oldSfxList[sIndex] : undefined);
+          if (!oldS) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.sfx.${sIndex}`,
+              field: 'sfx_add',
+              label: '効果音追加',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: null,
+              after: newS.text,
+              summary: `効果音追加: 「${newS.text}」`
+            });
+            return;
+          }
+          if (oldS.text !== newS.text) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.sfx.${sIndex}.text`,
+              field: 'sfx_text',
+              label: '効果音テキスト',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: oldS.text,
+              after: newS.text,
+              summary: `効果音: 「${oldS.text}」 → 「${newS.text}」`
+            });
+          }
+          if (oldS.font_family !== newS.font_family) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.sfx.${sIndex}.font_family`,
+              field: 'sfx_font_family',
+              label: '効果音書体',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: oldS.font_family,
+              after: newS.font_family,
+              summary: `効果音書体: ${oldS.font_family} → ${newS.font_family}`
+            });
+          }
+          if (oldS.font_size !== newS.font_size) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.sfx.${sIndex}.font_size`,
+              field: 'sfx_font_size',
+              label: '効果音文字サイズ',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: oldS.font_size ?? null,
+              after: newS.font_size ?? null,
+              summary: `効果音文字サイズ: ${oldS.font_size ?? '自動'} → ${newS.font_size ?? '自動'}`
+            });
+          }
+          if (oldS.font_weight !== newS.font_weight) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.sfx.${sIndex}.font_weight`,
+              field: 'sfx_font_weight',
+              label: '効果音文字の太さ',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: oldS.font_weight ?? null,
+              after: newS.font_weight ?? null,
+              summary: `効果音文字の太さ: ${oldS.font_weight ?? '既定'} → ${newS.font_weight ?? '既定'}`
+            });
+          }
+          if (['x', 'y', 'w', 'h', 'rotation'].some(k => oldS[k] !== newS[k])) {
+            diffs.push({
+              path: `pages.${pageIndex}.panels.${panelIndex}.sfx.${sIndex}`,
+              field: 'sfx_transform',
+              label: '効果音配置・角度',
+              skillCategory: 'name_layout',
+              origin: 'inferred_from_diff',
+              inferred: true,
+              before: { x: oldS.x, y: oldS.y, w: oldS.w, h: oldS.h, rotation: oldS.rotation },
+              after: { x: newS.x, y: newS.y, w: newS.w, h: newS.h, rotation: newS.rotation },
+              summary: `効果音配置/角度を変更`
             });
           }
         });

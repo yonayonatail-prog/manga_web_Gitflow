@@ -1,0 +1,1130 @@
+{
+  "schema_version": "1.0",
+  "character_id": "maou",
+  "character_name": "魔王",
+  "trigger_word": "maou",
+  "generated_at": "2026-11-11T01:25:58.522967+00:00",
+  "source_script_path": "build/author-preview-ep1/viewer/master.json, examples/kurorekishi/ep2/episode02-master-v2.json",
+  "source_script_hash": "1d49c3f75d5b040a966210ca27a8994f20f9f01dc3e5a2c25f1c292b6b472f4e",
+  "source_revision_id": null,
+  "resolution_policy": {
+    "min_long_edge_px": 512,
+    "rescue_long_edge_px": 448,
+    "max_long_edge_px": 1024,
+    "target_train_resolution": 768
+  },
+  "items": [
+    {
+      "candidate_id": "ep01_p003_02_maou",
+      "panel_id": "ep01_p003_02",
+      "page_id": "ep01_page_003",
+      "source_image_path": "build/assets/ep01_p003_02.png",
+      "source_image_sha256": "6ef82bf1a3a555101720982d21a810db53b69c3bd1c7c015e02246de1a2d97a4",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100302,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 650,
+        "y": 183,
+        "w": 816,
+        "h": 1814,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 461,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1814
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.78,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "f0fcccac96d8cc8c",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "serious_tense",
+        "tags": [
+          "serious",
+          "standing",
+          "holding object",
+          "crossed arms"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0001.png",
+      "caption": "maou, front view, full body, serious, standing, holding object, crossed arms, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p003_04_maou",
+      "panel_id": "ep01_p003_04",
+      "page_id": "ep01_page_003",
+      "source_image_path": "build/assets/ep01_p003_04.png",
+      "source_image_sha256": "4beb4b4a7d9355e90b34f2afe4d728879efe284a7b1a62ee8bc42511f1755f31",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100304,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 196,
+        "y": 256,
+        "w": 849,
+        "h": 1696,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 513,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1696
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "d8b8e464eef0f4a4",
+        "nearest_neighbor_id": "ep01_p003_02_maou",
+        "nearest_neighbor_similarity": 0.485
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "smile",
+        "tags": [
+          "smile",
+          "holding object"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0002.png",
+      "caption": "maou, front view, upper body, bust shot, smile, holding object, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p003_07_maou",
+      "panel_id": "ep01_p003_07",
+      "page_id": "ep01_page_003",
+      "source_image_path": "build/assets/ep01_p003_07.png",
+      "source_image_sha256": "3b200782f9b16a305c61e355be29630a434f5233fb0ecf6717cf527d95ece80b",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100307,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 401,
+        "y": 127,
+        "w": 1022,
+        "h": 2273,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 460,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2273
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.78,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b2d0ccaadae89696",
+        "nearest_neighbor_id": "ep01_p003_02_maou",
+        "nearest_neighbor_similarity": 0.6235
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "comic_surprised",
+        "tags": [
+          "surprised",
+          "holding object"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0003.png",
+      "caption": "maou, front view, full body, surprised, holding object, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p004_02_maou",
+      "panel_id": "ep01_p004_02",
+      "page_id": "ep01_page_004",
+      "source_image_path": "build/assets/ep01_p004_02.png",
+      "source_image_sha256": "2050fb2364232b652c79949b82456e7e14437a48dad1f856d1793fd242515eea",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100402,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 548,
+        "y": 642,
+        "w": 556,
+        "h": 894,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 556,
+        "height": 894,
+        "long_edge_px": 894,
+        "resized_from_long_edge_px": 894
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.8878,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "02a1c0e48cc0ccd6",
+        "nearest_neighbor_id": "ep01_p004_04_maou",
+        "nearest_neighbor_similarity": 0.4671
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "upper_body",
+        "expression": "serious_tense",
+        "tags": [
+          "serious",
+          "pointing",
+          "holding object"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0004.png",
+      "caption": "maou, three-quarter view, upper body, bust shot, serious, pointing, holding object, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p004_03_maou",
+      "panel_id": "ep01_p004_03",
+      "page_id": "ep01_page_004",
+      "source_image_path": "build/assets/ep01_p004_03.png",
+      "source_image_sha256": "78cea5e46aa7c27bef1384e07d607c7363943893d27ce443168f06d20e8af91a",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100403,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 0,
+        "y": 115,
+        "w": 1299,
+        "h": 1910,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 696,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1910
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0928,
+        "phash": "e1f8f4f088909824",
+        "nearest_neighbor_id": "ep01_p003_04_maou",
+        "nearest_neighbor_similarity": 0.5189
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "close_up",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "pointing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0005.png",
+      "caption": "maou, three-quarter view, close-up, portrait, neutral expression, pointing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p004_04_maou",
+      "panel_id": "ep01_p004_04",
+      "page_id": "ep01_page_004",
+      "source_image_path": "build/assets/ep01_p004_04.png",
+      "source_image_sha256": "a255ff64a869097bc8b7e6f01d04d08fcf58324b52c8fd90bdeffc063d2346b4",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100404,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 854,
+        "y": 206,
+        "w": 920,
+        "h": 1444,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 652,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1444
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "d2d2f8e8e6e8ccd4",
+        "nearest_neighbor_id": "ep01_p003_04_maou",
+        "nearest_neighbor_similarity": 0.5429
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "close_up",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing",
+          "pointing",
+          "holding object"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0006.png",
+      "caption": "maou, three-quarter view, close-up, portrait, neutral expression, standing, pointing, holding object, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p004_06_maou",
+      "panel_id": "ep01_p004_06",
+      "page_id": "ep01_page_004",
+      "source_image_path": "build/assets/ep01_p004_06.png",
+      "source_image_sha256": "b4dc47aea77dcac8161047329478414ec0235c8dfe528891486185fc9d21ab42",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100406,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 809,
+        "y": 0,
+        "w": 1170,
+        "h": 1536,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 780,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1536
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.78,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "cca6b8dccc6cde96",
+        "nearest_neighbor_id": "ep01_p003_07_maou",
+        "nearest_neighbor_similarity": 0.3678
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "comic_surprised",
+        "tags": [
+          "surprised"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0007.png",
+      "caption": "maou, front view, full body, surprised, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p004_07_maou",
+      "panel_id": "ep01_p004_07",
+      "page_id": "ep01_page_004",
+      "source_image_path": "build/assets/ep01_p004_07.png",
+      "source_image_sha256": "ecebc3b10eef684503bdc39ca8de05455c880bea9398c91fe3f9e8ce903068ef",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100407,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 597,
+        "y": 169,
+        "w": 1266,
+        "h": 1504,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 862,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1504
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.78,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "ca0ac6c6cecacaa6",
+        "nearest_neighbor_id": "ep01_p003_07_maou",
+        "nearest_neighbor_similarity": 0.2324
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0008.png",
+      "caption": "maou, front view, full body, neutral expression, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p005_02_maou",
+      "panel_id": "ep01_p005_02",
+      "page_id": "ep01_page_005",
+      "source_image_path": "build/assets/ep01_p005_02.png",
+      "source_image_sha256": "21d3e6480079717d2150877c564f8849258537bf97e106062d4d95dd97219160",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100502,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 707,
+        "y": 0,
+        "w": 1286,
+        "h": 1696,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 776,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1696
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.973,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 1.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b4e0ec68a4c668f0",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "severe_cropping"
+      ],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "close_up",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "holding object"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/ep01_p005_02_maou.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "ep01_p005_03_maou",
+      "panel_id": "ep01_p005_03",
+      "page_id": "ep01_page_005",
+      "source_image_path": "build/assets/p005_03.png",
+      "source_image_sha256": "ec6b03942cde225ab4e23b5d7f544f1a9e0085969371cfa2cfc7116067a2d83f",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100503,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 488,
+        "y": 1332,
+        "w": 792,
+        "h": 1032,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 786,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1032
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b2a2c8a8b2ccc6be",
+        "nearest_neighbor_id": "ep01_p003_04_maou",
+        "nearest_neighbor_similarity": 0.4329
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "close_up",
+        "expression": "serious_tense",
+        "tags": [
+          "serious",
+          "pointing",
+          "holding object"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0009.png",
+      "caption": "maou, three-quarter view, close-up, portrait, serious, pointing, holding object, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "ep01_p006_03_maou",
+      "panel_id": "ep01_p006_03",
+      "page_id": "ep01_page_006",
+      "source_image_path": "build/assets/ep01_p006_03.png",
+      "source_image_sha256": "a6b0cfedf86fa6fbdd4f5028a823b81b71a3ad644d02364bb9a00ee2adbe8ad9",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 100603,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP01 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 24,
+        "y": 0,
+        "w": 456,
+        "h": 687,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 456,
+        "height": 687,
+        "long_edge_px": 687,
+        "resized_from_long_edge_px": 687
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.95,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "daf0ecacaecce2e8",
+        "nearest_neighbor_id": "ep01_p003_04_maou",
+        "nearest_neighbor_similarity": 0.4923
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "close_up",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "pointing",
+          "holding object"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0010.png",
+      "caption": "maou, three-quarter view, close-up, portrait, neutral expression, pointing, holding object, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_02-left_maou",
+      "panel_id": "charsheet_02-left",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/02-left.jpg",
+      "source_image_sha256": "a30c94c59b6381acbbd2a42f0dd6074d95bd03916a1c6d8e8fedabbea6fc0d7e",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 02-left from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 519,
+        "y": 50,
+        "w": 867,
+        "h": 2462,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 361,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2462
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "e0e9d1f998c260e4",
+        "nearest_neighbor_id": "ep01_p004_02_maou",
+        "nearest_neighbor_similarity": 0.4575
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "side",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "left side view",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0011.png",
+      "caption": "maou, side view, profile, full body, neutral expression, left side view, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_03-right_maou",
+      "panel_id": "charsheet_03-right",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/03-right.jpg",
+      "source_image_sha256": "7b208b3b9faae0eb0bb5ad7b65b6aa705354a7200c4de1718567835f3a2b2800",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 03-right from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 355,
+        "y": 89,
+        "w": 868,
+        "h": 2419,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 367,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2419
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b8687864e694d858",
+        "nearest_neighbor_id": "ep01_p003_04_maou",
+        "nearest_neighbor_similarity": 0.5782
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "side",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "right side view",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0012.png",
+      "caption": "maou, side view, profile, full body, neutral expression, right side view, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_04-back_maou",
+      "panel_id": "charsheet_04-back",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/04-back.jpg",
+      "source_image_sha256": "615fd8588ab94aee243a9d13eaf92797676325763388cc16575591ed7c5b52fa",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 04-back from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 343,
+        "y": 92,
+        "w": 1009,
+        "h": 2378,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 434,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2378
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b3f0e8cce06c4ccc",
+        "nearest_neighbor_id": "ep01_p004_04_maou",
+        "nearest_neighbor_similarity": 0.6347
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "back",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0013.png",
+      "caption": "maou, from behind, back view, full body, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_07-front-quarter_maou",
+      "panel_id": "charsheet_07-front-quarter",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/07-front-quarter.jpg",
+      "source_image_sha256": "211637ad605f254a7e6f3d07229f57464b671d0f4d014b4e2961f39b0ae170db",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 07-front-quarter from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 395,
+        "y": 130,
+        "w": 952,
+        "h": 2336,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 417,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2336
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b2f068ccd0e8cccc",
+        "nearest_neighbor_id": "charsheet_04-back_maou",
+        "nearest_neighbor_similarity": 0.7236
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing",
+          "arms at sides"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0014.png",
+      "caption": "maou, three-quarter view, full body, neutral expression, standing, arms at sides, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_08-back-quarter_maou",
+      "panel_id": "charsheet_08-back-quarter",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/08-back-quarter.jpg",
+      "source_image_sha256": "371b85b2e07db7cc8f43bba95f2bdf34b7a961aaf27f6ef54680a2f6e2c1e54b",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 08-back-quarter from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 370,
+        "y": 130,
+        "w": 979,
+        "h": 2336,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 429,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2336
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "73e8e8f8f86ccccc",
+        "nearest_neighbor_id": "charsheet_04-back_maou",
+        "nearest_neighbor_similarity": 0.8797
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "back",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "three-quarter view from behind",
+          "standing"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0015.png",
+      "caption": "maou, from behind, back view, full body, three-quarter view from behind, standing, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_01-front_maou",
+      "panel_id": "charsheet_01-front",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/01-front.jpg",
+      "source_image_sha256": "d9e360c748624f1d44f645173ef481a23a9ccbdafcbb239b7580bb2e14cfd776",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 01-front from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 393,
+        "y": 92,
+        "w": 979,
+        "h": 2378,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 422,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 2378
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "b2f0c9ccd0e8cccc",
+        "nearest_neighbor_id": "charsheet_07-front-quarter_maou",
+        "nearest_neighbor_similarity": 0.9337
+      },
+      "rejection_reasons": [
+        "near_duplicate"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "full_body",
+        "expression": "neutral",
+        "tags": [
+          "neutral expression",
+          "standing",
+          "arms at sides"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/charsheet_01-front_maou.png",
+      "caption": null
+    },
+    {
+      "candidate_id": "charsheet_05a-expr-blank_maou",
+      "panel_id": "charsheet_05a-expr-blank",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/05a-expr-blank.jpg",
+      "source_image_sha256": "0ae722c014b891a6395a907721eff66ef18625843b689d96e1008d645d3d7db7",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05a-expr-blank from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 446,
+        "y": 79,
+        "w": 1183,
+        "h": 1861,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 651,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1861
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "9233f04ce88cd496",
+        "nearest_neighbor_id": "ep01_p004_04_maou",
+        "nearest_neighbor_similarity": 0.4759
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "neutral",
+        "tags": [
+          "expressionless",
+          "neutral expression",
+          "looking at viewer"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0016.png",
+      "caption": "maou, front view, upper body, bust shot, expressionless, neutral expression, looking at viewer, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_05b-expr-smile_maou",
+      "panel_id": "charsheet_05b-expr-smile",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/05b-expr-smile.jpg",
+      "source_image_sha256": "b89d18f0fdfad658da2b932dcf59253617b461e22aabe8ee444ff67964d72025",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05b-expr-smile from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 279,
+        "y": 68,
+        "w": 1489,
+        "h": 1980,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 770,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1980
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "9233e04c69c88e4d",
+        "nearest_neighbor_id": "charsheet_05a-expr-blank_maou",
+        "nearest_neighbor_similarity": 0.6855
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "smile",
+        "tags": [
+          "smile",
+          "closed mouth",
+          "looking at viewer"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0017.png",
+      "caption": "maou, front view, upper body, bust shot, smile, closed mouth, looking at viewer, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_05c-expr-laugh_maou",
+      "panel_id": "charsheet_05c-expr-laugh",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/05c-expr-laugh.jpg",
+      "source_image_sha256": "fcd836726a96ebdaa0c3de760f6b341f0e70e2c96b1fcccbddbb9e701acfdb8f",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05c-expr-laugh from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 297,
+        "y": 12,
+        "w": 1623,
+        "h": 1995,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 833,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1995
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "33b3e4cce9d09e0e",
+        "nearest_neighbor_id": "charsheet_05b-expr-smile_maou",
+        "nearest_neighbor_similarity": 0.6291
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "smile",
+        "tags": [
+          "open mouth",
+          "laughing",
+          "smile",
+          "looking at viewer"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0018.png",
+      "caption": "maou, front view, upper body, bust shot, open mouth, laughing, smile, looking at viewer, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "charsheet_05d-expr-glare_maou",
+      "panel_id": "charsheet_05d-expr-glare",
+      "page_id": "character_sheet",
+      "source_image_path": "build/characters/maou/05d-expr-glare.jpg",
+      "source_image_sha256": "f90188dc0937831c2e7eaacda4641fd7566e5b64776580fef2bac6bedb77f601",
+      "source_layer_type": "character_sheet_supplement",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "manga-character-sheet",
+        "seed": null,
+        "training_consent": "allow",
+        "license_note": "Character sheet part 05d-expr-glare from build/characters/maou"
+      },
+      "crop_bbox": {
+        "x": 209,
+        "y": 74,
+        "w": 1657,
+        "h": 1927,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 881,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1927
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.94,
+        "face_detected": true,
+        "face_confidence": 0.92,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.85,
+        "phash": "3233e8d44de88e8e",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "character_occlusion"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "serious_tense",
+        "tags": [
+          "glare",
+          "serious",
+          "chin down"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/charsheet_05d-expr-glare_maou.png",
+      "caption": null
+    }
+  ]
+}

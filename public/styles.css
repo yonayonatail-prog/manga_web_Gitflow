@@ -652,4 +652,69 @@ button.danger:hover:not(:disabled) {
   font-size: 10px;
 }
 
+/* Typography controls (size & weight) for dialogue & SFX */
+.typo-controls .typo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.typo-head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.typo-badge {
+  font-size: 9px;
+  color: #6b6e65;
+  background: #efece3;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+.typo-reset-btn {
+  padding: 1px 5px !important;
+  font-size: 9px !important;
+  color: #b45309 !important;
+}
+.typo-reset-btn[hidden] {
+  display: none !important;
+}
+.size-control-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.size-control-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  accent-color: #ff6600;
+}
+.size-control-row .size-number-input {
+  width: 66px !important;
+  flex: none;
+  padding: 5px 7px !important;
+  font-size: 11px !important;
+  text-align: right;
+  font-family: Consolas, monospace;
+}
+.typo-weight-group .quick-btn {
+  padding: 5px 4px;
+  font-size: 10px;
+}
 
+
+.comfy-studio { display: grid; gap: 16px; }
+.comfy-studio [hidden] { display: none; }
+.comfy-tabs, .comfy-actions, .comfy-mode { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.comfy-tabs { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.comfy-tabs [aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.comfy-tab-content { display: grid; gap: 10px; }
+.comfy-tab-content p { margin: 0; overflow-wrap: anywhere; }
+.comfy-tab-content .field { margin: 0; min-width: 0; }
+.comfy-tab-content .settings-code { min-height: 165px; }
+.comfy-mode { justify-content: space-between; font-size: 12px; padding: 10px; background: var(--accent-soft); border-radius: 5px; }
+.comfy-file { max-width: 100%; }
+.comfy-file input { max-width: 100%; }
+.comfy-link { font-size: 12px; color: var(--accent); padding: 7px 4px; }
+.comfy-steps { margin: 0; padding-left: 24px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }

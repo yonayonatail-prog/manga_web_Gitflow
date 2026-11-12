@@ -1,0 +1,779 @@
+{
+  "generated_at": "2026-11-12T10:28:36.222Z",
+  "total_candidates": 0,
+  "explicit_direction_notes": [
+    {
+      "panel_id": "p001_01",
+      "dialogue_id": "d001_01_01",
+      "speaker": "久遠 澪",
+      "note": "[夜道での自棄な導入] 僻みと自棄が混じった軽薄な吐き捨て / 濡れた夜の路地と「全部ガチャ」の台詞で主人公のひねくれた現状を一発で提示する",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p001_05",
+      "dialogue_id": "d001_05_01",
+      "speaker": "ナレーション／テロップ",
+      "note": "[静止と時間軸の巻き戻し] 状況転換テロップ（四角枠） / 動きがピタッと止まった静止カットに「30分前」を被せ、回想へ切り替える",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_01",
+      "dialogue_id": "d002_01_01",
+      "speaker": "久遠 澪",
+      "note": "[地方の神童だった過去と期待の提示] 回想のモノローグ（二重枠） / 二重枠の回想モノローグで澪が東大へ抱いていた期待を端的に示す",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_02",
+      "dialogue_id": "d002_02_01",
+      "speaker": "学生A",
+      "note": "[背景手書きガヤ文字] 吹き出し枠なし（shape: none）の手書き描き文字風に背景へ溶け込ませる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_02",
+      "dialogue_id": "d002_02_02",
+      "speaker": "学生B",
+      "note": "[背景手書きガヤ文字] 吹き出し枠なし（shape: none）の手書き描き文字風に背景へ溶け込ませる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_02",
+      "dialogue_id": "d002_02_03",
+      "speaker": "学生C",
+      "note": "[背景手書きガヤ文字] 吹き出し枠なし（shape: none）の手書き描き文字風、ふと耳に入ってきて澪の劣等感を刺激する一節",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_02",
+      "dialogue_id": "d002_02_04",
+      "speaker": "学生B",
+      "note": "[背景手書きガヤ文字] 吹き出し枠なし（shape: none）の手書き描き文字風に背景へ溶け込ませる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_03",
+      "dialogue_id": "d002_03_01",
+      "speaker": "久遠 澪",
+      "note": "[悪意のない親切が却って刺さる瞬間] 無言の居心地の悪さ / 「見下し禁止」を守りつつ、背景の積み重なりと澪側の空白のコントラストで隔絶を描く",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_03",
+      "dialogue_id": "d002_03_02",
+      "speaker": "学生A",
+      "note": "[悪意のない親切が却って刺さる瞬間] 純粋に親切な誘い / 「見下し禁止」を守りつつ、背景の積み重なりと澪側の空白のコントラストで隔絶を描く",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_04",
+      "dialogue_id": "d002_04_01",
+      "speaker": "久遠 澪",
+      "note": "[自己防衛としての屈折の言語化] 痛みを伴う心の整理",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_04",
+      "dialogue_id": "d002_04_02",
+      "speaker": "久遠 澪",
+      "note": "[卑屈で日和った返事] 断りもしないが乗ることもできない、よくいる卑屈な主人公らしい「行けたら行く」リアクション",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_05",
+      "dialogue_id": "d002_05_01",
+      "speaker": "学生A",
+      "note": "[店先での別れと経済格差の視覚化] 気さくな別れ際 / 当たり前のようにタクシーで帰っていく同級生たちと、歩いて寮へ帰る澪の対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_05",
+      "dialogue_id": "d002_05_02",
+      "speaker": "久遠 澪",
+      "note": "[店先での別れと経済格差の視覚化] 力のない引きつり声 / 当たり前のようにタクシーで帰っていく同級生たちと、歩いて寮へ帰る澪の対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p002_07",
+      "dialogue_id": "d002_07_01",
+      "speaker": "久遠 澪",
+      "note": "[コールドオープンへ繋がる捨て台詞] 小声の悪態・冷笑 / 「親ガチャ」の台詞で冒頭1コマ目と接続し、現在の路地へ戻る準備を完了する",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p003_01",
+      "dialogue_id": "d003_01_01",
+      "speaker": "久遠 澪",
+      "note": "[現在時間への復帰] うめくような素の声 / コールドオープンの転倒直後へ一瞬で視点を引き戻す",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p003_03",
+      "dialogue_id": "d003_03_01",
+      "speaker": "久遠 澪",
+      "note": "[反射的な平謝り] 早口で情けない平謝り / 小市民的な平謝りで恐怖直前の油断と温度差を作る",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p003_04",
+      "dialogue_id": "d003_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[赤い靴と白いマスクの出現] 低く囁くような呼びかけ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p003_04",
+      "dialogue_id": "d003_05_01",
+      "speaker": "咲間 エミ",
+      "note": "[象徴的な問いと画面ノイズ] 縦長変形大ゴマの中で放たれる象徴的な問い",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p003_05",
+      "dialogue_id": "d003_06_01",
+      "speaker": "ナレーション／テロップ",
+      "note": "[タイトルカット] 第1話タイトルロゴ表示 / 約0:50地点でのタイトルカット。日常から怪異の世界へ踏み込んだ境界線を示す",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_01",
+      "dialogue_id": "d004_01_01",
+      "speaker": "久遠 澪",
+      "note": "[右から左への読順修正・澪の受け] 右側（先読み）に澪の返答を配置し、右→左の読順の逆転を解消",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_01",
+      "dialogue_id": "d004_01_02",
+      "speaker": "咲間 エミ",
+      "note": "[左側のエミの投げ] 左側（後読み）でエミが同じ問いを重ねる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_02",
+      "dialogue_id": "d004_02_01",
+      "speaker": "久遠 澪",
+      "note": "[★観察2：マスクの縁からの黒い糸] 警戒する心の声 / ★観察2：澪の視線がマスクの縁の黒い糸を捉える。後の裂傷展開への伏線",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_03",
+      "dialogue_id": "d004_03_01",
+      "speaker": "久遠 澪",
+      "note": "[不謹慎な視線移動と即答] 雑に褒めちぎる調子の良さ / 危機感の薄さと俗物的な反応を混ぜ、後半の謝罪「胸、見てました」へのフリを仕込む",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_04",
+      "dialogue_id": "d004_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[右側の第1セリフ] 震える涙声（右→左の読順で先に読む）",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_04",
+      "dialogue_id": "d004_04_02",
+      "speaker": "咲間 エミ",
+      "note": "[左側の第2セリフ] 懇願の問いかけ（これを受けて次コマで澪が「外しても関係ないです」と答える正しい時系列）",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p004_05",
+      "dialogue_id": "d004_05_01",
+      "speaker": "久遠 澪",
+      "note": "[取り繕う返答] 軽く引き受けてしまった返事 / 取り返しがつかない約束を口にしてしまう瞬間",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005_01",
+      "dialogue_id": "d005_01_01",
+      "speaker": "咲間 エミ",
+      "note": "[最後の確認] 縫い目の隙間から漏れる掠れた声 / 糸が弾ける直前の極限のアップ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005_03",
+      "dialogue_id": "d005_03_01",
+      "speaker": "久遠 澪",
+      "note": "[恐怖による視線逸らし] 喉から漏れた短い悲鳴 / 「思わず目を逸らしてしまう」という、エミが偽物認定する決定打を明確に描く",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005_04",
+      "dialogue_id": "d005_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[静かな失望と判定理由の指摘] 冷え切った沈黙 / リライト方針通り「今、目、逸らしたね」で偽物認定の理由をくっきりさせる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005_04",
+      "dialogue_id": "d005_04_02",
+      "speaker": "咲間 エミ",
+      "note": "[静かな失望と判定理由の指摘] 氷のように低く静かな指摘 / リライト方針通り「今、目、逸らしたね」で偽物認定の理由をくっきりさせる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005b_01",
+      "dialogue_id": "d005_04_03",
+      "speaker": "久遠 澪",
+      "note": "[静かな失望と判定理由の指摘] 掠れた動揺 / リライト方針通り「今、目、逸らしたね」で偽物認定の理由をくっきりさせる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005b_02",
+      "dialogue_id": "d005_05_01",
+      "speaker": "咲間 エミ",
+      "note": "[ジョージへの執着と偽物認定] 深い失望 / 「ジョージ」という謎の名前を初めて出し、エミの行動原理と怒りの段階を積み上げる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005b_02",
+      "dialogue_id": "d005_05_02",
+      "speaker": "咲間 エミ",
+      "note": "[ジョージへの執着と偽物認定] 怨念と一途さが混じる / 「ジョージ」という謎の名前を初めて出し、エミの行動原理と��りの段階を積み上げる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005b_03",
+      "dialogue_id": "d005_05_03",
+      "speaker": "咲間 エミ",
+      "note": "[ジョージへの執着と偽物認定] 低く張り詰めた殺意の呟き / 「ジョージ」という謎の名前を初めて出し、エミの行動原理と怒りの段階を積み上げる",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p005b_04",
+      "dialogue_id": "d005_06_01",
+      "speaker": "咲間 エミ",
+      "note": "[巨大な真紅の外科剪刀の顕現] 路地に響き渡る絶叫 / 武器の巨大さと狂気の爆発を大ゴマのあおり構図で見せ、ページめくりの絶望を演出",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_01",
+      "dialogue_id": "d006_01_01",
+      "speaker": "久遠 澪",
+      "note": "[理不尽への悲鳴] パニックの絶叫 / 理不尽な殺意に対する一般大学生の素の反応",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_02",
+      "dialogue_id": "d006_02_01",
+      "speaker": "咲間 エミ",
+      "note": "[二刀流の剪刀振り下ろし] 激しい怒号 / 鋏を両手に持ち替えて攻撃する戦闘モーションをはっきり描く",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_02",
+      "dialogue_id": "d006_02_02",
+      "speaker": "咲間 エミ",
+      "note": "[二刀流の剪刀振り下ろし] 斬撃と重なる叫び / 鋏を両手に持ち替えて攻撃する戦闘モーションをはっきり描く",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_04",
+      "dialogue_id": "d006_04_01",
+      "speaker": "久遠 澪",
+      "note": "[脱兎の逃走開始] 息を呑む悲鳴 / 恐怖で体が跳ねて逃げる一瞬を切り取る",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_06",
+      "dialogue_id": "d006_06_01",
+      "speaker": "久遠 澪",
+      "note": "[二本目の電灯切断と叫び] 助けを求める絶叫 / 助けを呼ぶ大声と、物理的に明かりが奪われていく追走の緊迫感",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_06",
+      "dialogue_id": "d006_06_02",
+      "speaker": "咲間 エミ",
+      "note": "[二本目の電灯切断と叫び] 背後から迫る執拗な怒号 / 助けを呼ぶ大声と、物理的に明かりが奪われていく追走の緊迫感",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p006_07",
+      "dialogue_id": "d006_07_01",
+      "speaker": "久遠 澪",
+      "note": "[★観察3：周囲の完全な無音・無反応への気付き] 背筋が凍る気づき（閃き・フラッシュ） / ★観察3：これだけ叫んで街灯が倒れても周囲が一切反応せず音すら消えている（＝レイヤー隔離）異常への気づき",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p007_02",
+      "dialogue_id": "d007_02_01",
+      "speaker": "久遠 澪",
+      "note": "[情けない命乞いと本音の白状] 涙声の絶叫懺悔",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p007_05",
+      "dialogue_id": "d007_05_01",
+      "speaker": "端末UI／ログ",
+      "note": "[Second Spaceレイヤーパネルの割り込み] システム割り込み通知（二重枠・横書き）",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_01",
+      "dialogue_id": "d008_01_01",
+      "speaker": "咲間 エミ",
+      "note": "[唐突な侵入者への反応] 訝しげな不機嫌声",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_01",
+      "dialogue_id": "d008_01_02",
+      "speaker": "咲間 エミ",
+      "note": "[唐突な侵入者への反応] 警戒する声",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_02",
+      "dialogue_id": "d008_02_01",
+      "speaker": "白波瀬 凪",
+      "note": "[凪の事務的報告] 抑揚のない報告口調",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_03",
+      "dialogue_id": "d008_03_01",
+      "speaker": "白波瀬 凪",
+      "note": "[凪の愚痴] 控えめなため息",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_03",
+      "dialogue_id": "d008_03_02",
+      "speaker": "咲間 エミ",
+      "note": "[エミの怒声] 尖った叫び",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_04",
+      "dialogue_id": "d008_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[壁ドンからの問い] 試すような狂気の囁き",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008_04",
+      "dialogue_id": "d008_04_02",
+      "speaker": "白波瀬 凪",
+      "note": "[凪の定型対応] 動じない真顔",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008b_01",
+      "dialogue_id": "d008b_01_01",
+      "speaker": "咲間 エミ",
+      "note": "[首筋への切り傷] 激昂の叫び",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008b_03",
+      "dialogue_id": "d008b_03_01",
+      "speaker": "端末UI／ログ",
+      "note": "[透過ステータス] システム通知枠（横書き）",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008b_04",
+      "dialogue_id": "d008b_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[すり抜けへの動揺] 息を呑む動揺",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p008b_04",
+      "dialogue_id": "d008b_04_02",
+      "speaker": "白波瀬 凪",
+      "note": "[窓口案内] 呆れ混じりの丁寧語",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_02",
+      "dialogue_id": "d009_02_01",
+      "speaker": "咲間 エミ",
+      "note": "[澪への再突進] 叫び",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_03",
+      "dialogue_id": "d009_03_01",
+      "speaker": "咲間 エミ",
+      "note": "[振りかぶりの怒号] 激しい叫び",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_04",
+      "dialogue_id": "d009_04_01",
+      "speaker": "白波瀬 凪",
+      "note": "[凪の即応] 鋭い息呑み",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_04",
+      "dialogue_id": "d009_04_02",
+      "speaker": "端末UI／ログ",
+      "note": "[結界起動ログ] 横書き二重枠",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_05",
+      "dialogue_id": "d009_05_01",
+      "speaker": "咲間 エミ",
+      "note": "[阻まれたエミの投げ] 泣き叫び",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_05",
+      "dialogue_id": "d009_05_02",
+      "speaker": "白波瀬 凪",
+      "note": "[凪の受け] 疑問の呟き",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p009_05",
+      "dialogue_id": "d009_05_03",
+      "speaker": "咲間 エミ",
+      "note": "[死神認識とエミの宣戦布告] 執念の咆哮",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_01",
+      "dialogue_id": "d010_01_01",
+      "speaker": "端末UI／ログ",
+      "note": "[隔離承認UI] 端末通知ログ（横書き）",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_01",
+      "dialogue_id": "d010_01_02",
+      "speaker": "白波瀬 凪",
+      "note": "[職務説明] 事務官としての冷静な返答",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_02",
+      "dialogue_id": "d010_02_01",
+      "speaker": "咲間 エミ",
+      "note": "[概念干渉の吐露] 自分に問いかけるような虚ろな声",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_03",
+      "dialogue_id": "d010_03_01",
+      "speaker": "端末UI／ログ",
+      "note": "[異常干渉アラート] 横書きシステム警告",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_03",
+      "dialogue_id": "d010_03_02",
+      "speaker": "白波瀬 凪",
+      "note": "[凪の衝撃] 息呑み",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_04",
+      "dialogue_id": "d010_04_01",
+      "speaker": "白波瀬 凪",
+      "note": "[照会宣言] 冷静な分析",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p010_05",
+      "dialogue_id": "d010_05_01",
+      "speaker": "端末UI／ログ",
+      "note": "[個体データベース開示] 横書きシステム情報",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_01",
+      "dialogue_id": "d011_01_01",
+      "speaker": "白波瀬 凪",
+      "note": "[被害者・久遠澪への魂照会開始] 何気ない独り言 / 何気ない手続きの延長線上でとんでもない真実に辿り着くフリ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_01",
+      "dialogue_id": "d011_01_02",
+      "speaker": "端末UI／ログ",
+      "note": "[被害者・久遠澪への魂照会開始] 緊急魂照会UI（横書き） / 何気ない手続きの延長線上でとんでもない真実に辿り着くフリ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_01",
+      "dialogue_id": "d011_01_03",
+      "speaker": "白波瀬 凪",
+      "note": "[被害者・久遠澪への魂照会開始] 画面を読み上げる声 / 何気ない手続きの延長線上でとんでもない真実に辿り着くフリ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_02",
+      "dialogue_id": "d011_02_01",
+      "speaker": "端末UI／ログ",
+      "note": "[前世「久世 譲治」の判明と両者の呆然] 照会結果ハイライト（二重枠・横書き） / 「久世譲治」の名前が出た瞬間、敵対していた凪とエミが同じトーンで「……え？」と固まる対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_02",
+      "dialogue_id": "d011_02_02",
+      "speaker": "白波瀬 凪",
+      "note": "[前世「久世 譲治」の判明と両者の呆然] 素の間の抜けた声 / 「久世譲治」の名前が出た瞬間、敵対していた凪とエミが同じトーンで「……え？」と固まる対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_02",
+      "dialogue_id": "d011_02_03",
+      "speaker": "白波瀬 凪",
+      "note": "[前世「久世 譲治」の判明と両者の呆然] 確認するような戸惑い / 「久世譲治」の名前が出た瞬間、敵対していた凪とエミが同じトーンで「……え？」と固まる対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_02",
+      "dialogue_id": "d011_02_04",
+      "speaker": "咲間 エミ",
+      "note": "[前世「久世 譲治」の判明と両者の呆然] 呆然とした吐息 / 「久世譲治」の名前が出た瞬間、敵対していた凪とエミが同じトーンで「……え？」と固まる対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_02",
+      "dialogue_id": "d011_02_05",
+      "speaker": "白波瀬 凪",
+      "note": "[前世「久世 譲治」の判明と両者の呆然] 事実を告げる声 / 「久世譲治」の名前が出た瞬間、敵対していた凪とエミが同じトーンで「……え？」と固まる対比",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_03",
+      "dialogue_id": "d011_03_01",
+      "speaker": "咲間 エミ",
+      "note": "[剪刀の落下と殺意の消滅] 震えて消え入りそうな小声 / 武器が手から離れる＝攻撃意思の完全な喪失を明確に示す",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_04",
+      "dialogue_id": "d011_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[倒れた澪を見つめる確信と震え] 震える囁き / 怪異の恐怖から一転し、「ずっと探していた愛しい人を見つけた少女」としてのエミの純愛を見せ、次ページの激変へ繋ぐ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_04",
+      "dialogue_id": "d011_04_02",
+      "speaker": "白波瀬 凪",
+      "note": "[倒れた澪を見つめる確信と震え] 誠実な事務的回答 / 怪異の恐怖から一転し、「ずっと探していた愛しい人を見つけた少女」としてのエミの純愛を見せ、次ページの激変へ繋ぐ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_04",
+      "dialogue_id": "d011_04_03",
+      "speaker": "咲間 エミ",
+      "note": "[倒れた澪を見つめる確信と震え] 感極まった呟き / 怪異の恐怖から一転し、「ずっと探していた愛しい人を見つけた少女」としてのエミの純愛を見せ、次ページの激変へ繋ぐ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p011_04",
+      "dialogue_id": "d011_04_04",
+      "speaker": "咲間 エミ",
+      "note": "[倒れた澪を見つめる確信と震え] 感涙の呼びかけ / 怪異の恐怖から一転し、「ずっと探していた愛しい人を見つけた少女」としてのエミの純愛を見せ、次ページの激変へ繋ぐ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_01",
+      "dialogue_id": "d012_01_01",
+      "speaker": "端末UI／ログ",
+      "note": "[核心的伏線：魂照会アクセスをトリガーとした謎の実行ログ] 伏線ログ・画面隅で強調表示（二重枠・横書き） / 読者にだけ「魂照会直後に伏せ字の何者かがScriptを実行した」と気づかせる重要伏線（凪は気づかない）",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_02",
+      "dialogue_id": "d012_02_01",
+      "speaker": "端末UI／ログ",
+      "note": "[新規Instance検知の警告] 警告メッセージ（横書き） / 凪がメイン警報に目を向けたため、Panel 1のログを見逃す理由を自然に繋ぐ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_02",
+      "dialogue_id": "d012_02_02",
+      "speaker": "白波瀬 凪",
+      "note": "[新規Instance検知の警告] 完全に虚を突かれた呟き / 凪がメイン警報に目を向けたため、Panel 1のログを見逃す理由を自然に繋ぐ",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_03",
+      "dialogue_id": "d012_03_01",
+      "speaker": "端末UI／ログ",
+      "note": "[都内地図上での32体同時多発] 増殖ログ（横書き） / 一人の怪異騒ぎが都市規模の同時多発怪異事件へ一気にスケールアップする",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_03",
+      "dialogue_id": "d012_03_02",
+      "speaker": "白波瀬 凪",
+      "note": "[都内地図上での32体同時多発] 敬語のままパニックになる焦り / 一人の怪異騒ぎが都市規模の同時多発怪異事件へ一気にスケールアップする",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_04",
+      "dialogue_id": "d012_04_01",
+      "speaker": "咲間 エミ",
+      "note": "[素手のエミがMask境界を通り抜ける] 愛おしさだけの囁き / リライト版（wordpsd_1.md）の「攻撃ではないので素手のエミを止められない」仕様を忠実に描画",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_04",
+      "dialogue_id": "d012_04_02",
+      "speaker": "白波瀬 凪",
+      "note": "[素手のエミがMask境界を通り抜ける] 規則の盲点を突かれた焦り叫び / リライト版（wordpsd_1.md）の「攻撃ではないので素手のエミを止められない」仕様を忠実に描画",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_05",
+      "dialogue_id": "d012_05_01",
+      "speaker": "咲間 エミ",
+      "note": "[澪を抱き上げて連れ去る] 甘く危険な勝利宣言 / ホラーの加害者が一夜にして「お姫様抱っこで連れ去るヤンデレ彼女」へ反転する第1話最大の落差",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_05",
+      "dialogue_id": "d012_05_02",
+      "speaker": "白波瀬 凪",
+      "note": "[澪を抱き上げて連れ去る] 慌てふためく制止 / ホラーの加害者が一夜にして「お姫様抱っこで連れ去るヤンデレ彼女」へ反転する第1話最大の落差",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_06",
+      "dialogue_id": "d012_06_01",
+      "speaker": "端末UI／ログ",
+      "note": "[多重市民被害アラートと逃走許容] 最優先緊急警報（ギザギザ枠・横書き） / 凪が二人を追いきれない緊急理由を明確にする",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_06",
+      "dialogue_id": "d012_06_02",
+      "speaker": "白波瀬 凪",
+      "note": "[多重市民被害アラートと逃走許容] 思わず漏れた愚痴と苛立ち / 凪が二人を追いきれない緊急理由を明確にする",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_07",
+      "dialogue_id": "d012_07_01",
+      "speaker": "白波瀬 凪",
+      "note": "[誰もいない路地と「始末書」のオチ] 静まり返った絶望の間 / 緊迫した怪異パニックの直後に「始末書何枚ですか」で一気に事務コメディの温度へ落として第1話を締める",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_07",
+      "dialogue_id": "d012_07_02",
+      "speaker": "白波瀬 凪",
+      "note": "[誰もいない路地と「始末書」のオチ] 乾いた脱力の呟き / 緊迫した怪異パニックの直後に「始末書何枚ですか」で一気に事務コメディの温度へ落として第1話を締める",
+      "origin": "human_explicit",
+      "inferred": false
+    },
+    {
+      "panel_id": "p012_07",
+      "dialogue_id": "d012_07_03",
+      "speaker": "ナレーション／テロップ",
+      "note": "[誰もいない路地と「始末書」のオチ] エピソード締め括り（横書き） / 緊迫した怪異パニックの直後に「始末書何枚ですか」で一気に事務コメディの温度へ落として第1話を締める",
+      "origin": "human_explicit",
+      "inferred": false
+    }
+  ],
+  "rules": {
+    "name_layout": [],
+    "visual_direction": [],
+    "prompt_generation": []
+  }
+}

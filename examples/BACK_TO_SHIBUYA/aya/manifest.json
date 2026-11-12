@@ -1,0 +1,16 @@
+{
+  "id": "aya",
+  "note": "examples/BACK_TO_SHIBUYA/aya 用のパーツ対応表（元ファイル名を変更せずに compose_sheet.py で結合）",
+  "cuts": [
+    { "id": "01-front", "image": "Gemini_Generated_Image (10).jpeg", "role": "front" },
+    { "id": "02-left", "image": "Gemini_Generated_Image (8).jpeg", "role": "left" },
+    { "id": "04-back", "image": "Gemini_Generated_Image (7).jpeg", "role": "back" },
+    { "id": "07-front-quarter", "image": "Gemini_Generated_Image (6).jpeg", "role": "quarter" },
+    { "id": "08-back-quarter", "image": "Gemini_Generated_Image (5).jpeg", "role": "quarter" },
+    { "id": "05a-expr-blank", "image": "Gemini_Generated_Image (4).jpeg", "role": "expression" },
+    { "id": "05b-expr-smile", "image": "Gemini_Generated_Image (3).jpeg", "role": "expression" },
+    { "id": "05c-expr-sigh", "image": "Gemini_Generated_Image (1).jpeg", "role": "expression" },
+    { "id": "05d-expr-glare", "image": "Gemini_Generated_Image.jpeg", "role": "expression" },
+    { "id": "05e-expr-dazed", "image": "Gemini_Generated_Image (12).jpeg", "role": "expression" }
+  ]
+}

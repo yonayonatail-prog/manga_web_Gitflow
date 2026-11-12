@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "character_id": "aoi",
+  "character_name": "白瀬葵",
+  "trigger_word": "aoi",
+  "generated_at": "2026-11-11T00:48:36.395625+00:00",
+  "source_script_path": "examples/kurorekishi/ep2/episode02-master-v2.json",
+  "source_script_hash": "73a8331c97cc84932a2d1e4a7a56d97e53986a05c11f6068194d40c43396fd8a",
+  "source_revision_id": null,
+  "resolution_policy": {
+    "min_long_edge_px": 512,
+    "rescue_long_edge_px": 448,
+    "max_long_edge_px": 1024,
+    "target_train_resolution": 768
+  },
+  "items": [
+    {
+      "candidate_id": "p006_01_aoi",
+      "panel_id": "p006_01",
+      "page_id": "page_006",
+      "source_image_path": "build/assets/ep02_p006_01.png",
+      "source_image_sha256": "ec6128b5716aa69b649be8cbfbcc9826d6a9053a359548731cf8fc9e9cbe4e7a",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 200601,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP02 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 355,
+        "y": 374,
+        "w": 854,
+        "h": 1322,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 661,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1322
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.9828,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "30f0e4eccad6a2a2",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "three_quarter",
+        "shot": "upper_body",
+        "expression": "smile",
+        "tags": [
+          "smile",
+          "sitting"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0001.png",
+      "caption": "aoi, three-quarter view, upper body, bust shot, smile, sitting, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "p006_03_aoi",
+      "panel_id": "p006_03",
+      "page_id": "page_006",
+      "source_image_path": "build/assets/ep02_p006_03.png",
+      "source_image_sha256": "5b81b596a1673ab11b94ad4bd5d107d42072fe6959ae8a3ca44b8b1f0e84cc71",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 200603,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP02 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 199,
+        "y": 39,
+        "w": 858,
+        "h": 1434,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 613,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1434
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.9828,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 0.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "58fc62e6b48aa890",
+        "nearest_neighbor_id": "p006_01_aoi",
+        "nearest_neighbor_similarity": 0.4644
+      },
+      "rejection_reasons": [],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "comic_surprised",
+        "tags": [
+          "surprised",
+          "sitting"
+        ]
+      },
+      "status": "accepted",
+      "output_file": "images/0002.png",
+      "caption": "aoi, front view, upper body, bust shot, surprised, sitting, monochrome, greyscale, screentone, sharp lineart, white background"
+    },
+    {
+      "candidate_id": "p006_04_aoi",
+      "panel_id": "p006_04",
+      "page_id": "page_006",
+      "source_image_path": "build/assets/ep02_p006_04.png",
+      "source_image_sha256": "a462ec9796b9ec134bfab049e5adc40196e6f3214a1faee3d93161e03041c429",
+      "source_layer_type": "composited_panel",
+      "provenance": {
+        "origin_type": "gemini_generated",
+        "model_name": "workflow_default",
+        "seed": 200604,
+        "training_consent": "allow",
+        "license_note": "Project canonical EP02 panel asset (no balloons baked in)"
+      },
+      "crop_bbox": {
+        "x": 602,
+        "y": 0,
+        "w": 1544,
+        "h": 1612,
+        "padding_ratio": 0.1
+      },
+      "extracted_size": {
+        "width": 981,
+        "height": 1024,
+        "long_edge_px": 1024,
+        "resized_from_long_edge_px": 1612
+      },
+      "quality_metrics": {
+        "segmentation_confidence": 0.98,
+        "face_detected": true,
+        "face_confidence": 0.9793,
+        "balloon_overlap_ratio": 0.0,
+        "head_crop_ratio": 1.0,
+        "character_occlusion_iou": 0.0,
+        "phash": "69686c646ee6b210",
+        "nearest_neighbor_id": null,
+        "nearest_neighbor_similarity": null
+      },
+      "rejection_reasons": [
+        "severe_cropping"
+      ],
+      "taxonomy": {
+        "angle": "front",
+        "shot": "upper_body",
+        "expression": "smile",
+        "tags": [
+          "smile",
+          "sitting"
+        ]
+      },
+      "status": "rejected",
+      "output_file": "rejected/p006_04_aoi.png",
+      "caption": null
+    }
+  ]
+}

@@ -1,0 +1,1446 @@
+{
+  "schema_version": "1.0",
+  "title": "WORLD.psd 第2話「俺は俺だと思っていた」",
+  "source_novel_excerpt": "WORLDPSD_ch0.txt（第2話「俺は俺だと思っていた」） / wordpsd_1.md（企画書 v0.3 第2話構成）",
+  "characters": [
+    {
+      "id": "mio",
+      "name": "久遠 澪",
+      "role": "主人公・東京大学新入生（18歳）",
+      "appearance_jp": "18歳の日本人男子大学生。学生寮の布団の中で部屋着のTシャツ姿（起床時は髪が寝癖で乱れ、頬が赤らんだり蒼白になったり表情が忙しい）",
+      "personality_note": "昨夜の襲撃を悪夢か飲み潰れと誤認しかけ、続いて「誰かの生まれ変わり」という言葉から過去の万能感と挫折を突きつけられる"
+    },
+    {
+      "id": "emi",
+      "name": "咲間 エミ",
+      "role": "ヒロイン・自称「ジョージの恋人」（元・口裂け女）",
+      "appearance_jp": "若い日本人女性。寮のベッドに上がり込んで澪に寄り添う（マスクは外しており、口元は穏やかに微笑んでいる。作画上の縫合跡表現は制作メモ参照）",
+      "personality_note": "澪を前世の恋人ジョージと確信し、勝手に同棲気分の朝を満喫する陽気かつ執着心の強いヤンデレ"
+    },
+    {
+      "id": "newscaster",
+      "name": "ニュースキャスター",
+      "role": "テレビ番組のアナウンサー",
+      "appearance_jp": "テレビ画面に映る清潔感のある日本人アナウンサー、スーツ姿で神妙な面持ち",
+      "personality_note": "都内同時多発のマスク女襲撃事件を冷静に報道する"
+    },
+    {
+      "id": "victim_office",
+      "name": "会社員（48）",
+      "role": "街頭インタビューの被害者",
+      "appearance_jp": "48歳の日本人サラリーマン男性、スーツ姿で顔色が悪く震えながら手ぶりで口の裂け方を示す",
+      "personality_note": "恐怖体験を必死に証言する"
+    },
+    {
+      "id": "victim_student",
+      "name": "大学生（18）",
+      "role": "街頭インタビューの被害者",
+      "appearance_jp": "18歳の日本人男子大学生、私服姿で青ざめて口元を手で押さえ視線を落とす",
+      "personality_note": "思い出すだけで吐きそうなトラウマ状態"
+    },
+    {
+      "id": "victim_couple_girl",
+      "name": "高校生カップル（彼女）",
+      "role": "街頭インタビューの目撃被害者",
+      "appearance_jp": "日本の女子高校生、制服姿で腕を組み不機嫌そうにカメラへ文句を言っている（隣にバツの悪そうな男子高校生の彼氏）",
+      "personality_note": "恐怖より「彼氏に声かけてきたマスク女誰よ」と嫉妬と怒りが勝っている"
+    },
+    {
+      "id": "mio_child",
+      "name": "久遠 澪（幼少期・小学生）",
+      "role": "回想内の神童（5歳〜10歳）",
+      "appearance_jp": "5歳児時は母の手作りワッペンが沢山ついた幼稚園スモック姿。10歳時は泥のついたジュニアサッカーユニフォーム姿。どちらも自信満々で誇らしげ",
+      "personality_note": "何をやっても褒められ称賛されていた万能感の原点"
+    },
+    {
+      "id": "mio_teen",
+      "name": "久遠 澪（中高生時代）",
+      "role": "回想内の優等生（15歳〜高校）",
+      "appearance_jp": "中学生〜高校生の詰襟・ブレザー制服姿。成績優秀だが周囲を見下し始め、後半は孤立して表情が険しくなる",
+      "personality_note": "「俺はお前らとは違う」という特別意識が孤立と暴発を招く"
+    },
+    {
+      "id": "relative",
+      "name": "親戚",
+      "role": "5歳の澪を褒める身内",
+      "appearance_jp": "和室で寛ぐ穏やかな大人の親戚、笑顔で拍手している",
+      "personality_note": "神童ぶりを手放しで褒めそやす"
+    },
+    {
+      "id": "mom",
+      "name": "澪の母",
+      "role": "15歳の澪を見送る母親",
+      "appearance_jp": "40代前半の優しい日本人母親、エプロン姿で玄関・リビングから微笑み見送る",
+      "personality_note": "息子の優秀さを疑わず自然に肯定する"
+    },
+    {
+      "id": "friend_a",
+      "name": "友人A",
+      "role": "小〜高校の同級生",
+      "appearance_jp": "幼少期はサッカー少年、高校時は普通の制服の男子生徒",
+      "personality_note": "悪気なくノートを借りようとして澪の態度に引く"
+    },
+    {
+      "id": "friend_b",
+      "name": "友人B",
+      "role": "高校の同級生",
+      "appearance_jp": "高校の制服姿のお調子者な男子生徒。軽口を叩いた直後に澪の表情に気づき顔が固まる",
+      "personality_note": "Ｔ大や逆玉の軽口からグループLINEでの孤立の引き金になる"
+    },
+    {
+      "id": "system",
+      "name": "画面表示／SNS",
+      "role": "防犯カメラ映像・グループLINE表示",
+      "appearance_jp": "テレビ防犯カメラ枠やスマートフォンのグループチャット画面（人物画像には文字を描き込まない）",
+      "personality_note": "客観的な社会不安と冷酷なSNS上の陰口を無機質に表示する"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "scene_name": "朝・澪の学生寮（添い寝と自撮り）",
+      "context_before": "第1話のラストで凪の網をすり抜け、失神した澪を抱き上げて連れ去ったエミ。翌朝、澪自身の学生寮の部屋で朝を迎えている。",
+      "story_position": {
+        "beat": "intro",
+        "summary": "眠る澪に添い寝して「お泊まり記念」を自撮りし、「今度は絶対に死なせない」と囁くエミの甘い狂気を提示する",
+        "page_end_hook": "幸せいっぱいな寮のベッドのすぐ傍らで、テレビの朝のニュースが昨夜の惨劇を報じ始める"
+      },
+      "pacing_note": "甘々なラブコメ朝風景のテンポで描きつつ、中段の「今度は絶対に死なせない」で一滴の毒（ヤンデレ・過去）を落とす",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "ベッドでの密着おはよう",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "朝日の差す学生寮の布団の中で、眠る澪の頬に自分の顔を寄せてうっとり甘える",
+                "expression_jp": "とろけるような幸せいっぱいの笑顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "仰向けで口を半開きにしてぐっすり爆睡している",
+                "expression_jp": "無防備な寝顔"
+              }
+            ],
+            "background_jp": "朝の光が差し込む質素なワンルーム学生寮のベッド周り",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "じょーじ♡\nおはよ♡",
+              "tone_hint": "甘ったるい朝の挨拶",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 2,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "すぴー……",
+              "tone_hint": "無防備な寝息",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "第1話の恐怖から一転し、いきなり日常ラブコメのような朝の布団シーンから始めるギャップ"
+        },
+        {
+          "panel": 2,
+          "story_role": "別の容姿への違和感と受容",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "頬杖をついて眠る澪の顔を間近で愛おしそうに見つめる",
+                "expression_jp": "優しく少しだけ切ない微笑み"
+              }
+            ],
+            "background_jp": "白い枕元",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ふふ……\n寝顔は全然違うねえ♡",
+              "tone_hint": "くすぐったそうな微笑み",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「見た目は全然違うのにジョージだと思っている」という今後の対立の火種を軽く置いておく"
+        },
+        {
+          "panel": 3,
+          "story_role": "スマホツーショット撮影",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "片手でスマートフォンを掲げ、爆睡中の澪に頬を寄せてピースサインでツーショット自撮りを撮る",
+                "expression_jp": "今どきの女子のような無邪気なウインク笑顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "知らぬ間に自撮りに写り込んで眠りこけている",
+                "expression_jp": "間抜けな寝顔"
+              }
+            ],
+            "background_jp": "寮のベッド、シャッターフラッシュの光",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "初めてのお泊まり記念〜♡",
+              "tone_hint": "浮かれたハイテンション",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 2,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "すぴー……",
+              "tone_hint": "爆睡の寝息",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "パシャッ♡",
+              "nuance": "スマホのカメラシャッター音"
+            }
+          ],
+          "direction_intent": "昭和の怪異なのに自撮りスマホを使いこなす現代適応力（設定通りの性格）を見せる"
+        },
+        {
+          "panel": 4,
+          "story_role": "重い執着の囁き",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "スマホを置き、澪の胸元に顔を埋めるように抱き寄せて囁く",
+                "expression_jp": "笑顔のまま瞳のハイライトだけが揺らぐ重い愛情"
+              }
+            ],
+            "background_jp": "布団の影が落ちる暗めのトーン",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ねえ、ジョージ。\nこれからずっと一緒だよね？",
+              "tone_hint": "甘い確認",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "今度は絶対に\n死なせないからね♡",
+              "tone_hint": "重く静かなヤンデレの誓い",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「今度は絶対に死なせない」でジョージが過去に早死にした事実とエミの執着の重さを滲ませる"
+        },
+        {
+          "panel": 5,
+          "story_role": "無自覚な寝言・鼻鳴らし",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "抱きしめられて少し苦しそうに寝返りを打ち、鼻を鳴らす",
+                "expression_jp": "むにゃむにゃした半目寝顔"
+              }
+            ],
+            "background_jp": "白い枕",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "……んごっ",
+              "tone_hint": "間抜けな寝ぼけ音",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "重い空気を澪の情けない寝音「んごっ」で即座に崩す"
+        },
+        {
+          "panel": 6,
+          "story_role": "都合の良い解釈による歓喜",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "両手を頬に当てて顔を綻ばせ、飛び跳ねそうなほど大喜びする",
+                "expression_jp": "乙女チックな満面の笑み"
+              }
+            ],
+            "background_jp": "明るい花やキラキラのトーン表現",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "きゃ♡\nお返事した♡",
+              "tone_hint": "恋する乙女の歓喜",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "完全に話が通じていないエミの浮かれぶりで、次ページの恐ろしいニュース報道との対比を最大化する"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "scene_name": "同時刻・テレビのニュース（連続口裂け女襲撃事件）",
+      "context_before": "ベッドで幸せに浸るエミの背後で、澪の部屋のテレビが朝のニュースを流し続けている。",
+      "story_position": {
+        "beat": "setup",
+        "summary": "第1話ラストで増殖した32体の令和口裂け女が都内各地で襲撃事件を起こしている現実をテレビニュースと被害者インタビューで見せ、エミが電源を消す",
+        "page_end_hook": "テレビを消したエミが「事後」のような親密さで目を覚ました澪の上へ覆いかぶさる"
+      },
+      "pacing_note": "被害者3組のインタビューの温度差（震える大人・トラウマの学生・彼氏に怒るギャル）で令和怪異事件の広がりをテンポ良く見せる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "都内連続襲撃事件の速報",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "newscaster",
+                "pose_jp": "テレビ画面のニューススタジオで原稿に目を落とし、深刻な面持ちで読み上げる",
+                "expression_jp": "神妙で緊張感のある表情"
+              }
+            ],
+            "background_jp": "学生寮の棚に置かれたテレビモニターの枠とニューススタジオ映像",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "newscaster",
+              "type": "speech",
+              "text": "都内各地で刃物を持った女性による\n襲撃事件が相次いでおり……",
+              "tone_hint": "報道番組の緊張感ある読み上げ",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "第1話ラストの「ACTIVE INSTANCES : 32」が現実社会に与えた被害をテレビ報道で自然に繋ぐ"
+        },
+        {
+          "panel": 2,
+          "story_role": "複数の防犯カメラに映る白マスク女たち",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "俯瞰",
+            "characters": [],
+            "background_jp": "テレビ画面に4分割で映し出される都内各地の防犯カメラ映像。駅前・地下道・住宅街・コンビニ前、いずれにも白いマスクをつけた女性たちの不気味な立ち姿",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "防犯カメラ映像（都内複数地点）",
+              "tone_hint": "テレビ番組テロップ（二重枠・横書き）",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "一体ではなく複数体（白いマスク）が同時に現れている異常を視覚的に示す"
+        },
+        {
+          "panel": 3,
+          "story_role": "被害証言①：会社員（48）",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "victim_office",
+                "pose_jp": "街頭マイクの前で震えながら、両手で自分の頬から耳にかけての幅をなぞって示す",
+                "expression_jp": "青ざめた恐怖の顔"
+              }
+            ],
+            "background_jp": "テレビの街頭インタビュー画面",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "victim_office",
+              "type": "speech",
+              "text": "私きれい？ってきかれました。\n口がこんなに裂けていて…",
+              "tone_hint": "震える証言",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "被害者の恐怖を生々しく伝える"
+        },
+        {
+          "panel": 4,
+          "story_role": "被害証言②：大学生（18）",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "victim_student",
+                "pose_jp": "片手で口元を押さえ、カメラから視線を背けて取材を断ろうとする",
+                "expression_jp": "トラウマで今にも吐きそうな蒼白顔"
+              }
+            ],
+            "background_jp": "テレビのインタビュー画面",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "victim_student",
+              "type": "speech",
+              "text": "きれい？って聞かれたあと、\nマスクを外して…、そしたら。\nあ…、もう思い出しちゃうんで。\nもういいですか",
+              "tone_hint": "PTSD気味の早口",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "澪と同年代の大学生被害者を見せ、いかに昨夜の出来事が尋常でなかったかを対比する"
+        },
+        {
+          "panel": 5,
+          "story_role": "被害証言③：高校生カップル（ブラックコメディ）",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "victim_couple_girl",
+                "pose_jp": "腕を組んで不機嫌そうにカメラと隣の彼氏を交互に睨みつけている（隣で気まずく縮こまる彼氏）",
+                "expression_jp": "怒りと嫉妬のムッとした顔"
+              }
+            ],
+            "background_jp": "繁華街のテレビインタビュー画面",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "victim_couple_girl",
+              "type": "speech",
+              "text": "えーなんか彼氏に声かけてきてぇ、\nマスク女が。最低じゃない？\nで、あれだれよ。関係あんの？",
+              "tone_hint": "恐怖ゼロで修羅場になってるギャル口調",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "ホラーニュースのオチにカップルの修羅場を挟み、本作らしいブラックコメディの緩急をつける"
+        },
+        {
+          "panel": 6,
+          "story_role": "テレビの遮断とベッドへの覆いかぶさり",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "片手でリモコンを操作してテレビを消し、そのまま目を覚ましかけた澪の上へ覆いかぶさる",
+                "expression_jp": "色っぽく妖艶で甘い微笑み"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "うっすら目を開けた瞬間、目の前に迫る美女の顔を見て全身が固まり顔を真っ赤にする",
+                "expression_jp": "頬を真っ赤に染めた混乱顔"
+              }
+            ],
+            "background_jp": "テレビが消えて静まり返った朝の寝室、布団の上",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [],
+          "sfx": [
+            {
+              "text": "ピッ",
+              "nuance": "テレビを消すリモコンのボタン音"
+            }
+          ],
+          "direction_intent": "テレビ（外の惨劇）を強制遮断し、「事後ではないのに事後っぽい密着状態」を作ってめくりへの笑いと色気を仕込む"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "scene_name": "朝の学生寮（起床・事後っぽい誤解・タジタジ）",
+      "context_before": "テレビを消したエミが、目を覚ましたばかりの澪の上に覆いかぶさって甘く囁きかけている。",
+      "story_position": {
+        "beat": "comedic_turn",
+        "summary": "「事後っぽい」甘い囁きから、澪の真顔「……誰？」、胸押し付け、そして飲み会で潰れたと誤認するタジタジの言い訳が炸裂する",
+        "page_end_hook": "気まずく目を逸らす澪に対し、エミがいよいよ「ジョージ」「生まれ変わり」という核心を口にする"
+      },
+      "pacing_note": "上段のラブコメ錯覚から一瞬の真顔停止「……誰？」への落差と、胸を押し付けられて挙動不審になる澪の情けなさを見せる",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "事後っぽい雰囲気の甘い囁き",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "布団の上で澪に覆いかぶさり、耳元に唇を近づけて艶っぽく微笑み囁く",
+                "expression_jp": "恋人の朝の余韻を楽しむような甘い微笑"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "枕に頭を押し付けたまま耳まで真っ赤になって固まっている",
+                "expression_jp": "思春期全開の動揺と赤面"
+              }
+            ],
+            "background_jp": "朝の光と柔らかいシーツの皺",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "おはよ、ジョージ♡\nねえ、今のテレビって薄いよねえ。\nびっくりしたんじゃない？\nジョージといた頃って…",
+              "tone_hint": "事後の恋人同士のような甘く艶のある囁き",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "昭和のブラウン管テレビとの比較を交えつつ、視覚的には「事後っぽいラブコメ」をやり切る"
+        },
+        {
+          "panel": 2,
+          "story_role": "静止と「……誰？」の落とし",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "一瞬だけ目をパチクリさせた後、布団の中でピタッと固まり真顔になる",
+                "expression_jp": "冷静になった瞬間の虚無の真顔"
+              }
+            ],
+            "background_jp": "白背景",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "……………………",
+              "tone_hint": "脳が追いつかない無言の間",
+              "balloon_shape_hint": "none",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "……誰？",
+              "tone_hint": "素っ気ないほど素の疑問",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "甘いムードを一言「……誰？」で真っ二つに叩き切る"
+        },
+        {
+          "panel": 3,
+          "story_role": "拗ねと胸押し付け攻撃",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "唇を少し尖らせて拗ねたように甘え、さらにぐっと澪の胸元へ自分の胸を押し付ける",
+                "expression_jp": "甘えたような上目遣いの拗ね顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "柔らかい圧迫を受けて首を後ろへのけぞらせる",
+                "expression_jp": "目が泳ぎまくりのパニック赤面"
+              }
+            ],
+            "background_jp": "朝の布団の上",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "……だれ…？ ねえ、ジョージ。\nまたそんな意地悪言って。",
+              "tone_hint": "甘え混じりに拗ねる声",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "むにゅ",
+              "nuance": "胸を押し付けられる感触"
+            }
+          ],
+          "direction_intent": "第1話で胸を見ていた澪の弱点に見事に刺さる距離感の攻め"
+        },
+        {
+          "panel": 4,
+          "story_role": "飲み会介抱と誤認したタジタジの言い訳",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "顔を真っ赤にしたままタジタジと視線を右斜め下に逸らし、両手で必死にジェスチャーして誤魔化そうとする",
+                "expression_jp": "童貞丸出しの引きつり笑顔（目が完全に泳いでいる）"
+              }
+            ],
+            "background_jp": "学生寮の壁際",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "ふへｗｗ いやおねえさんの名前も\n知らないですしっ…。\n飲み会で潰れたとこ送ってくださって\nありがたいんですけどぉ…",
+              "tone_hint": "キモ可愛い早口と照れ笑い",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "昨夜の怪異襲撃を記憶が飛んで「悪夢」か「新歓飲み会で潰れた介抱」と思い込んでいる情けなさをコミカルに描く"
+        },
+        {
+          "panel": 5,
+          "story_role": "変な勘繰りの呟き",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "シーツを顎まで引き上げて視線を逸らしたまま、下心と恐れが半々の目で横目で見る",
+                "expression_jp": "照れと動揺で頬が染まった情けない顔"
+              }
+            ],
+            "background_jp": "朝の布団",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "俺たちって…\nもしかして…",
+              "tone_hint": "おずおずとした小声",
+              "balloon_shape_hint": "dashed",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "勘違いが最高潮になったところで次ページのシリアスな真実宣告へ叩き落とすフリ"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "scene_name": "朝の学生寮（前世の宣告：「俺が、誰かの？」）",
+      "context_before": "一夜限りの間違いかと勘違いしてタジタジになっていた澪に、エミがまっすぐ向き合う。",
+      "story_position": {
+        "beat": "inciting",
+        "summary": "エミから「ジョージの生まれ変わり」だと無邪気に宣告された瞬間、澪の脳裏に「俺が、誰かの？」という存在意義を揺さぶる衝撃が走る",
+        "page_end_hook": "「……俺が、誰かの？」という凍りつく疑問から、神童と呼ばれた幼少期の回想へ突入する"
+      },
+      "pacing_note": "4コマ構成（dialogue_exchange想定）で、恋愛ボケから一転して澪の根源的コンプレックスを突くシリアスな転調を作る",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "エミの確信に満ちた主張",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "冗談ではない真剣な目つきで、澪の肩にそっと両手を置く",
+                "expression_jp": "疑う余地のない純粋で真っ直ぐな眼差し"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "肩を掴まれて動きが止まる",
+                "expression_jp": "少し真面目な困惑へ切り替わる"
+              }
+            ],
+            "background_jp": "朝の光が差す寝室",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ねえ。ジョージなんでしょ？\nだって私確かに見たもん。\nあの時…",
+              "tone_hint": "真っ直ぐで嘘のない声",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "エミにとっては昨夜の一件（魂照会）が絶対の確信になっている"
+        },
+        {
+          "panel": 2,
+          "story_role": "聞き慣れない名前への引っかかり",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "赤面が引き、聞き覚えのない異国の名前に眉をひそめて反芻する",
+                "expression_jp": "現実感が冷えていく疑問顔"
+              }
+            ],
+            "background_jp": "白抜き気味のシンプルな背景",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "…ジョージ？",
+              "tone_hint": "真顔の問い返し",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "空気がラブコメから一気にシリアスな自己疑問へ切り替わる"
+        },
+        {
+          "panel": 3,
+          "story_role": "悪気のない「生まれ変わり」宣告",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "嬉しそうに澪へ抱きつき、当然のことのように明るく微笑み告げる",
+                "expression_jp": "屈託なく穏やかな笑顔"
+              },
+              {
+                "id": "mio",
+                "pose_jp": "抱きつかれたまま、腕を降ろして硬直している",
+                "expression_jp": "顔から血の気が引いていく横顔"
+              }
+            ],
+            "background_jp": "明るい窓光と二人のコントラスト",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "あなたジョージの\n生まれ変わりなんでしょ？\nいいのいいの、\nこれから思い出そうね♡",
+              "tone_hint": "屈託のない励まし（ただし澪の自尊心には猛毒）",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "エミの優しさが、誰かの上位互換・特別でありたかった澪の逆鱗に無自覚で触れる瞬間"
+        },
+        {
+          "panel": 4,
+          "story_role": "自己の揺らぎと回想への引き",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "超アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "見開かれた両目が揺れ、暗がりの中へ沈んでいくような表情になる",
+                "expression_jp": "足元が崩れるような衝撃と虚無"
+              }
+            ],
+            "background_jp": "暗いトーンが瞳の奥から滲み広がる",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "……生まれ変わり？",
+              "tone_hint": "力なく掠れた呟き",
+              "balloon_shape_hint": "wavy",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "（……俺が、誰かの？）",
+              "tone_hint": "脳裏に刺さる冷たい衝撃",
+              "balloon_shape_hint": "flash",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「俺が、誰かの（代わり・続き）？」という問いでめくり、次ページの神童回想へ直結させる"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "scene_name": "回想：神童の少年時代（5歳・10歳・15歳）",
+      "context_before": "エミに「ジョージの生まれ変わり」と告げられ、「俺が誰かの？」と衝撃を受けた澪の脳裏に過去が蘇る。",
+      "story_position": {
+        "beat": "transition",
+        "summary": "5歳・10歳・15歳とあらゆる分野で称賛され続け、「すべてにおいて上位互換」「俺はお前らとは違う。特別」と信じていた神童時代を描く",
+        "page_end_hook": "「特別」であることに酔いしれていた中高時代から一転、周囲の離反と孤独が訪れる次ページへ"
+      },
+      "pacing_note": "二重枠の回想モノローグと年齢ごとのスナップショットをテンポ良く重ね、万能感の積み上げから「特別」の独白へ落とす",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "5歳：天才児としての最初期の記憶",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio_child",
+                "pose_jp": "母親の手作りワッペンが沢山ついた幼稚園スモックを着て、得意げに胸を張り指を4本立てて見せる",
+                "expression_jp": "無邪気で誇らしげな満面の笑顔"
+              },
+              {
+                "id": "relative",
+                "pose_jp": "周囲で手を叩いて感心している",
+                "expression_jp": "感嘆と微笑み"
+              }
+            ],
+            "background_jp": "実家の明るい居間、温かい家族の輪",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio_child",
+              "type": "speech",
+              "text": "よん！",
+              "tone_hint": "得意げな幼児の声",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "relative",
+              "type": "speech",
+              "text": "みおくんすごいね！\nもう掛け算もできるの？",
+              "tone_hint": "大げさな称賛",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "愛情と才能に恵まれていた原風景を「手作りワッペンのスモック」のディテールで見せる"
+        },
+        {
+          "panel": 2,
+          "story_role": "幼児期の万能感の総括",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "引き",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio_child",
+                "pose_jp": "賞状や習い事の道具に囲まれて大人たちに拍手されている幼い澪",
+                "expression_jp": "得意げな笑顔"
+              }
+            ],
+            "background_jp": "淡い回想の光のグラデーション",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "narration",
+              "text": "全部得意だった。\n全部なにやっても褒められて。",
+              "tone_hint": "過去の栄光を振り返る回想枠",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "二重枠ナレーションで幼児期の記憶を一気に束ねる"
+        },
+        {
+          "panel": 3,
+          "story_role": "10歳：スポーツでも主役だった頃",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "斜め",
+            "characters": [
+              {
+                "id": "mio_child",
+                "pose_jp": "サッカーの試合で華麗にゴールへシュートを叩き込み、不敵に笑う",
+                "expression_jp": "少し生意気な自信満々の笑顔"
+              },
+              {
+                "id": "friend_a",
+                "pose_jp": "後ろの子供たちが両手を上げて駆け寄り沸いている",
+                "expression_jp": "純粋な憧れと歓声"
+              }
+            ],
+            "background_jp": "夕方の学校の校庭・サッカーゴール",
+            "effect_hint": "スピード線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio_child",
+              "type": "speech",
+              "text": "ふん、ココがちげーんだよ！\nもらった！",
+              "tone_hint": "勝気な小学生の声",
+              "balloon_shape_hint": "jagged",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "friend_a",
+              "type": "speech",
+              "text": "すごい！",
+              "tone_hint": "周囲の歓声",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ドゴォッ！",
+              "nuance": "力強いシュート音"
+            }
+          ],
+          "direction_intent": "勉強だけでなく運動も含めた万能感（ただし徐々に言葉遣いに傲慢さが混じる）を描く"
+        },
+        {
+          "panel": 4,
+          "story_role": "15歳：母親からの揺るがない期待と退屈",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio_teen",
+                "pose_jp": "制服姿で鞄を肩にかけ、少し面倒くさそうに玄関へ向かう",
+                "expression_jp": "どこか冷めた退屈そうな目"
+              },
+              {
+                "id": "mom",
+                "pose_jp": "キッチンからエプロン姿で嬉しそうに笑顔で見送る",
+                "expression_jp": "息子の才覚を疑わない優しい笑顔"
+              }
+            ],
+            "background_jp": "整った温かい実家のリビング玄関口",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio_teen",
+              "type": "speech",
+              "text": "母さん、今日メシ\n友達と食ってくる。",
+              "tone_hint": "素っ気ない思春期の声",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            },
+            {
+              "order": 2,
+              "speaker": "mom",
+              "type": "speech",
+              "text": "はーい。そのあと塾でしょ？\nまあ塾なんていらない\nかもしれないけどね。",
+              "tone_hint": "愛情と誇りが滲む母親の声",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            },
+            {
+              "order": 3,
+              "speaker": "mio",
+              "type": "narration",
+              "text": "全部うまくいって。全部。",
+              "tone_hint": "反復による加速",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "恵まれた教育環境と母親の信頼が、澪の「自分は特別だ」という前提を補強していたことを示す"
+        },
+        {
+          "panel": 5,
+          "story_role": "全国模試の成績表と上位互換意識",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "俯瞰",
+            "characters": [],
+            "background_jp": "机に無造作に置かれた全国模試の優秀な成績スコアシートと順位グラフのビジュアル（印字文字は画像内に描かない）",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "全部退屈だった。\nすべてにおいて上位互換。",
+              "tone_hint": "冷めた優越感の独白",
+              "balloon_shape_hint": "double_box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "企画書の核心フレーズ「上位互換」が青春期からずっと澪の支えだったと明確にする"
+        },
+        {
+          "panel": 6,
+          "story_role": "「俺はお前らとは違う。特別。」の肥大化",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "mio_teen",
+                "pose_jp": "窓際の机に肘をつき、クラスメイトたちを見下ろすように横目で見る",
+                "expression_jp": "孤高を気取りながらも危うい優越の目つき"
+              }
+            ],
+            "background_jp": "放課後の教室の逆光",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "俺はお前らとは違う。\n特別。",
+              "tone_hint": "静かで傲慢な心の確信",
+              "balloon_shape_hint": "box",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「俺はお前らとは違う。特別。」という呪いの言葉を大きく刻み、次ページの崩壊へ繋ぐ"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "scene_name": "回想：高校時代の孤立・グループLINE・壁殴り",
+      "context_before": "周囲を見下し「特別」であることを拠り所にしていた高校時代の澪。しかし友人たちとの関係に決定的な亀裂が走る。",
+      "story_position": {
+        "beat": "escalation",
+        "summary": "傲慢な態度から友人たちが離れ、グループLINEで陰口を叩かれて除外された澪が壁を殴り「お前らとは違うんだよ！！！」と叫ぶ限界点",
+        "page_end_hook": "壁を殴った直後の「一瞬の静寂」のまま現在へ戻り、最終ページの残酷な問いへ繋ぐ"
+      },
+      "pacing_note": "リアルな思春期の人間関係の歪みとSNSの冷たさを描き、感情の爆発から完全無言の一コマで一気に冷やす",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "友人とのすれ違い①：ノート貸し拒否",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "friend_a",
+                "pose_jp": "教室の机越しに気さくに声をかけたが、澪の冷たい反応に思わず苦笑いして手を引っ込める",
+                "expression_jp": "気まずく困惑した笑顔"
+              },
+              {
+                "id": "mio_teen",
+                "pose_jp": "ノートを無言で閉じて鞄にしまい、目を合わせない",
+                "expression_jp": "相手を下に見る不機嫌な横顔"
+              }
+            ],
+            "background_jp": "高校の昼休みの教室",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "friend_a",
+              "type": "speech",
+              "text": "ねえお前のノート貸して。\nえ、だめ？",
+              "tone_hint": "最初は気軽で、後半は引き気味",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "悪意あるイジメではなく澪自身の閉鎖的な態度が距離を生む描写"
+        },
+        {
+          "panel": 2,
+          "story_role": "友人とのすれ違い②：T大と軽口への冷たい睨み",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "friend_b",
+                "pose_jp": "冗談めかしてニヤニヤ話しかけていたが、澪の視線に気づいてピタリと笑顔を凍らせる",
+                "expression_jp": "冗談から一気に気まずい引き顔へ変化"
+              },
+              {
+                "id": "mio_teen",
+                "pose_jp": "唇を結び、軽薄な同級生を冷たく刺すように睨みつける",
+                "expression_jp": "軽蔑と苛立ちが隠せない鋭い目つき"
+              }
+            ],
+            "background_jp": "高校の廊下や帰り道",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "friend_b",
+              "type": "speech",
+              "text": "ねえお前って大学どこいくの？\nやっぱＴ大？ へえ。すご。\n女紹介してよ～♡\n逆玉ってええやんｗ\n…え、なんやその顔",
+              "tone_hint": "悪気のないお調子者から戸惑いへの落差",
+              "balloon_shape_hint": "ellipse",
+              "tail_style_hint": "triangle"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "対等な冗談すら許せない澪のプライドの高さが友人を遠ざける決定打"
+        },
+        {
+          "panel": 3,
+          "story_role": "友人たちのグループLINEでの除外",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "小物・風景",
+            "angle_hint": "俯瞰",
+            "characters": [
+              {
+                "id": "mio_teen",
+                "pose_jp": "暗い自室のベッドの上でスマートフォンの画面を見下ろしている手元と顎のシルエット",
+                "expression_jp": "暗い画面光に照らされた硬い口元"
+              }
+            ],
+            "background_jp": "暗い部屋の中で光るスマートフォンのメッセージアプリ画面（テキスト自体はUI吹き出し層で表示）",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "system",
+              "type": "narration",
+              "text": "こいつなんか急にメンブレｗ なにあったんｗｗｗｗｗ",
+              "tone_hint": "チャットメッセージ1（角丸・横書き）",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 2,
+              "speaker": "system",
+              "type": "narration",
+              "text": "話きこか？ 誰行く？",
+              "tone_hint": "チャットメッセージ2",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 3,
+              "speaker": "system",
+              "type": "narration",
+              "text": "おれやだｗ",
+              "tone_hint": "チャットメッセージ3",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 4,
+              "speaker": "system",
+              "type": "narration",
+              "text": "あー無理無理ｗ 解散ｗ",
+              "tone_hint": "チャットメッセージ4",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "none"
+            },
+            {
+              "order": 5,
+              "speaker": "system",
+              "type": "narration",
+              "text": "新しくグループ作りなおそ？",
+              "tone_hint": "チャットメッセージ5",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "現代的で容赦のない孤立（「新しくグループ作りなおそ？」）をチャット吹き出しの連続で冷酷に見せる"
+        },
+        {
+          "panel": 4,
+          "story_role": "怒りと悲痛の壁殴り",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "全身",
+            "angle_hint": "あおり",
+            "characters": [
+              {
+                "id": "mio_teen",
+                "pose_jp": "暗い自室の壁へ力任せに右拳を叩きつけ、肩を震わせて叫ぶ",
+                "expression_jp": "涙を浮かべ歯を食いしばった惨めな怒り"
+              }
+            ],
+            "background_jp": "薄暗い自室の壁、衝撃の集中線",
+            "effect_hint": "集中線"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "speech",
+              "text": "……お前らとは違うんだよ！！！",
+              "tone_hint": "孤独を認めたくない魂の叫び",
+              "balloon_shape_hint": "burst",
+              "tail_style_hint": "zigzag"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "ドンッ！！",
+              "nuance": "部屋の壁を拳で殴りつける重い音"
+            }
+          ],
+          "direction_intent": "「お前らとは違う」が優越の言葉から孤独な悲鳴へと反転する痛切な一撃"
+        },
+        {
+          "panel": 5,
+          "story_role": "叫びの後の完全な静寂",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio_teen",
+                "pose_jp": "壁に拳をついたまま項垂れ、荒い息も止まったように動かなくなる",
+                "expression_jp": "影に沈んで見えないうつむき顔"
+              }
+            ],
+            "background_jp": "暗い部屋の隅、完全な無音の間",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [],
+          "sfx": [],
+          "direction_intent": "叫び直後に完全無言・SFXゼロの小コマを置き、「一瞬、静寂。」の間を作って現在へ引き戻す"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "scene_name": "現在・朝の学生寮（「……俺は？」）",
+      "context_before": "過去の孤立と「お前らとは違う」という叫びの余韻を残したまま、回想が終わり現在のベッドの上へ戻る。",
+      "story_position": {
+        "beat": "climax",
+        "summary": "「ジョージはすごくかっこよかった」と微笑むエミを前に、「誰とも違う特別」を信じていたはずの澪が自分自身の存在に問いを突きつける",
+        "page_end_hook": "「……俺は？」という重く静かな自己疑問を残し、未確定のDパート（次の事件への接続）の前で第2話を一旦締めくくる"
+      },
+      "pacing_note": "3段積み・末大ゴマ（build_to_reveal）で「エミの無邪気な笑顔→澪の沈黙→深い孤独と問い」の余韻を強く残す",
+      "panels": [
+        {
+          "panel": 1,
+          "story_role": "回想明け・エミの無邪気な笑顔",
+          "panel_scale": "small",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "emi",
+                "pose_jp": "回想から現実へ戻った澪の目の前で、愛おしそうに微笑みかけている",
+                "expression_jp": "悪気のない、しかし過去の男だけを見つめた幸せそうな笑顔"
+              }
+            ],
+            "background_jp": "朝の光が柔らかに差し込む寮の部屋",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "emi",
+              "type": "speech",
+              "text": "ジョージはねえ、\nすっごくかっこよかったんだよ♡",
+              "tone_hint": "自慢の恋人を語る無邪気で残酷な優しさ",
+              "balloon_shape_hint": "rounded",
+              "tail_style_hint": "curved"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "エミに一切の悪意がないからこそ、今の澪にとっては一番残酷な比較になる"
+        },
+        {
+          "panel": 2,
+          "story_role": "言葉を失う澪",
+          "panel_scale": "medium",
+          "visual_jp": {
+            "shot_hint": "アップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "エミの笑顔を見つめたまま、少しだけ唇を震わせて凍りつく",
+                "expression_jp": "心が空っぽになったような虚無の目"
+              }
+            ],
+            "background_jp": "白い光に縁取られた顔のクローズアップ",
+            "effect_hint": "なし"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "…………",
+              "tone_hint": "押し黙る重い間",
+              "balloon_shape_hint": "none",
+              "tail_style_hint": "none"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "「俺はお前らとは違う」と叫んできた男が、「前世の男」とすら比較される絶望の間"
+        },
+        {
+          "panel": 3,
+          "story_role": "根源的な自己疑問での引き",
+          "panel_scale": "large",
+          "visual_jp": {
+            "shot_hint": "バストアップ",
+            "angle_hint": "アイレベル",
+            "characters": [
+              {
+                "id": "mio",
+                "pose_jp": "布団から少し身を起こしかけて止まり、虚空のどこかを見つめて立ち尽くすように座り込む",
+                "expression_jp": "自尊心も強がりも剥がれ落ちた静かな問いの顔"
+              }
+            ],
+            "background_jp": "広い余白を残した朝の寮の部屋。画面右の余白に静けさが広がる",
+            "effect_hint": "トーン"
+          },
+          "dialogue": [
+            {
+              "order": 1,
+              "speaker": "mio",
+              "type": "thought",
+              "text": "（……俺は？）",
+              "tone_hint": "静かに胸の奥へ沈む疑問",
+              "balloon_shape_hint": "thought",
+              "tail_style_hint": "dots"
+            }
+          ],
+          "sfx": [],
+          "direction_intent": "第2話タイトル「俺は俺だと思っていた」に完璧に呼応する「……俺は？」の大ゴマ余韻で締め括る"
+        }
+      ]
+    }
+  ]
+}

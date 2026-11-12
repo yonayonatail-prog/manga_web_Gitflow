@@ -62,6 +62,42 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(dirty['p001_03'], {'text', 'render'})
         self.assertFalse(dirty['p001_01'] | dirty['p001_02'])
 
+    def test_dialogue_and_sfx_typography_only_dirty_text_and_render(self):
+        modified = copy.deepcopy(self.master)
+        modified['pages'][0]['panels'][0]['dialogue'][0]['font_size'] = 36
+        modified['pages'][0]['panels'][0]['dialogue'][0]['font_weight'] = 900
+        validate(modified)
+        dirty = self.dirty(modified)
+        self.assertEqual(dirty['p001_01'], {'text', 'render'})
+        self.assertFalse(dirty['p001_02'] | dirty['p001_03'])
+
+        # SFX font_size / font_weight build & partial rebuild
+        sfx_base = copy.deepcopy(self.master)
+        sfx_base['pages'][0]['panels'][1]['sfx'] = [
+            {'id': 'sfx_01', 'text': 'ドキッ', 'image': None, 'x': 0.1, 'y': 0.2, 'w': 0.25, 'h': 0.18, 'rotation': -6, 'font_family': 'rock'}
+        ]
+        sfx_build = self.base / 'sfx-typo-build'
+        sfx_src = self.base / 'sfx-typo.json'
+        write_json(sfx_src, sfx_base)
+        with contextlib.redirect_stdout(io.StringIO()):
+            manifest1 = run_build(sfx_src, sfx_build, self.settings, revision='s1')
+
+        sfx_base['pages'][0]['panels'][1]['sfx'][0]['font_size'] = 96
+        sfx_base['pages'][0]['panels'][1]['sfx'][0]['font_weight'] = 400
+        validate(sfx_base)
+        graph = plan(sfx_base, self.settings, manifest1, sfx_build)
+        dirty_sfx = {pid: {st for st, d in stages.items() if d['status'] == 'dirty'} for pid, stages in graph['panels'].items()}
+        self.assertEqual(dirty_sfx['p001_02'], {'text', 'render'})
+        self.assertFalse(dirty_sfx['p001_01'] | dirty_sfx['p001_03'])
+
+        # Global style.text.font_weight affects only text and render across panels
+        global_w = copy.deepcopy(self.master)
+        global_w['style']['text']['font_weight'] = 700
+        validate(global_w)
+        dirty_global = self.dirty(global_w)
+        for pid in ['p001_01', 'p001_02', 'p001_03']:
+            self.assertEqual(dirty_global[pid], {'text', 'render'})
+
     def test_balloon_shape_and_tail_do_not_trigger_image_generation(self):
         modified = copy.deepcopy(self.master)
         modified['pages'][0]['panels'][0]['dialogue'][0]['balloon']['shape'] = 'jagged'

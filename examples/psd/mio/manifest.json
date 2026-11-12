@@ -1,0 +1,16 @@
+{
+  "id": "mio",
+  "note": "examples/psd/mio 用のパーツ対応表（元ファイル名を変更せずに compose_sheet.py で結合）",
+  "cuts": [
+    { "id": "01-front", "image": "Gemini_Generated_Image.jpeg", "role": "front" },
+    { "id": "02-left", "image": "watermarked_img_4922882297462581411.jpg", "role": "left" },
+    { "id": "03-right", "image": "watermarked_img_13303504034238823564.jpg", "role": "right" },
+    { "id": "04-back", "image": "Gemini_Generated_Image (1).jpeg", "role": "back" },
+    { "id": "07-front-quarter", "image": "Gemini_Generated_Image (2).jpeg", "role": "quarter" },
+    { "id": "08-back-quarter", "image": "Gemini_Generated_Image (3).jpeg", "role": "quarter" },
+    { "id": "05a-expr-neutral", "image": "Gemini_Generated_Image (4).jpeg", "role": "expression" },
+    { "id": "05b-expr-smile", "image": "Gemini_Generated_Image (5).jpeg", "role": "expression" },
+    { "id": "05c-expr-surprised", "image": "Gemini_Generated_Image (6).jpeg", "role": "expression" },
+    { "id": "05d-expr-troubled", "image": "Gemini_Generated_Image (7).jpeg", "role": "expression" }
+  ]
+}

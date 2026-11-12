@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "character_id": "nagi",
+  "character_name": "白波瀬 凪",
+  "summary": {
+    "total_candidate_panels": 18,
+    "accepted_count": 10,
+    "rejected_count": 8,
+    "rescue_resolution_count": 0,
+    "rejection_breakdown": {
+      "no_character_in_panel": 8
+    }
+  },
+  "coverage_matrix": {
+    "by_angle_and_shot": {
+      "front__upper_body": 6,
+      "side__full_body": 2,
+      "back__full_body": 1,
+      "front__full_body": 1
+    },
+    "by_expression": {
+      "neutral": 8,
+      "smile": 1,
+      "serious_tense": 1
+    }
+  },
+  "readiness": {
+    "status": "needs_augmentation",
+    "target_min_images": 15,
+    "shortfall_count": 5,
+    "reason": "第1話から10枚の有効画像が得られました（目標15枚まで残り5枚、不足バケット2箇所）。ベストな採用コマを種画像にして manga-character-sheet で不足角度を追加生成すると安定します。"
+  },
+  "missing_slots": [
+    {
+      "angle": "three_quarter",
+      "shot": "upper_body",
+      "current_count": 0,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "07-front-quarter",
+        "08-back-quarter"
+      ]
+    },
+    {
+      "angle": "front",
+      "shot": "full_body",
+      "current_count": 1,
+      "recommended_min": 2,
+      "charsheet_cut_ids": [
+        "01-front"
+      ]
+    }
+  ],
+  "recommended_actions": [
+    "node skills/manga-character-sheet/tools/charsheet_gen.mjs --id nagi --source datasets/character_nagi/images/0001.png --style mono --only 07-front-quarter,08-back-quarter,01-front",
+    "Colab学習時は datasets/character_nagi/images/（または Studio の nagi-dataset.zip）を training/sdxl-lora.ipynb（RESOLUTION=768, RANK=16）に入力してください。"
+  ]
+}

@@ -103,7 +103,8 @@ def inputs(master, page, panel, stage, settings):
     if stage == 'text':
         text_items = panel['dialogue'] + panel.get('sfx', [])
         dialogue_inputs = [{k: v for k, v in d.items() if k != 'direction_note'} for d in panel['dialogue']]
-        return {'dialogue': dialogue_inputs, 'sfx': [{k: s.get(k) for k in ['id', 'text', 'image', 'font_family', 'color']} for s in panel.get('sfx', [])], 'style': master['style']['text'], 'locales': {language: {item['id']: translations[item['id']] for item in text_items if item['id'] in translations} for language, translations in master.get('locales', {}).items()}}
+        sfx_inputs = [{**{k: s.get(k) for k in ['id', 'text', 'image', 'font_family', 'color']}, **{k: s[k] for k in ['font_size', 'font_weight'] if s.get(k) is not None}} for s in panel.get('sfx', [])]
+        return {'dialogue': dialogue_inputs, 'sfx': sfx_inputs, 'style': master['style']['text'], 'locales': {language: {item['id']: translations[item['id']] for item in text_items if item['id'] in translations} for language, translations in master.get('locales', {}).items()}}
     if stage == 'web':
         return {'motion': panel.get('motion', []), 'effects': panel.get('effects', []) if isinstance(panel.get('effects', []), list) else []}
     return {'renderer_version': 3, 'page_size': master['page_size']}
@@ -159,7 +160,12 @@ def plan(master, settings, manifest, build_dir):
 def visual_plan(master, page, panel, settings):
     char = next(c for c in master['characters'] if c['id'] == panel['visual']['character'])
     v = panel['visual']
-    result = {'panel_id': panel['id'], 'visual_prompt': ', '.join([char['prompt'], v['shot'], v['pose'], v['expression'], v['prompt'], master['style']['visual']]), 'negative_prompt': 'text, lettering, balloon, panel border, watermark, extra people', 'pose_hint': v['pose'], 'workflow_id': char['id'], 'planner': 'deterministic'}
+    default_negative = 'colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, lettering, speech balloons, watermark, extra people, blurry, panel borders'
+    char_settings = settings.get('characters', {}).get(char['id'], {})
+    custom_negative = char_settings.get('workflow', {}).get('3', {}).get('inputs', {}).get('text')
+    neg_prompt = custom_negative if custom_negative else default_negative
+    prompt_parts = [v['prompt']] if v.get('prompt') else [char['prompt'], v['shot'], v['pose'], v['expression'], master['style']['visual']]
+    result = {'panel_id': panel['id'], 'visual_prompt': ', '.join(dict.fromkeys(p.strip() for p in ', '.join(prompt_parts).split(',') if p.strip())), 'negative_prompt': neg_prompt, 'pose_hint': v['pose'], 'workflow_id': char['id'], 'planner': 'deterministic'}
     planner = settings.get('planner', {})
     if planner.get('enabled'):
         endpoint = planner['api_base'].rstrip('/') + '/chat/completions'
@@ -250,12 +256,40 @@ class Comfy:
         raise TimeoutError(f'ComfyUI timeout ({self.timeout}s); prompt_id={prompt_id}. GPU側のジョブは継続している可能性があります。/historyで確認してください。')
 
 
+def is_process_alive(pid):
+    if pid <= 0:
+        return False
+    try:
+        if os.name == 'nt':
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            handle = kernel32.OpenProcess(0x1000, False, pid)
+            if not handle:
+                return False
+            exit_code = ctypes.c_ulong()
+            kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code))
+            kernel32.CloseHandle(handle)
+            return exit_code.value == 259
+        else:
+            os.kill(pid, 0)
+            return True
+    except Exception:
+        return False
+
+
 def run_build(master_path, build_dir, settings, panel_filter=None, from_stage=None, force=False, planner_only=False, revision=None):
     master_path, build_dir = Path(master_path), Path(build_dir)
     master = read_json(master_path)
     validate(master)
     build_dir.mkdir(parents=True, exist_ok=True)
     lock = build_dir / '.build.lock'
+    if lock.exists():
+        try:
+            old_pid = int(lock.read_text(encoding='utf-8').strip())
+            if not is_process_alive(old_pid):
+                lock.unlink(missing_ok=True)
+        except Exception:
+            pass
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError as error:
