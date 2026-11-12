@@ -108,10 +108,22 @@ python build.py examples/live/master.json --config config/local.json --output bu
 Studio の歯車から **ComfyUI・LoRA** を開きます。
 
 1. **ワークフロー**で工程またはキャラクターを選び、同梱設定を読み込むか、ComfyUI の **Export (API)** で書き出した JSON を選びます。`bindings` と `outputs` を確認して保存します。制作ビルドを ComfyUI に切り替える際は未設定の工程にローカル用の設定を補います。ビルドメニューの Comfy QA は従来どおり `config/local.json` を使います。
-2. **Colab学習**で `build/characters/<ID>/dataset/` の画像と同名の `.txt` を ZIP にまとめ、ノートブックと一緒に保存します。ZIP を自分の Drive の `MangaGitflow/input/` に置き、Colab でノートブックを開いて GPU を選びます。ノートブックは [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0) と [sd-scripts](https://github.com/kohya-ss/sd-scripts/blob/v0.10.2/docs/train_SDXL-en.md) を使います。
-3. Drive の `MangaGitflow/output/<OUTPUT_NAME>/` に保存された `.safetensors` を、接続先の `models/loras/` に置きます。Studio の **LoRA** で一覧を更新し、モデル強度とキャラクターを選んで割り当てます。同梱の Animagine XL 人物ワークフローには、必要に応じてモデル専用の LoRA ノードを追加します。キャプションのトリガーは生成時のポジティブプロンプトへ入れます。
+2. **LoRAデータセット抽出 & 学習**:
+   - `skills/manga-panel-to-lora-dataset/` を使い、完成原稿や設定資料からキャラクター切り抜きとキャプションテキスト（`.txt`）の学習用ペアを抽出・生成します（`datasets/`）。
+   - ローカル環境では `scripts/train_character_lora.py` または `scripts/train_character.bat` を実行して SDXL LoRA を直接学習できます。
+   - クラウド環境では `training/sdxl-lora.ipynb`（[Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0) と [sd-scripts](https://github.com/kohya-ss/sd-scripts/blob/v0.10.2/docs/train_SDXL-en.md) 準拠）を利用して GPU で学習可能です。
+3. Drive またはローカルで生成された `.safetensors` を、ComfyUI の `models/loras/` に配置します。Studio の **LoRA** で一覧を更新し、モデル強度とキャラクターを選んで割り当てます。同梱の OpenPose ワークフロー（`workflows/manga_character_openpose_workflow.json`）や SDXL LoRA ワークフロー（`workflows/manga_character_sdxl_lora_workflow.json`）とも連携可能です。
 
-学習ノートブックは SDXL 向けです。学習の開始は Colab 上で行い、GPU の利用枠は割り当て状況に依存します。[Colab FAQ](https://research.google.com/colaboratory/faq.html)
+### キャラクター設定と制作支援スキル
+
+同梱の `skills/` には、漫画制作の各工程を加速するエージェント用スキルが整備されています。
+
+- **`skills/manga-script-pack/`** — ネーム・台本から MangaGitFlow 正本 JSON (`master/script.json`) を生成・改訂・修復します。
+- **`skills/manga-character-sheet/`** — 三面図（正面・側面・背面）＋5つの表情差分＋特徴的アイテムのキャラクター三面シートを一貫したスタイルで自動生成・合成します。
+- **`skills/manga-panel-to-lora-dataset/`** — コマ画像群から特定キャラクターを検出し、トリミング・キャプション付与を行って LoRA 教師データセットを構築します。
+- **`skills/manga-editor-review/`** — 商業漫画の編集者視点で、コマ割り・視線誘導・テンポ・表情演出の客観的なレビューと改善提案を行います。
+- **`skills/manga-novel-to-script/`** — 小説やプロット文章から漫画のシナリオ・台本形式へ分解・構造化します。
+- **`skills/manga-name/`** — ラフネームやグリッド画像からコマ構成を解析・抽出します。
 
 背景を実生成するときは`background: {"type":"image","prompt":"empty classroom, ..."}`と指定します。背景PNGの手動読み込みも可能です。CSS背景には生成モデルを呼びません。
 
@@ -147,7 +159,8 @@ DockerfileはComfyUI v0.30.1を指定します。llama.cppとControlAuxは現在
 ```text
 master/script.json              人間/GPTが編集する唯一の正本
 schemas/                       Master / VisualPlan / ComfyJob / Manifestの契約
-skills/manga-script-pack/       正本作成・修正用の同梱Skill
+skills/                        正本作成・キャラシート・LoRA抽出・レビュー等の同梱Skill群
+datasets/                      キャラ別LoRA教師データセット（画像＋txtキャプション）
 workflows/                     交換可能なComfyUI APIグラフ
 config/                        Planner / ComfyUI / キャラ別workflow設定
 .manga/revisions/               正本＋完了済みmanifestの不変スナップショット
