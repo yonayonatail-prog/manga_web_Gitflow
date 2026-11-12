@@ -1,0 +1,8 @@
+runpod>=1.7.0
+torch>=2.4.0
+transformers>=4.48.0
+accelerate>=1.2.0
+git+https://github.com/huggingface/diffusers.git
+bitsandbytes>=0.45.0
+pillow>=10.4.0
+requests>=2.32.0
