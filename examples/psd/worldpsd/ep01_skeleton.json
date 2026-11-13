@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "title": "WORLD.psd 第1話「私、きれい？」",
   "subtitle": "第1話（台本からの骨格変換）",
   "page_size": {
@@ -131,62 +131,69 @@
       "panels": [
         {
           "id": "p001_01",
-          "direction": "[夜道での自棄な導入] 街灯の光が反射する濡れた夜のアスファルト路地と水たまり、転がる空き缶 / 濡れた夜の路地と「全部ガチャ」の台詞で主人公のひねくれた現状を一発で提示する",
+          "direction": "[夜道での不貞腐れた導入] 飲み会帰りの夜道。ポケットに手を突っ込み、路上の空き缶を睨みながら不貞腐れて歩く澪。苛立ちを吐き捨てるように舌打ちをする / 濡れた夜の路地と舌打ちで、主人公のひねくれた現状を静かに提示する",
           "visual": {
             "character": "mio",
-            "shot": "wide",
-            "pose": "ポケットに手を突っ込み、路上の空き缶を睨みながら不貞腐れて歩く",
-            "expression": "むっつり唇を尖らせた卑屈な顔（‘へ‘）",
-            "prompt": "TODO(manga-script-packで英語プロンプトへ展開): 引き, ポケットに手を突っ込み、路上の空き缶を睨みながら不貞腐れて歩く, むっつり唇を尖らせた卑屈な顔（‘へ‘）, 街灯の光が反射する濡れた夜のアスファルト路地と水たまり、転がる空き缶",
-            "seed": 60100,
+            "shot": "medium",
+            "pose": "mio walking forward with hands shoved deep in jacket pockets, head slightly down, glaring sullenly at the ground",
+            "expression": "sullen pout with sharp irritated eyes, bitter sour look, clicking tongue",
+            "prompt": "mio, young Japanese male college student, walking down street at night with hands shoved in jacket pockets, sullen irritated pout, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60101,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
           },
           "line": {
-            "width": 1.0
+            "width": 1.15
           },
           "segment": {
             "target": "person",
             "invert": false,
-            "feather": 1.0
+            "feather": 1.2
           },
           "layout": {
             "slot": 1,
             "x": 0.5,
             "y": 0.0,
-            "scale": 1.0,
+            "scale": 1.35,
             "flip": false,
             "rect": {
-              "x": 0.0,
+              "x": 0.58,
               "y": 0.0,
-              "w": 1.0,
-              "h": 0.1918
+              "w": 0.42,
+              "h": 0.2
             }
           },
           "background": {
-            "type": "white",
-            "prompt": "街灯の光が反射する濡れた夜のアスファルト路地と水たまり、転がる空き缶"
+            "type": "image",
+            "prompt": "wet dark asphalt alley at night, streetlights reflecting on wet pavement, monochrome manga background, screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
           },
-          "effects": "none",
+          "effects": [],
           "manual_override": false,
           "dialogue": [
             {
               "id": "d001_01_01",
               "speaker": "mio",
-              "text": "結局さぁ、この世って\n全部ガチャだよねえ！",
-              "direction_note": "[夜道での自棄な導入] 僻みと自棄が混じった軽薄な吐き捨て / 濡れた夜の路地と「全部ガチャ」の台詞で主人公のひねくれた現状を一発で提示する",
+              "text": "チッ……",
+              "direction_note": "[夜道での不貞腐れた導入] 苛立ちを吐き捨てる舌打ち",
               "direction": "vertical",
               "type": "speech",
               "balloon": {
-                "x": 0.74,
-                "y": 0.08,
-                "w": 0.2,
-                "h": 0.58,
+                "x": 0.68,
+                "y": 0.12,
+                "w": 0.22,
+                "h": 0.55,
                 "shape": "ellipse",
                 "tail": {
-                  "x": 0.84,
-                  "y": 0.72,
+                  "x": 0.5,
+                  "y": 0.7,
                   "style": "triangle"
                 }
               }
@@ -201,59 +208,75 @@
         },
         {
           "id": "p001_02",
-          "direction": "[空き缶キックのアクション] 夜の路地、宙へ派手に弾け飛ぶ空き缶 / 無言のアクション小コマで勢いを見せ、直後の空振り転倒のフリにする",
+          "direction": "[煽りでの悪態・爆発] 街灯を見上げるようなローアングルの煽り画角。街灯の光が映り込む中、不機嫌を極めた澪が感情を吐き捨てて叫ぶ / 鬱憤の爆発で大ゴマのキックへの跳躍台にする",
           "visual": {
             "character": "mio",
-            "shot": "wide",
-            "pose": "軸足を踏ん張り、右足で路上の空き缶を思い切り蹴り上げる",
-            "expression": "鬱憤を晴らすような勢い",
-            "prompt": "TODO(manga-script-packで英語プロンプトへ展開): 全身, 軸足を踏ん張り、右足で路上の空き缶を思い切り蹴り上げる, 鬱憤を晴らすような勢い, 夜の路地、宙へ派手に弾け飛ぶ空き缶",
-            "seed": 60101,
+            "shot": "closeup",
+            "pose": "low-angle dramatic looking up shot, chin tilted upward, shouting angrily upward toward streetlight",
+            "expression": "deeply annoyed, scowling with contempt, shouting bitterly, sour angry grimace",
+            "prompt": "mio, low angle view looking up at young Japanese man, shouting angrily with bitter resentment, scowling face, streetlight rim lighting, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60102,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
           },
           "line": {
-            "width": 1.0
+            "width": 1.15
           },
           "segment": {
             "target": "person",
             "invert": false,
-            "feather": 1.0
+            "feather": 1.2
           },
           "layout": {
             "slot": 2,
             "x": 0.5,
             "y": 0.0,
-            "scale": 1.0,
+            "scale": 1.5,
             "flip": false,
             "rect": {
-              "x": 0.0,
-              "y": 0.2068,
-              "w": 1.0,
-              "h": 0.1247
+              "x": 0.58,
+              "y": 0.21,
+              "w": 0.42,
+              "h": 0.18
             }
           },
           "background": {
-            "type": "white",
-            "prompt": "夜の路地、宙へ派手に弾け飛ぶ空き缶"
+            "type": "image",
+            "prompt": "night sky and glowing streetlight lens flare seen from extreme low angle, monochrome manga screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
           },
-          "effects": "none",
+          "effects": [],
           "manual_override": false,
-          "dialogue": [],
-          "sfx": [
+          "dialogue": [
             {
-              "id": "sfx001_02_01",
-              "text": "カンッ！",
-              "image": null,
-              "x": 0.1,
-              "y": 0.12,
-              "w": 0.28,
-              "h": 0.14,
-              "rotation": -8,
-              "font_family": "rock"
+              "id": "d001_02_01",
+              "speaker": "mio",
+              "text": "結局さぁ、この世って\n全部ガチャだよねえ！",
+              "direction_note": "[煽りでの悪態] 僻みと自棄が混じった軽薄な叫び",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.05,
+                "w": 0.32,
+                "h": 0.78,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.45,
+                  "y": 0.82,
+                  "style": "triangle"
+                }
+              }
             }
           ],
+          "sfx": [],
           "asset": {
             "source": "generated",
             "locked": false,
@@ -262,57 +285,66 @@
         },
         {
           "id": "p001_03",
-          "direction": "[足が空を切る失態] 濡れたアスファルトと足元の大きな水たまり / 転落直前の情けない体勢を挟み、水たまり落下の衝撃を強める",
+          "direction": "[足元に缶が当たる] 路上に転がっていた潰れたアルミ空き缶が、歩く澪の靴先にコツンと当たる足元カット / 直後の大ゴマのキックへの予兆・溜め",
           "visual": {
             "character": "mio",
-            "shot": "wide",
-            "pose": "蹴り上げた足が滑り、濡れた地面につまずいて前のめりにバランスを失う",
-            "expression": "目が丸くなり情けなく焦る",
-            "prompt": "TODO(manga-script-packで英語プロンプトへ展開): 全身, 蹴り上げた足が滑り、濡れた地面につまずいて前のめりにバランスを失う, 目が丸くなり情けなく焦る, 濡れたアスファルトと足元の大きな水たまり",
-            "seed": 60102,
+            "shot": "closeup",
+            "pose": "close-up of college student sneaker shoe lightly bumping into an empty crushed aluminum soda can on wet asphalt",
+            "expression": "feet only, no face visible",
+            "prompt": "mio sneaker, close-up of young man sneaker bumping into a battered crushed aluminum soda can on wet street ground, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60103,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
           },
           "line": {
-            "width": 1.0
+            "width": 1.15
           },
           "segment": {
             "target": "person",
             "invert": false,
-            "feather": 1.0
+            "feather": 1.2
           },
           "layout": {
             "slot": 3,
             "x": 0.5,
             "y": 0.0,
-            "scale": 1.0,
+            "scale": 1.4,
             "flip": false,
             "rect": {
-              "x": 0.0,
-              "y": 0.3465,
-              "w": 1.0,
-              "h": 0.1247
+              "x": 0.58,
+              "y": 0.4,
+              "w": 0.42,
+              "h": 0.14
             }
           },
           "background": {
-            "type": "white",
-            "prompt": "濡れたアスファルトと足元の大きな水たまり"
+            "type": "image",
+            "prompt": "wet asphalt ground with small puddle edge and pebbles, close-up ground texture, monochrome manga background, screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
           },
-          "effects": "none",
+          "effects": [],
           "manual_override": false,
           "dialogue": [],
           "sfx": [
             {
               "id": "sfx001_03_01",
-              "text": "ツルッ",
+              "text": "カツッ",
               "image": null,
-              "x": 0.1,
-              "y": 0.12,
+              "x": 0.65,
+              "y": 0.45,
               "w": 0.28,
-              "h": 0.14,
-              "rotation": -8,
-              "font_family": "rock"
+              "h": 0.35,
+              "rotation": 6,
+              "font_family": "gothic",
+              "font_size": 26,
+              "color": "#222222"
             }
           ],
           "asset": {
@@ -323,57 +355,79 @@
         },
         {
           "id": "p001_04",
-          "direction": "[顔面水たまり落下のオチ] 夜の街灯を映した水たまりと派手に跳ねる水しぶき / 大ゴマの無言スラップスティックで不運な主人公像を視覚的に刻む",
+          "direction": "[缶キックの大ゴマ] 鬱憤を晴らすように右足を高く振り抜いて空き缶を思い切り蹴り上げる澪！手前へ向かって空き缶が激しく飛び出す大迫力アクション（手前に最前面缶が飛び出す視線誘導の起点） / ページの主役となるダイナミックな見せ場",
           "visual": {
             "character": "mio",
-            "shot": "wide",
-            "pose": "路上の水たまりに顔面から真っ逆さまに突っ込み、水しぶきを上げる",
-            "expression": "顔が水面に埋まって見えない無様さ",
-            "prompt": "TODO(manga-script-packで英語プロンプトへ展開): 全身, 路上の水たまりに顔面から真っ逆さまに突っ込み、水しぶきを上げる, 顔が水面に埋まって見えない無様さ, 夜の街灯を映した水たまりと派手に跳ねる水しぶき",
-            "seed": 60103,
+            "shot": "full",
+            "pose": "mio dynamic full-body action, kicking powerfully with right leg high in the air, sending a crushed aluminum can flying violently toward the camera viewer",
+            "expression": "angry shouting explosive face, venting pent-up rage",
+            "prompt": "mio, dynamic full-body manga action shot, young Japanese man fiercely kicking an empty crushed aluminum can with right foot high in the air, explosive kick pose, intense furious shouting face, motion lines, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60104,
             "model": "workflow_default",
-            "width": 768,
-            "height": 1024
+            "width": 896,
+            "height": 1152
           },
           "line": {
-            "width": 1.0
+            "width": 1.2
           },
           "segment": {
             "target": "person",
             "invert": false,
-            "feather": 1.0
+            "feather": 1.2
           },
           "layout": {
             "slot": 4,
-            "x": 0.5,
+            "x": 0.45,
             "y": 0.0,
-            "scale": 1.0,
+            "scale": 1.45,
             "flip": false,
             "rect": {
               "x": 0.0,
-              "y": 0.4862,
-              "w": 1.0,
-              "h": 0.3069
+              "y": 0.0,
+              "w": 0.56,
+              "h": 0.54
             }
           },
           "background": {
-            "type": "white",
-            "prompt": "夜の街灯を映した水たまりと派手に跳ねる水しぶき"
+            "type": "image",
+            "prompt": "night city backstreet with intense radial dynamic action speed lines originating from kick point, monochrome manga, high contrast, screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.8,
+              "flip": false,
+              "z": 0
+            }
           },
-          "effects": "none",
+          "effects": [],
           "manual_override": false,
           "dialogue": [],
           "sfx": [
             {
               "id": "sfx001_04_01",
-              "text": "ばしゃっ",
+              "text": "ガッ！",
               "image": null,
-              "x": 0.1,
-              "y": 0.12,
-              "w": 0.28,
-              "h": 0.14,
-              "rotation": -8,
-              "font_family": "rock"
+              "x": 0.48,
+              "y": 0.32,
+              "w": 0.35,
+              "h": 0.22,
+              "rotation": -12,
+              "font_family": "rock",
+              "font_size": 42,
+              "color": "#000000"
+            },
+            {
+              "id": "sfx001_04_02",
+              "text": "カァンッ！",
+              "image": null,
+              "x": 0.2,
+              "y": 0.52,
+              "w": 0.42,
+              "h": 0.24,
+              "rotation": 15,
+              "font_family": "rock",
+              "font_size": 46,
+              "color": "#000000"
             }
           ],
           "asset": {
@@ -384,63 +438,296 @@
         },
         {
           "id": "p001_05",
-          "direction": "[静止と時間軸の巻き戻し] 静まり返った夜の路地、街灯の明かり / 動きがピタッと止まった静止カットに「30分前」を被せ、回想へ切り替える",
+          "direction": "[滑る予感の驚き顔] 目を大きく見開き、ハッと息を呑む澪の表情アップ。軸足が滑り始めた違和感に気づいた一瞬の凍結 / 直後の大転倒への間と溜めを作る",
           "visual": {
             "character": "mio",
-            "shot": "wide",
-            "pose": "水たまりに顔面を突っ込んだ体勢のまま動かず静止している",
-            "expression": "うつ伏せで脱力した背中",
-            "prompt": "TODO(manga-script-packで英語プロンプトへ展開): 引き, 水たまりに顔面を突っ込んだ体勢のまま動かず静止している, うつ伏せで脱力した背中, 静まり返った夜の路地、街灯の明かり",
-            "seed": 60104,
+            "shot": "closeup",
+            "pose": "extreme close-up of face and widened eyes, frozen in sudden realization and shock, mouth slightly open",
+            "expression": "shocked realization, pupils shrunk in dismay, sweating bullet, oh-crap expression",
+            "prompt": "mio, extreme close-up of young Japanese man eyes and face, eyes wide with sudden terror and shock, sweat drop, gasping oh no expression, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60105,
             "model": "workflow_default",
             "width": 768,
             "height": 1024
           },
           "line": {
-            "width": 1.0
+            "width": 1.15
           },
           "segment": {
             "target": "person",
             "invert": false,
-            "feather": 1.0
+            "feather": 1.2
           },
           "layout": {
             "slot": 5,
             "x": 0.5,
             "y": 0.0,
-            "scale": 1.0,
+            "scale": 1.5,
             "flip": false,
             "rect": {
-              "x": 0.0,
-              "y": 0.8081,
-              "w": 1.0,
-              "h": 0.1919
+              "x": 0.69,
+              "y": 0.56,
+              "w": 0.31,
+              "h": 0.2
             }
           },
           "background": {
-            "type": "white",
-            "prompt": "静まり返った夜の路地、街灯の明かり"
+            "type": "image",
+            "prompt": "stark shock flash background, fine radiating stress lines, monochrome manga, screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
           },
-          "effects": "none",
+          "effects": [],
           "manual_override": false,
           "dialogue": [
             {
               "id": "d001_05_01",
-              "speaker": "narrator",
-              "text": "30分前",
-              "direction_note": "[静止と時間軸の巻き戻し] 状況転換テロップ（四角枠） / 動きがピタッと止まった静止カットに「30分前」を被せ、回想へ切り替える",
+              "speaker": "mio",
+              "text": "あっ",
+              "direction_note": "[滑る予感の驚き顔] 転倒を察した瞬間の短い悲鳴",
               "direction": "vertical",
-              "type": "narration",
+              "type": "speech",
               "balloon": {
-                "x": 0.74,
-                "y": 0.08,
-                "w": 0.2,
+                "x": 0.15,
+                "y": 0.15,
+                "w": 0.35,
                 "h": 0.58,
-                "shape": "box"
+                "shape": "jagged"
               }
             }
           ],
           "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_06",
+          "direction": "[体勢を崩して宙に浮く転倒] 濡れた路面で軸足が完全にすべり、両手を振り回しながら無様に体が真後ろに傾く澪 / 浮遊感と無様な転倒のアクション",
+          "visual": {
+            "character": "mio",
+            "shot": "medium",
+            "pose": "mio losing balance completely, feet slipping forward on wet ground, upper body tilting backward in mid-air, arms flailing desperately",
+            "expression": "panicked helpless grimace, flailing frantically",
+            "prompt": "mio, slipping and falling backward, flailing arms in midair losing balance on wet ground, comedic tumbling action, panicked comical expression, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60106,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.4,
+            "flip": false,
+            "rect": {
+              "x": 0.42,
+              "y": 0.56,
+              "w": 0.25,
+              "h": 0.44
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "wet dark street surface with dynamic angled speed lines showing sudden loss of balance, monochrome manga screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "sfx001_06_01",
+              "text": "ツルッ！",
+              "image": null,
+              "x": 0.35,
+              "y": 0.65,
+              "w": 0.55,
+              "h": 0.22,
+              "rotation": -15,
+              "font_family": "rock",
+              "font_size": 36,
+              "color": "#000000"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_07",
+          "direction": "[エミの肩だけに缶が命中] 蹴り上げられて回転してきた空き缶が、前方を歩くエミの肩（顔・頭部は入れず肩口のみ）に直撃するタイトなクローズアップ / 手前を斜め下に流れる缶の軌道の着弾点（変形演出・最前面缶の到達点）",
+          "visual": {
+            "character": "emi",
+            "shot": "closeup",
+            "pose": "tight close-up of woman shoulder only seen from behind, cropped at shoulder line, an empty crushed aluminum can striking her right shoulder with small impact spark, no head or face visible",
+            "expression": "shoulder only, no head, no face visible",
+            "prompt": "emi, tight close-up of young woman right shoulder only seen from behind, cropped below neck line, an empty crushed aluminum can striking her shoulder cleanly with small impact lines, no face, no head visible, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60107,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 7,
+            "x": 0.5,
+            "y": 0.0,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.69,
+              "y": 0.78,
+              "w": 0.31,
+              "h": 0.22
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "dark night alley background with small impact starburst lines around shoulder, monochrome manga screentone, no people, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "sfx001_07_01",
+              "text": "カツッ",
+              "image": null,
+              "x": 0.12,
+              "y": 0.2,
+              "w": 0.45,
+              "h": 0.3,
+              "rotation": 8,
+              "font_family": "rock",
+              "font_size": 32,
+              "color": "#111111"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_08",
+          "direction": "[水たまりに倒れる澪と見切れるエミの後ろ姿] 水たまりに「ばしゃっ」と尻餅をついてびしょ濡れで呆然と倒れている澪。手前右側には見切れる形でエミの不気味な後ろ姿が背景として立ち、脇には缶が転がっている / 次の回想テロップへの繋ぎと運命の出会いのオチ",
+          "visual": {
+            "character": "mio",
+            "shot": "wide",
+            "pose": "mio collapsed sitting flat in a big water puddle on wet asphalt street, soaking wet clothes, water splashing, bewildered pathetic defeat expression, empty can lying nearby",
+            "expression": "dazed bewildered look sitting in puddle, completely defeated",
+            "prompt": "mio, young Japanese man sitting defeated in a large street puddle at night, soaking wet clothes, splash water drops, bewildered pathetic expression, empty crushed can on wet ground nearby, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 60108,
+            "model": "workflow_default",
+            "width": 896,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 8,
+            "x": 0.45,
+            "y": 0.0,
+            "scale": 1.35,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.56,
+              "w": 0.4,
+              "h": 0.44
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "wet night street with large water puddle rippling with splash rings; on the right foreground edge, heavily cropped dark back view silhouette of a mysterious woman standing silently with red shoes, streetlights reflected in puddle surface, monochrome manga background, screentone, no text",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false,
+              "z": 0
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "d001_08_01",
+              "speaker": "narrator",
+              "text": "30分前",
+              "direction_note": "[静止と時間軸の巻き戻し] 状況転換テロップ（四角枠）",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.08,
+                "w": 0.22,
+                "h": 0.38,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "sfx001_08_01",
+              "text": "ばしゃっ",
+              "image": null,
+              "x": 0.08,
+              "y": 0.45,
+              "w": 0.48,
+              "h": 0.28,
+              "rotation": -6,
+              "font_family": "rock",
+              "font_size": 38,
+              "color": "#000000"
+            }
+          ],
           "asset": {
             "source": "generated",
             "locked": false,
