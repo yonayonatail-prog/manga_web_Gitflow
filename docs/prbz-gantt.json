@@ -514,8 +514,15 @@
           "character": "ハル",
           "error": null,
           "key": "58f3e8c4601697eb8c2a413f77668b3bf2b60139d892b7471222cd89f542bfb5",
-          "phase": "generating",
+          "phase": "awaiting_selection",
           "prompt_id": "40927c90-12b9-4cb8-aed1-5625bab2133c"
+        },
+        {
+          "character": "ミオ",
+          "error": null,
+          "key": "85dbe8c90af48d4cd0b0169d0a697df04cef0677bac331fa5129a3d0e34ec532",
+          "phase": "generating",
+          "prompt_id": "d7215d77-a798-42c5-91c7-15381730c8ec"
         }
       ],
       "inspection_status": "invalid_assets",
@@ -678,7 +685,7 @@
       "work": "雨の日の相合い傘"
     }
   ],
-  "scanned_at": "2026-11-21T16:41:43.603405+00:00",
+  "scanned_at": "2026-11-21T16:43:09.068963+00:00",
   "version": 2,
   "warnings": []
 }
