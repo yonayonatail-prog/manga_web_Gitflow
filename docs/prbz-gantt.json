@@ -65,7 +65,7 @@
           "character": "ミオ",
           "error": null,
           "key": "addc874c7a77be3fbd295555bc415dac5bfca6a50cbcfbcc46bae28d3be8673f",
-          "phase": "generating",
+          "phase": "awaiting_selection",
           "prompt_id": "22673615-9b3d-4b32-812a-2ad8a58af728"
         }
       ],
@@ -224,7 +224,7 @@
         "p001_01_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "generating",
+      "status": "awaiting_selection",
       "title": "傘は一本",
       "work": "雨の日の相合い傘"
     },
@@ -281,6 +281,15 @@
         "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
       ],
       "generation_input_status": "ready_for_generation",
+      "generation_summary": [
+        {
+          "character": "ハル",
+          "error": null,
+          "key": "b23c54d29de1b8f144f7392a8d58c6e1337831af919adb594b4a0f648ac20570",
+          "phase": "generating",
+          "prompt_id": "d0e06b5f-dd1e-4b60-95aa-d26b58e762e4"
+        }
+      ],
       "inspection_status": "invalid_assets",
       "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
       "missing": [],
@@ -436,7 +445,7 @@
         "p001_02_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "ready_for_generation",
+      "status": "generating",
       "title": "こっち、入る？",
       "work": "雨の日の相合い傘"
     },
@@ -653,7 +662,7 @@
       "work": "雨の日の相合い傘"
     }
   ],
-  "scanned_at": "2026-11-21T16:37:33.631763+00:00",
+  "scanned_at": "2026-11-21T16:38:56.270859+00:00",
   "version": 2,
   "warnings": []
 }
