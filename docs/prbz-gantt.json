@@ -283,18 +283,18 @@
       "generation_input_status": "ready_for_generation",
       "generation_summary": [
         {
+          "character": "ミオ",
+          "error": null,
+          "key": "61aaab4482dff97e736ce88dbf5576a4697453c48c0ce3df32ef8304669a4483",
+          "phase": "awaiting_selection",
+          "prompt_id": "2804b833-755a-4a87-afdc-2937ceb78722"
+        },
+        {
           "character": "ハル",
           "error": null,
           "key": "b23c54d29de1b8f144f7392a8d58c6e1337831af919adb594b4a0f648ac20570",
           "phase": "awaiting_selection",
           "prompt_id": "d0e06b5f-dd1e-4b60-95aa-d26b58e762e4"
-        },
-        {
-          "character": "ミオ",
-          "error": null,
-          "key": "61aaab4482dff97e736ce88dbf5576a4697453c48c0ce3df32ef8304669a4483",
-          "phase": "generating",
-          "prompt_id": "2804b833-755a-4a87-afdc-2937ceb78722"
         }
       ],
       "inspection_status": "invalid_assets",
@@ -452,7 +452,7 @@
         "p001_02_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "generating",
+      "status": "awaiting_selection",
       "title": "こっち、入る？",
       "work": "雨の日の相合い傘"
     },
@@ -509,6 +509,15 @@
         "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
       ],
       "generation_input_status": "ready_for_generation",
+      "generation_summary": [
+        {
+          "character": "ハル",
+          "error": null,
+          "key": "58f3e8c4601697eb8c2a413f77668b3bf2b60139d892b7471222cd89f542bfb5",
+          "phase": "generating",
+          "prompt_id": "40927c90-12b9-4cb8-aed1-5625bab2133c"
+        }
+      ],
       "inspection_status": "invalid_assets",
       "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
       "missing": [],
@@ -664,12 +673,12 @@
         "p001_03_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "ready_for_generation",
+      "status": "generating",
       "title": "近すぎた帰り道",
       "work": "雨の日の相合い傘"
     }
   ],
-  "scanned_at": "2026-11-21T16:40:21.382822+00:00",
+  "scanned_at": "2026-11-21T16:41:43.603405+00:00",
   "version": 2,
   "warnings": []
 }
