@@ -1,8 +1,39 @@
 import { computePanelGeometry } from './panel-geometry.mjs';
 import { panelRect, panelLayers, staticEffect } from './model.mjs';
 import { balloonPaddingRatio, buildBalloonGeometry, computeBalloonStrokeWidth, normalizeBalloonShape, populateBalloonSVG, resolveTailStyle } from './balloon-svg.mjs';
+import { mergeCompositePreviewLayers } from './reference-assets.mjs';
+import {
+  drawCutoutOverlay,
+  drawPresetBackground,
+  getBackgroundPresetMeta,
+  hasCustomBackgroundOptions,
+  isPresetBackgroundType,
+  LEGACY_BASIC_BACKGROUND_TYPES,
+  presetUsesCenterHandle,
+  renderCutoutToCanvasElement,
+  renderPresetToCanvasElement,
+  resolveBackgroundOptions
+} from './background-presets.mjs';
 
 const NS='http://www.w3.org/2000/svg';
+let hitCanvas=null,hitCtx=null;
+export function isPixelTransparent(img,clientX,clientY){
+  if(typeof document==='undefined'||!img||img.tagName!=='IMG'||!img.naturalWidth||!img.naturalHeight)return false;
+  const rect=img.getBoundingClientRect();
+  if(rect.width<=0||rect.height<=0)return false;
+  const relX=(clientX-rect.left)/rect.width,relY=(clientY-rect.top)/rect.height;
+  if(relX<0||relX>1||relY<0||relY>1)return true;
+  if(!hitCanvas){hitCanvas=document.createElement('canvas');hitCtx=hitCanvas.getContext('2d',{willReadFrequently:true});}
+  if(!hitCtx)return false;
+  const px=Math.floor(relX*img.naturalWidth),py=Math.floor(relY*img.naturalHeight);
+  hitCanvas.width=1;hitCanvas.height=1;
+  hitCtx.clearRect(0,0,1,1);
+  try{
+    hitCtx.drawImage(img,px,py,1,1,0,0,1,1);
+    const pixel=hitCtx.getImageData(0,0,1,1).data;
+    return pixel[3]<15;
+  }catch{return false;}
+}
 const node=(tag,className)=>{const el=document.createElement(tag);if(className)el.className=className;return el;};
 function svgNode(tag,attrs){const el=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;}
 export function dialogueText(master,dialogue,locale='ja') {
@@ -53,8 +84,9 @@ export function drawDialogue(canvas,text,style,direction='vertical',opts={}) {
   const ratio=opts.ratio>0?opts.ratio:Math.min(devicePixelRatio||1,3);
   canvas.width=Math.ceil(rect.width*ratio);canvas.height=Math.ceil(rect.height*ratio);
   const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);ctx.fillStyle='#1e2023';ctx.textAlign='center';ctx.textBaseline='middle';
-  const W=rect.width,H=rect.height,padding=Math.min(W,H)*(opts.paddingRatio??.12);
-  const availW=Math.max(7,W-padding*2),availH=Math.max(7,H-padding*2);
+  const W=rect.width,H=rect.height,padRatio=opts.paddingRatio??.12;
+  const padX=W*padRatio,padY=H*padRatio;
+  const availW=Math.max(7,W-padX*2),availH=Math.max(7,H-padY*2);
   const halo=Boolean(opts.halo);
   const weight=Number.isFinite(Number(style.font_weight))?Math.round(Number(style.font_weight)):400;
   const extraBoldWidth=weight>700?((weight-700)/200)*0.035:0;
@@ -278,7 +310,17 @@ function attachResizeHandles(el,parent,getStart,opts={}) {
 }
 function draggable(el,parent,start,onMove,applyStyle,onDragState) {
   el.addEventListener('pointerdown',event=>{
-    if(event.button!==0)return;event.stopPropagation();el.setPointerCapture(event.pointerId);
+    if(event.button!==0)return;
+    if(el.tagName==='IMG'&&isPixelTransparent(el,event.clientX,event.clientY)){
+      el.style.pointerEvents='none';
+      const under=document.elementFromPoint(event.clientX,event.clientY);
+      el.style.pointerEvents='';
+      if(under&&under!==el){
+        under.dispatchEvent(new PointerEvent('pointerdown',event));
+      }
+      return;
+    }
+    event.stopPropagation();el.setPointerCapture(event.pointerId);
     const rect=parent.getBoundingClientRect(),ox=event.clientX,oy=event.clientY;
     let moved=false;
     let value={...start};
@@ -301,7 +343,7 @@ function draggable(el,parent,start,onMove,applyStyle,onDragState) {
           setTimeout(()=>window.removeEventListener('click',suppressClick,true),80);
         }
         onDragState?.(false);
-        onMove(value);
+        onMove(value, e);
       }
     };
     const cancel=()=>{
@@ -316,7 +358,9 @@ export function renderPage(container,master,page,manifest,options={}) {
   const section=node('section','manga-page');section.setAttribute('aria-label',`ページ ${master.pages.indexOf(page)+1}`);section.style.aspectRatio=`${master.page_size.width} / ${master.page_size.height}`;
   section.dataset.pageId=page.id;
   const {width,height}=master.page_size;
-  const geometry=page.composition===undefined?null:computePanelGeometry(page.composition,master.page_size,page.panels.map(panel=>panel.id));
+  const bleeds = Object.fromEntries(page.panels.filter(p=>p.bleed).map(p=>[p.id, p.bleed]));
+  const geomOptions = (page.trim || Object.keys(bleeds).length > 0) ? { trim: page.trim, bleed_mm: page.bleed_mm, bleeds } : {};
+  const geometry=page.composition===undefined?null:computePanelGeometry(page.composition,master.page_size,page.panels.map(panel=>panel.id),undefined,geomOptions);
   const transcript=geometry?node('div','composition-transcript'):null;
   if(geometry)section.classList.add('manga-composition');
   const canvases=[],balloonEntries=[],sfxEntries=[];
@@ -329,6 +373,7 @@ export function renderPage(container,master,page,manifest,options={}) {
     if(redrawText&&entry.canvasArgs)drawDialogue(...entry.canvasArgs);
   };
   const dialogueLayer=node('div','manga-dialogue-layer');
+  dialogueLayer.style.zIndex='50';
   const activeItem=options.activeItem??null,onSelectElement=options.onSelectElement??null;
   for(const panel of page.panels) {
     const shape=geometry?.get(panel.id);
@@ -365,7 +410,8 @@ export function renderPage(container,master,page,manifest,options={}) {
       background.className=`panel-background name-background${isBgActive?' active-scope':''}`;
       const label=node('span');
       label.className='name-background-label';
-      label.textContent=`背景 · ${panel.background.type}`;
+      const bgMeta=getBackgroundPresetMeta(panel.background.type);
+      label.textContent=`背景 · ${bgMeta?bgMeta.label:panel.background.type}`;
       if(onSelectElement){
         label.style.cursor='pointer';
         label.title='背景を編集';
@@ -377,8 +423,50 @@ export function renderPage(container,master,page,manifest,options={}) {
       const direction=node('p');
       direction.textContent=panel.direction;
       background.append(label);
+      const enabledRefs=(panel.reference_assets??[]).filter(r=>r&&r.enabled===true);
+      if(enabledRefs.length){
+        const refBadge=node('span','name-ref-badge');
+        refBadge.textContent=`参照 ${enabledRefs.length}件`;
+        refBadge.title=enabledRefs.map(r=>`${r.origin}:${r.purpose}`).join(', ');
+        background.append(refBadge);
+      }
       if(options.showNameDirections)background.append(direction);
-    } else if(panel.background.type==='image') {
+      if(options.showNameComposite!==false){
+        const previewLayers=mergeCompositePreviewLayers(panel,{includeAdopted:true});
+        if(previewLayers.length){
+          const compBox=node('div','name-composite-preview');
+          compBox.dataset.layer='character';
+          compBox.style.position='absolute';
+          compBox.style.inset='0';
+          compBox.style.pointerEvents='none';
+          compBox.style.zIndex='1';
+          for(const item of previewLayers){
+            const ov=node('img',`name-composite-layer kind-${item.kind}`);
+            ov.src=item.src;
+            ov.alt='';
+            ov.draggable=false;
+            ov.style.position='absolute';
+            ov.style.pointerEvents='none';
+            ov.style.opacity=String(item.opacity);
+            if(item.frameAligned||!item.transform){
+              ov.style.left='0';
+              ov.style.top='0';
+              ov.style.width='100%';
+              ov.style.height='100%';
+              ov.style.objectFit='contain';
+              if(item.transform?.flip)ov.style.transform='scaleX(-1)';
+            }else{
+              ov.style.left=`${(item.transform.x??.5)*100}%`;
+              ov.style.top=`${(item.transform.y??0)*100}%`;
+              ov.style.width=`${(item.transform.scale??1)*46}%`;
+              ov.style.transform=`translateX(-50%) scaleX(${item.transform.flip?-1:1})`;
+            }
+            compBox.append(ov);
+          }
+          background.append(compBox);
+        }
+      }
+    } else if(panel.background.type==='image'||panel.background.type==='scene3d') {
       const bgSrc=panel.background.file??(composite?'':stages.background?.file)??'';
       if(bgSrc){
         const img=node('img');img.src=bgSrc;img.alt='';img.draggable=false;
@@ -436,8 +524,85 @@ export function renderPage(container,master,page,manifest,options={}) {
         }
         background.append(img);
       }
+      let bgCanvas=null;
+      const pwLogical=Math.max(120,Math.round(rect.w*width));
+      const phLogical=Math.max(120,Math.round(rect.h*height));
+      const renderScale=Math.min(1.6,Math.max(0.8,560/Math.max(pwLogical,phLogical)));
+      const cw=Math.round(pwLogical*renderScale),ch=Math.round(phLogical*renderScale);
+      if(!composite&&panel.background.options?.cutout&&panel.background.options.cutout!=='none'){
+        bgCanvas=node('canvas','panel-preset-bg panel-bg-cutout-overlay');
+        bgCanvas.setAttribute('aria-hidden','true');
+        bgCanvas.style.position='absolute';
+        bgCanvas.style.inset='0';
+        bgCanvas.style.pointerEvents='none';
+        renderCutoutToCanvasElement(bgCanvas,panel.background,cw,ch);
+        background.append(bgCanvas);
+      }
+      if(options.onBackgroundCenterMove&&presetUsesCenterHandle(panel.background.type,panel.background.options)){
+        const resolved=resolveBackgroundOptions('white',panel.background.options);
+        const center=resolved.center;
+        const clampCenter=v=>({x:Math.max(-0.5,Math.min(1.5,v.x)),y:Math.max(-0.5,Math.min(1.5,v.y))});
+        const handle=node('button',`bg-center-handle${isBgActive?' active-scope':''}`);
+        handle.type='button';handle.title='フラッシュ・白抜きの中心をドラッグして移動';
+        handle.style.left=`${Number((center.x*100).toFixed(2))}%`;handle.style.top=`${Number((center.y*100).toFixed(2))}%`;
+        handle.dataset.layer='background';
+        draggable(handle,figure,center,v=>options.onBackgroundCenterMove(panel.id,clampCenter(v)),(el,pos)=>{
+          const c=clampCenter(pos);
+          el.style.left=`${Number((c.x*100).toFixed(2))}%`;el.style.top=`${Number((c.y*100).toFixed(2))}%`;
+          if(bgCanvas){
+            const previewBg={...panel.background,options:{...(panel.background.options??{}),center:c}};
+            renderCutoutToCanvasElement(bgCanvas,previewBg,Math.max(96,Math.round(cw*0.55)),Math.max(96,Math.round(ch*0.55)));
+          }
+        });
+        if(onSelectElement){
+          handle.addEventListener('click',e=>{
+            e.stopPropagation();
+            onSelectElement({type:'background',id:'background',panelId:panel.id,fromHandle:true},e);
+          });
+        }
+        figure.append(handle);
+      }
+    } else if(isPresetBackgroundType(panel.background.type)) {
+      const isLegacyCssOnly=LEGACY_BASIC_BACKGROUND_TYPES.includes(panel.background.type)&&!hasCustomBackgroundOptions(panel.background);
+      let bgCanvas=null;
+      const pwLogical=Math.max(120,Math.round(rect.w*width));
+      const phLogical=Math.max(120,Math.round(rect.h*height));
+      const renderScale=Math.min(1.6,Math.max(0.8,560/Math.max(pwLogical,phLogical)));
+      const cw=Math.round(pwLogical*renderScale),ch=Math.round(phLogical*renderScale);
+      if(!isLegacyCssOnly){
+        bgCanvas=node('canvas','panel-preset-bg');
+        bgCanvas.setAttribute('aria-hidden','true');
+        renderPresetToCanvasElement(bgCanvas,panel.background,cw,ch);
+        background.append(bgCanvas);
+      }
+      if(options.onBackgroundCenterMove&&presetUsesCenterHandle(panel.background.type,panel.background.options)){
+        const resolved=resolveBackgroundOptions(panel.background.type,panel.background.options);
+        const center=resolved.center;
+        const clampCenter=v=>({x:Math.max(-0.5,Math.min(1.5,v.x)),y:Math.max(-0.5,Math.min(1.5,v.y))});
+        const handle=node('button',`bg-center-handle${isBgActive?' active-scope':''}`);
+        handle.type='button';handle.title='背景パターンの中心をドラッグして移動';
+        handle.style.left=`${Number((center.x*100).toFixed(2))}%`;handle.style.top=`${Number((center.y*100).toFixed(2))}%`;
+        handle.dataset.layer='background';
+        draggable(handle,figure,center,v=>options.onBackgroundCenterMove(panel.id,clampCenter(v)),(el,pos)=>{
+          const c=clampCenter(pos);
+          el.style.left=`${Number((c.x*100).toFixed(2))}%`;el.style.top=`${Number((c.y*100).toFixed(2))}%`;
+          if(bgCanvas){
+            const previewBg={...panel.background,options:{...(panel.background.options??{}),center:c}};
+            renderPresetToCanvasElement(bgCanvas,previewBg,Math.max(96,Math.round(cw*0.55)),Math.max(96,Math.round(ch*0.55)));
+          }
+        });
+        if(onSelectElement){
+          handle.addEventListener('click',e=>{
+            e.stopPropagation();
+            onSelectElement({type:'background',id:'background',panelId:panel.id,fromHandle:true},e);
+          });
+        }
+        figure.append(handle);
+      }
     }
     const characterNodes=[];
+    const breakoutNodes=[];
+    let hasBreakoutChar = false;
     for(const layer of panelLayers(panel).filter(layer=>layer.type==='character')) {
       const transform=layer.transform??panel.layout,path=layer.source==='primary'||!panel.layers?(panel.asset?.locked?panel.asset.file:(stages.segment?.file??stages.line?.file??'')):layer.asset;
       if(!path&&!options.nameMode)continue;
@@ -450,20 +615,62 @@ export function renderPage(container,master,page,manifest,options={}) {
         character.src=path;character.alt='';
       }
       character.draggable=false;
-      character.style.left=`${transform.x*100}%`;character.style.top=`${transform.y*100}%`;character.style.width=`${transform.scale*46}%`;character.style.transform=`translateX(-50%) scaleX(${transform.flip?-1:1})`;
-      if(transform.z!==undefined&&transform.z!==0)character.style.zIndex=transform.z;
-      if(options.onCharacterMove)draggable(character,figure,{x:transform.x,y:transform.y},v=>options.onCharacterMove(panel.id,layer.id,v));
+      if(layer.frame_aligned){
+        character.style.left='0';character.style.top='0';character.style.width='100%';character.style.height='100%';character.style.objectFit='contain';
+        character.style.transform=transform.flip?'scaleX(-1)':'none';
+      }else{
+        character.style.left=`${transform.x*100}%`;character.style.top=`${transform.y*100}%`;character.style.width=`${transform.scale*46}%`;character.style.transform=`translateX(-50%) scaleX(${transform.flip?-1:1})`;
+      }
+      const clip = layer.clip ?? 'panel';
+      const isBreakout = clip === 'page' || clip === 'bleed' || (transform.z !== undefined && transform.z < 0);
+      if (isBreakout) {
+        hasBreakoutChar = true;
+        character.classList.add('panel-character-breakout');
+        const baseZ = (transform.z !== undefined && transform.z < 0) ? Math.abs(transform.z) : (transform.z ?? 1);
+        character.style.zIndex = baseZ + 20;
+        breakoutNodes.push(character);
+      } else {
+        if(transform.z!==undefined&&transform.z!==0) {
+          character.style.zIndex=transform.z;
+        }
+        characterNodes.push(character);
+      }
+      const isLocked = Boolean(layer.locked);
+      if(isLocked){
+        character.classList.add('is-locked');
+      }
+      if(options.onCharacterMove && !isLocked)draggable(character,figure,{x:transform.x,y:transform.y},(v,evt)=>options.onCharacterMove(panel.id,layer.id,v,evt));
       if(onSelectElement){
         character.addEventListener('click',e=>{
+          if(character.tagName==='IMG'&&isPixelTransparent(character,e.clientX,e.clientY)){
+            character.style.pointerEvents='none';
+            const under=document.elementFromPoint(e.clientX,e.clientY);
+            character.style.pointerEvents='';
+            if(under&&under!==character){
+              e.stopPropagation();
+              under.dispatchEvent(new MouseEvent('click',e));
+              return;
+            }
+          }
           e.stopPropagation();
           onSelectElement({type:'character',id:layer.id,panelId:panel.id},e);
         });
       }
-      characterNodes.push(character);
     }
     const isAnyEffectActive=activeItem?.type==='effect'&&activeItem?.panelId===panel.id;
     const effect=node('div',`panel-effects effect-${staticEffect(panel)}${isAnyEffectActive?' active-scope':''}`);effect.dataset.layer='effects';effect.append(effectsSVG(panel.effects));
-    if(composite&&!options.nameMode)figure.append(background);else figure.append(background,...characterNodes,effect);
+    const panelBody = node('div', 'panel-body');
+    if(composite&&!options.nameMode)panelBody.append(background);else panelBody.append(background,...characterNodes,effect);
+    figure.append(panelBody,...breakoutNodes);
+    const isSelected = options.selected === panel.id;
+    if(hasBreakoutChar){
+      figure.classList.add('has-breakout');
+      figure.style.overflow='visible';
+      figure.style.isolation='auto';
+      figure.style.zIndex=isSelected?'35':'15';
+    }else if(isSelected){
+      figure.style.zIndex='30';
+    }
     if(options.onEffectCenterMove&&Array.isArray(panel.effects))for(const item of panel.effects.filter(item=>item.preset==='focus')){
       const isEffectActive=activeItem?.type==='effect'&&activeItem?.id===item.id&&activeItem?.panelId===panel.id;
       const center=item.center??{x:.5,y:.5},handle=node('button',`effect-center-handle${isEffectActive?' active-scope':''}`);
@@ -476,6 +683,33 @@ export function renderPage(container,master,page,manifest,options={}) {
         });
       }
       figure.append(handle);
+    }
+    if(Array.isArray(panel.screen_text)){
+      for(const st of panel.screen_text){
+        const textSpan=node('div','screen-text-overlay');
+        textSpan.textContent=st.text;
+        textSpan.style.position='absolute';
+        textSpan.style.zIndex='25';
+        textSpan.style.color=st.color??'#111';
+        textSpan.style.fontFamily=st.font_family==='serif'?'serif':'sans-serif';
+        textSpan.style.fontSize=`${st.font_size??16}px`;
+        textSpan.style.fontWeight=st.font_weight?String(st.font_weight):'700';
+        textSpan.style.textShadow='0 0 3px rgba(255,254,250,.96), 0 0 6px rgba(255,254,250,.92)';
+        textSpan.style.pointerEvents='none';
+        if(st.anchor==='panel'&&st.rect){
+          textSpan.style.left=`${st.rect.x*100}%`;
+          textSpan.style.top=`${st.rect.y*100}%`;
+          textSpan.style.width=`${st.rect.w*100}%`;
+          textSpan.style.height=`${st.rect.h*100}%`;
+          if(st.rotation)textSpan.style.transform=`rotate(${st.rotation}deg)`;
+        }else if(st.anchor==='scene'&&st.quad){
+          const avgX=(st.quad[0][0]+st.quad[1][0]+st.quad[2][0]+st.quad[3][0])/4;
+          const avgY=(st.quad[0][1]+st.quad[1][1]+st.quad[2][1]+st.quad[3][1])/4;
+          textSpan.style.left=`calc(50% + ${avgX*50}%)`;
+          textSpan.style.top=`calc(50% + ${avgY*50}%)`;
+        }
+        figure.append(textSpan);
+      }
     }
     const caption=node('figcaption','sr-only');const direction=node('p');direction.textContent=panel.direction;caption.append(direction);
     
@@ -570,7 +804,12 @@ export function renderPage(container,master,page,manifest,options={}) {
       }
     }
     if(shape){
-      figure.style.clipPath='polygon('+shape.localPoints.map(([x,y])=>x*100+'% '+y*100+'%').join(',')+')';
+      panelBody.style.clipPath='polygon('+shape.localPoints.map(([x,y])=>x*100+'% '+y*100+'%').join(',')+')';
+      if(!hasBreakoutChar){
+        figure.style.clipPath='polygon('+shape.localPoints.map(([x,y])=>x*100+'% '+y*100+'%').join(',')+')';
+      }else{
+        figure.style.clipPath='none';
+      }
       const ns='http://www.w3.org/2000/svg';
       const svg=document.createElementNS(ns,'svg');
       svg.setAttribute('class','panel-polygon-border');
@@ -641,31 +880,6 @@ function loadImage(src) {
     img.onerror=()=>resolve(null);
     img.src=src;
   });
-}
-
-function drawPresetBackground(ctx,type,px,py,pw,ph) {
-  ctx.save();
-  if(type==='night'){
-    const g=ctx.createLinearGradient(px,py,px,py+ph);
-    g.addColorStop(0,'#20232d');g.addColorStop(1,'#606372');
-    ctx.fillStyle=g;ctx.fillRect(px,py,pw,ph);
-  }else if(type==='gradient'){
-    const g=ctx.createLinearGradient(px,py,px+pw*.35,py+ph);
-    g.addColorStop(0,'#dfdedb');g.addColorStop(.7,'#fffefa');g.addColorStop(1,'#fffefa');
-    ctx.fillStyle=g;ctx.fillRect(px,py,pw,ph);
-  }else if(type==='tone'){
-    ctx.fillStyle='#efefed';ctx.fillRect(px,py,pw,ph);
-    ctx.fillStyle='#aaaaaa';
-    for(let y=py+2;y<py+ph;y+=4)for(let x=px+2;x<px+pw;x+=4)ctx.fillRect(x,y,1,1);
-  }else if(type==='school'){
-    ctx.fillStyle='#f5f3eb';ctx.fillRect(px,py,pw,ph);
-    const g=ctx.createLinearGradient(px,py,px+pw,py+ph);
-    g.addColorStop(0,'rgba(245,243,235,0)');g.addColorStop(.51,'rgba(222,221,216,1)');g.addColorStop(.75,'#efede7');g.addColorStop(1,'#dddcd7');
-    ctx.fillStyle=g;ctx.fillRect(px,py,pw,ph);
-  }else{
-    ctx.fillStyle='#fffefa';ctx.fillRect(px,py,pw,ph);
-  }
-  ctx.restore();
 }
 
 function drawPanelEffectsToContext(ctx,effects,px,py,pw,ph) {
@@ -747,7 +961,9 @@ export async function renderPageToCanvas(master,page,manifest,options={}) {
   const scale=Math.max(.5,Math.min(4,Number(options.scale)||2));
   const W=Number(master.page_size?.width)||800;
   const H=Number(master.page_size?.height)||1100;
-  const geometry=page.composition?computePanelGeometry(page.composition,{width:W,height:H},page.panels.map(p=>p.id)):null;
+  const bleeds = Object.fromEntries(page.panels.filter(p=>p.bleed).map(p=>[p.id, p.bleed]));
+  const geomOptions = (page.trim || Object.keys(bleeds).length > 0) ? { trim: page.trim, bleed_mm: page.bleed_mm, bleeds } : {};
+  const geometry=page.composition?computePanelGeometry(page.composition,{width:W,height:H},page.panels.map(p=>p.id),undefined,geomOptions):null;
 
   // Collect and preload all images required for this page
   const urls=new Set();
@@ -785,6 +1001,7 @@ export async function renderPageToCanvas(master,page,manifest,options={}) {
   ctx.fillRect(0,0,W,H);
 
   // 1. Render all panels (background + character layers + effects + borders)
+  const breakoutCanvasChars = [];
   for(const panel of page.panels){
     const shape=geometry?.get(panel.id);
     const bounds=shape?.bounds;
@@ -825,8 +1042,11 @@ export async function renderPageToCanvas(master,page,manifest,options={}) {
         ctx.drawImage(img,-drawW/2,-drawH/2,drawW,drawH);
         ctx.restore();
       }
+      if(!composite&&panel.background?.options?.cutout&&panel.background.options.cutout!=='none'){
+        drawCutoutOverlay(ctx,panel.background,px,py,pw,ph);
+      }
     }else{
-      drawPresetBackground(ctx,panel.background?.type,px,py,pw,ph);
+      drawPresetBackground(ctx,panel.background,px,py,pw,ph);
     }
 
     // Characters & Effects (when not a single composite image)
@@ -834,17 +1054,33 @@ export async function renderPageToCanvas(master,page,manifest,options={}) {
       const chars=panelLayers(panel).filter(l=>l.type==='character').slice().sort((a,b)=>(a.transform?.z??0)-(b.transform?.z??0));
       for(const layer of chars){
         const transform=layer.transform??panel.layout;
+        const clip=layer.clip??'panel';
+        const isBreakout=clip==='page'||clip==='bleed'||(transform&&transform.z!==undefined&&transform.z<0);
+        if(isBreakout){
+          breakoutCanvasChars.push({ panel, layer, transform, stages, px, py, pw, ph });
+          continue;
+        }
         const path=layer.source==='primary'||!panel.layers?(panel.asset?.locked?panel.asset.file:(stages.segment?.file??stages.line?.file??'')):layer.asset;
         const img=imageMap.get(path);
         if(!img||!img.naturalWidth||!img.naturalHeight)continue;
-        const cw=pw*(transform.scale??1)*.46;
-        const ch=cw*(img.naturalHeight/img.naturalWidth);
-        const cx=px+(transform.x??.5)*pw;
-        const cy=py+(transform.y??0)*ph;
         ctx.save();
-        ctx.translate(cx,cy);
-        ctx.scale(transform.flip?-1:1,1);
-        ctx.drawImage(img,-cw/2,0,cw,ch);
+        if(layer.frame_aligned){
+          const boxW=pw*(transform.scale??1),boxH=ph*(transform.scale??1);
+          const imgRatio=img.naturalWidth/img.naturalHeight,boxRatio=boxW/boxH;
+          const drawW=imgRatio>boxRatio?boxW:boxH*imgRatio;
+          const drawH=imgRatio>boxRatio?boxW/imgRatio:boxH;
+          ctx.translate(px+pw/2,py+ph/2);
+          ctx.scale(transform.flip?-1:1,1);
+          ctx.drawImage(img,-drawW/2,-drawH/2,drawW,drawH);
+        }else{
+          const cw=pw*(transform.scale??1)*.46;
+          const ch=cw*(img.naturalHeight/img.naturalWidth);
+          const cx=px+(transform.x??.5)*pw;
+          const cy=py+(transform.y??0)*ph;
+          ctx.translate(cx,cy);
+          ctx.scale(transform.flip?-1:1,1);
+          ctx.drawImage(img,-cw/2,0,cw,ch);
+        }
         ctx.restore();
       }
       drawPanelEffectsToContext(ctx,panel.effects,px,py,pw,ph);
@@ -865,6 +1101,23 @@ export async function renderPageToCanvas(master,page,manifest,options={}) {
       ctx.lineWidth=2;
       ctx.strokeRect(px+1,py+1,Math.max(0,pw-2),Math.max(0,ph-2));
     }
+    ctx.restore();
+  }
+
+  // 1.5. Render breakout character layers across all panels and borders
+  for(const item of breakoutCanvasChars){
+    const { panel, layer, transform, stages, px, py, pw, ph } = item;
+    const path=layer.source==='primary'||!panel.layers?(panel.asset?.locked?panel.asset.file:(stages.segment?.file??stages.line?.file??'')):layer.asset;
+    const img=imageMap.get(path);
+    if(!img||!img.naturalWidth||!img.naturalHeight)continue;
+    const cw=pw*(transform.scale??1)*.46;
+    const ch=cw*(img.naturalHeight/img.naturalWidth);
+    const cx=px+(transform.x??.5)*pw;
+    const cy=py+(transform.y??0)*ph;
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.scale(transform.flip?-1:1,1);
+    ctx.drawImage(img,-cw/2,0,cw,ch);
     ctx.restore();
   }
 

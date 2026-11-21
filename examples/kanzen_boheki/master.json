@@ -1,0 +1,1572 @@
+{
+  "schema_version": "1.0",
+  "title": "完全防壁",
+  "subtitle": "第1話",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "monochrome modern manga, crisp black ink lineart, clean screentone, expressive characters, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+    "text": {
+      "font_size": 22,
+      "line_height": 1.35,
+      "font_family": "sans-serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "toru",
+      "name": "トオル",
+      "prompt": "toru, 20-year-old Japanese young man, messy casual dark hair, t-shirt, expressive exasperated eyes, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders"
+    },
+    {
+      "id": "jikeidan",
+      "name": "自警団",
+      "prompt": "jikeidan, 20-year-old Japanese male otaku, round glasses, serious self-righteous expression, collared shirt, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders"
+    },
+    {
+      "id": "friend",
+      "name": "小学生の友人",
+      "prompt": "friend, 10-year-old Japanese elementary school boy, short hair, energetic laughing expression, 2000s casual clothes, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders"
+    },
+    {
+      "id": "toru_child",
+      "name": "トオル（少年）",
+      "prompt": "toru_child, 10-year-old Japanese elementary school boy, dark hair, laughing heartily, 2000s casual clothes, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders"
+    },
+    {
+      "id": "narrator",
+      "name": "ナレーション／画面",
+      "prompt": "narrator, abstract atmospheric background or text placeholder, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_p001",
+      "name": "深夜の自室・言語崩壊したTL",
+      "direction": "深夜0時、最新話配信直後。画面一面の黒塗りと伏字に呆然とするトオル。"
+    },
+    {
+      "id": "scene_p002",
+      "name": "深夜の自室・善意の凸",
+      "direction": "何気ない感想ツイートに即座に着弾する自警団の削除要求。"
+    },
+    {
+      "id": "scene_p003",
+      "name": "ネット空間・自主規制ガイドライン",
+      "direction": "過激化する自警団が配布した第14版ガイドラインの異様な規定。"
+    },
+    {
+      "id": "scene_p004",
+      "name": "ネット空間・公式告知ブロック",
+      "direction": "表紙イラスト付きの公式発売告知を生存ネタバレと断じてブロック推奨する自警団。"
+    },
+    {
+      "id": "scene_p005",
+      "name": "昼の自室・完全無菌室",
+      "direction": "『存在を確認』『合掌』の定型句だけが流れる死んだタイムラインと満足する自警団。"
+    },
+    {
+      "id": "scene_p006",
+      "name": "昼のコンビニ・掲載順沈没",
+      "direction": "数か月後。コンビニの立ち読みで雑誌の掲載順が巻末近くまで沈んでいる現実を目撃する。"
+    },
+    {
+      "id": "scene_p007",
+      "name": "居間・少年時代の記憶",
+      "direction": "2000年代初頭のブラウン管テレビ前で次回予告『城之内 死す』に爆笑した懐かしい思い出。"
+    },
+    {
+      "id": "scene_p008",
+      "name": "深夜の自室・最終回告知自爆",
+      "direction": "公式の最終回発表すらネタバレと糾弾し、作品の呼吸を完全に止めてしまうオチ。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "scene_p001",
+      "layout_id": "full",
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "深夜0時、PCモニターの光に照らされるトオル。画面上のタイムラインは黒塗りと伏字で埋め尽くされている。",
+          "visual": {
+            "character": "toru",
+            "shot": "medium",
+            "pose": "sitting in front of glowing computer screen, face illuminated from below, bewildered looking at monitor",
+            "expression": "exasperated",
+            "prompt": "toru, 20-year-old Japanese young man, sitting in dark room in front of illuminated PC screen, bewildered exasperated face, modern room background, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7010101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "night"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p001_01_d01",
+              "speaker": "narrator",
+              "text": "████が\n███を██して\n神回――！？",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.25,
+                "y": 0.12,
+                "w": 0.22,
+                "h": 0.45,
+                "shape": "box"
+              }
+            },
+            {
+              "id": "p001_01_d02",
+              "speaker": "toru",
+              "text": "最新話、\n何が起きてるのか\n一文字も\n読めねえ……",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.08,
+                "w": 0.22,
+                "h": 0.55,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.65,
+                  "y": 0.68,
+                  "style": "dots"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_002",
+      "scene_id": "scene_p002",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p002_01",
+          "direction": "トオルがスマホ片手に何気なく感想をポストする。",
+          "visual": {
+            "character": "toru",
+            "shot": "medium",
+            "pose": "holding smartphone with one hand, casual relaxed posture, typing",
+            "expression": "neutral",
+            "prompt": "toru, 20-year-old Japanese young man, holding smartphone, typing with thumb, relaxed smiling expression, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7020101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.1,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_01_d01",
+              "speaker": "toru",
+              "text": "今週のレガリア、\n主人公の新技\nエグいな！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.1,
+                "w": 0.22,
+                "h": 0.75,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.75,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_02",
+          "direction": "自警団から即座に引用リポストが着弾。真顔でメガネを光らせて糾弾する。",
+          "visual": {
+            "character": "jikeidan",
+            "shot": "closeup",
+            "pose": "leaning forward aggressively, adjusting glasses, stern glaring face",
+            "expression": "serious",
+            "prompt": "jikeidan, 20-year-old Japanese male otaku, round glasses glaring, stern aggressive face, pointing finger, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7020201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.2,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_02_d01",
+              "speaker": "jikeidan",
+              "text": "【注意喚起】\n新技の存在自体が\n未読者への重大な\nネタバレです。\n直ちに削除を。",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.08,
+                "w": 0.24,
+                "h": 0.82,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.55,
+                  "y": 0.8,
+                  "style": "zigzag"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_03",
+          "direction": "スマホを見つめたまま、白目を剥いて呆然とするトオル。",
+          "visual": {
+            "character": "toru",
+            "shot": "closeup",
+            "pose": "blank stare, mouth slightly open, holding smartphone still",
+            "expression": "surprised",
+            "prompt": "toru, 20-year-old Japanese young man, blank shocked eyes, mouth slightly agape, looking down at phone, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7020301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.3,
+            "flip": false
+          },
+          "background": {
+            "type": "gradient"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_03_d01",
+              "speaker": "toru",
+              "text": "技の有無すら\nダメなのかよ……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.73,
+                "y": 0.1,
+                "w": 0.21,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.65,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_003",
+      "scene_id": "scene_p003",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p003_01",
+          "direction": "自警団が「マナー憲章（第14版）」を誇らしげに掲示する。",
+          "visual": {
+            "character": "jikeidan",
+            "shot": "medium",
+            "pose": "holding up a manifesto document proudly, presenting it",
+            "expression": "hesitate",
+            "prompt": "jikeidan, 20-year-old Japanese male otaku, holding up a manifesto document proudly, confident expression, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7030101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.15,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p003_01_d01",
+              "speaker": "jikeidan",
+              "text": "未読者を守るため、\n感想マナー憲章を\n第14版に\n更新しました！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.08,
+                "w": 0.24,
+                "h": 0.8,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.55,
+                  "y": 0.75,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_02",
+          "direction": "ガイドラインの禁止事項のクローズアップ。異常な厳格さ。",
+          "visual": {
+            "character": "narrator",
+            "shot": "wide",
+            "pose": "flat composition showing strict rules layout",
+            "expression": "neutral",
+            "prompt": "narrator, strict official document board with heavy censor bars and numbered bullet points, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7030201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p003_02_d01",
+              "speaker": "narrator",
+              "text": "・固有名詞禁止\n・感情表現禁止\n※『本日、紙面が存在した』\nという事実のみ\n投稿可能です",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.08,
+                "w": 0.26,
+                "h": 0.82,
+                "shape": "double_box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_03",
+          "direction": "頭を抱えて激しくツッコミを入れるトオル。",
+          "visual": {
+            "character": "toru",
+            "shot": "closeup",
+            "pose": "clutching head with both hands, shouting in exasperation",
+            "expression": "serious",
+            "prompt": "toru, 20-year-old Japanese young man, grabbing head with both hands, shouting exasperatedly, comic anger sweat drop, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7030301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.4,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p003_03_d01",
+              "speaker": "toru",
+              "text": "『紙面が存在した』って\n何だよ！\n存在証明か！？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.08,
+                "w": 0.22,
+                "h": 0.78,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.58,
+                  "y": 0.75,
+                  "style": "zigzag"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_004",
+      "scene_id": "scene_p004",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p004_01",
+          "direction": "雑誌公式アカウントの標準的な発売告知ツイート。表紙画像つき。",
+          "visual": {
+            "character": "narrator",
+            "shot": "wide",
+            "pose": "official magazine account promotional announcement",
+            "expression": "neutral",
+            "prompt": "narrator, promotional manga magazine cover announcement graphic, heroic fantasy character on magazine cover, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7040101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_01_d01",
+              "speaker": "narrator",
+              "text": "【本日発売】\n今週号の表紙はレガリア！\n激闘を制した主人公の\n勇姿を見逃すな！",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.08,
+                "w": 0.24,
+                "h": 0.82,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_02",
+          "direction": "自警団が激怒し、公式ブロックを呼びかける。",
+          "visual": {
+            "character": "jikeidan",
+            "shot": "closeup",
+            "pose": "veins popping on forehead, furious face, tapping smartphone violently",
+            "expression": "serious",
+            "prompt": "jikeidan, 20-year-old Japanese male otaku, furious enraged face, veins on forehead, shouting aggressively, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7040201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.25,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_02_d01",
+              "speaker": "jikeidan",
+              "text": "公式が表紙で\n生存ネタバレするな！\n配慮不足！\n公式ブロック推奨！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.08,
+                "w": 0.25,
+                "h": 0.82,
+                "shape": "burst",
+                "tail": {
+                  "x": 0.55,
+                  "y": 0.75,
+                  "style": "zigzag"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_03",
+          "direction": "乾いた虚無の目で肩を落とすトオル。",
+          "visual": {
+            "character": "toru",
+            "shot": "closeup",
+            "pose": "deadpan expression, sighing with slumped shoulders",
+            "expression": "hesitate",
+            "prompt": "toru, 20-year-old Japanese young man, deadpan dry expression, slumped shoulders, sighing, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7040301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.3,
+            "flip": false
+          },
+          "background": {
+            "type": "gradient"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_03_d01",
+              "speaker": "toru",
+              "text": "公式をブロックして\nどうすんだよ……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.73,
+                "y": 0.1,
+                "w": 0.21,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.65,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_005",
+      "scene_id": "scene_p005",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p005_01",
+          "direction": "誰も傷つかない完全な無菌室の完成を告げるナレーション。",
+          "visual": {
+            "character": "narrator",
+            "shot": "wide",
+            "pose": "completely sterile white void background with subtle screen pattern",
+            "expression": "neutral",
+            "prompt": "narrator, minimalist clean sterile digital feed layout, pure clean space, orderly identical rows, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7050101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_01_d01",
+              "speaker": "narrator",
+              "text": "こうして、\n誰も傷つかない\n完璧な無菌室が\n完成した。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.1,
+                "w": 0.22,
+                "h": 0.75,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_02",
+          "direction": "無機質な定型句だけが機械的に並ぶタイムライン。",
+          "visual": {
+            "character": "narrator",
+            "shot": "wide",
+            "pose": "series of identical robotic sanitized user posts",
+            "expression": "neutral",
+            "prompt": "narrator, repetitive identical minimalist message feed, orderly robotic icons, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7050201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_02_d01",
+              "speaker": "narrator",
+              "text": "今週も存在を確認。\n紙面に感謝。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.1,
+                "w": 0.21,
+                "h": 0.6,
+                "shape": "rounded"
+              }
+            },
+            {
+              "id": "p005_02_d02",
+              "speaker": "narrator",
+              "text": "合掌。\n存在を確認。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.28,
+                "y": 0.15,
+                "w": 0.21,
+                "h": 0.6,
+                "shape": "rounded"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_03",
+          "direction": "合掌して喜ぶ自警団と、死んだ目で画面を見つめるトオル。",
+          "visual": {
+            "character": "jikeidan",
+            "shot": "medium",
+            "pose": "praying peacefully with hands together in bliss",
+            "expression": "hesitate",
+            "prompt": "jikeidan, 20-year-old Japanese male otaku, hands pressed together in reverent prayer, blissful smile, halo of screentone, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7050301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.2,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_03_d01",
+              "speaker": "jikeidan",
+              "text": "これぞ誰も傷つかない\n理想郷……！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.74,
+                "y": 0.08,
+                "w": 0.2,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.65,
+                  "y": 0.65,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "p005_03_d02",
+              "speaker": "toru",
+              "text": "会話が一切\n成立してないだろ。",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.26,
+                "y": 0.12,
+                "w": 0.2,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.35,
+                  "y": 0.68,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_006",
+      "scene_id": "scene_p006",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p006_01",
+          "direction": "数か月後、昼休みのコンビニで雑誌を立ち読みするトオル。",
+          "visual": {
+            "character": "toru",
+            "shot": "medium",
+            "pose": "standing in convenience store aisle in daytime, flipping through a weekly manga magazine",
+            "expression": "neutral",
+            "prompt": "toru, 20-year-old Japanese young man, casual jacket, standing in daytime convenience store magazine aisle, flipping pages of thick manga anthology, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7060101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.15,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_01_d01",
+              "speaker": "narrator",
+              "text": "――数か月後。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.74,
+                "y": 0.1,
+                "w": 0.18,
+                "h": 0.45,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_02",
+          "direction": "雑誌の目次ページ。かつての看板作品が最後から2番目に掲載されている。",
+          "visual": {
+            "character": "narrator",
+            "shot": "closeup",
+            "pose": "open magazine table of contents page held by hands, pointing towards the very end of the list",
+            "expression": "neutral",
+            "prompt": "narrator, close-up of printed manga magazine table of contents page held by two hands, long list of serialized titles with the target title placed near the very bottom, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7060201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_02_d01",
+              "speaker": "toru",
+              "text": "…………",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.75,
+                "y": 0.15,
+                "w": 0.18,
+                "h": 0.45,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.65,
+                  "y": 0.55,
+                  "style": "dots"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_03",
+          "direction": "静かに雑誌を棚に戻すトオル。淡々とした表情。",
+          "visual": {
+            "character": "toru",
+            "shot": "medium",
+            "pose": "quietly putting magazine back on metal rack, looking sideways with slight contemplative squint",
+            "expression": "hesitate",
+            "prompt": "toru, 20-year-old Japanese young man, putting magazine back onto rack, turning slightly away, quiet dry reflective expression, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7060301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.2,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_03_d01",
+              "speaker": "toru",
+              "text": "……ずいぶん、\n後ろに来たな。",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.73,
+                "y": 0.1,
+                "w": 0.21,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.6,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_007",
+      "scene_id": "scene_p007",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p007_01",
+          "direction": "【回想】2000年代初頭の居間。ブラウン管テレビにかじりつく小学生のトオルと友人。",
+          "visual": {
+            "character": "toru_child",
+            "shot": "wide",
+            "pose": "two elementary school boys sitting on tatami floor in front of vintage CRT TV in evening light",
+            "expression": "neutral",
+            "prompt": "toru_child, 10-year-old Japanese elementary school boy with childhood friend, sitting on tatami floor, watching vintage CRT cathode ray tube television in nostalgic 2000s living room, evening sunset light, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7070101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p007_01_d01",
+              "speaker": "toru",
+              "text": "そういえば、\n子どもの頃――",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.74,
+                "y": 0.1,
+                "w": 0.2,
+                "h": 0.55,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.65,
+                  "y": 0.6,
+                  "style": "dots"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_02",
+          "direction": "ブラウン管に『城之内 死す』の次回予告。床を転げて爆笑する二人。",
+          "visual": {
+            "character": "friend",
+            "shot": "medium",
+            "pose": "both boys rolling on floor laughing their heads off, pointing at TV screen",
+            "expression": "surprised",
+            "prompt": "friend, 10-year-old Japanese boy rolling on tatami laughing hysterically, alongside another boy pointing at TV screen with huge dramatic anime title letters, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7070201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.2,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p007_02_d01",
+              "speaker": "narrator",
+              "text": "次回\n『城之内 死す』",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.78,
+                "y": 0.08,
+                "w": 0.18,
+                "h": 0.65,
+                "shape": "box"
+              }
+            },
+            {
+              "id": "p007_02_d02",
+              "speaker": "friend",
+              "text": "次回で死ぬんかい！！\nギャハハハ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.38,
+                "y": 0.1,
+                "w": 0.22,
+                "h": 0.75,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.45,
+                  "y": 0.75,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "p007_02_d03",
+              "speaker": "toru_child",
+              "text": "タイトルで\nバラすなよ！！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.15,
+                "y": 0.15,
+                "w": 0.2,
+                "h": 0.65,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.22,
+                  "y": 0.72,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_03",
+          "direction": "回想が明け、スマホの暗い画面を見つめながらポツリと独白するトオル。",
+          "visual": {
+            "character": "toru",
+            "shot": "closeup",
+            "pose": "outside convenience store under street lamp, looking down at silent smartphone screen with faint gentle smile",
+            "expression": "hesitate",
+            "prompt": "toru, 20-year-old Japanese young man, standing outside under street lamp, faint lonely nostalgic smile looking at dark smartphone screen, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7070301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.3,
+            "flip": false
+          },
+          "background": {
+            "type": "night"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p007_03_d01",
+              "speaker": "toru",
+              "text": "……昔は、\nタイトルで堂々と\n死んでたのになあ。",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.73,
+                "y": 0.08,
+                "w": 0.21,
+                "h": 0.72,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.7,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_008",
+      "scene_id": "scene_p008",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p008_01",
+          "direction": "深夜0時、公式アカウントが重大告知『次号、最終回』を投稿する。",
+          "visual": {
+            "character": "narrator",
+            "shot": "wide",
+            "pose": "official publisher urgent notice banner",
+            "expression": "neutral",
+            "prompt": "narrator, official digital announcement banner, bold formal notice layout, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7080101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "tone"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p008_01_d01",
+              "speaker": "narrator",
+              "text": "【重要なお知らせ】\n『星霜のレガリア』は、\n次号にて最終回を\n迎えます。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.7,
+                "y": 0.08,
+                "w": 0.24,
+                "h": 0.82,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p008_02",
+          "direction": "自警団が狂乱状態でキーボードを叩き割り、最終回告知すらネタバレと激昂する。",
+          "visual": {
+            "character": "jikeidan",
+            "shot": "closeup",
+            "pose": "extreme apocalyptic rage, screaming eyes wide behind glasses, bashing computer keyboard with trembling fists",
+            "expression": "serious",
+            "prompt": "jikeidan, 20-year-old Japanese male otaku, extreme apocalyptic rage, screaming eyes wide behind glasses, bashing computer keyboard with trembling fists, spit flying, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7080201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.35,
+            "flip": false
+          },
+          "background": {
+            "type": "gradient"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p008_02_d01",
+              "speaker": "jikeidan",
+              "text": "『最終回』自体が\n最悪のネタバレだ！！\n伏字にしろ！！\n『終わる』とすら\n言うなァ！！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.68,
+                "y": 0.06,
+                "w": 0.26,
+                "h": 0.88,
+                "shape": "burst",
+                "tail": {
+                  "x": 0.52,
+                  "y": 0.78,
+                  "style": "zigzag"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p008_03",
+          "direction": "暗闇の自室で静止するトオル。黒塗りの四角だけが流れる静まり返ったタイムライン。",
+          "visual": {
+            "character": "toru",
+            "shot": "medium",
+            "pose": "sitting in pitch black room, blank unblinking expression, absolute silence, solid black bar shapes floating in dark void",
+            "expression": "hesitate",
+            "prompt": "toru, 20-year-old Japanese young man, sitting in pitch black room, blank unblinking expression, absolute silence, solid black bar shapes floating in dark void, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "seed": 7080301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1.1,
+            "flip": false
+          },
+          "background": {
+            "type": "night"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p008_03_d01",
+              "speaker": "toru",
+              "text": "…………",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.75,
+                "y": 0.12,
+                "w": 0.18,
+                "h": 0.45,
+                "shape": "thought",
+                "tail": {
+                  "x": 0.65,
+                  "y": 0.55,
+                  "style": "dots"
+                }
+              }
+            },
+            {
+              "id": "p008_03_d02",
+              "speaker": "narrator",
+              "text": "完全防壁は、\n作品の呼吸すら\n遮断した。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.25,
+                "y": 0.15,
+                "w": 0.22,
+                "h": 0.65,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    }
+  ]
+}

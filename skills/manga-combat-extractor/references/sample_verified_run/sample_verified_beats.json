@@ -1,0 +1,38 @@
+{
+  "scene_id": "scene_verified_ep01_p01",
+  "tactical_context": "静寂な放課後の教室で、想定外の来訪者を感知した瞬間のサスペンス。",
+  "beats": [
+    {
+      "beat_id": "beat_01",
+      "actor": "char_mio",
+      "action_type": "perception",
+      "tactical_intent": "平穏な日常空間から、異変の察知への心理移行",
+      "information_state": {
+        "actor_awareness": "一人きりだと思っていた教室で物音を感知",
+        "opponent_awareness": "ドアの外の人物は相手の気付きを未確認",
+        "reader_awareness": "静寂から一転して緊張状態を把握"
+      },
+      "panel_mapping": {
+        "mapping_type": "one_to_one",
+        "panel_ids": ["P01_01"],
+        "breakdown_explanation": "上段の引き1コマで状況と初期状態を設定"
+      }
+    },
+    {
+      "beat_id": "beat_02",
+      "actor": "char_mio",
+      "action_type": "tactical_analysis",
+      "tactical_intent": "迫り来る危険の兆候を注視し、警戒態勢に入る",
+      "information_state": {
+        "actor_awareness": "ドアノブの微動から侵入者の存在を確信",
+        "opponent_awareness": "ドアノブを回している最中",
+        "reader_awareness": "mioの驚きの表情とドアノブの微動を同時に見せられ、サスペンスが高まる"
+      },
+      "panel_mapping": {
+        "mapping_type": "one_to_many",
+        "panel_ids": ["P01_02", "P01_03"],
+        "breakdown_explanation": "警戒する主体の表情（P01_02）と、警戒対象の物理的微動（P01_03）の2コマに分解"
+      }
+    }
+  ]
+}

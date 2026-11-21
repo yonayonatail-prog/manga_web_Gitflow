@@ -1,0 +1,96 @@
+{
+  "test_type": "Test A (single character sheet reference, zero human intervention)",
+  "endpoint_id": "6tign8cgzbemn8",
+  "model": "Qwen/Qwen-Image-Edit-2511",
+  "condition": "condition_A",
+  "items": [
+    {
+      "condition": "condition_A",
+      "panel_id": "a_p01_03",
+      "character": "sukiko",
+      "reference_sheet": "好き子.png",
+      "seed": 10103,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring the character from Image 1. Preserve the character's facial features, hairstyle, and clothing from Image 1. Shot: closeup. Direction: 佐藤（好き子）の顔が真っ赤になり硬直している。冷や汗が伝う。 Pose: 肩をすくめ書類を胸に強く抱きしめてうつむき加減に硬直. Expression: 頬を真っ赤にして冷や汗を浮かべ、パニックで瞳が揺れる羞恥の極み. Background: inside a modern Japanese office elevator. Clean Japanese manga ink line art, screentone shading, expressive face, single character only. No text, no speech bubbles, no character sheet layout, no annotations, no panel borders.",
+      "job_id": "b126e75e-0c90-457f-8f21-529e88e4e2da-e2",
+      "status": "COMPLETED",
+      "worker_id": "hk17cp5xtfhcxt",
+      "delay_time_ms": 30916,
+      "execution_time_ms": 27948,
+      "wall_elapsed_s": 62.04,
+      "output_file": "a_p01_03.png",
+      "error": null,
+      "output_size": [
+        768,
+        1024
+      ],
+      "grayscale_guard_applied": true
+    },
+    {
+      "condition": "condition_A",
+      "panel_id": "a_p02_02",
+      "character": "ore",
+      "reference_sheet": "俺.png",
+      "seed": 10202,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring the character from Image 1. Preserve the character's facial features, hairstyle, and clothing from Image 1. Shot: closeup. Direction: 俺の激しい葛藤。好きな女を救うために名乗り出るべきか悩む。 Pose: ネクタイの結び目に手をやり汗を垂らしながら苦悶. Expression: 焦燥と決意の間で揺れる深刻な顔. Background: inside a modern Japanese office elevator. Clean Japanese manga ink line art, screentone shading, expressive face, single character only. No text, no speech bubbles, no character sheet layout, no annotations, no panel borders.",
+      "job_id": "8e93ad6e-a616-4eda-837c-39e331cba8d7-e2",
+      "status": "COMPLETED",
+      "worker_id": "hk17cp5xtfhcxt",
+      "delay_time_ms": 2415,
+      "execution_time_ms": 27528,
+      "wall_elapsed_s": 33.59,
+      "output_file": "a_p02_02.png",
+      "error": null,
+      "output_size": [
+        768,
+        1024
+      ],
+      "grayscale_guard_applied": true
+    },
+    {
+      "condition": "condition_A",
+      "panel_id": "a_p04_01",
+      "character": "ore",
+      "reference_sheet": "俺.png",
+      "seed": 10501,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Pose and framing: closeup shot, single male character only, eyes squeezed shut tightly, head slightly bowed forward, mouth wide open shouting desperately in agony, hands clasped or tensed near chest. Facial expression: heavy sweat drops pouring down face and forehead, frantic agonizing expression. Background: inside a modern Japanese office elevator with plain brushed metal doors, handrails, and unlit neutral button panel, NO glowing displays, NO numbers, NO text. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "job_id": "6bf1f220-815b-4c09-ae1f-4b956acc4ab3-e1",
+      "status": "COMPLETED",
+      "worker_id": "hk17cp5xtfhcxt",
+      "delay_time_ms": 58484,
+      "execution_time_ms": 17044,
+      "wall_elapsed_s": 24.54,
+      "output_file": "a_p04_01.png",
+      "error": null,
+      "output_size": [
+        768,
+        1024
+      ],
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, speech bubbles, Japanese text, arrows, labels, annotations, caption",
+      "raw_max_rgb_chroma_before_grayscale_guard": 21,
+      "remedy_pass": true,
+      "grayscale_guard_applied": true
+    },
+    {
+      "condition": "condition_A",
+      "panel_id": "a_p05_03",
+      "character": "sukiko",
+      "reference_sheet": "好き子.png",
+      "seed": 10503,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring the character from Image 1. Preserve the character's facial features, hairstyle, and clothing from Image 1. Shot: closeup. Direction: 佐藤が涙目で顔を上げ、叫んで自分の罪を告白する。 Pose: 涙を目に溜めたまま顔をまっすぐ上げ、決死の覚悟で叫ぶ. Expression: 涙を浮かべ顔を真っ赤にしながら悲痛に叫ぶ表情. Background: 日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし. Clean Japanese manga ink line art, screentone shading, expressive face, single character only. No text, no speech bubbles, no character sheet layout, no annotations, no panel borders.",
+      "job_id": "725c0488-7474-46cb-84cf-e9f82cbc9336-e2",
+      "status": "COMPLETED",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 36425,
+      "execution_time_ms": 27799,
+      "wall_elapsed_s": 69.51,
+      "output_file": "a_p05_03.png",
+      "error": null,
+      "output_size": [
+        768,
+        1024
+      ],
+      "grayscale_guard_applied": true
+    }
+  ],
+  "pipeline_version": "test_a_compiler_v2_sanitized_plus_grayscale_guard"
+}

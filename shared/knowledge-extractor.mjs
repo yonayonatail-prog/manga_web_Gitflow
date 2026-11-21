@@ -150,7 +150,7 @@ function detectOperations(unit) {
   if (JSON.stringify(before.balloon?.tail ?? null) !== JSON.stringify(after.balloon?.tail ?? null)) ops.push('balloon_tail_change');
 
   for (const field of unit.inferredDiffFields ?? []) {
-    if (['visual_shot', 'visual_pose', 'visual_expression', 'background_transform', 'asset_transform', 'layers', 'layout_slot', 'prompt', 'generation_parameters', 'asset_file'].includes(field)) {
+    if (['visual_shot', 'visual_pose', 'visual_expression', 'background_transform', 'asset_transform', 'layers', 'layout_slot', 'composition_tree', 'composition_gutter', 'prompt', 'generation_parameters', 'asset_file'].includes(field)) {
       ops.push(field);
     }
   }
@@ -217,7 +217,7 @@ export function classifyKnowledgeCandidate(unit) {
   }
 
   const compFields = (unit.inferredDiffFields ?? []).filter(f =>
-    ['visual_shot', 'visual_pose', 'visual_expression', 'background_transform', 'asset_transform', 'layers', 'layout_slot', 'panel_create'].includes(f)
+    ['visual_shot', 'visual_pose', 'visual_expression', 'background_transform', 'asset_transform', 'layers', 'layout_slot', 'composition_tree', 'composition_gutter', 'panel_create'].includes(f)
   );
   if (compFields.length) {
     scores.composition += 2 + compFields.length;
@@ -793,13 +793,14 @@ export function extractKnowledgeCandidates(beforeMaster, afterMaster, options = 
 
     // パネル単位（構図・背景配置・プロンプト等）の変更抽出
     if (panelLevelDiffs.length > 0) {
+      const panelHumanNote = typeof newPanel.direction_note === 'string' && newPanel.direction_note.trim() ? newPanel.direction_note : null;
       const unitContext = {
         scope: 'panel',
         panelId: panelDiff.panelId,
         pageId: panelDiff.pageId,
         dialogueId: null,
         speakerName: panelDiff.characterName,
-        humanNote: null,
+        humanNote: panelHumanNote,
         inferredDiffFields: panelLevelDiffs.filter(d => !d.isExplicitIntent).map(d => d.field),
         before: oldPanel ? { visual: oldPanel.visual, layout: oldPanel.layout, background: oldPanel.background } : null,
         after: { visual: newPanel.visual, layout: newPanel.layout, background: newPanel.background }
@@ -816,14 +817,14 @@ export function extractKnowledgeCandidates(beforeMaster, afterMaster, options = 
         classification_signals: classification.signals,
         status: 'hypothesis',
         rule_strength: 'reference_candidate',
-        intent: `(人間メモ未記入 · 推定理由: ${inferredReasonSummary})`,
+        intent: panelHumanNote ?? `(人間メモ未記入 · 推定理由: ${inferredReasonSummary})`,
         intent_sources: {
           human_explicit: {
-            present: false,
+            present: Boolean(panelHumanNote),
             origin: 'human_explicit',
             inferred: false,
-            field: 'direction_note',
-            text: null
+            field: 'panel_direction_note',
+            text: panelHumanNote
           },
           inferred_from_diff: {
             origin: 'inferred_from_diff',

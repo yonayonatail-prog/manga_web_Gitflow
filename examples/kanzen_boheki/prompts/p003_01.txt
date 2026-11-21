@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+自警団：Japanese young man in early 20s, neat short hair, round glasses, wearing buttoned collared shirt, smug triumphant expression, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：proud and confident, smug triumphant smile
+ポーズ：holding up a large printed manifesto document board with both hands, presenting it proudly
+カメラ：ミディアムショット
+演出：自警団が自主的に作成・更新し続ける長大な感想マナー憲章を堂々と誇示する。
+追加指示：Foreground glasses young man holding large manifesto document, proud smirk, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+abstract digital presentation backdrop, sparkling comic enthusiasm tones
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：技の有無すらダメなのかよ（blank shocked expression, white blank eyes, deadpan disbelief）
+次のコマ：存在証明しか許されない憲章（なし（無機質））
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

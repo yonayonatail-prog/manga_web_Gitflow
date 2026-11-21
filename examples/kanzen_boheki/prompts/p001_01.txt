@@ -1,0 +1,25 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy casual dark hair, casual t-shirt, relatable appearance, expressive exasperated eyes, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：bewildered and exasperated
+ポーズ：sitting at computer desk in dark room, face illuminated from below by monitor, staring in disbelief
+カメラ：ミディアムショット
+演出：深夜0時05分、人気漫画の最新話配信直後。自室のPC前で画面を見つめるトオル。画面上のタイムラインは伏字や黒塗りバーで埋め尽くされている。
+追加指示：Foreground young man in t-shirt illuminated by PC screen light, dark bedroom background, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+dark modern bedroom at night, glowing computer monitor with abstract black bars and redacted lines, desk with mouse and keyboard
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+次のコマ：「新技エグい」と感想ポスト
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

@@ -455,12 +455,12 @@ export function populateBalloonSVG(svg, geometry) {
 /**
  * Generates an inline SVG string for miniature shape buttons in Studio UI.
  */
-export function balloonIconHTML(shapeId, { width = 34, height = 22 } = {}) {
+export function balloonIconHTML(shapeId, { width = 20, height = 13, strokeWidth = 2.8 } = {}) {
   const meta = BALLOON_SHAPE_META.find((item) => item.id === shapeId) ?? BALLOON_SHAPE_META[0];
   if (meta.id === 'none') {
-    return `<svg class="balloon-shape-icon" width="${width}" height="${height}" viewBox="0 0 46 30" aria-hidden="true"><rect x="4" y="3" width="38" height="24" rx="3" fill="#fffefa" stroke="#555" stroke-width="1.8" stroke-dasharray="4 3"/><text x="23" y="19" text-anchor="middle" font-size="11" fill="#444" font-family="serif">文</text></svg>`;
+    return `<svg class="balloon-shape-icon" width="${width}" height="${height}" viewBox="0 0 46 30" aria-hidden="true"><rect x="4" y="3" width="38" height="24" rx="3" fill="#fffefa" stroke="#555" stroke-width="2.4" stroke-dasharray="4 3"/><text x="23" y="19" text-anchor="middle" font-size="11" fill="#444" font-family="serif">文</text></svg>`;
   }
-  const geometry = buildBalloonGeometry({ shape: meta.id, width: 46, height: 30, tail: meta.iconTail, strokeWidth: 2.2 });
+  const geometry = buildBalloonGeometry({ shape: meta.id, width: 46, height: 30, tail: meta.iconTail, strokeWidth });
   const body = geometry.elements
     .map((el) => `<${el.tag} ${Object.entries(el.attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`)
     .join('');

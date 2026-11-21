@@ -1,0 +1,113 @@
+{
+  "scene_id": "scene_sample_tactical_turn",
+  "verification": {
+    "source_verified": false,
+    "visual_verified": false,
+    "verifier_notes": "【P1監査検出】HUNTER×HUNTER No.108（ヨークシン編）とヒソカvsカストロ戦（天空闘技場編 No.51-55）の書誌情報不一致を検出。さらに原画像未確認のため visual_verified: false。実証済み扱いを禁止し保留。"
+  },
+  "source": {
+    "work_title": "HUNTER×HUNTER",
+    "author": "冨樫義博",
+    "chapter": "No.108「9月3日 その4」",
+    "page_range": "14-15",
+    "media_type": "print"
+  },
+  "pages": [
+    {
+      "page_number": 14,
+      "panels": [
+        {
+          "panel_id": "P14_01",
+          "rect_ratio": [0.0, 0.0, 1.0, 0.28],
+          "shot": "wide",
+          "angle": "eye",
+          "subjects": [
+            { "entity_id": "char_a", "part": "全身", "pose": "間合い約5m、左手を前に突き出し直立", "gaze_direction": "left" },
+            { "entity_id": "char_b", "part": "全身", "pose": "正面で身構える、重心が低い", "gaze_direction": "right" }
+          ],
+          "actions_observed": [
+            "両者の間に静止した砂埃の描写",
+            "コマ下部に「間合い」を示す横方向の空白"
+          ],
+          "text_elements": [
+            { "text_type": "narration", "raw_text": "互いの間合いはおよそ五メートル…", "balloon_shape": "box", "speaker_visual": "none" }
+          ],
+          "composition_features": ["水平二分割", "背景は闘技場の観客席（トーン処理）"]
+        },
+        {
+          "panel_id": "P14_02",
+          "rect_ratio": [0.55, 0.28, 0.45, 0.36],
+          "shot": "closeup",
+          "angle": "low",
+          "subjects": [
+            { "entity_id": "char_b", "part": "顔面と瞳", "pose": "歯を食いしばり瞳が凝視している", "gaze_direction": "right" }
+          ],
+          "actions_observed": [
+            "額に浮かぶ汗の粒が3点",
+            "視線の集中線がコマ右方向へ放射"
+          ],
+          "text_elements": [
+            { "text_type": "thought", "raw_text": "（手元…！ 次の攻撃の手順に入る気か…！？）", "balloon_shape": "thought", "speaker_visual": "char_b" }
+          ],
+          "composition_features": ["黒ベタ背景", "集中線"]
+        },
+        {
+          "panel_id": "P14_03",
+          "rect_ratio": [0.0, 0.28, 0.55, 0.36],
+          "shot": "detail_insert",
+          "angle": "eye",
+          "subjects": [
+            { "entity_id": "char_a", "part": "右手元", "pose": "トランプカードの端を親指と人差し指で挟む", "gaze_direction": "unspecified" }
+          ],
+          "actions_observed": [
+            "手首の関節が下向きにわずかに曲がっている",
+            "カードの表面に細いスピード線が1本"
+          ],
+          "text_elements": [],
+          "composition_features": ["無言コマ", "白ベタ無背景", "手元の被写界深度強調"]
+        },
+        {
+          "panel_id": "P14_04",
+          "rect_ratio": [0.0, 0.64, 1.0, 0.36],
+          "shot": "detail_insert",
+          "angle": "high",
+          "subjects": [
+            { "entity_id": "char_a", "part": "右手元・連続", "pose": "カードの影が指先から消え、指の形が変化", "gaze_direction": "unspecified" }
+          ],
+          "actions_observed": [
+            "手首の角度が上向きに返されている",
+            "オノマトペ「スッ」が小さく指先に配置"
+          ],
+          "text_elements": [
+            { "text_type": "sfx", "raw_text": "スッ", "balloon_shape": "none", "speaker_visual": "none" }
+          ],
+          "composition_features": ["極小オノマトペ", "横長断ち切りコマ（ページ最下段）"]
+        }
+      ]
+    },
+    {
+      "page_number": 15,
+      "panels": [
+        {
+          "panel_id": "P15_01",
+          "rect_ratio": [0.0, 0.0, 1.0, 0.55],
+          "shot": "wide",
+          "angle": "high",
+          "subjects": [
+            { "entity_id": "char_b", "part": "上半身背面", "pose": "虚空の前方へ向けて右ストレートを空振り", "gaze_direction": "right" },
+            { "entity_id": "char_a", "part": "全身", "pose": "char_bの背後至近距離に無音で着地", "gaze_direction": "down" }
+          ],
+          "actions_observed": [
+            "char_bの前方に強烈な突風のオノマトペ「ドッ」",
+            "char_aの周囲には衝撃波なし（無音移動）"
+          ],
+          "text_elements": [
+            { "text_type": "sfx", "raw_text": "ドッ", "balloon_shape": "none", "speaker_visual": "none" },
+            { "text_type": "thought", "raw_text": "（消えた…！？ 後ろ…！？）", "balloon_shape": "flash", "speaker_visual": "char_b" }
+          ],
+          "composition_features": ["めくり直後の大ゴマ", "対角線の強烈な落差構図"]
+        }
+      ]
+    }
+  ]
+}

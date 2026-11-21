@@ -82,10 +82,19 @@ test('dialogue balloons render in top-level dialogue layer for overflow beyond p
   assert.ok(rendererCode.includes("node('div','panel-dialogue-group')"), 'panel-dialogue-group must be created');
   assert.ok(rendererCode.includes('section.append(dialogueLayer)'), 'dialogueLayer must be appended to section to be on top');
 
-  // Verify CSS rules
+  // Verify CSS rules: dialogue layer must be above selected panels (z-index: 30 / 35)
   const css = await readFile(new URL('../public/manga.css', import.meta.url), 'utf8');
-  assert.match(css, /\.manga-dialogue-layer\{[^}]*z-index:10/);
+  assert.match(css, /\.manga-dialogue-layer\{[^}]*z-index:50/);
   assert.match(css, /\.panel-dialogue-group\{[^}]*overflow:visible/);
+});
+
+test('dialogue layer is rendered above selected panels and breakout characters', async () => {
+  const css = await readFile(new URL('../public/manga.css', import.meta.url), 'utf8');
+  const dialogueZ = Number(css.match(/\.manga-dialogue-layer\{[^}]*z-index:(\d+)/)?.[1] ?? 0);
+  const selectedPanelZ = Number(css.match(/\.editor-view\s+\.manga-panel\.selected\{[^}]*z-index:(\d+)/)?.[1] ?? 0);
+  const breakoutSelectedZ = Number(css.match(/\.editor-view\s+\.manga-panel\.selected\.has-breakout\{[^}]*z-index:(\d+)/)?.[1] ?? 0);
+  assert.ok(dialogueZ > selectedPanelZ, `dialogue layer z-index (${dialogueZ}) must be higher than selected panel (${selectedPanelZ})`);
+  assert.ok(dialogueZ > breakoutSelectedZ, `dialogue layer z-index (${dialogueZ}) must be higher than breakout selected panel (${breakoutSelectedZ})`);
 });
 
 test('dialogue balloon coordinates support crossing panel boundaries (negative x/y and out-of-panel positions)', () => {

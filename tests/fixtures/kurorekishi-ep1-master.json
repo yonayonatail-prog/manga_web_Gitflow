@@ -1,0 +1,2657 @@
+{
+  "schema_version": "1.0",
+  "title": "黒歴史回収課",
+  "subtitle": "第1話 配属先",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery",
+    "text": {
+      "font_size": 11,
+      "line_height": 1.3,
+      "font_family": "sans-serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "nao",
+      "name": "ナオ",
+      "prompt": "Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart"
+    },
+    {
+      "id": "aoi",
+      "name": "白瀬葵",
+      "prompt": "Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart"
+    },
+    {
+      "id": "maou",
+      "name": "魔王",
+      "prompt": "Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face"
+    },
+    {
+      "id": "shopkeeper",
+      "name": "古本屋の店主",
+      "prompt": "Elderly Japanese man in late 60s, gentle smiling face with laugh wrinkles, wearing shop apron and glasses, warm neighborhood bookseller"
+    },
+    {
+      "id": "old_woman",
+      "name": "おばあさん",
+      "prompt": "Elderly Japanese woman in 70s carrying colorful grocery shopping bags, casual neighborhood attire, calm ordinary pedestrian"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_office_intro",
+      "direction": "黒歴史回収課の静かな事務室。ナオが配属初日の挨拶をし、葵から部署の奇妙な業務内容について説明を受ける。"
+    },
+    {
+      "id": "scene_shopping_street",
+      "direction": "下町ののどかな商店街、古本屋の前。段ボール箱の前に陣取る小さな魔王と、ナオ・葵の対話。"
+    },
+    {
+      "id": "scene_office_outro",
+      "direction": "夕方の黒歴史回収課事務室。事件解決後の初日報告書を書くナオと、予想外のオチ。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "establish_then_react",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.58,
+          "b": 0.58,
+          "c": [
+            {
+              "t": "leaf",
+              "panel_id": "p001_01"
+            },
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p001_03"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p001_02"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 0.3
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p001_01_d01",
+              "speaker": "nao",
+              "text": "失礼します",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.75,
+                "y": 0.1,
+                "w": 0.18,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.65
+                }
+              }
+            },
+            {
+              "id": "p001_01_d02",
+              "speaker": "nao",
+              "text": "配属通知にあった名前。『黒歴史回収課』。怪異から市民を守りたくて志望したはずなのに――",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.08,
+                "y": 0.1,
+                "w": 0.28,
+                "h": 0.75,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_02",
+          "direction": "事務室の全景。机が4つ、くたびれたソファ、手書きメモの貼られたコピー機。奥の席に女性が一人だけいる。",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "standing frozen inside room doorway, looking around in surprise",
+            "expression": "perplexed and hesitant",
+            "prompt": "Foreground nao only, young man in suit looking around quiet office room, surprised expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10102,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0.32,
+              "w": 0.48,
+              "h": 0.68
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p001_02_d01",
+              "speaker": "nao",
+              "text": "……一人？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.55,
+                "y": 0.15,
+                "w": 0.3,
+                "h": 0.4,
+                "shape": "thought"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_03",
+          "direction": "奥のデスクから顔を上げ、穏やかに微笑んで会釈する白瀬葵。胸元の職員証にはレトロなマスコット飾り。",
+          "visual": {
+            "character": "aoi",
+            "shot": "closeup",
+            "pose": "sitting at desk, looking up and gently bowing with warm smile",
+            "expression": "warm gentle smile",
+            "prompt": "Foreground aoi only, young woman in beige cardigan sitting at desk smiling warmly, touching employee badge with cute mascot, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10103,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.32,
+              "w": 0.5,
+              "h": 0.68
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p001_03_d01",
+              "speaker": "aoi",
+              "text": "あ、今日から配属のナオさんですね。\n葵です。よろしくお願いします",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.58,
+                "y": 0.08,
+                "w": 0.34,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.45,
+                  "y": 0.75
+                }
+              }
+            },
+            {
+              "id": "p001_03_d02",
+              "speaker": "nao",
+              "text": "はい！ ナオです！\n今日からよろしくお願いします！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.08,
+                "y": 0.25,
+                "w": 0.32,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0,
+                  "y": 0.9
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_002",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "dialogue_exchange",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.5,
+          "b": 0.5,
+          "c": [
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p002_02"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p002_01"
+                }
+              ]
+            },
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p002_04"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p002_03"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p002_01",
+          "direction": "葵が薄いファイルをナオの前に置き、穏やかに説明を始める。",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "sitting across desk, placing thin folder on table, calm explaining gesture",
+            "expression": "calm pleasant expression",
+            "prompt": "Foreground aoi only, woman in cardigan placing document folder on office table, talking politely, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0,
+              "w": 0.48,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p002_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_01_d01",
+              "speaker": "aoi",
+              "text": "先に仕事の説明をしますね。\n簡単に言うと、昔の自分を思い出したくない人を助ける仕事です",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.124954240390482,
+                "y": 0.08331163759437646,
+                "w": 0.33,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5859567957041291,
+                  "y": 0.3762684671298744
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_02",
+          "direction": "ナオが怪訝そうに尋ね、葵が真顔でとんでもないことを言う。",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "looking directly with serene deadpan smile",
+            "expression": "serene mild gaze",
+            "prompt": "Foreground aoi only, woman smiling calmly across table, soft atmosphere, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10202,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0.5,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p002_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_02_d01",
+              "speaker": "nao",
+              "text": "カウンセリングですか？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.5836180597925564,
+                "y": 0.50488935173132,
+                "w": 0.28,
+                "h": 0.48,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.9496984365175244,
+                  "y": 0.7586629979359791
+                }
+              }
+            },
+            {
+              "id": "p002_02_d02",
+              "speaker": "aoi",
+              "text": "そういう日もありますけど……違う日は、昔の自分が歩いていたりします",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0,
+                "y": 0.025071595938557734,
+                "w": 0.35,
+                "h": 0.44,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.3409972991838559,
+                  "y": 0.43225045610168916
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_03",
+          "direction": "ナオの呆然とした表情。その時、机の上の固定電話が鳴り響く。",
+          "visual": {
+            "character": "nao",
+            "shot": "closeup",
+            "pose": "blinking blankly in confusion, frozen face",
+            "expression": "baffled sweatdrop",
+            "prompt": "Foreground nao only, young man with sweatdrop on temple looking completely baffled, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10203,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0.52,
+              "w": 0.48,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p002_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_03_d01",
+              "speaker": "nao",
+              "text": "……歩く、んですか？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.7241915802318487,
+                "y": 0.09719691052677254,
+                "w": 0.22,
+                "h": 0.34,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5585723001830385,
+                  "y": 0.35561919638982903
+                }
+              }
+            },
+            {
+              "id": "p002_03_d02",
+              "speaker": "aoi",
+              "text": "すみません、ちょっと失礼しますね",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0,
+                "y": 0.44999999999999996,
+                "w": 0.38,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0,
+                  "y": 0.7
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "p002_03_sfx01",
+              "text": "プルルルッ",
+              "x": 0.41130762850823677,
+              "y": 0.5069362158834505,
+              "w": 0.24,
+              "h": 0.18,
+              "rotation": 3,
+              "font_family": "rock"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_04",
+          "direction": "受話器を置き鞄を手にした葵が、ナオを急遽現場へ誘う。平然と魔王の出現を告げる。",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "standing with shoulder bag ready, urgent yet serene look",
+            "expression": "composed gentle seriousness",
+            "prompt": "Foreground aoi only, woman holding handbag standing up ready to depart office, looking back at colleague, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10204,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.52,
+              "w": 0.5,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p002_04.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p002_04_d01",
+              "speaker": "aoi",
+              "text": "古本屋の前に怪異が出たそうです。魔王だそうです",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.62,
+                "y": 0,
+                "w": 0.38,
+                "h": 0.58,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.45,
+                  "y": 0.6
+                }
+              }
+            },
+            {
+              "id": "p002_04_d02",
+              "speaker": "nao",
+              "text": "魔王ッ!?\n大きさの問題なんですか!?",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.22390482001220258,
+                "y": 0.44999999999999996,
+                "w": 0.32,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0,
+                  "y": 0.7
+                }
+              }
+            },
+            {
+              "id": "p002_04_d03",
+              "speaker": "aoi",
+              "text": "小さい魔王です。見れば分かります",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.08,
+                "w": 0.22,
+                "h": 0.45,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.2,
+                  "y": 0.5
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_003",
+      "scene_id": "scene_shopping_street",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "establish_then_react",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.58,
+          "b": 0.58,
+          "c": [
+            {
+              "t": "leaf",
+              "panel_id": "p003_01"
+            },
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p003_03"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p003_02"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p003_01",
+          "direction": "平和な商店街の古本屋の前。腰丈の小さな魔王が、古本の箱の前で偉そうに腕組みしている。薄い黒い靄が漂う。",
+          "visual": {
+            "character": "maou",
+            "shot": "wide",
+            "pose": "standing pompously with arms crossed in front of cardboard book boxes, dramatic stance",
+            "expression": "arrogant evil grin",
+            "prompt": "Foreground maou only, small chibi demon lord with oversized helmet and cape crossing arms proudly on street, dark smoky mist curling from body, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10301,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 0.4
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p003_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p003_01_d01",
+              "speaker": "maou",
+              "text": "我が名は、漆黒の――",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.08,
+                "w": 0.22,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.62,
+                  "y": 0.7
+                }
+              }
+            },
+            {
+              "id": "p003_01_d02",
+              "speaker": "nao",
+              "text": "黒いマントに角の兜、腰には紙の剣。体から薄い靄が出ている……本当に魔王だ!?",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.1,
+                "w": 0.28,
+                "h": 0.75,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_02",
+          "direction": "買い物袋を持ったおばあさんが通る。魔王は名乗りを中断してサッと横へ道を譲る。",
+          "visual": {
+            "character": "old_woman",
+            "shot": "medium",
+            "pose": "walking past briskly holding grocery bag, paying little heed",
+            "expression": "cheerful neutral face",
+            "prompt": "Foreground old_woman only, elderly lady walking along sidewalk, small demon lord politely sidestepping to clear the way, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10302,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0.42,
+              "w": 0.48,
+              "h": 0.58
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p003_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p003_02_d01",
+              "speaker": "old_woman",
+              "text": "悪いねえ、ちょっと通るよ",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.65,
+                "y": 0.549380398686566,
+                "w": 0.35,
+                "h": 0.45,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.829293003686246,
+                  "y": 0.4731242954751896
+                }
+              }
+            },
+            {
+              "id": "p003_02_d02",
+              "speaker": "maou",
+              "text": "……我が名は、漆黒の――",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.01590922052513899,
+                "y": 0.4981261485062447,
+                "w": 0.38,
+                "h": 0.48,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.40056289846204984,
+                  "y": 0.5049966349036148
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_03",
+          "direction": "古本屋の店主が温かいお茶の紙コップを差し出す。魔王が素直に両手で受け取っている。",
+          "visual": {
+            "character": "shopkeeper",
+            "shot": "medium",
+            "pose": "offering steaming paper cup with friendly apron, smiling kindly",
+            "expression": "good-natured smile",
+            "prompt": "Foreground shopkeeper only, elderly bookstore keeper in apron offering paper cup of hot tea to small demon lord who takes it politely with both hands, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10303,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.42,
+              "w": 0.5,
+              "h": 0.58
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p003_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p003_03_d01",
+              "speaker": "shopkeeper",
+              "text": "お茶飲む？ 温かいの、冷たいの？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0,
+                "w": 0.36,
+                "h": 0.48,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.49308845385394007,
+                  "y": 0.26312217858372755
+                }
+              }
+            },
+            {
+              "id": "p003_03_d02",
+              "speaker": "maou",
+              "text": "我は人の施しなど……温かいので",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.268400741403795,
+                "y": 0.52,
+                "w": 0.38,
+                "h": 0.48,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6676939811457578,
+                  "y": 0.6093736184254073
+                }
+              }
+            },
+            {
+              "id": "p003_03_d03",
+              "speaker": "nao",
+              "text": "受け取るんだ……",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.40454355558451166,
+                "y": 0,
+                "w": 0.24,
+                "h": 0.3,
+                "shape": "thought"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_004",
+      "scene_id": "scene_shopping_street",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "dialogue_exchange",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.5,
+          "b": 0.5,
+          "c": [
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p004_02"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p004_01"
+                }
+              ]
+            },
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p004_04"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p004_03"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p004_01",
+          "direction": "店主が困り顔で説明し、魔王が両手でお茶の紙コップを持ったまま意地を張る。",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "holding paper cup with both hands, shouting defiantly with puffed chest",
+            "expression": "stubborn shouting",
+            "prompt": "Foreground maou only, chibi demon lord holding steaming paper cup stubbornly, bookstore keeper scratching head beside him, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10401,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0,
+              "w": 0.48,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p004_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_01_d01",
+              "speaker": "shopkeeper",
+              "text": "箱を片づけようとすると怒るんですよ",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.6599999999999999,
+                "y": 0.4545086788900093,
+                "w": 0.34,
+                "h": 0.45,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.8524915208786561,
+                  "y": 0.33025122433344406
+                }
+              }
+            },
+            {
+              "id": "p004_01_d02",
+              "speaker": "maou",
+              "text": "ここは我が最後の砦だ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0,
+                "y": 0.34902014711895196,
+                "w": 0.4,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.4679616683284989,
+                  "y": 0.46836119916224145
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_02",
+          "direction": "葵がしゃがんで目線を魔王に合わせる。魔王は足元の黒いノートを指差す。",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "squatting down to eye level with gentle smile, listening attentively",
+            "expression": "kind gentle listening face",
+            "prompt": "Foreground aoi only, young woman crouching down talking to tiny demon lord who points to a black notebook on ground, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10402,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0.5,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p004_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_02_d01",
+              "speaker": "aoi",
+              "text": "こんにちは。黒歴史回収課の葵です。\n少しお話しできますか？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.5800000000000001,
+                "y": 0,
+                "w": 0.42,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5016610532617235,
+                  "y": 0.34508095504346137
+                }
+              }
+            },
+            {
+              "id": "p004_02_d02",
+              "speaker": "maou",
+              "text": "新入りか。ちょうどよい！\n我が騎士団も団員を募集しておる！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.017680219097474015,
+                "y": 0.35,
+                "w": 0.42,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5867538042739304,
+                  "y": 0.7035315314075115
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_03",
+          "direction": "ナオの鋭いツッコミに、魔王が堂々と胸を張ってマントを翻す。",
+          "visual": {
+            "character": "maou",
+            "shot": "closeup",
+            "pose": "proudly declaring with high chin, preparing to sweep black cape dramatically",
+            "expression": "pompous pride",
+            "prompt": "Foreground maou only, chibi demon lord grinning proudly with chin held high, dramatic flair, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10403,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0.52,
+              "w": 0.48,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p004_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_03_d01",
+              "speaker": "nao",
+              "text": "魔王なのに騎士団？ 兼任なんですか？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.6121903599755949,
+                "y": 0.5,
+                "w": 0.29,
+                "h": 0.45,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.8591216177936911,
+                  "y": 0.6128699305149903
+                }
+              }
+            },
+            {
+              "id": "p004_03_d02",
+              "speaker": "maou",
+              "text": "有能な者は役職を選ばぬ！\nこれは我らの誓いが記された聖典だ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0,
+                "y": 0,
+                "w": 0.45,
+                "h": 0.68,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5381940207443563,
+                  "y": 0.3612383927796581
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_04",
+          "direction": "勢いよく広げたマントが段ボールに引っかかり静止する魔王。葵がそっと外して褒め、魔王が赤面する。",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "cape snagged on cardboard corner, frozen awkwardly, blushing under helmet",
+            "expression": "embarrassed blushing",
+            "prompt": "Foreground maou only, tiny demon lord stuck by cape on cardboard box, woman gently untangling cloth while smiling warmly, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10404,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.52,
+              "w": 0.5,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p004_04.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p004_04_d01",
+              "speaker": "maou",
+              "text": "……誰か、外してくれぬか",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.6799999999999999,
+                "y": 0.48335068992449887,
+                "w": 0.32,
+                "h": 0.45,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.55
+                }
+              }
+            },
+            {
+              "id": "p004_04_d02",
+              "speaker": "aoi",
+              "text": "縁の模様、かわいいですね。\n線が一本ずつ違って好きです",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0,
+                "y": 0,
+                "w": 0.38,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.602196461256864,
+                  "y": 0.31679250195261655
+                }
+              }
+            },
+            {
+              "id": "p004_04_d03",
+              "speaker": "maou",
+              "text": "滅びの紋章だ……っ！\n（…………そうか）",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.17181208053691274,
+                "y": 0.44999999999999996,
+                "w": 0.26,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0,
+                  "y": 0.85
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_005",
+      "scene_id": "scene_shopping_street",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "build_to_reveal",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.5373076923076923,
+          "b": 0.5057142857142858,
+          "c": [
+            {
+              "t": "split",
+              "dir": "h",
+              "a": 0.6910879735218081,
+              "b": 0.6110376062356452,
+              "c": [
+                {
+                  "t": "split",
+                  "dir": "h",
+                  "a": 0.5,
+                  "b": 0.98,
+                  "c": [
+                    {
+                      "t": "split",
+                      "dir": "v",
+                      "a": 0.27115384615384613,
+                      "b": 0.5,
+                      "c": [
+                        {
+                          "t": "leaf",
+                          "panel_id": "p_c6afaf6e"
+                        },
+                        {
+                          "t": "leaf",
+                          "panel_id": "p005_01"
+                        }
+                      ]
+                    },
+                    {
+                      "t": "leaf",
+                      "panel_id": "p_0ce96d52"
+                    }
+                  ]
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p_15323fb4"
+                }
+              ]
+            },
+            {
+              "t": "split",
+              "dir": "h",
+              "a": 0.28,
+              "b": 0.5183575880342879,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p005_02"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p005_03"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p005_01",
+          "direction": "店主の言葉に、魔王が真剣な眼差しでノートを見つめながら頑なに拒絶する。",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10501,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0,
+              "w": 0.48,
+              "h": 0.38
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p005_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_01_d01",
+              "speaker": "shopkeeper",
+              "text": "でも、その箱は今日中に片づけたいんだよ",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.84,
+                "y": 0.1400835391724704,
+                "w": 0.16,
+                "h": 0.63,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.7,
+                  "y": 0.6
+                }
+              }
+            },
+            {
+              "id": "p005_01_d02",
+              "speaker": "maou",
+              "text": "ならぬ！ 我が盟友が現れるまでは、ここを動けぬ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.13226174892841558,
+                "y": 0,
+                "w": 0.18,
+                "h": 0.68,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.4519230769230769,
+                  "y": 0.36047778709136624
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p_c6afaf6e",
+          "direction": "",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          },
+          "motion": []
+        },
+        {
+          "id": "p_0ce96d52",
+          "direction": "",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          },
+          "motion": []
+        },
+        {
+          "id": "p_15323fb4",
+          "direction": "",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "looking down at notebook on ground, serious resolute gaze",
+            "expression": "solemn steadfast expression",
+            "prompt": "Foreground maou only, chibi demon lord looking at black notebook on ground with deeply loyal and resolute expression, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false
+          },
+          "background": {
+            "type": "white"
+          },
+          "effects": "none",
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          },
+          "motion": []
+        },
+        {
+          "id": "p005_02",
+          "direction": "魔王が自らの手でノートの表紙を開く。中には魔王と制服の少年の絵、『大人になっても、必ず迎えに来る』の文字。",
+          "visual": {
+            "character": "maou",
+            "shot": "closeup",
+            "pose": "tiny hands carefully opening worn notebook pages, pointing finger at illustration",
+            "expression": "reverent and hopeful",
+            "prompt": "Foreground maou only, pages of old middle school notebook opened, amateur drawing of demon lord alongside uniformed boy labeled 'Demon Lord Ally' with handwritten promise, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10502,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0.5,
+              "h": 0.38
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p005_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_02_d01",
+              "speaker": "maou",
+              "text": "この者が、我に約束したのだ。\n必ず迎えに来ると――",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.4461538461538462,
+                "y": 0.2707947886468643,
+                "w": 0.45,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.3,
+                  "y": 0.75
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_03",
+          "direction": "ナオの鋭い質問に、魔王の声が急激に小さくなり、最後に図星を指されて叫ぶ大ゴマ。",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "deflating and shrinking down with tiny embarrassed voice, then screeching in panic",
+            "expression": "hilariously flustered shouting",
+            "prompt": "Foreground maou only, chibi demon lord shrinking down meekly then screaming with voice cracking in comic distress, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10503,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.4,
+              "w": 1,
+              "h": 0.6
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p005_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p005_03_d01",
+              "speaker": "nao",
+              "text": "……団員も、その人が来るのを待ってるんですか？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.75,
+                "y": 0.08,
+                "w": 0.2,
+                "h": 0.5,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.8,
+                  "y": 0.6
+                }
+              }
+            },
+            {
+              "id": "p005_03_d02",
+              "speaker": "maou",
+              "text": "団員は、まだ我ひとりだ……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.52,
+                "y": 0.18,
+                "w": 0.18,
+                "h": 0.5,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.7
+                }
+              }
+            },
+            {
+              "id": "p005_03_d03",
+              "speaker": "nao",
+              "text": "……ああ、だから募集してたんですね",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.32,
+                "y": 0.22,
+                "w": 0.18,
+                "h": 0.55,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.35,
+                  "y": 0.75
+                }
+              }
+            },
+            {
+              "id": "p005_03_d04",
+              "speaker": "maou",
+              "text": "最後まで言うなァッ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.15,
+                "w": 0.22,
+                "h": 0.65,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.15,
+                  "y": 0.8
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_006",
+      "scene_id": "scene_shopping_street",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "dialogue_exchange",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.5,
+          "b": 0.5,
+          "c": [
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p006_02"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p006_01"
+                }
+              ]
+            },
+            {
+              "t": "split",
+              "dir": "v",
+              "a": 0.5,
+              "b": 0.5,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p006_04"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p006_03"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p006_01",
+          "direction": "ナオが魔王と目を合わせ、誠実に語りかける。自分の中学時代の記憶と重ね合わせるように。",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "kneeling down, looking directly into demon lord helmet with sincere and gentle eyes",
+            "expression": "sincere and trustworthy",
+            "prompt": "Foreground nao only, young man kneeling down speaking gently and earnestly to tiny demon lord on pavement, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10601,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0,
+              "w": 0.48,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p006_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_01_d01",
+              "speaker": "nao",
+              "text": "書いた人を探せるか調べてみます。勝手に捨てたり他人に見せたりしません。だから道の真ん中で守らなくても大丈夫です",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.35,
+                "y": 0.06,
+                "w": 0.55,
+                "h": 0.82,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.85
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_02",
+          "direction": "魔王が感動して胸を張り、即座にナオを副団長に任命。葵が嬉しそうに頷く。",
+          "visual": {
+            "character": "maou",
+            "shot": "medium",
+            "pose": "pointing proudly at Nao, declaring with supreme authority",
+            "expression": "grand proclamation grin",
+            "prompt": "Foreground maou only, chibi demon lord pointing dramatically at flabbergasted young man, woman in background nodding happily, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10602,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0.5,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p006_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_02_d01",
+              "speaker": "maou",
+              "text": "よし！ 今日からお前が副団長だ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.65,
+                "y": 0.08,
+                "w": 0.3,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.7
+                }
+              }
+            },
+            {
+              "id": "p006_02_d02",
+              "speaker": "nao",
+              "text": "昇進が早すぎる！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.32,
+                "y": 0.2,
+                "w": 0.28,
+                "h": 0.5,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.4,
+                  "y": 0.65
+                }
+              }
+            },
+            {
+              "id": "p006_02_d03",
+              "speaker": "aoi",
+              "text": "よかったですね",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.05,
+                "y": 0.4,
+                "w": 0.25,
+                "h": 0.45,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0,
+                  "y": 0.7
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_03",
+          "direction": "ナオがノートを丁寧に持ち上げると、魔王の身体の靄がノートへ吸い込まれ、魔王の姿が消え始める。",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "carefully lifting black notebook with both hands, watching black mist swirl gently into pages",
+            "expression": "awe and wonder",
+            "prompt": "Foreground nao only, young man holding notebook as shadowy wisps and chibi demon lord dissolve peacefully like mist into the paper cover, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10603,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0.52,
+              "w": 0.48,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p006_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_03_d01",
+              "speaker": "nao",
+              "text": "あ……靄がノートに吸い込まれていく……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.5,
+                "y": 0.1,
+                "w": 0.42,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.5,
+                  "y": 0.7
+                }
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "p006_03_sfx01",
+              "text": "スゥゥ……",
+              "x": 0.1,
+              "y": 0.25,
+              "w": 0.35,
+              "h": 0.2,
+              "rotation": -8,
+              "font_family": "rock"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_04",
+          "direction": "開いたノートの中で、少年の隣に戻った魔王がなぜか誇らしげに敬礼している。葵が封筒に収める。",
+          "visual": {
+            "character": "aoi",
+            "shot": "medium",
+            "pose": "putting notebook into privacy envelope with gentle caring hands",
+            "expression": "peaceful satisfied smile",
+            "prompt": "Foreground aoi only, woman carefully placing retrieved notebook into brown paper envelope, closing flap, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10604,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.52,
+              "w": 0.5,
+              "h": 0.48
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p006_04.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p006_04_d01",
+              "speaker": "aoi",
+              "text": "現場は落ち着きましたね。\nあとは保管の手続きと、持ち主の確認です",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.48,
+                "y": 0.08,
+                "w": 0.45,
+                "h": 0.7,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.4,
+                  "y": 0.75
+                }
+              }
+            },
+            {
+              "id": "p006_04_d02",
+              "speaker": "nao",
+              "text": "（世界を救ったわけじゃない。でも、こういうのも悪くないのかもな）",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.08,
+                "y": 0.25,
+                "w": 0.35,
+                "h": 0.65,
+                "shape": "thought"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_007",
+      "scene_id": "scene_office_outro",
+      "layout_id": "custom",
+      "composition": {
+        "preset_id": "build_to_reveal",
+        "gutter_px": 12,
+        "tree": {
+          "t": "split",
+          "dir": "h",
+          "a": 0.22,
+          "b": 0.22,
+          "c": [
+            {
+              "t": "leaf",
+              "panel_id": "p007_01"
+            },
+            {
+              "t": "split",
+              "dir": "h",
+              "a": 0.28,
+              "b": 0.28,
+              "c": [
+                {
+                  "t": "leaf",
+                  "panel_id": "p007_02"
+                },
+                {
+                  "t": "leaf",
+                  "panel_id": "p007_03"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p007_01",
+          "direction": "夕方の事務所。ナオが机で報告書を熱心に記入している。最初の任務を無事終えて少し安心した表情。",
+          "visual": {
+            "character": "nao",
+            "shot": "medium",
+            "pose": "sitting at office desk writing on paperwork with pen, relieved expression",
+            "expression": "relieved diligent smile",
+            "prompt": "Foreground nao only, young man in suit writing report paper at office desk under warm evening window light, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10701,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0.52,
+              "y": 0,
+              "w": 0.48,
+              "h": 0.4
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p007_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p007_01_d01",
+              "speaker": "nao",
+              "text": "対応内容は、怪異との対話、ノートの一時保護……よし",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.81,
+                "y": 0,
+                "w": 0.19,
+                "h": 0.74,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.6076923076923078,
+                  "y": 0.46319999999999995
+                }
+              }
+            },
+            {
+              "id": "p007_01_d02",
+              "speaker": "nao",
+              "text": "意外とちゃんとした仕事だった、と安心していたのだが――",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.04923076923076923,
+                "y": 0.07319999999999999,
+                "w": 0.14,
+                "h": 0.87,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_02",
+          "direction": "葵が横からのぞき込み、報告書の所属欄を指差して不思議そうに指摘する。",
+          "visual": {
+            "character": "aoi",
+            "shot": "closeup",
+            "pose": "peeking over desk pointing finger at paper, puzzled polite expression",
+            "expression": "curious head-tilt",
+            "prompt": "Foreground aoi only, woman peeking at paperwork, pointing at department box with tilted head, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10702,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0.5,
+              "h": 0.4
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p007_02.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p007_02_d01",
+              "speaker": "aoi",
+              "text": "ナオさん、所属欄が違いますよ。『漆黒騎士団・副団長』になってます",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.4,
+                "y": 0.06,
+                "w": 0.52,
+                "h": 0.72,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.35,
+                  "y": 0.8
+                }
+              }
+            },
+            {
+              "id": "p007_02_d02",
+              "speaker": "nao",
+              "text": "えっ!?",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.1,
+                "y": 0.25,
+                "w": 0.25,
+                "h": 0.4,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0,
+                  "y": 0.6
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_03",
+          "direction": "書類の所属欄に銀色のペンで書かれた文字を見て頭を抱えて叫ぶナオと、のんきに提案する葵。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "clutching head and screaming in comedic shock, while Aoi looks on calmly with tea",
+            "expression": "panicked screaming comedic",
+            "prompt": "Foreground nao only, young man shouting with hands on head in comedic shock, report form on desk glowing faintly silver, woman calmly offering pen, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10703,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.42,
+              "w": 1,
+              "h": 0.58
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p007_03.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p007_03_d01",
+              "speaker": "nao",
+              "text": "怪異、まだ終わってないじゃないですかァッ!!",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.8126923076923077,
+                "y": 0.2614299036369288,
+                "w": 0.16,
+                "h": 0.44,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.65,
+                  "y": 0.75
+                }
+              }
+            },
+            {
+              "id": "p007_03_d02",
+              "speaker": "aoi",
+              "text": "とりあえず、二重線で消してみましょうか",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.38,
+                "y": 0.18,
+                "w": 0.13,
+                "h": 0.37,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.35,
+                  "y": 0.75
+                }
+              }
+            },
+            {
+              "id": "p007_03_d03",
+              "speaker": "nao",
+              "text": "黒歴史回収課、配属初日。\n少なくとも、暇な部署ではなさそうだった。",
+              "direction": "vertical",
+              "type": "narration",
+              "balloon": {
+                "x": 0.06,
+                "y": 0.12,
+                "w": 0.26,
+                "h": 0.75,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    }
+  ],
+  "locales": {
+    "en": {
+      "p002_03_sfx01": "RiRIRIRI"
+    }
+  }
+}

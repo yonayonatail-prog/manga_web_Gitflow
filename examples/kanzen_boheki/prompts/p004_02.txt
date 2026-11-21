@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+自警団：Japanese young man in early 20s, neat short hair, round glasses, wearing collared shirt, apoplectic fury, furious wide mouth, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：extreme righteous anger, veins bulging on forehead, gritting teeth aggressively
+ポーズ：holding smartphone furiously, tapping furiously with trembling index finger, shouting at phone
+カメラ：クローズアップ
+演出：「公式が表紙で生存ネタバレするな！ 配慮不足！ 公式をブロック推奨！」と正義の怒りを爆発させる。
+追加指示：Foreground furious young man with glasses, bulging forehead vein, shouting at phone in rage, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+fiery radiating jagged anger lines, intense dark screen tone
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：公式の表紙発売告知（構図：雑誌の公式アカウントによる通常の新刊発売告知ポスト。表紙を飾る主人公の勇ましいイラストカット。）
+次のコマ：公式ブロックしてどうすんだよ（dry deadpan expression, tired dead eyes, slight sigh escaping mouth）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

@@ -1,0 +1,28 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル（少年）＆友人：
+トオル（少年）：10-year-old Japanese boy, short dark hair, energetic 2000s t-shirt and shorts, sitting on knees
+友人：10-year-old Japanese boy, spiky short hair, casual t-shirt
+clean manga ink lineart
+
+【演技と画角】
+表情：curious and absorbed, glowing eyes watching screen
+ポーズ：sitting side by side on tatami mat, leaning forward intently watching old bulky CRT television
+カメラ：ワイド・レトロ室内ショット
+演出：2000年代初頭の実家の居間。夕方の柔らかな西日が差し込む中、夢中でアニメを見る子どもたち。
+追加指示：Two 10-year-old Japanese boys in nostalgic 2000s clothes sitting on tatami watching vintage CRT box television, warm evening light, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+nostalgic Japanese tatami living room in early 2000s, bulky CRT television on low TV stand, sliding shoji screen, evening sunlight screentone
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：ずいぶん、後ろに来たな（subtle quiet melancholy, dry reflective eyes looking slightly down）
+次のコマ：『城之内 死す』で大爆笑（uncontrollable belly laughter, laughing tears in corners of eyes, energetic joy）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

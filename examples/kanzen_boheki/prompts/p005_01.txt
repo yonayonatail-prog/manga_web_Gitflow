@@ -1,0 +1,23 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+情景・空間：no humans, minimalist pure sterile white architectural digital landscape, perfectly straight grid lines, serene void, clean manga ink lineart
+
+【演技と画角】
+構図：見渡す限りの無菌室。不純物やノイズが一切存在しない、幾何学的で無機質なデジタル空間のパースペクティブ。
+カメラ：超ワイド・景観ショット
+演出：ナレーション「こうして、誰も傷つかない完璧な無菌室が完成した。」
+追加指示：Surreal minimalist sterile void with subtle grid flooring, soft clean lighting, serene emptiness, no text, no balloons, no panel borders
+
+【背景】
+pure white and very light screentone gradients, sterile orderly space
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+
+【連続性】
+前のコマ：公式ブロックしてどうすんだよ（dry deadpan expression, tired dead eyes, slight sigh escaping mouth）
+次のコマ：「存在を確認」「合掌」のみのTL（構図：SNSタイムラインの整然とした画面。すべての投稿が全く同じ長さ、同じ記号的配置で並んでいる。）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

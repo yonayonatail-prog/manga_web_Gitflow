@@ -1,0 +1,37 @@
+grammars:
+  - grammar_id: prediction_and_reversal.partial_information_bait
+    category: prediction_and_reversal
+    name: 重要動作直前の部分情報提示による予測誘導
+    principle: >
+      全身の全体像ではなく、特定部位（ドアノブの回転、指先のわずかな動き）のクローズアップを
+      提示することで、読者の注意をその部位に集束させ、「次に何が起きるか」の
+      予測モデルを立ち上げさせる。
+    mechanism: >
+      部分情報のアップと微小オノマトペを組み合わせることで、読者の脳内で「接近の確信」を
+      高め、直後の展開への緊張感を極限まで引き上げる。
+    applicable_conditions:
+      - 予期せぬ来訪者や伏兵の気配を演出したいとき
+      - 静寂から急激にサスペンスへ突入させたいとき
+    failure_modes:
+      - 部分情報が何を示しているか不明瞭だと読者が状況を理解できない
+      - テンポを遅らせすぎると緊張が弛緩する
+    recommended_beat_structure: "警戒表情 → 対象部位のアップ（無言または微小音）"
+    sources:
+      - source_id: src_verified_ep01_p01
+        author: yonayonatail
+        work_title: Manga Gitflow Studio Ep1
+        scene_id: scene_verified_ep01_p01
+        source_verified: true
+        visual_verified: true
+        image_refs: ["examples/psd/ep1/ep01_p001_01.jpg"]
+        referenced_pages: [1]
+        referenced_panels: ["P01_02", "P01_03"]
+        observation_refs:
+          - "P01_02: mioの表情アップ、驚きの瞳と集中線"
+          - "P01_03: ドアノブの傾き約30度、オノマトペ「カチャ…」"
+        hypothesis: 警戒主体の表情と侵入の兆候部位を同一段で2分割提示し、読者に「誰かが入ってくる」という予測を急激に立ち上げさせている
+        confidence: 0.90
+        alternative_hypotheses:
+          - "単なる時間経過の描写"
+    review_status: approved
+    reviewer_notes: "【P1実証検収合格】リポジトリ内実在画像 examples/psd/ep1/ep01_p001_01.jpg とのピクセル目視照合を完了。文法から元画像への完全逆引きを確認。"

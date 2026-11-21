@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manga Panel Objective Observation",
+  "description": "漫画のコマにおける客観的な視覚・テキスト事実の記録。推論や演出解釈を一切含めず、画像上に直接現れている観測事実のみを記述する。",
+  "type": "object",
+  "required": ["scene_id", "source", "pages", "verification"],
+  "properties": {
+    "scene_id": {
+      "type": "string",
+      "description": "解析対象シーンの一意なID"
+    },
+    "verification": {
+      "type": "object",
+      "required": ["source_verified", "visual_verified"],
+      "description": "実証・照合ステータス。原画像未確認の場合は visual_verified: false とし実証済み扱いを禁止する。",
+      "properties": {
+        "source_verified": {
+          "type": "boolean",
+          "description": "文献・書誌情報（作品・話数・ページ・シーン）が実在の原典と照合されているか"
+        },
+        "visual_verified": {
+          "type": "boolean",
+          "description": "実際の原画像ピクセルを目視・画像照合して観測事実が確認されているか"
+        },
+        "verifier_notes": {
+          "type": "string",
+          "description": "照合結果・未確認箇所の注記"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["work_title", "author"],
+      "properties": {
+        "work_title": { "type": "string", "description": "作品名" },
+        "author": { "type": "string", "description": "作家名" },
+        "chapter": { "type": "string", "description": "話数・サブタイトル" },
+        "page_range": { "type": "string", "description": "ページ範囲 (例: 12-14)" },
+        "media_type": { "type": "string", "enum": ["print", "digital_raw", "name_draft"] }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page_number", "panels"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "image_file": {
+            "type": "string",
+            "description": "実証に用いた実際のページ画像ファイルパス（存在しない場合は未検証扱い）"
+          },
+          "panels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["panel_id", "rect_ratio", "shot", "subjects", "actions_observed"],
+              "properties": {
+                "panel_id": {
+                  "type": "string",
+                  "pattern": "^P[0-9]{2,3}_[0-9]{2}$",
+                  "description": "コマID (例: P01_01)"
+                },
+                "rect_ratio": {
+                  "type": "array",
+                  "items": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "description": "ページ内矩形比率 [x, y, w, h]"
+                },
+                "shot": {
+                  "type": "string",
+                  "enum": ["extreme_closeup", "closeup", "medium", "wide", "extreme_wide", "detail_insert", "none"],
+                  "description": "客観的な被写体距離"
+                },
+                "angle": {
+                  "type": "string",
+                  "enum": ["eye", "high", "low", "bird", "dutch", "none"]
+                },
+                "subjects": {
+                  "type": "array",
+                  "description": "画面内に描画されている被写体・部位",
+                  "items": {
+                    "type": "object",
+                    "required": ["entity_id", "part", "pose"],
+                    "properties": {
+                      "entity_id": { "type": "string", "description": "キャラクター名または物体名" },
+                      "part": { "type": "string", "description": "描画されている部位 (全景, 上半身, 右手元, 瞳, 武器 等)" },
+                      "pose": { "type": "string", "description": "客観的な姿勢・配置" },
+                      "gaze_direction": {
+                        "type": "string",
+                        "enum": ["left", "right", "up", "down", "towards_viewer", "away_from_viewer", "unspecified"]
+                      }
+                    }
+                  }
+                },
+                "actions_observed": {
+                  "type": "array",
+                  "description": "画面上の物理的運動・痕跡の客観的記述（推論は禁止）",
+                  "items": { "type": "string" }
+                },
+                "text_elements": {
+                  "type": "array",
+                  "description": "画面内に配置されている文字要素",
+                  "items": {
+                    "type": "object",
+                    "required": ["text_type", "raw_text"],
+                    "properties": {
+                      "text_type": { "type": "string", "enum": ["speech", "thought", "narration", "sfx", "none"] },
+                      "raw_text": { "type": "string" },
+                      "balloon_shape": { "type": "string" },
+                      "speaker_visual": { "type": "string", "description": "フキダシの尾が指す被写体、または無尾" }
+                    }
+                  }
+                },
+                "composition_features": {
+                  "type": "array",
+                  "description": "客観的なコマ構図の特徴 (例: 白ベタ背景, 斜め分割枠, オクルージョン遮蔽, 集中線等)",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

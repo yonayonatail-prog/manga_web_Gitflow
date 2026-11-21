@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Working Draft",
+  "type": "object",
+  "required": ["schema_version", "version", "saved_at", "base_revision", "base_source_hash", "master", "panel_reasons", "overall_reason"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "version": { "type": "string", "format": "uuid" },
+    "saved_at": { "type": "string", "format": "date-time" },
+    "base_revision": { "type": "string", "pattern": "^[a-f0-9]{12}$" },
+    "base_source_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "master": { "$ref": "./master.schema.json" },
+    "overall_reason": { "type": "string" },
+    "panel_reasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "source"],
+        "properties": {
+          "text": { "type": "string" },
+          "source": { "enum": ["manual", "voice_transcription", "mixed", "none"] }
+        }
+      }
+    }
+  }
+}

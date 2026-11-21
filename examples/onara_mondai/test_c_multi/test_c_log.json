@@ -1,0 +1,379 @@
+[
+  {
+    "name": "c1_d_p05_02_2ch_grab",
+    "description": "2 characters (Sukareko + Ore): d_p05_02 sleeve grab inside elevator without 3D previs",
+    "ref_images": [
+      {
+        "id": "sukareko",
+        "file": "好かれ子.png",
+        "sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc"
+      },
+      {
+        "id": "ore",
+        "file": "俺.png",
+        "sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1"
+      }
+    ],
+    "http_status": 200,
+    "elapsed_s": 216.05,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel with exactly two distinct characters. Image 1: Short petite young woman reference (short bob hair with two hairclips on her temple, small hoop earrings, dark tailored jacket over light top, slacks, ID lanyard). Image 2: Young man reference (short spiky black hair, medium gray business suit, dark tie, white shirt, ID lanyard). Completely ignore all Japanese text labels, arrows, palette boxes, and multi-view sheet layouts in Image 1 and Image 2. Composition: Medium two-shot inside a narrow stainless-steel office elevator. On the left side stands the shorter woman from Image 1 leaning forward with flustered anger and embarrassment, monochrome ink hatching lines across her cheeks, shouting as her hand firmly grabs the suit sleeve of the man on the right. On the right side stands the taller man from Image 2 turning slightly startled and sweating awkwardly while looking down at her gripping his sleeve. Background: Narrow modern office elevator with metal doors and unlit wall control panel, blank screens, zero digits. Crisp black-and-white manga ink line art and screentone shading, no text, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1100862>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1013310>"
+                  }
+                }
+              ]
+            }
+          ],
+          "width": 768,
+          "height": 1024,
+          "num_inference_steps": 30,
+          "true_cfg_scale": 4.5,
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, extra arms, extra hands, extra heads, fused bodies, merged faces, speech bubble, text, Japanese characters, kanji, kana, numbers, LED digits, watermark, character sheet labels, multi-view layout, arrows, panel border",
+          "seed": 60502
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 161096,
+      "executionTime": 45247,
+      "id": "sync-6160c6e2-e64f-4468-8174-ae5a0ab5d666-e1",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=1487430>"
+                  },
+                  "peak_memory_mb": 59202,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.4948479763697833,
+                    "stage_0_gen_ms": 44094.82979774475
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795132586,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-afe0ff838289482b",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 186,
+          "prompt_tokens_details": null,
+          "total_tokens": 187
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "w3zws135zmv213"
+    },
+    "success": true,
+    "output_file": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_c_multi\\c1_d_p05_02_2ch_grab.png",
+    "raw_file": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_c_multi\\c1_d_p05_02_2ch_grab_raw.png",
+    "output_size": [
+      768,
+      1024
+    ],
+    "raw_max_chroma": 13
+  },
+  {
+    "name": "c2_sukiko_sukareko_2ch_women",
+    "description": "2 female characters (Sukiko + Sukareko): identity & clothing separation check without 3D previs",
+    "ref_images": [
+      {
+        "id": "sukiko",
+        "file": "好き子.png",
+        "sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50"
+      },
+      {
+        "id": "sukareko",
+        "file": "好かれ子.png",
+        "sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc"
+      }
+    ],
+    "http_status": 200,
+    "elapsed_s": 50.86,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel featuring exactly two distinct women side by side. Image 1: Tall feminine woman with long wavy half-up dark hair, wearing a white long-sleeve blouse tucked into a pleated dark skirt, holding a binder folder, ID lanyard. Image 2: Petite shorter woman with a short chin-length bob haircut, two hairclips on side bangs, small hoop earrings, wearing a tailored suit blazer and pants, ID lanyard. Completely ignore all Japanese text labels, arrows, palette squares, and multi-view character sheet borders in Image 1 and Image 2. Composition: Medium two-shot inside a narrow stainless-steel office elevator. On the right stands the long-haired woman in blouse and pleated skirt from Image 1, gripping her binder tightly and looking away stiffly in mortified panic with cold sweat and monochrome ink hatching on cheeks. On the left stands the shorter bob-haired woman in suit pants from Image 2 with arms crossed, squinting sideways suspiciously at her with a sharp questioning frown. Clean black-and-white manga ink line art with screentone shading, no text, no numbers, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1067634>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1100862>"
+                  }
+                }
+              ]
+            }
+          ],
+          "width": 768,
+          "height": 1024,
+          "num_inference_steps": 30,
+          "true_cfg_scale": 4.5,
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, extra arms, extra hands, extra heads, fused bodies, merged faces, speech bubble, text, Japanese characters, kanji, kana, numbers, LED digits, watermark, character sheet labels, multi-view layout, arrows, panel border",
+          "seed": 60402
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 2123,
+      "executionTime": 45139,
+      "id": "sync-63abf73d-be62-4a86-82c1-026fcb51b31a-e1",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=1419122>"
+                  },
+                  "peak_memory_mb": 59202,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.6047780043445528,
+                    "stage_0_gen_ms": 44034.28030014038
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795132643,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-c6b49835090b4614",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 181,
+          "prompt_tokens_details": null,
+          "total_tokens": 182
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "w3zws135zmv213"
+    },
+    "success": true,
+    "output_file": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_c_multi\\c2_sukiko_sukareko_2ch_women.png",
+    "raw_file": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_c_multi\\c2_sukiko_sukareko_2ch_women_raw.png",
+    "output_size": [
+      768,
+      1024
+    ],
+    "raw_max_chroma": 12
+  },
+  {
+    "name": "c3_d_p01_01_3ch_elevator",
+    "description": "3 characters simultaneously (Ore + Sukiko + Sukareko): d_p01_01 three-person elevator test without 3D previs",
+    "ref_images": [
+      {
+        "id": "ore",
+        "file": "俺.png",
+        "sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1"
+      },
+      {
+        "id": "sukiko",
+        "file": "好き子.png",
+        "sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50"
+      },
+      {
+        "id": "sukareko",
+        "file": "好かれ子.png",
+        "sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc"
+      }
+    ],
+    "http_status": 200,
+    "elapsed_s": 72.54,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel featuring all three characters together inside a narrow office elevator. Image 1: Young man in medium gray business suit, dark tie, short spiky black hair, ID lanyard. Image 2: Young woman with long wavy half-up dark hair, white blouse, dark pleated skirt, holding a folder, ID lanyard. Image 3: Shorter young woman with short chin-length bob haircut, two temple hairclips, hoop earrings, tailored dark suit blazer and trousers, ID lanyard. Completely ignore all Japanese text labels, arrows, palette boxes, and multi-view layouts in Image 1, Image 2, and Image 3. Composition (wide shot inside elevator facing forward): Foreground center stands the man from Image 1 in gray suit and tie with a calm slightly tired after-work expression. Back right behind him stands the long-haired woman in white blouse and pleated skirt from Image 2 holding her folder. Back left behind him stands the shorter bob-haired woman in dark blazer from Image 3. Narrow modern stainless-steel office elevator interior with doors, handrail, and blank unlit button panel. Crisp black-and-white manga ink line art with screentone shading, zero digits, no text, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1013310>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1067634>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1100862>"
+                  }
+                }
+              ]
+            }
+          ],
+          "width": 768,
+          "height": 1024,
+          "num_inference_steps": 30,
+          "true_cfg_scale": 4.5,
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, extra arms, extra hands, extra heads, fused bodies, merged faces, speech bubble, text, Japanese characters, kanji, kana, numbers, LED digits, watermark, character sheet labels, multi-view layout, arrows, panel border",
+          "seed": 60101
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 181,
+      "executionTime": 67681,
+      "id": "sync-cfd53d2c-5f8b-4528-a5bc-2bcb0679a811-e1",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=1312002>"
+                  },
+                  "peak_memory_mb": 59202,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.42202798067592084,
+                    "stage_0_gen_ms": 66249.55916404724
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795132694,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-1e112920240241ee",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 192,
+          "prompt_tokens_details": null,
+          "total_tokens": 193
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "w3zws135zmv213"
+    },
+    "success": true,
+    "output_file": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_c_multi\\c3_d_p01_01_3ch_elevator.png",
+    "raw_file": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_c_multi\\c3_d_p01_01_3ch_elevator_raw.png",
+    "output_size": [
+      768,
+      1024
+    ],
+    "raw_max_chroma": 11
+  }
+]

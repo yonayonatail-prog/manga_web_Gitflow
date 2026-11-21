@@ -1,0 +1,578 @@
+{
+  "p001_01": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, snuggled close on pillow beside sleeping mio under morning blanket, resting cheek near his shoulder, blissful loving morning smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "snuggled close on pillow beside sleeping mio under morning blanket, resting cheek near his shoulder",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "sunlit simple university dorm room bed and pillow, soft morning window curtains, no people, no text, no balloons"
+  },
+  "p001_02": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), closeup shot, propping chin in palm gazing down tenderly at sleeping mio face, fond slightly wistful smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "propping chin in palm gazing down tenderly at sleeping mio face",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "soft morning pillow shadows, no people, no text, no balloons"
+  },
+  "p001_03": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, holding smartphone aloft taking cheerful peace-sign two-shot selfie beside deeply sleeping mio, playful winking selfie smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "holding smartphone aloft taking cheerful peace-sign two-shot selfie beside deeply sleeping mio",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "bright morning dorm room bed, soft camera flash glow, no people, no text, no balloons"
+  },
+  "p001_04": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), closeup shot, setting phone down and hugging sleeping mio tightly to chest, eyes half-lidded, sweet smile with dark possessive gleam, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "setting phone down and hugging sleeping mio tightly to chest, eyes half-lidded",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "dimmer shadow beneath bedsheet fold, no people, no text, no balloons"
+  },
+  "p001_05": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, turning head drowsily on pillow, half-open droopy eyes and snorting faintly in sleep, dopey half-asleep grimace, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "turning head drowsily on pillow, half-open droopy eyes and snorting faintly in sleep",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "white pillow crease, no people, no text, no balloons"
+  },
+  "p001_06": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, clasping both hands against blushing cheeks, thrilled as if mio answered, overjoyed shojo-like sparkle smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "clasping both hands against blushing cheeks, thrilled as if mio answered",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "warm sparkling screentone bubbles, no people, no text, no balloons"
+  },
+  "p002_01": {
+    "visual_prompt": "Foreground subject only (Japanese TV news anchor in neat business suit sitting at studio desk, serious expression, clean manga ink lineart), medium shot, sitting upright at TV news desk reading breaking report from cue papers, grave solemn expression, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "sitting upright at TV news desk reading breaking report from cue papers",
+    "workflow_id": "newscaster",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "television studio news backdrop framed by small dorm room TV bezel, no readable text, no people, no balloons"
+  },
+  "p002_02": {
+    "visual_prompt": "4-panel split security camera monitor grid showing eerie white-masked women standing at urban stations and alleys, uncanny still surveillance figures, clean Japanese monochrome manga ink lineart, no people, no text, no readable letters, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "4-panel split security camera monitor grid showing eerie white-masked women standing at urban stations and alleys",
+    "workflow_id": "unknown",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"panel border\")",
+    "background_prompt": "four-way CCTV monitor grid showing train station, underpass, convenience store front, and street at night, no readable words, no balloons"
+  },
+  "p002_03": {
+    "visual_prompt": "Foreground subject only (48-year-old Japanese salaryman in suit, disheveled tie, pale shaken face, clean manga ink lineart), medium shot, holding trembling hands out beside both cheeks to demonstrate wide split mouth in street interview, pale terrified expression, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "holding trembling hands out beside both cheeks to demonstrate wide split mouth in street interview",
+    "workflow_id": "victim_office",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "daytime Tokyo street news interview backdrop inside TV frame, no readable text, no people, no balloons"
+  },
+  "p002_04": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male college student in casual clothes, traumatized pale face covering mouth with hand, clean manga ink lineart), medium shot, pressing trembling hand over mouth and turning gaze downward away from camera mic, nauseous pale trauma, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "pressing trembling hand over mouth and turning gaze downward away from camera mic",
+    "workflow_id": "victim_student",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "daytime campus street TV interview framing, no readable text, no people, no balloons"
+  },
+  "p002_05": {
+    "visual_prompt": "Foreground subject only (Japanese high school girl in blazer school uniform, arms crossed with irritated pout, boyfriend nervously shrinking beside her, clean manga ink lineart), medium shot, crossing arms indignantly glaring toward camera while nervous boyfriend shrinks beside her, annoyed jealous scowl, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "crossing arms indignantly glaring toward camera while nervous boyfriend shrinks beside her",
+    "workflow_id": "victim_couple_girl",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "busy shopping street TV interview backdrop, no readable text, no people, no balloons"
+  },
+  "p002_06": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, clicking TV remote with one hand to black out screen while leaning directly over waking mio on bed, hair draping over him, sultry affectionate smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "clicking TV remote with one hand to black out screen while leaning directly over waking mio on bed, hair draping over him",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "morning dorm room beside dark powered-off television, no people, no text, no balloons"
+  },
+  "p003_01": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, straddling blanket leaning closely over mio chest in suggestive morning-after posture while mio freezes bright red, soft teasing intimate smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "straddling blanket leaning closely over mio chest in suggestive morning-after posture while mio freezes bright red",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "sunlit dorm bedsheets, warm intimate screentone, no people, no text, no balloons"
+  },
+  "p003_02": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, blinking rapidly then freezing motionless in deadpan blank stare, utterly blank deadpan face, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "blinking rapidly then freezing motionless in deadpan blank stare",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")"
+  },
+  "p003_03": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, pouting adorably and pressing chest firmly forward against mio torso while mio arches back panicking, spoiled pouting smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "pouting adorably and pressing chest firmly forward against mio torso while mio arches back panicking",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "rumpled dorm bedsheet background, no people, no text, no balloons"
+  },
+  "p003_04": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), medium shot, avoiding eye contact nervously toward bottom-right, waving hands awkwardly in sweaty flustered laugh, sweaty flustered awkward grin, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "avoiding eye contact nervously toward bottom-right, waving hands awkwardly in sweaty flustered laugh",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "dorm room wall corner, no people, no text, no balloons"
+  },
+  "p003_05": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, pulling blanket up to chin, peeking sideways with half-hopeful half-terrified expression, blushing anxious side-glance, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "pulling blanket up to chin, peeking sideways with half-hopeful half-terrified expression",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "rumpled morning pillow, no people, no text, no balloons"
+  },
+  "p004_01": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, placing both hands gently on mio shoulders and gazing intently into his eyes, earnest unwavering conviction, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "placing both hands gently on mio shoulders and gazing intently into his eyes",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "morning sunlit dorm bedroom, no people, no text, no balloons"
+  },
+  "p004_02": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, blush fading abruptly, eyebrows knitting slightly at unfamiliar name, serious puzzled frown, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "blush fading abruptly, eyebrows knitting slightly at unfamiliar name",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")"
+  },
+  "p004_03": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, wrapping arms happily around mio neck with bright naive smile while mio arms drop stiffly, cheerful carefree affection, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "wrapping arms happily around mio neck with bright naive smile while mio arms drop stiffly",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "bright dorm window light, no people, no text, no balloons"
+  },
+  "p004_04": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), extreme_closeup shot, pupils shrinking in cold shock over emi shoulder, dark shadow sweeping across face, hollow shaken dread, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "pupils shrinking in cold shock over emi shoulder, dark shadow sweeping across face",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "darkening screentone shadow engulfing frame, no people, no text, no balloons"
+  },
+  "p005_01": {
+    "visual_prompt": "Foreground subject only (Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart), medium shot, 5-year-old boy in kindergarten smock covered with mother's handmade sewn patches, holding up 4 fingers proudly as relative claps, beaming triumphant pride, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "5-year-old boy in kindergarten smock covered with mother's handmade sewn patches, holding up 4 fingers proudly as relative claps",
+    "workflow_id": "mio_child",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.1
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "warm traditional Japanese living room flashback tone, no people, no text, no balloons"
+  },
+  "p005_02": {
+    "visual_prompt": "Foreground subject only (Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart), wide shot, young boy surrounded by awards, art prizes, and applauding family figures, radiant effortless confidence, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "young boy surrounded by awards, art prizes, and applauding family silhouettes",
+    "workflow_id": "mio_child",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.1
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"applauding family silhouettes\"; replaced \"panel border\")",
+    "background_prompt": "soft bright nostalgic memory haze, no people, no text, no balloons"
+  },
+  "p005_03": {
+    "visual_prompt": "Foreground subject only (Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart), full_body shot, 10-year-old boy kicking decisive soccer goal with triumphant smirk while teammates cheer behind, cocky triumphant grin, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "10-year-old boy kicking decisive soccer goal with triumphant smirk while teammates cheer behind",
+    "workflow_id": "mio_child",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.1
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "afternoon school soccer pitch with goal net, motion lines, no people, no text, no balloons"
+  },
+  "p005_04": {
+    "visual_prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), medium shot, 15-year-old boy slinging school bag over shoulder heading out while apron-clad mother waves warmly from kitchen, bored detached teen gaze, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "15-year-old boy slinging school bag over shoulder heading out while apron-clad mother waves warmly from kitchen",
+    "workflow_id": "mio_teen",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.2
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "neat warm suburban Japanese home entryway, no people, no text, no balloons"
+  },
+  "p005_05": {
+    "visual_prompt": "close shot of national mock exam percentile sheet and rank bars lying casually on study desk, inanimate academic prestige, clean Japanese monochrome manga ink lineart, no people, no text, no readable letters, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "close shot of national mock exam percentile sheet and rank bars lying casually on study desk",
+    "workflow_id": "unknown",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"panel border\")",
+    "background_prompt": "wooden study desk with clean exam report layout and rank chart bars without readable words or numbers, no people, no balloons"
+  },
+  "p005_06": {
+    "visual_prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), closeup shot, leaning elbow by classroom window looking sideways over classmates with aloof superiority, cold smug detachment, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "leaning elbow by classroom window looking sideways over classmates with aloof superiority",
+    "workflow_id": "mio_teen",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.2
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "high school classroom backlit by afternoon window sun, no people, no text, no balloons"
+  },
+  "p006_01": {
+    "visual_prompt": "Foreground subject only (Japanese schoolboy classmate in soccer jersey or high school uniform, friendly hesitant face, clean manga ink lineart), medium shot, smiling classmate reaching toward mio desk only to draw hand back awkwardly as mio snaps textbook shut, awkward strained smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "smiling classmate reaching toward mio desk only to draw hand back awkwardly as mio snaps textbook shut",
+    "workflow_id": "friend_a",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "high school classroom desks at lunch break, no people, no text, no balloons"
+  },
+  "p006_02": {
+    "visual_prompt": "Foreground subject only (Playful Japanese high school boy in uniform, teasing grin turning abruptly awkward, clean manga ink lineart), medium shot, joking classmate freezing mid-laugh upon meeting mio icy contemptuous glare, sudden uncomfortable freeze, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "joking classmate freezing mid-laugh upon meeting mio icy contemptuous glare",
+    "workflow_id": "friend_b",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal"
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "high school hallway lockers, no people, no text, no balloons"
+  },
+  "p006_03": {
+    "visual_prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), detail shot, hands gripping glowing smartphone in dark bedroom, chin illuminated faintly from below by blank chat UI bubbles, tense clenched jaw, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "hands gripping glowing smartphone in dark bedroom, chin illuminated faintly from below by blank chat UI bubbles",
+    "workflow_id": "mio_teen",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.2
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "dark bedroom shadows around glowing smartphone outline without baked text, no people, no balloons"
+  },
+  "p006_04": {
+    "visual_prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), full_body shot, driving right fist violently into bedroom wall in dark room, shoulders trembling, tearful humiliated rage, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "driving right fist violently into bedroom wall in dark room, shoulders trembling",
+    "workflow_id": "mio_teen",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.2
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "cracked plaster shadow on dim bedroom wall, sharp impact focus lines, no people, no text, no balloons"
+  },
+  "p006_05": {
+    "visual_prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), medium shot, standing motionless with fist still pressed against wall, head bowed low in heavy silence, silent exhausted emptiness, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "standing motionless with fist still pressed against wall, head bowed low in heavy silence",
+    "workflow_id": "mio_teen",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.2
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "quiet shadowed corner of dark bedroom, no people, no text, no balloons"
+  },
+  "p007_01": {
+    "visual_prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), closeup shot, gentle loving close-up back in present morning dorm room, smiling warmly without a trace of malice, tender innocent nostalgic smile, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "gentle loving close-up back in present morning dorm room, smiling warmly without a trace of malice",
+    "workflow_id": "emi",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "bright morning sunlight through dorm curtains, no people, no text, no balloons"
+  },
+  "p007_02": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, silent close-up of mio eyes staring back at her, stripped of all defensiveness, hollow stunned quiet, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "silent close-up of mio eyes staring back at her, stripped of all defensiveness",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")"
+  },
+  "p007_03": {
+    "visual_prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), medium shot, sitting halfway up in bed staring blankly into quiet room space, leaving wide contemplative negative space, quiet existential emptiness, white background, clean cutout, clean Japanese monochrome manga ink lineart, no text, no balloons, no borderless frames, no baked background",
+    "negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+    "pose_hint": "sitting halfway up in bed staring blankly into quiet room space, leaving wide contemplative negative space",
+    "workflow_id": "mio",
+    "workflow_overrides": {
+      "cfg": 5.5,
+      "steps": 25,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3
+    },
+    "planner": "migrated:ep02_master_en",
+    "compiler_notes": "Migrated from pre-B ep02_master.json English prompts (replaced \"isolated subject silhouette\"; replaced \"panel border\")",
+    "background_prompt": "spacious quiet morning dorm room with ample negative space on right, soft window light, no people, no text, no balloons"
+  }
+}

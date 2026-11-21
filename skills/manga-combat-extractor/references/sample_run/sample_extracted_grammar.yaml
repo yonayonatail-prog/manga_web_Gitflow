@@ -1,0 +1,41 @@
+grammars:
+  - grammar_id: prediction_and_reversal.partial_information_bait
+    category: prediction_and_reversal
+    name: 重要動作直前の部分情報提示による予測誘導
+    principle: >
+      全身の全体像ではなく、特定部位（手元、足先、指先のわずかな動き）のクローズアップを
+      連続して提示することで、読者の注意をその部位に集束させ、「次に何が起きるか」の
+      予測モデルを強制的に立ち上げさせた上で、次コマの展開で意図的な裏切りや時間差を生み出す。
+    mechanism: >
+      読者のワーキングメモリは視界が制限された部分情報（アップ）に対して能動的に補完（推論）を
+      行う性質を持つ。2コマ連続で同じ部位の微動を追わせることで、読者の脳内で「予兆の確信」を
+      高め、その直後の展開の体感速度とインパクトを最大化する。
+    applicable_conditions:
+      - 相手に読まれている前提でのフェイント動作やブラフを演出したいとき
+      - 超高速の戦闘において、読者に「見えないはずの攻防」の論理性を納得させたいとき
+      - 次のコマで起こる決定打（反撃または被弾）の直前に緊張を極限まで溜めたいとき
+    failure_modes:
+      - 部分情報の提示コマが多すぎるとテンポが死に、読者が退屈する
+      - クローズアップされた部位が何をしているか（方向や位置関係）が読者に視覚的に伝わらないと単なる作画ミス・混乱に見える
+      - 直後の裏切り（結果）に必然性・論理的説明がないと、単なる「ご都合主義のどんでん返し」として白けてしまう
+    recommended_beat_structure: "予兆の認知（1〜2コマの分解） → 誤った予測の構築 → 瞬間的真相開示（大ゴマ）"
+    sources:
+      - source_id: src_sample_run_hxh_ch108
+        author: 冨樫義博
+        work_title: HUNTER×HUNTER
+        scene_id: scene_sample_tactical_turn
+        source_verified: false
+        visual_verified: false
+        referenced_pages: [14, 15]
+        referenced_panels: ["P14_02", "P14_03", "P14_04", "P15_01"]
+        observation_refs:
+          - "P14_02: 相手の瞳のアップと集中線、手元を凝視するモノローグ"
+          - "P14_03: 右手元のクローズアップ、カードを構える手首角度"
+          - "P14_04: 同手元の連続コマ、カードの影が消える極小オノマトペ"
+          - "P15_01: めくり直後の大ゴマ、空振りと背後への回り込み"
+        hypothesis: 攻撃の予兆（手元）を読者と相手に連続提示して視線を完全に固定させた上で、めくりを挟んで背後へ抜ける空間的ミスディレクションを成立させている
+        confidence: 0.94
+        alternative_hypotheses:
+          - "単なるカード手品の指先技術を見せる演出の可能性"
+    review_status: pending
+    reviewer_notes: "【P1監査検出】HUNTER×HUNTER No.108（ヨークシン編）とヒソカvsカストロ戦（天空闘技場編）の矛盾、および原画像未確認のため承認保留（pending）。原画像との直接照合が完了するまでマージ不可。"

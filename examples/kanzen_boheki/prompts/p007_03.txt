@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy dark hair, casual jacket, standing under street light, faint gentle nostalgic smile, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：subtle nostalgic smile, warm gentle eyes with a hint of irony
+ポーズ：standing on night sidewalk outside convenience store, holding dark silent smartphone, looking down at screen
+カメラ：クローズアップ
+演出：回想が明け、現代へ。「……昔は、タイトルで堂々と死んでたのになあ。」と懐かしい思い出をポツリと独白する。
+追加指示：Foreground young man under overhead street lamp glow, looking at dark phone screen with fond lonely smile, night atmosphere, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+night urban street outside store, solitary street lamp cone of light, dark quiet background with soft bokeh tone
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：『城之内 死す』で大爆笑（uncontrollable belly laughter, laughing tears in corners of eyes, energetic joy）
+次のコマ：公式の「次号、最終回」告知（構図：深夜0時に投稿された公式アカウントの緊急告知カット。重々しい公式発表のグラフィック。）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

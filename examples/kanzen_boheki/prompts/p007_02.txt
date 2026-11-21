@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+友人＆トオル（少年）：
+10-year-old Japanese boys, rolling on tatami floor clutching their bellies, tears of laughter, wide open shouting smiles, clean manga ink lineart
+
+【演技と画角】
+表情：uncontrollable belly laughter, laughing tears in corners of eyes, energetic joy
+ポーズ：one boy rolling on the floor holding his stomach, the other pointing wildly at the television screen laughing
+カメラ：ミディアムショット
+演出：テレビの次回予告にドカンと表示された『城之内 死す』のネタバレ予告に「死ぬんかい！」と腹を抱えて笑い転げる。
+追加指示：Two energetic boys rolling on tatami floor laughing hysterically, pointing at TV screen, pure comic joy, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+CRT TV screen with dynamic anime burst background graphic, dramatic comedic speed lines
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：【回想】ブラウン管テレビの夕方（curious and absorbed, glowing eyes watching screen）
+次のコマ：昔はタイトルで堂々と死んでたのになあ（subtle nostalgic smile, warm gentle eyes with a hint of irony）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

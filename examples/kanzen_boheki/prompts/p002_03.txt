@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy casual dark hair, casual t-shirt, blank shocked eyes, jaw slightly dropped, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：blank shocked expression, white blank eyes, deadpan disbelief
+ポーズ：holding smartphone motionless in hand, frozen posture, comic cold sweat drop on temple
+カメラ：クローズアップ
+演出：あまりにも理不尽な善意の警告に、ツッコミすら追いつかず呆然と固まるトオル。
+追加指示：Foreground young man with blank stunned expression, cold sweat drop, holding phone still, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+vertical shock screentone lines, subtle gray tone gradient
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：自警団からの善意の凸（stern self-righteous glare, intense gaze through glasses）
+次のコマ：マナー憲章（第14版）の掲示（proud and confident, smug triumphant smile）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

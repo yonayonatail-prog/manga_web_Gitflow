@@ -1,0 +1,23 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+情景・UI：no humans, smartphone/PC feed showing series of identical minimalist message bubbles, identical robotic blank circular user avatars, clean manga ink lineart
+
+【演技と画角】
+構図：SNSタイムラインの整然とした画面。すべての投稿が全く同じ長さ、同じ記号的配置で並んでいる。
+カメラ：フラット・UIショット
+演出：『今週も存在を確認。紙面に感謝。』『合掌。存在を確認。』という死んだ定型句だけが複製される光景。
+追加指示：Clean modern smartphone messaging feed UI, identical neat rows of standardized speech bars, no readable text, no balloons, no panel borders
+
+【背景】
+soft smartphone screen tone, subtle digital glow
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+
+【連続性】
+前のコマ：完成した完全無菌室（構図：見渡す限りの無菌室。不純物やノイズが一切存在しない、幾何学的で無機質なデジタル空間のパースペクティブ。）
+次のコマ：会話が成立してないだろ（自警団：hands joined in reverent prayer, blissful glowing smile as if in paradise）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

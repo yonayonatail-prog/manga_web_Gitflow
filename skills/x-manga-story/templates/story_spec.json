@@ -1,0 +1,42 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "aspect_ratio": "4:5",
+    "target_platform": "x_mobile"
+  },
+  "typography": {
+    "dialogue": {
+      "font_size_min": 24,
+      "font_size_recommended": 26,
+      "font_size_max": 28,
+      "max_chars_per_panel": 35
+    },
+    "short_reaction": {
+      "font_size": 28
+    },
+    "sfx": {
+      "font_size_min": 32
+    },
+    "narration": {
+      "font_size_min": 22,
+      "font_size_recommended": 24
+    }
+  },
+  "pages_structure": [
+    {
+      "page_index": 1,
+      "role": "scroll_stopper_meme",
+      "preset_id": "full_page_impact",
+      "panels_count": 1,
+      "focus": "high_impact_visual_and_shout"
+    },
+    {
+      "page_index": 2,
+      "role": "main_story_4panel",
+      "preset_id": "dialogue_exchange",
+      "panels_count": 4,
+      "focus": "setup_shadow_irony_silence"
+    }
+  ]
+}

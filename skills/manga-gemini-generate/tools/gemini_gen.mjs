@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // manga-gemini-generate: batch-generate Manga Gitflow panels via the Gemini web UI over CDP.
 // Usage: node gemini_gen.mjs --master <episode.json> --out <dir> [--port 9222] [--only pA,pB] [--ref id=path]... [--retries 2] [--spacing 8000] [--force]
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createPanelPrompt } from '../../../public/guides.mjs';
+import { collectPanelReferenceAssets, isSafeProjectRelativeImagePath } from '../../../shared/reference-assets.mjs';
 
 const CDP_PORT = 9222;
 const args = process.argv.slice(2);
@@ -31,6 +33,45 @@ const LOG = path.join(OUT_DIR, '.gemini-gen.log');
 const ONLY = hasFlag('only') ? arg('only').split(',').map(s=>s.trim()) : null;
 const FORCE = hasFlag('force');
 const DRY = hasFlag('dry');
+const TARGET_SCOPE = arg('target-scope', 'panel') === 'character' ? 'character' : 'panel';
+const TARGET_CHARACTER_ID = arg('character-id', '') || null;
+const TARGET_LAYER_ID = arg('layer-id', '') || null;
+const PROJECT_ROOT = path.resolve(arg('project-root', path.dirname(path.resolve(MASTER)) && path.basename(path.dirname(path.resolve(MASTER))) === 'master' ? path.dirname(path.dirname(path.resolve(MASTER))) : process.cwd()));
+
+function resolveGeminiPanelReferences(panel) {
+  const collected = collectPanelReferenceAssets(panel, {
+    targetScope: TARGET_SCOPE,
+    characterId: TARGET_CHARACTER_ID,
+    layerId: TARGET_LAYER_ID
+  });
+  if (collected.control.length > 0) {
+    const types = [...new Set(collected.control.map(c => c.control_type || 'other'))].join(', ');
+    throw new Error(`Panel ${panel.id}: Gemini Web UI は Canny / Depth 等の制御画像 (${types}) に非対応です`);
+  }
+  const attachments = [];
+  const hashes = {};
+  for (const ref of collected.regular) {
+    if (!isSafeProjectRelativeImagePath(ref.path)) {
+      throw new Error(`Panel ${panel.id}: 不正な参照画像パスです: ${ref.path}`);
+    }
+    const resolved = path.resolve(PROJECT_ROOT, ref.path);
+    const rel = path.relative(PROJECT_ROOT, resolved);
+    if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+      throw new Error(`Panel ${panel.id}: 参照画像がプロジェクト外を指しています: ${ref.path}`);
+    }
+    if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+      throw new Error(`Panel ${panel.id}: 参照画像が見つかりません: ${ref.path}`);
+    }
+    const sha256 = crypto.createHash('sha256').update(fs.readFileSync(resolved)).digest('hex');
+    hashes[ref.id] = sha256;
+    attachments.push({ ...ref, resolved_path: resolved, sha256 });
+  }
+  return {
+    attachments,
+    reference_asset_ids: attachments.map(a => a.id),
+    reference_hashes: hashes
+  };
+}
 
 fs.mkdirSync(OUT_DIR, {recursive:true});
 fs.mkdirSync(PROMPTS_DIR, {recursive:true});
@@ -49,15 +90,34 @@ const REF_CLAUSE = (name) => `\n【添付リファレンス】添付画像はキ
 const manifest = [];
 for (const page of master.pages){
   for (const panel of page.panels){
+    if (ONLY && !ONLY.includes(panel.id)) continue;
+    const refs = resolveGeminiPanelReferences(panel);
     manifest.push({
       id: panel.id,
       page,
       panel,
-      prompt: createPanelPrompt(master, page, panel, 'gemini'),
+      prompt: createPanelPrompt(master, page, panel, 'gemini', {
+        targetScope: TARGET_SCOPE,
+        characterId: TARGET_CHARACTER_ID,
+        layerId: TARGET_LAYER_ID
+      }),
+      ...refs,
     });
   }
 }
-for (const p of manifest) fs.writeFileSync(path.join(PROMPTS_DIR, p.id + '.txt'), p.prompt, 'utf8');
+for (const p of manifest) {
+  fs.writeFileSync(path.join(PROMPTS_DIR, p.id + '.txt'), p.prompt, 'utf8');
+  fs.writeFileSync(path.join(PROMPTS_DIR, p.id + '.plan.json'), JSON.stringify({
+    panel_id: p.id,
+    target_scope: TARGET_SCOPE,
+    target_character_id: TARGET_CHARACTER_ID,
+    target_layer_id: TARGET_LAYER_ID,
+    reference_asset_ids: p.reference_asset_ids,
+    reference_hashes: p.reference_hashes,
+    attachments: p.attachments.map(a => ({ id: a.id, path: a.path, origin: a.origin, purpose: a.purpose, ...(a.role ? { role: a.role } : {}) })),
+    generation_adapter: p.attachments.length ? 'gemini_i2i' : 'gemini'
+  }, null, 2), 'utf8');
+}
 log(`manifest: ${manifest.length} panels from ${path.basename(MASTER)}`);
 if (DRY){ log('dry run: prompts written, exiting'); console.log(`dry ok: ${manifest.length} prompts -> ${PROMPTS_DIR}`); process.exit(0); }
 
@@ -186,6 +246,9 @@ async function generateOne(cdp, item){
     await attachRef(cdp, REF_MAP[charId], charId);
     const char = master.characters?.find(c=>c.id===charId);
     prompt += REF_CLAUSE(char?.name || charId);
+  }
+  for (const ref of item.attachments ?? []){
+    await attachRef(cdp, ref.resolved_path, `${ref.purpose}:${ref.origin}`);
   }
 
   // focus guarantee

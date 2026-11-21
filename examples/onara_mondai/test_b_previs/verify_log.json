@@ -1,0 +1,166 @@
+[
+  {
+    "test": "control_edits_ref_image_b64_pure_prompt",
+    "http_status": 200,
+    "elapsed_s": 174.02,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/images/edits",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "prompt": "Create a monochrome black-and-white Japanese manga panel. Image 1: Character identity reference (use ONLY the young man in gray suit, black hair, dark tie, white shirt, ID lanyard; ignore all Japanese text labels, arrows, and sheet borders). Image 2: Composition, environment, camera angle, and body pose reference. Place the character from Image 1 into the EXACT pose, limb positions, camera perspective, and spatial layout of Image 2. Transform the 3D gray clay mannequin and environment in Image 2 into crisp black-and-white manga ink line art with screentone shading. The character has an embarrassed, nervous expression with cold sweat drops on his cheek. Monochrome grayscale only, no color, no text, no numbers, no speech bubbles, no panel border.",
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, multiple characters, extra arms, extra hands, 3d clay render, plastic mannequin, speech bubble, text, Japanese characters, kanji, kana, numbers, watermark, character sheet labels, arrows, panel border",
+          "image_b64": "<b64 len=1013288>",
+          "ref_image_b64": "<b64 len=78384>",
+          "num_inference_steps": 30,
+          "true_cfg_scale": 4.5,
+          "seed": 50204,
+          "size": "768x1024",
+          "response_format": "b64_json"
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 123700,
+      "executionTime": 44699,
+      "id": "sync-62c8bb8b-7afa-4186-9066-de3b7c485c3f-e2",
+      "output": {
+        "cot_output": null,
+        "created": 1795131245,
+        "data": [
+          {
+            "b64_json": "<b64 len=3148216>",
+            "revised_prompt": null,
+            "url": null
+          }
+        ],
+        "metrics": {
+          "peak_memory_mb": 59172,
+          "stage_durations": {
+            "queue_wait_ms": 0.6543250055983663,
+            "stage_0_gen_ms": 43066.51496887207
+          }
+        },
+        "output_format": "png",
+        "size": "768x1024"
+      },
+      "status": "COMPLETED",
+      "workerId": "ce8ht30c2tvslm"
+    },
+    "image_saved": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_b_previs\\verify_control_edits_ref_image_b64_pure_prompt.png",
+    "raw_max_chroma": 14,
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "test": "chat_completions_extra_body_pure_prompt",
+    "http_status": 200,
+    "elapsed_s": 53.17,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel. Image 1: Character identity reference (use ONLY the young man in gray suit, black hair, dark tie, white shirt, ID lanyard; ignore all Japanese text labels, arrows, and sheet borders). Image 2: Composition, environment, camera angle, and body pose reference. Place the character from Image 1 into the EXACT pose, limb positions, camera perspective, and spatial layout of Image 2. Transform the 3D gray clay mannequin and environment in Image 2 into crisp black-and-white manga ink line art with screentone shading. The character has an embarrassed, nervous expression with cold sweat drops on his cheek. Monochrome grayscale only, no color, no text, no numbers, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1013310>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=78406>"
+                  }
+                }
+              ]
+            }
+          ],
+          "extra_body": {
+            "height": 1024,
+            "width": 768,
+            "num_inference_steps": 30,
+            "true_cfg_scale": 4.5,
+            "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, multiple characters, extra arms, extra hands, 3d clay render, plastic mannequin, speech bubble, text, Japanese characters, kanji, kana, numbers, watermark, character sheet labels, arrows, panel border",
+            "seed": 50204
+          }
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 1819,
+      "executionTime": 48431,
+      "id": "sync-1dac3e1d-3c2c-460e-8686-de328116ab75-e1",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=1645250>"
+                  },
+                  "peak_memory_mb": 59182,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.4552429891191423,
+                    "stage_0_gen_ms": 47480.07011413574
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795131254,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-f70c2d89fec24175",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 117,
+          "prompt_tokens_details": null,
+          "total_tokens": 118
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "hk17cp5xtfhcxt"
+    },
+    "image_saved": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_b_previs\\verify_chat_completions_extra_body_pure_prompt.png",
+    "raw_max_chroma": 30,
+    "size": [
+      768,
+      1024
+    ]
+  }
+]

@@ -6,7 +6,15 @@ node_modules/
 *.log
 .env*
 *.pt
+*.onnx
+*.safetensors
+benchmarks/models/
 *.bak
+*.bak*
+*~
+*.kra
+scratch/
+scratch_*
 *.zip
 gemini-suite-*/
 漫画教師データ/

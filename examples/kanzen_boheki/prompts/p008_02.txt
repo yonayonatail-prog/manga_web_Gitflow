@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+自警団：Japanese young man in early 20s, round glasses askew, bloodshot wide eyes, veins throbbing all over forehead and neck, terrifying apocalyptic rage, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：apocalyptic manic fury, wide bloodshot eyes behind crooked glasses, bared teeth shouting spit flying
+ポーズ：slamming both trembling fists down violently onto computer keyboard, keyboard keys flying into air
+カメラ：ダイナミック・クローズアップ（あおり）
+演出：「『最終回』という情報自体が結末を暗示する最悪のネタバレだ！！ 伏字にしろ！！ 『終わる』とすら言うなァ！！」と自爆発狂する。
+追加指示：Foreground manic furious young man smashing keyboard with both fists, flying keyboard keys, intense bulging veins, extreme cartoon rage, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+shattering glass impact lines, violent explosion action lines, heavy black lightning tones
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：公式の「次号、最終回」告知（構図：深夜0時に投稿された公式アカウントの緊急告知カット。重々しい公式発表のグラフィック。）
+次のコマ：完全防壁の沈黙（ラストカット）（utterly numb, completely silent unblinking stare, absolute stillness）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

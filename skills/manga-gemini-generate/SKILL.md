@@ -1,37 +1,53 @@
 ---
 name: manga-gemini-generate
-description: Generate panel artwork for a Manga Gitflow episode pack with the Gemini web UI, driven over CDP (Chrome DevTools Protocol) attached to a user-launched Chrome. Use when the user wants episode01-style background-inclusive JPEG panels generated from a master JSON (e.g. kurorekishi), including character reference-sheet attachments and resumable batching.
+description: Generate panel artwork for a Manga Gitflow episode pack with the Gemini web UI. Supports both safe manual generation via an all-in-one HTML prompt stepper (with one-click character sheet clipboard copy) and experimental headless batch generation over CDP.
 ---
 
-Generate complete background-inclusive panel JPEGs for a Manga Gitflow source pack by driving the Gemini web app through CDP. The pack is the source of truth; this skill only turns panel data into Gemini prompts and images. It does not edit the pack.
+# Manga Gemini Generate
 
-## Prerequisites
+Manga Gitflow の台本・ネーム（master JSON）から、Gemini Web UI 向けのコマ画像生成プロンプトを作成し、効率的に画像を制作するためのツール・スキルです。
 
-1. A Chrome started by the user with a debug port and the user's Google login. Ask the user to run (or start it yourself only with explicit permission):
+---
 
-   `& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\Users\<user>\agentbrowser-chrome" https://gemini.google.com/app`
+## 運用モード（2つの方法）
 
-   Verify with `http://127.0.0.1:9222/json/version`. Playwright-launched browsers are rejected by Google login ("browser not safe") — never try to log in from them.
+### ① 安全・規約準拠：HTML プロンプトステッパー（推奨）
+Google 利用規約に 100% 準拠した手動コピペ運用です。
+「毎回ファイルピッカーからキャラシート画像を探して添付するのが面倒」という最大のネックを解決するため、**キャラシート画像データを HTML に Base64 で内蔵し、Clipboard API で画像 Blob をワンクリックで直接コピー**できます。
 
-2. The episode master JSON (schema_version 1.0) with `pages[].panels[]` including `visual` (character, shot, pose, expression, prompt, size) and `background` prompts.
-
-## Invocation
-
-From the Manga Gitflow repository root:
-
+#### 1. ステッパー HTML の生成
+```bash
+npm run stepper
+# または
+python tools/generate_prompt_stepper.py --ep1 examples/psd/ep1/ep01_master_rev1.json --ep2 examples/psd/ep2/ep02_master.json
 ```
-node skills/manga-gemini-generate/tools/gemini_gen.mjs --master <episode.json> --out <dir> [options]
-```
+生成先: `build/panel-prompts/worldpsd/prompt_stepper.html`
 
-Options:
+#### 2. 生成と操作フロー（ファイル選択不要）
+1. `build/panel-prompts/worldpsd/prompt_stepper.html` を通常のブラウザで開く。
+2. ステッパー上で **`[1]`**（または「🖼️ 画像コピー」ボタン）を押す → クリップボードにキャラシート画像が入る。
+3. Gemini Web UI で **`Ctrl + V`** → 入力欄にキャラ画像が直接添付される。
+4. ステッパー上で **`[C]`**（または「📋 プロンプトをコピー」ボタン）を押す。
+5. Gemini Web UI で **`Ctrl + V`** して **`Enter`** → 生成開始。
+6. ステッパー上で **`[N]`** を押す → 完了チェックが付いて次のコマへ。
 
-- `--out <dir>` (required) — output root; images land as `<panelID>.jpg`, logs/state under dotfiles inside it
-- `--port <n>` — CDP port, default 9222
-- `--only <p001_01,p002_02>` — restrict to specific panel IDs (implies ignore saved state)
-- `--ref <charId>=<path>` — attach a character reference sheet; repeatable. A ref is attached only to panels whose `visual.character` matches the charId; a【添付リファレンス】clause is appended to those prompts
-- `--retries <n>` — extra passes over failures, default 2
-- `--spacing <ms>` — pause between panels, default 8000
-- `--force` — ignore saved success marks
+---
+
+### ② 実験的：CDP による完全自動バッチ生成（非推奨・規約注意）
+ログイン済み Chrome のデバッグポート（CDP）に裏から接続し、Gemini Web UI を自動操作して画像を連続生成・自動ダウンロードします。
+※短時間での大量リクエストは Bot 検知やレート制限、Google アカウントの利用制限リスクを伴うため、本番・メインアカウントでの常用は推奨しません。
+
+#### 起動手順
+1. デバッグポート付きで Chrome を起動:
+   ```powershell
+   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\Users\<user>\agentbrowser-chrome" https://gemini.google.com/app
+   ```
+2. スクリプト実行:
+   ```bash
+   node skills/manga-gemini-generate/tools/gemini_gen.mjs --master <episode.json> --out <dir> [options]
+   ```
+   - `--dry`: 画像生成を行わず、`<out>/prompts/*.txt` の書き出しのみ実行。
+
 
 ## What the script does
 

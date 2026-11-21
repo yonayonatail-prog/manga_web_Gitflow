@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manga Combat Cognitive Beats",
+  "description": "戦闘・心理戦における物語上の認知・判断・状況変化の単位。1ビート＝1コマに固定せず、1つの判断を複数コマに分解したり、複数動作を1コマに凝縮する多対多対応を許容する。",
+  "type": "object",
+  "required": ["scene_id", "beats"],
+  "properties": {
+    "scene_id": {
+      "type": "string",
+      "description": "対応する観測データの scene_id"
+    },
+    "tactical_context": {
+      "type": "string",
+      "description": "戦闘シーンの全体状況（双方の間合い・目的・制約等）"
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "actor",
+          "action_type",
+          "tactical_intent",
+          "information_state",
+          "panel_mapping"
+        ],
+        "properties": {
+          "beat_id": {
+            "type": "string",
+            "pattern": "^beat_[0-9]{2,3}$",
+            "description": "ビートID (例: beat_01)"
+          },
+          "actor": {
+            "type": "string",
+            "description": "認知・行動の主体 (キャラクター名または reader/narrator)"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "perception",
+              "tactical_analysis",
+              "feint_attempt",
+              "bait_setup",
+              "decision",
+              "execution",
+              "counter_reaction",
+              "consequence_reveal",
+              "status_shift"
+            ],
+            "description": "認知・判断・行動の種類"
+          },
+          "tactical_intent": {
+            "type": "string",
+            "description": "このビートにおける登場人物の意図・駆け引きの内容"
+          },
+          "information_state": {
+            "type": "object",
+            "description": "このビート時点での情報の非対称性（誰が何を知っていて、誰が誤認しているか）",
+            "required": ["actor_awareness", "opponent_awareness", "reader_awareness"],
+            "properties": {
+              "actor_awareness": { "type": "string", "description": "主体の認知内容" },
+              "opponent_awareness": { "type": "string", "description": "対戦相手の認知内容" },
+              "reader_awareness": { "type": "string", "description": "読者に開示されている認知内容" }
+            }
+          },
+          "panel_mapping": {
+            "type": "object",
+            "required": ["mapping_type", "panel_ids"],
+            "description": "ビートとコマの紐付け（下流ネームSkillへの参照根拠）",
+            "properties": {
+              "mapping_type": {
+                "type": "string",
+                "enum": [
+                  "one_to_one",
+                  "one_to_many",
+                  "many_to_one",
+                  "off_panel"
+                ],
+                "description": "one_to_many: 1つの判断を複数コマに分解 / many_to_one: 複数動作を1コマに凝縮 / off_panel: 画面外で進行"
+              },
+              "panel_ids": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^P[0-9]{2,3}_[0-9]{2}$" },
+                "description": "対応するコマID一覧（空配列は off_panel 時のみ）"
+              },
+              "breakdown_explanation": {
+                "type": "string",
+                "description": "複数コマに分解または凝縮された理由・コマ運用の意図"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

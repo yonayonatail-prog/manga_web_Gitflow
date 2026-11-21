@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy dark hair, wearing light outdoor jacket over shirt, calm everyday expression, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：quiet everyday calm, casual neutral look
+ポーズ：standing in convenience store aisle, holding thick weekly manga anthology open with both hands, flipping pages casually
+カメラ：ミディアムロングショット
+演出：【数か月後】のテロップ。昼休みのコンビニ。周囲には他の客や雑誌棚が並んでいる。
+追加指示：Foreground young man in jacket standing in convenience store aisle reading thick manga magazine, bright store lighting, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+bright convenience store interior, rows of magazine racks, snack shelves in distance, fluorescent lights
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：会話が成立してないだろ（自警団：hands joined in reverent prayer, blissful glowing smile as if in paradise）
+次のコマ：沈没した掲載順（客観的事実）（構図：雑誌の目次ページ（Table of Contents）のドキュメンタリー的クローズアップ。指先が最後から2番目の掲載タイトルの位置を静かに示している。）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

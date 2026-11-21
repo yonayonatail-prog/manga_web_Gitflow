@@ -171,7 +171,7 @@ function validatePolygon(points, context) {
   }
 }
 
-export function computePanelGeometry(composition, pageSize, panelIds, onSplit) {
+export function computePanelGeometry(composition, pageSize, panelIds, onSplit, options = {}) {
   if (!composition || typeof composition !== 'object') {
     throw malformed('composition must be an object');
   }
@@ -228,6 +228,27 @@ export function computePanelGeometry(composition, pageSize, panelIds, onSplit) {
     if (result.has(id)) {
       throw malformed(`panel "${id}" produced multiple times`);
     }
+    if (options?.bleeds && options.bleeds[id]) {
+      const bleedSides = options.bleeds[id];
+      const trim = options.trim ?? { margin_top: 0, margin_bottom: 0, margin_inside: 0, margin_outside: 0 };
+      const bleedPx = (options.bleed_mm ?? 3) * (pageSize.unit === 'mm' ? 1 : (pageWidth / 150));
+      // Expand vertices that touch the trim margin outward to the page edge + bleedPx
+      for (let i = 0; i < finalPoints.length; i++) {
+        const pt = finalPoints[i];
+        if (bleedSides.includes('left') && Math.abs(pt[0] - trim.margin_inside) < 1e-3) {
+          pt[0] = -bleedPx;
+        }
+        if (bleedSides.includes('right') && Math.abs(pt[0] - (pageWidth - trim.margin_outside)) < 1e-3) {
+          pt[0] = pageWidth + bleedPx;
+        }
+        if (bleedSides.includes('top') && Math.abs(pt[1] - trim.margin_top) < 1e-3) {
+          pt[1] = -bleedPx;
+        }
+        if (bleedSides.includes('bottom') && Math.abs(pt[1] - (pageHeight - trim.margin_bottom)) < 1e-3) {
+          pt[1] = pageHeight + bleedPx;
+        }
+      }
+    }
     const bounds = bboxOf(finalPoints);
     const localPoints = finalPoints.map((point) => [
       bounds.w > 0 ? (point[0] - bounds.x) / bounds.w : 0,
@@ -279,12 +300,20 @@ export function computePanelGeometry(composition, pageSize, panelIds, onSplit) {
     computeLayout(node.c[1], childB, [...path, 1]);
   };
 
-  const rootPolygon = [
-    [0, 0],
-    [pageWidth, 0],
-    [pageWidth, pageHeight],
-    [0, pageHeight],
-  ];
+  const trim = options?.trim;
+  const rootPolygon = trim
+    ? [
+        [trim.margin_inside ?? 0, trim.margin_top ?? 0],
+        [pageWidth - (trim.margin_outside ?? 0), trim.margin_top ?? 0],
+        [pageWidth - (trim.margin_outside ?? 0), pageHeight - (trim.margin_bottom ?? 0)],
+        [trim.margin_inside ?? 0, pageHeight - (trim.margin_bottom ?? 0)],
+      ]
+    : [
+        [0, 0],
+        [pageWidth, 0],
+        [pageWidth, pageHeight],
+        [0, pageHeight],
+      ];
   computeLayout(composition.tree, rootPolygon);
 
   if (requested) {

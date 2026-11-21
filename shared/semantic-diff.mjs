@@ -8,6 +8,9 @@
  * 4. none: 学習対象外 (作品固有の修正など)
  */
 
+import { computePanelGeometry } from './panel-geometry.mjs';
+import { stableJSON } from './model.mjs';
+
 export const SKILL_CATEGORIES = {
   name_layout: {
     id: 'name_layout',
@@ -72,6 +75,154 @@ function formatTransform(t) {
   return parts.join(' ') || JSON.stringify(t);
 }
 
+function roundBounds(b) {
+  if (!b) return null;
+  return {
+    x: Number(b.x.toFixed(1)),
+    y: Number(b.y.toFixed(1)),
+    w: Number(b.w.toFixed(1)),
+    h: Number(b.h.toFixed(1))
+  };
+}
+
+function geometrySignature(shape) {
+  if (!shape) return null;
+  const poly = Array.isArray(shape.polygon)
+    ? shape.polygon.map(([x, y]) => [Number(x.toFixed(2)), Number(y.toFixed(2))])
+    : null;
+  return JSON.stringify({ bounds: roundBounds(shape.bounds), polygon: poly });
+}
+
+function collectLeafIds(node, result = new Set()) {
+  if (!node || typeof node !== 'object') return result;
+  if (node.t === 'leaf' && node.panel_id) {
+    result.add(node.panel_id);
+  } else if (node.t === 'split' && Array.isArray(node.c)) {
+    for (const child of node.c) collectLeafIds(child, result);
+  }
+  return result;
+}
+
+function collectChangedTreeLeafIds(oldNode, newNode, out = new Set()) {
+  if (stableJSON(oldNode ?? null) === stableJSON(newNode ?? null)) return out;
+  if (!oldNode || !newNode || oldNode.t !== newNode.t) {
+    collectLeafIds(oldNode, out);
+    collectLeafIds(newNode, out);
+    return out;
+  }
+  if (newNode.t === 'leaf') {
+    if (oldNode.panel_id) out.add(oldNode.panel_id);
+    if (newNode.panel_id) out.add(newNode.panel_id);
+    return out;
+  }
+  if (newNode.t === 'split') {
+    if (oldNode.dir !== newNode.dir || oldNode.a !== newNode.a || oldNode.b !== newNode.b) {
+      collectLeafIds(oldNode, out);
+      collectLeafIds(newNode, out);
+      return out;
+    }
+    collectChangedTreeLeafIds(oldNode.c?.[0], newNode.c?.[0], out);
+    collectChangedTreeLeafIds(oldNode.c?.[1], newNode.c?.[1], out);
+  }
+  return out;
+}
+
+function safeComputeGeometryMap(page, pageSize) {
+  if (!page?.composition?.tree || !pageSize) return null;
+  try {
+    const geomOptions = (page.trim || (page.panels ?? []).some(p => p.bleed))
+      ? {
+          trim: page.trim,
+          bleed_mm: page.bleed_mm,
+          bleeds: Object.fromEntries((page.panels ?? []).filter(p => p.bleed).map(p => [p.id, p.bleed]))
+        }
+      : {};
+    return computePanelGeometry(page.composition, pageSize, (page.panels ?? []).map(p => p.id), undefined, geomOptions);
+  } catch {
+    return null;
+  }
+}
+
+function detectCompositionPanelDiffs(oldMaster, newMaster, oldPage, newPage, pageIndex) {
+  const byPanel = new Map();
+  if (!oldPage || !newPage) return byPanel;
+  const oldComp = oldPage.composition ?? null;
+  const newComp = newPage.composition ?? null;
+  if (!oldComp && !newComp) return byPanel;
+
+  const treeChanged = stableJSON(oldComp?.tree ?? null) !== stableJSON(newComp?.tree ?? null);
+  const gutterChanged = (oldComp?.gutter_px ?? null) !== (newComp?.gutter_px ?? null);
+  if (!treeChanged && !gutterChanged) return byPanel;
+
+  const oldGeom = safeComputeGeometryMap(oldPage, oldMaster.page_size);
+  const newGeom = safeComputeGeometryMap(newPage, newMaster.page_size);
+  const fallbackAffected = treeChanged
+    ? collectChangedTreeLeafIds(oldComp?.tree, newComp?.tree)
+    : new Set();
+
+  const pushPanelDiff = (panelId, item) => {
+    if (!byPanel.has(panelId)) byPanel.set(panelId, []);
+    byPanel.get(panelId).push(item);
+  };
+
+  for (const panel of newPage.panels ?? []) {
+    const pid = panel.id;
+    const oldShape = oldGeom?.get(pid) ?? null;
+    const newShape = newGeom?.get(pid) ?? null;
+    const oldSig = geometrySignature(oldShape);
+    const newSig = geometrySignature(newShape);
+    const shapeChanged = oldSig !== newSig;
+
+    if (treeChanged && (shapeChanged || (!oldGeom && !newGeom && fallbackAffected.has(pid)) || (oldShape === null && newShape === null && fallbackAffected.has(pid)))) {
+      const ob = oldShape ? roundBounds(oldShape.bounds) : null;
+      const nb = newShape ? roundBounds(newShape.bounds) : null;
+      const summary = ob && nb
+        ? `コマ割り変更 (${Math.round(ob.w)}×${Math.round(ob.h)} → ${Math.round(nb.w)}×${Math.round(nb.h)})`
+        : 'コマ割りツリー (composition.tree) を変更';
+      pushPanelDiff(pid, {
+        path: `pages.${pageIndex}.composition.tree`,
+        field: 'composition_tree',
+        label: 'コマ割り (composition.tree)',
+        skillCategory: 'name_layout',
+        origin: 'inferred_from_diff',
+        inferred: true,
+        before: ob,
+        after: nb,
+        summary
+      });
+    } else if (treeChanged && fallbackAffected.has(pid) && oldGeom && newGeom && oldSig === newSig && oldComp && newComp) {
+      // 幾何座標は同じだがツリー構成が変わったケース（対象サブツリー配下のみ）
+      pushPanelDiff(pid, {
+        path: `pages.${pageIndex}.composition.tree`,
+        field: 'composition_tree',
+        label: 'コマ割り (composition.tree)',
+        skillCategory: 'name_layout',
+        origin: 'inferred_from_diff',
+        inferred: true,
+        before: oldShape ? roundBounds(oldShape.bounds) : null,
+        after: newShape ? roundBounds(newShape.bounds) : null,
+        summary: 'コマ割り構造 (composition.tree) を変更'
+      });
+    }
+
+    if (gutterChanged) {
+      pushPanelDiff(pid, {
+        path: `pages.${pageIndex}.composition.gutter_px`,
+        field: 'composition_gutter',
+        label: 'コマ間隔 (gutter_px)',
+        skillCategory: 'name_layout',
+        origin: 'inferred_from_diff',
+        inferred: true,
+        before: oldComp?.gutter_px ?? null,
+        after: newComp?.gutter_px ?? null,
+        summary: `コマ間隔: ${oldComp?.gutter_px ?? '-'}px → ${newComp?.gutter_px ?? '-'}px`
+      });
+    }
+  }
+
+  return byPanel;
+}
+
 export function extractExplicitDirectionNotes(master) {
   const notes = [];
   if (!master) return notes;
@@ -81,12 +232,32 @@ export function extractExplicitDirectionNotes(master) {
     (page.panels ?? []).forEach((panel, panelIndex) => {
       const panelId = panel.id;
       const panelSlot = panel.layout?.slot ?? (panelIndex + 1);
+      const panelNote = typeof panel.direction_note === 'string' ? panel.direction_note : '';
+      if (panelNote.trim() !== '') {
+        notes.push({
+          origin: 'human_explicit',
+          inferred: false,
+          scope: 'panel',
+          field: 'panel_direction_note',
+          pageId,
+          pageIndex,
+          panelId,
+          panelSlot,
+          dialogueId: null,
+          dialogueIndex: null,
+          speakerId: panel.visual?.character ?? null,
+          speakerName: chars.get(panel.visual?.character) ?? panel.visual?.character ?? '',
+          dialogueText: null,
+          directionNote: panelNote
+        });
+      }
       (panel.dialogue ?? []).forEach((d, dIndex) => {
         const note = typeof d.direction_note === 'string' ? d.direction_note : '';
         if (note.trim() === '') return;
         notes.push({
           origin: 'human_explicit',
           inferred: false,
+          scope: 'dialogue',
           field: 'direction_note',
           pageId,
           pageIndex,
@@ -166,8 +337,9 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
   const newPages = newMaster.pages ?? [];
 
   newPages.forEach((newPage, pageIndex) => {
-    const oldPage = oldPages[pageIndex] ?? null;
+    const oldPage = oldPages.find(op => op.id === newPage.id) ?? oldPages[pageIndex] ?? null;
     const pageId = newPage.id ?? `page_${pageIndex + 1}`;
+    const compositionDiffsByPanel = detectCompositionPanelDiffs(oldMaster, newMaster, oldPage, newPage, pageIndex);
 
     (newPage.panels ?? []).forEach((newPanel, panelIndex) => {
       const panelId = newPanel.id;
@@ -189,6 +361,32 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
         if (atIndex && !newDialogues.some(nd => nd.id === atIndex.id)) return atIndex;
         return undefined;
       };
+
+      // コマ単位の明示的な演出意図 (panel.direction_note)
+      const oldPanelNote = typeof oldPanel?.direction_note === 'string' ? oldPanel.direction_note : '';
+      const newPanelNote = typeof newPanel.direction_note === 'string' ? newPanel.direction_note : '';
+      if (newPanelNote.trim() !== '') {
+        const panelIntentRecord = {
+          origin: 'human_explicit',
+          inferred: false,
+          scope: 'panel',
+          field: 'panel_direction_note',
+          pageId,
+          pageIndex,
+          panelId,
+          panelSlot: newPanel.layout?.slot ?? (panelIndex + 1),
+          dialogueId: null,
+          dialogueIndex: null,
+          speakerId: newPanel.visual?.character ?? null,
+          speakerName: character,
+          dialogueText: null,
+          directionNote: newPanelNote,
+          previousDirectionNote: oldPanelNote.trim() ? oldPanelNote : null,
+          changed: oldPanelNote !== newPanelNote
+        };
+        panelExplicitIntents.push(panelIntentRecord);
+        allExplicitIntents.push(panelIntentRecord);
+      }
 
       // セリフ単位の明示的な制作意図 (direction_note) は推測情報とは独立して抽出
       newDialogues.forEach((newD, dIndex) => {
@@ -705,6 +903,47 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
             summary: `素材画像差し替え: ${newPanel.asset?.file ?? '(なし)'}`
           });
         }
+
+        // 参照アセット (ラフ / 3Dプリビズ / 既存画像)
+        const oldRefs = oldPanel.reference_assets ?? [];
+        const newRefs = newPanel.reference_assets ?? [];
+        if (JSON.stringify(oldRefs) !== JSON.stringify(newRefs)) {
+          diffs.push({
+            path: `pages.${pageIndex}.panels.${panelIndex}.reference_assets`,
+            field: 'reference_assets',
+            label: '参照画像',
+            skillCategory: 'visual_direction',
+            origin: 'inferred_from_diff',
+            inferred: true,
+            before: oldRefs.length,
+            after: newRefs.length,
+            summary: `参照画像: ${oldRefs.length}件 → ${newRefs.length}件`
+          });
+        }
+
+        // コマ単位の演出意図メモ (panel.direction_note)
+        if (oldPanelNote !== newPanelNote) {
+          diffs.push({
+            path: `pages.${pageIndex}.panels.${panelIndex}.direction_note`,
+            field: 'panel_direction_note',
+            label: 'コマ演出意図（制作メモ）',
+            skillCategory: 'name_layout',
+            origin: 'human_explicit',
+            inferred: false,
+            isExplicitIntent: true,
+            before: oldPanel.direction_note ?? null,
+            after: newPanel.direction_note ?? null,
+            summary: newPanelNote.trim()
+              ? `コマ演出意図メモ: 「${newPanelNote.slice(0, 40)}${newPanelNote.length > 40 ? '…' : ''}」`
+              : 'コマ演出意図メモを削除'
+          });
+        }
+
+        // ページ内 composition.tree / gutter_px による該当コマの変更
+        const compDiffs = compositionDiffsByPanel.get(panelId);
+        if (compDiffs?.length) {
+          diffs.push(...compDiffs);
+        }
       }
 
       if (diffs.length > 0) {
@@ -730,6 +969,7 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
 
         const categories = Array.from(new Set(diffs.map(d => d.label)));
         const quickTags = PRESET_TAGS[suggestedSkill] ?? PRESET_TAGS.name_layout;
+        const changedPaths = Array.from(new Set(diffs.map(d => d.path).filter(Boolean)));
 
         panels.push({
           panelId,
@@ -739,6 +979,7 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
           characterName: character,
           suggestedSkill,
           categories,
+          changedPaths,
           diffs,
           quickTags,
           explicitIntents: panelExplicitIntents,

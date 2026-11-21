@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy casual dark hair, casual t-shirt, completely dead dry eyes, drooping shoulders, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：dry deadpan expression, tired dead eyes, slight sigh escaping mouth
+ポーズ：sitting with slumping rounded shoulders, one hand limp on desk, staring into distance
+カメラ：クローズアップ
+演出：「公式をブロックしてどうすんだよ……」と乾いた呆れのため息。
+追加指示：Foreground young man with completely deadpan tired face, slumped posture, quiet sigh, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+quiet lonely gradient tone, empty muted room atmosphere
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：公式ブロック推奨運動（extreme righteous anger, veins bulging on forehead, gritting teeth aggressively）
+次のコマ：完成した完全無菌室（構図：見渡す限りの無菌室。不純物やノイズが一切存在しない、幾何学的で無機質なデジタル空間のパースペクティブ。）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

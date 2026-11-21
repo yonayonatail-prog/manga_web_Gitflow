@@ -1,0 +1,2387 @@
+{
+  "schema_version": "1.0",
+  "title": "黒歴史回収課",
+  "subtitle": "第1話 配属先",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "Japanese monochrome manga, crisp ink lineart, expressive screen tones, clean shonen/seinen comedic and heartwarming aesthetic; no lettering, speech bubbles, or border lines baked into imagery",
+    "text": {
+      "font_size": 11,
+      "line_height": 1.3,
+      "font_family": "sans-serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "nao",
+      "name": "ナオ",
+      "prompt": "Japanese young man in early 20s, short neat black hair, dark eyes, polite and relatable appearance, wearing business casual suit jacket and white shirt, earnest, clean manga lineart"
+    },
+    {
+      "id": "aoi",
+      "name": "白瀬葵",
+      "prompt": "Japanese young woman in late 20s, gentle smile, shoulder-length brown hair, wearing cozy beige cardigan over simple blouse, employee lanyard with small retro mascot keychain, calm and soothing demeanor, clean manga lineart"
+    },
+    {
+      "id": "maou",
+      "name": "魔王",
+      "prompt": "Chibi-sized demon lord creature, height reaching human waist, wearing an oversized horned black helmet, dark tattered cape, thick cardboard toy broadsword at waist, faint black shadowy aura wisps, dramatic chuunibyou villain pose, expressive comic face"
+    },
+    {
+      "id": "shopkeeper",
+      "name": "古本屋の店主",
+      "prompt": "Elderly Japanese man in late 60s, gentle smiling face with laugh wrinkles, wearing shop apron and glasses, warm neighborhood bookseller"
+    },
+    {
+      "id": "old_woman",
+      "name": "おばあさん",
+      "prompt": "Elderly Japanese woman in 70s carrying colorful grocery shopping bags, casual neighborhood attire, calm ordinary pedestrian"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_office_intro",
+      "direction": "黒歴史回収課の静かな事務室。ナオが配属初日の挨拶をし、葵から部署の奇妙な業務内容について説明を受ける。"
+    },
+    {
+      "id": "scene_shopping_street",
+      "direction": "下町ののどかな商店街、古本屋の前。段ボール箱の前に陣取る小さな魔王と、ナオ・葵の対話。"
+    },
+    {
+      "id": "scene_office_outro",
+      "direction": "夕方の黒歴史回収課事務室。事件解決後の初日報告書を書くナオと、予想外のオチ。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.2,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.4,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.6,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.8,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_002",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p002_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.25,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.5,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.75,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_003",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p002_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.3333
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_06",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.3333,
+              "w": 1,
+              "h": 0.3333
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p002_07",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.6666,
+              "w": 1,
+              "h": 0.3334
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_004",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p003_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.1429
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.1429,
+              "w": 1,
+              "h": 0.1429
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.2858,
+              "w": 1,
+              "h": 0.1429
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.4287,
+              "w": 1,
+              "h": 0.1429
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.5716,
+              "w": 1,
+              "h": 0.1429
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_06",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 6,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.7145,
+              "w": 1,
+              "h": 0.1429
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p003_07",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 7,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.8574,
+              "w": 1,
+              "h": 0.1426
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_005",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p004_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.2,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.4,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.6,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.8,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_006",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p004_06",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_07",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.25,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_08",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.5,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p004_09",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.75,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_007",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p005_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.3333
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.3333,
+              "w": 1,
+              "h": 0.3333
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.6666,
+              "w": 1,
+              "h": 0.3334
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_008",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p005_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.5
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p005_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.5,
+              "w": 1,
+              "h": 0.5
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_009",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p006_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.3333
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.3333,
+              "w": 1,
+              "h": 0.3333
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.6666,
+              "w": 1,
+              "h": 0.3334
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_010",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p006_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.25,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_06",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.5,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p006_07",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.75,
+              "w": 1,
+              "h": 0.25
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_011",
+      "scene_id": "scene_office_intro",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "p007_01",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.0,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_02",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.2,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_03",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.4,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_04",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.6,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p007_05",
+          "direction": "3階の廊下。扉の上に『黒歴史回収課』のプレート。緊張した面持ちでドアを開けるナオ。",
+          "visual": {
+            "character": "nao",
+            "shot": "wide",
+            "pose": "opening office door in office corridor, nervous posture",
+            "expression": "nervous and tense",
+            "prompt": "Foreground nao only, young man opening wooden office door in government building hallway, holding door handle, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 5,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.8,
+              "w": 1,
+              "h": 0.2
+            }
+          },
+          "background": {
+            "type": "image",
+            "file": "/assets/p001_01.png",
+            "composite": true
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    }
+  ]
+}

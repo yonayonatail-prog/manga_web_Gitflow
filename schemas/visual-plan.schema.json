@@ -1,7 +1,47 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manga-gitflow.local/schemas/visual-plan.schema.json",
   "title": "Derived visual plan (never canonical source)",
   "type": "object",
   "required": ["panel_id", "visual_prompt", "negative_prompt", "pose_hint", "workflow_id", "planner"],
-  "properties": { "panel_id": { "type": "string" }, "visual_prompt": { "type": "string", "minLength": 1 }, "negative_prompt": { "type": "string" }, "pose_hint": { "type": "string" }, "workflow_id": { "type": "string" }, "planner": { "type": "string" } }
+  "properties": {
+    "schema_version": { "enum": ["1.0", "2.0"] },
+    "panel_id": { "type": "string", "minLength": 1 },
+    "target_backend": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "source_visual_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "compiler_skill": {
+      "type": "object",
+      "required": ["id", "version", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "mode": { "enum": ["agent_skill", "llm_planner", "rule_fallback", "manual_override"] }
+      }
+    },
+    "visual_prompt": { "type": "string", "minLength": 1 },
+    "negative_prompt": { "type": "string" },
+    "background_prompt": { "type": "string" },
+    "pose_hint": { "type": "string" },
+    "workflow_id": { "type": "string" },
+    "workflow_overrides": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "planner": { "type": "string" },
+    "compiler_notes": { "type": "string", "maxLength": 2000 },
+    "manual_edits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "edited_at": { "type": "string", "maxLength": 64 },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "edited_fields": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 80 },
+          "maxItems": 30
+        }
+      }
+    }
+  }
 }

@@ -1,44 +1,106 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
-import { readFile, writeFile, mkdir, rename, readdir, copyFile, stat, appendFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { readFile, writeFile, mkdir, rename, readdir, copyFile, stat, appendFile, unlink } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import { resolve, dirname, join, basename, extname, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateMaster, stableJSON } from '../shared/model.mjs';
+import { sameDraftBase, validateWorkingDraft, WORKING_DRAFT_SCHEMA } from '../shared/working-draft.mjs';
 import { extractExplicitDirectionNotes } from '../shared/semantic-diff.mjs';
 import { inspectPNG } from './png.mjs';
 import { zip } from './zip.mjs';
 import { listTrainingDatasets, trainingZip, setWorkflowLora } from './comfy-studio.mjs';
 import { exportViewer } from '../scripts/export.mjs';
+import {
+  applyMaskCutoutWithPython,
+  readGenerationHistory,
+  resolveProjectAssetPath,
+  resolvePythonExecutable,
+  saveUploadedReferenceAsset,
+  syncBlenderPoseReferences,
+  validateMasterReferenceFiles
+} from './reference-assets.mjs';
+import { generatePanelWithAdapter } from './generation-adapters.mjs';
+import {
+  readPanelVisualPlanState,
+  rebuildLearningReports,
+  saveManualVisualPlan
+} from './visual-plan-store.mjs';
+import { MAX_AUDIO_BYTES, loadEnvFiles, resolveWhisperConfig, transcribeAudio } from './transcribe.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const PROJECT=process.env.MANGA_PROJECT_DIR?resolve(process.env.MANGA_PROJECT_DIR):ROOT;
+loadEnvFiles([join(PROJECT,'.env'),join(ROOT,'.env')]);
 const DATA=join(PROJECT,'.manga'),MASTER=join(PROJECT,'master/script.json'),BUILD=join(PROJECT,'build'),CONFIG=join(PROJECT,'config/builder.json'),LOCAL_CONFIG=join(PROJECT,'config/local.json');
+const WORKING_DRAFT=join(DATA,'working-draft.json');
 const HISTORY_DIR=join(PROJECT,'history'),EDITS_LOG=join(HISTORY_DIR,'edits.jsonl'),LEARNING_DIR=join(PROJECT,'learning'),DIFF_REPORT=join(LEARNING_DIR,'diff_report.json'),SKILL_CANDIDATES=join(LEARNING_DIR,'skill_candidates.json');
 const QA_MOCK=join(BUILD,'qa-mock'),QA_COMFY=join(BUILD,'qa-comfy');
+const POSES_DIR=join(PROJECT,'master/poses'),POSES_STAGING_DIR=join(POSES_DIR,'staging');
+const POSE_COMMITS_FILE=join(DATA,'pose_commits.json');
 const LOG_TARGETS={build:{label:'Studio Build',dir:BUILD},mock:{label:'QA Mock',dir:QA_MOCK},comfy:{label:'QA Comfy',dir:QA_COMFY}};
 const rel=path=>relative(PROJECT,path).split(sep).join('/')||'.';
 const hash=value=>createHash('sha256').update(typeof value==='string'?value:stableJSON(value)).digest('hex');
 async function readJSON(file,fallback=null){try{return JSON.parse(await readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return fallback;throw e;}}
-async function atomicJSON(file,value){await mkdir(dirname(file),{recursive:true});const tmp=file+'.'+randomUUID()+'.tmp';await writeFile(tmp,JSON.stringify(value,null,2));await rename(tmp,file);}
-function pythonExecutable(){
-  if(process.env.PYTHON)return process.env.PYTHON;
-  if(process.platform==='win32') {
-    const bundled=process.env.USERPROFILE&&join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe');
-    if(bundled&&existsSync(bundled))return bundled;
-    const home=process.env.LOCALAPPDATA;
-    const parent=home&&join(home,'Python');
-    if(parent&&existsSync(parent))for(const dir of readdirSync(parent).sort().reverse()){const candidate=join(parent,dir,'python.exe');if(existsSync(candidate))return candidate;}
-    return 'python';
+async function atomicJSON(file,value){
+  await mkdir(dirname(file),{recursive:true});
+  const tmp=file+'.'+randomUUID()+'.tmp';
+  try{
+    await writeFile(tmp,JSON.stringify(value,null,2));
+    await rename(tmp,file);
+  }catch(error){
+    await unlink(tmp).catch(()=>{});
+    throw error;
   }
-  return 'python3';
 }
-const PYTHON=pythonExecutable();
-const SECRET_ENV_VALUES=Object.entries(process.env).filter(([key,value])=>value&&value.length>=6&&/(KEY|TOKEN|SECRET|PASSWORD|AUTH|CREDENTIAL)/i.test(key)).map(([,value])=>value).sort((a,b)=>b.length-a.length);
+function sourceBase(master, head) {
+  return {base_revision:head?.id??null,base_source_hash:master?hash(master):null};
+}
+async function readSourceBase() {
+  const [master,head]=await Promise.all([readJSON(MASTER),readJSON(join(DATA,'head.json'))]);
+  return sourceBase(master,head);
+}
+async function readWorkingDraft() {
+  const draft=await readJSON(WORKING_DRAFT);
+  if(draft!==null){
+    validateWorkingDraft(draft);
+    if(draft.schema_version!==WORKING_DRAFT_SCHEMA||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(draft.version??'')
+      ||typeof draft.saved_at!=='string'||!Number.isFinite(Date.parse(draft.saved_at))){
+      throw new Error('保存済み作業データの形式が不正です');
+    }
+  }
+  return draft;
+}
+function draftConflict(message) {
+  return Object.assign(new Error(message),{statusCode:409,code:'DRAFT_CONFLICT'});
+}
+async function checkWorkingDraft(input, expectedVersion) {
+  const existing=await readWorkingDraft();
+  const base=await readSourceBase();
+  if(!sameDraftBase(input,base)||(existing&&!sameDraftBase(existing,base))){
+    throw draftConflict('正本が更新されました。作業データを保持しています。');
+  }
+  if(expectedVersion!==(existing?.version??null)){
+    throw draftConflict('別の画面で作業保存が更新されました。');
+  }
+  return existing;
+}
+// Serialize checks and writes with all Studio operations that can advance HEAD.
+const sourceWriteRoutes=new Set(['/api/draft','/api/draft/archive','/api/commit','/api/restore','/api/poses/commit','/api/build']);
+let sourceQueue=Promise.resolve();
+async function scheduleRoute(req,res){
+  const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(!((req.method==='POST'&&sourceWriteRoutes.has(path))
+    ||(req.method==='GET'&&['/api/state','/api/draft'].includes(path))))return route(req,res);
+  const pending=sourceQueue.then(()=>route(req,res));
+  sourceQueue=pending.catch(()=>{});
+  return pending;
+}
+const PYTHON=resolvePythonExecutable();
+function getSecretEnvValues(){return Object.entries(process.env).filter(([key,value])=>value&&value.length>=6&&/(KEY|TOKEN|SECRET|PASSWORD|AUTH|CREDENTIAL)/i.test(key)).map(([,value])=>value).sort((a,b)=>b.length-a.length);}
 function sanitizeText(value,limit=4000){
   let text=String(value??'');
-  for(const secret of SECRET_ENV_VALUES)text=text.split(secret).join('[REDACTED]');
+  for(const secret of getSecretEnvValues())text=text.split(secret).join('[REDACTED]');
   text=text.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/gi,'$1 [REDACTED]');
   text=text.replace(/((?:api[_-]?key|access[_-]?token|token|secret|password|authorization|auth)[\"']?\s*[=:]\s*)[^\s&,;\"'}]+/gi,'$1[REDACTED]');
   text=text.replace(/([?&](?:api[_-]?key|key|token|access_token|auth|signature|sig)=)[^&\s]+/gi,'$1[REDACTED]');
@@ -54,7 +116,7 @@ function sanitizeValue(value,depth=0){
   return value;
 }
 function runPython(args,{output=BUILD,config=CONFIG,master=MASTER,onStdout}={}){return new Promise(resolveResult=>{
-  const child=spawn(PYTHON,[join(ROOT,'build.py'),master,'--output',output,'--config',config,...args],{cwd:ROOT,windowsHide:true,env:{...process.env,PYTHONIOENCODING:'utf-8'}});
+  const child=spawn(PYTHON,[join(ROOT,'build.py'),master,'--output',output,'--config',config,...args],{cwd:ROOT,windowsHide:true,env:{...process.env,MANGA_PROJECT_DIR:PROJECT,PYTHONIOENCODING:'utf-8'}});
   let outputText='',errorText='';child.stdout.on('data',chunk=>{const text=chunk.toString();outputText+=text;onStdout?.(text);});child.stderr.on('data',chunk=>{errorText+=chunk.toString();});
   child.on('error',error=>resolveResult({code:null,stdout:outputText,stderr:errorText+'\n'+error.message,spawnError:true}));
   child.on('close',code=>resolveResult({code,stdout:outputText,stderr:errorText}));
@@ -240,18 +302,22 @@ async function checkLoraReadiness(master) {
 }
 
 async function state(){
-  const [master,manifest,settings,history,head]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json'))]);
+  const [master,manifest,settings,history,head,generation_history]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json')),readGenerationHistory(BUILD)]);
   const lora_readiness = await checkLoraReadiness(master);
-  return {master,manifest,settings,history,head,plan:cachedPlan,job:await jobView(settings?.mode),lora_readiness};
+  const whisper = resolveWhisperConfig();
+  return {master,manifest,settings,history,head,source_base:sourceBase(master,head),plan:cachedPlan,job:await jobView(settings?.mode),lora_readiness,generation_history,transcription:{configured:whisper.configured,provider:whisper.provider,model:whisper.model}};
 }
-async function recordEdits(revision, edits=[], master=null){
+async function recordEdits(revision, edits=[], master=null, oldHead=null){
   if(!Array.isArray(edits)||edits.length===0)return;
   await mkdir(HISTORY_DIR,{recursive:true});
   await mkdir(LEARNING_DIR,{recursive:true});
   await mkdir(join(DATA,'revisions',revision.id),{recursive:true});
   const timestamp=new Date().toISOString();
   const masterNotes=extractExplicitDirectionNotes(master);
+  const revisionBefore=oldHead?.number??0;
+  const revisionAfter=revision.number;
   const normalizeExplicitNotes=(list)=>list.map(n=>({
+    scope:n.scope??(n.dialogue_id||n.dialogueId?'dialogue':'panel'),
     dialogue_id:n.dialogue_id??n.dialogueId??null,
     speaker:n.speaker??n.speakerName??null,
     note:String(n.note??n.directionNote??''),
@@ -262,21 +328,41 @@ async function recordEdits(revision, edits=[], master=null){
     const panelExplicit=Array.isArray(item.explicit_direction_notes)
       ? normalizeExplicitNotes(item.explicit_direction_notes)
       : (item.panel_id ? normalizeExplicitNotes(masterNotes.filter(n=>n.panelId===item.panel_id)) : []);
+    const diffs=Array.isArray(item.diffs)?item.diffs:[];
+    const changedPaths=Array.isArray(item.changed_paths)
+      ? item.changed_paths.filter(p=>typeof p==='string'&&p.trim()!=='')
+      : Array.from(new Set(diffs.map(d=>d?.path).filter(Boolean)));
+    const reasonText=String(item.reason??item.intent??'').trim();
+    const intentText=String(item.intent??item.reason??'').trim();
+    const reasonSource=['voice_transcription','manual','mixed','none'].includes(item.reason_source)
+      ? item.reason_source
+      : (reasonText?'manual':'none');
+    const panelEntry=item.panel_id?panelRecord(master,item.panel_id):null;
+    const directionIntent=item.direction_intent!==undefined
+      ? String(item.direction_intent??'').trim()
+      : String(panelEntry?.panel?.direction_note??'').trim();
     return {
       id:`edit_${revision.id}_${idx+1}`,
       timestamp,
       revision_id:revision.id,
       revision_number:revision.number,
+      revision_before:typeof item.revision_before==='number'?item.revision_before:revisionBefore,
+      revision_after:typeof item.revision_after==='number'?item.revision_after:revisionAfter,
       commit_message:revision.message,
       target_skill:item.target_skill||'name_layout',
       page_index:item.page_index??0,
+      page_id:item.page_id??(master?.pages?.[item.page_index??0]?.id??null),
       panel_id:item.panel_id??null,
       character:item.character??null,
       category:item.category??'編集',
-      intent:String(item.intent||'').trim(),
+      intent:intentText,
+      reason:reasonText,
+      reason_source:reasonSource,
+      direction_intent:directionIntent||null,
+      changed_paths:changedPaths,
       tags:Array.isArray(item.tags)?item.tags:[],
       include_in_learning:item.include_in_learning!==false,
-      diffs:Array.isArray(item.diffs)?item.diffs:[],
+      diffs,
       explicit_direction_notes:panelExplicit,
       inferred_classification:item.inferred_classification??null,
       backend:item.backend??null
@@ -287,43 +373,13 @@ async function recordEdits(revision, edits=[], master=null){
   await appendFile(EDITS_LOG,jsonl,'utf8');
 
   try {
-    let allEdits=[];
-    if(existsSync(EDITS_LOG)){
-      const text=await readFile(EDITS_LOG,'utf8');
-      allEdits=text.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch{return null;}}).filter(Boolean);
-    }
-    const report={
-      generated_at:timestamp,
-      latest_revision:{id:revision.id,number:revision.number,message:revision.message},
-      total_edits:allEdits.length,
-      by_skill:{
-        name_layout:allEdits.filter(e=>e.target_skill==='name_layout').length,
-        visual_direction:allEdits.filter(e=>e.target_skill==='visual_direction').length,
-        prompt_generation:allEdits.filter(e=>e.target_skill==='prompt_generation').length,
-        none:allEdits.filter(e=>e.target_skill==='none').length
-      },
-      panel_frequencies:allEdits.reduce((acc,e)=>{if(e.panel_id)acc[e.panel_id]=(acc[e.panel_id]||0)+1;return acc;},{})
-    };
-    await atomicJSON(DIFF_REPORT,report);
-
-    const candidates={
-      generated_at:timestamp,
-      total_candidates:allEdits.filter(e=>e.include_in_learning&&(e.intent||e.tags?.length)).length,
-      explicit_direction_notes:masterNotes.map(n=>({
-        panel_id:n.panelId,
-        dialogue_id:n.dialogueId,
-        speaker:n.speakerName,
-        note:n.directionNote,
-        origin:'human_explicit',
-        inferred:false
-      })),
-      rules:{
-        name_layout:allEdits.filter(e=>e.target_skill==='name_layout'&&e.include_in_learning&&(e.intent||e.tags?.length)).map(e=>({panel_id:e.panel_id,intent:e.intent,tags:e.tags,diff_summary:e.diffs?.map(d=>d.summary||d.label).join(', ')||'',explicit_direction_notes:e.explicit_direction_notes??[],inferred_classification:e.inferred_classification??null,recorded_at:e.timestamp})),
-        visual_direction:allEdits.filter(e=>e.target_skill==='visual_direction'&&e.include_in_learning&&(e.intent||e.tags?.length)).map(e=>({panel_id:e.panel_id,character:e.character,intent:e.intent,tags:e.tags,diff_summary:e.diffs?.map(d=>d.summary||d.label).join(', ')||'',explicit_direction_notes:e.explicit_direction_notes??[],inferred_classification:e.inferred_classification??null,recorded_at:e.timestamp})),
-        prompt_generation:allEdits.filter(e=>e.target_skill==='prompt_generation'&&e.include_in_learning&&(e.intent||e.tags?.length)).map(e=>({panel_id:e.panel_id,backend:e.backend,intent:e.intent,tags:e.tags,diff_summary:e.diffs?.map(d=>d.summary||d.label).join(', ')||'',explicit_direction_notes:e.explicit_direction_notes??[],inferred_classification:e.inferred_classification??null,recorded_at:e.timestamp}))
-      }
-    };
-    await atomicJSON(SKILL_CANDIDATES,candidates);
+    await rebuildLearningReports({
+      historyDir:HISTORY_DIR,
+      learningDir:LEARNING_DIR,
+      master,
+      latestRevision:revision,
+      timestamp
+    });
   }catch(e){console.error('Learning reports error:',e);}
 }
 async function createRevision(master,message,restoreManifest=null,edits=[]){
@@ -341,11 +397,11 @@ async function createRevision(master,message,restoreManifest=null,edits=[]){
     created_at:new Date().toISOString(),
     source_hash:hash(master),
     edits_count:Array.isArray(edits)?edits.length:0,
-    edits_summary:Array.isArray(edits)&&edits.length>0?edits.map(e=>e.intent||e.tags?.[0]||e.category).filter(Boolean).slice(0,3).join(' / '):null
+    edits_summary:Array.isArray(edits)&&edits.length>0?edits.map(e=>e.reason||e.intent||e.tags?.[0]||e.category).filter(Boolean).slice(0,3).join(' / '):null
   };
   await atomicJSON(join(DATA,'revisions',revision.id,'master.json'),master);
   await atomicJSON(join(DATA,'revisions',revision.id,'manifest.json'),restoreManifest??await readJSON(join(BUILD,'build_manifest.json'),{panels:{}}));
-  await recordEdits(revision,edits,master);
+  await recordEdits(revision,edits,master,oldHead);
   await atomicJSON(MASTER,master);
   if(restoreManifest)await atomicJSON(join(BUILD,'build_manifest.json'),restoreManifest);
   await atomicJSON(join(DATA,'history.json'),[revision,...history]);await atomicJSON(join(DATA,'head.json'),revision);
@@ -438,12 +494,15 @@ async function saveSettings(settings){
   await refreshPlan();
   return state();
 }
+async function mergePresetCharacters(settings,localPreset){const master=await readJSON(MASTER),cids=new Set((master?.characters??[]).map(item=>item?.id).filter(Boolean));settings.characters??={};for(const [cid,spec] of Object.entries(localPreset?.characters??{})){if(!cids.has(cid)||Object.hasOwn(settings.characters,cid))continue;await studioWorkflowGraph(spec);settings.characters[cid]=spec;}}
 async function updateStudioWorkflow(data){
   const settings=await readJSON(CONFIG);
   if(data.mode==='mock'||data.mode==='comfy'){
     if(data.mode==='comfy'){
+      const localPreset=await localWorkflowPreset();
+      await mergePresetCharacters(settings,localPreset);
       settings.workflows??={};
-      for(const [stage,spec] of Object.entries((await localWorkflowPreset()).workflows)){
+      for(const [stage,spec] of Object.entries(localPreset?.workflows??{})){
         if(Object.hasOwn(settings.workflows,stage))continue;
         await studioWorkflowGraph(spec);
         settings.workflows[stage]=spec;
@@ -474,10 +533,10 @@ async function updateStudioWorkflow(data){
   }
   return saveSettings(settings);
 }
-async function body(req){let length=0;const chunks=[];for await(const chunk of req){length+=chunk.length;if(length>24*1024*1024)throw new Error('ファイルは24MB以内にしてください');chunks.push(chunk);}return Buffer.concat(chunks);}
+async function body(req,limit=24*1024*1024){let length=0;const chunks=[];for await(const chunk of req){length+=chunk.length;if(length>limit){const err=new Error(`ファイルは${Math.round(limit/(1024*1024))}MB以内にしてください`);err.statusCode=413;throw err;}chunks.push(chunk);}return Buffer.concat(chunks);}
 function send(res,data,code=200){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 function safePath(base,path){const file=resolve(base,'.'+path);if(file!==base&&!file.startsWith(base+sep))throw new Error('Invalid path');return file;}
-const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.svg':'image/svg+xml'};
+const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 async function serveFile(res,file){const content=await readFile(file);res.writeHead(200,{'Content-Type':TYPES[extname(file)]??'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});res.end(content);}
 async function collectFiles(dir,prefix=''){const files={};for(const entry of await readdir(dir,{withFileTypes:true})){const name=prefix+entry.name;if(entry.isDirectory())Object.assign(files,await collectFiles(join(dir,entry.name),name+'/'));else files[name]=await readFile(join(dir,entry.name));}return files;}
 let localTrainingState = { running: false, character: null, started_at: null, error: null, result: null };
@@ -500,19 +559,576 @@ function startLocalLoraTraining(charId, steps = 600) {
   });
 }
 
+function computeBundleSha256(filesDict) {
+  const hasher = createHash('sha256');
+  for (const filename of Object.keys(filesDict).sort()) {
+    const fileSha = createHash('sha256').update(filesDict[filename]).digest('hex');
+    hasher.update(`${filename}:${fileSha}\n`);
+  }
+  return hasher.digest('hex');
+}
+
+async function handlePoseCommit(req, res) {
+  let bodyData;
+  try {
+    bodyData = JSON.parse((await body(req)).toString());
+  } catch {
+    return send(res, { error: 'Invalid JSON body' }, 400);
+  }
+
+  const {
+    commit_id,
+    expected_pose_commit_id,
+    panel_id,
+    source_revision,
+    shot_id,
+    characters,
+    scene_asset,
+    composite_previs,
+    id_matte_asset,
+    bundle_sha256
+  } = bodyData;
+
+  // 1. 基本パラメータ検証
+  if (!commit_id || typeof commit_id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(commit_id)) {
+    return send(res, { error: 'Invalid or missing commit_id' }, 400);
+  }
+  if (!panel_id || typeof panel_id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(panel_id)) {
+    return send(res, { error: 'Invalid or missing panel_id' }, 400);
+  }
+  if (typeof source_revision !== 'number') {
+    return send(res, { error: 'Invalid or missing source_revision' }, 400);
+  }
+  if (!Array.isArray(characters) || characters.length === 0) {
+    return send(res, { error: 'Missing or empty characters array' }, 400);
+  }
+  if (!bundle_sha256 || typeof bundle_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(bundle_sha256)) {
+    return send(res, { error: 'Invalid or missing bundle_sha256' }, 400);
+  }
+
+  // ★ 2. commit_id 登録済みチェック（再送判定を最優先・staging不要）
+  const poseCommits = await readJSON(POSE_COMMITS_FILE, {});
+  const existingCommit = poseCommits[commit_id];
+  if (existingCommit) {
+    if (existingCommit.bundle_sha256 === bundle_sha256 && existingCommit.panel_id === panel_id) {
+      // 同一内容・同一commit_idの再送 -> 200 OK
+      return send(res, {
+        status: 'ok',
+        message: 'Already committed (idempotent)',
+        commit_id,
+        panel_id,
+        bundle_sha256,
+        revision: existingCommit.revision ?? source_revision
+      }, 200);
+    } else {
+      // 同一commit_idだが内容が異なる -> 409 Conflict
+      return send(res, {
+        error: 'Conflict: commit_id already exists with different content',
+        commit_id
+      }, 409);
+    }
+  }
+
+  // 新規コミット時の busy チェック
+  if (busy) {
+    return send(res, { error: 'ビルド中です。完了してから操作してください' }, 409);
+  }
+
+  // 3. 正本ロード & Revision 照合 (無効なリビジョンなら staging チェック前に 409)
+  const [master, head] = await Promise.all([
+    readJSON(MASTER),
+    readJSON(join(DATA, 'head.json'))
+  ]);
+  if (!master) {
+    return send(res, { error: 'Master script not found' }, 500);
+  }
+  const currentRevision = head?.number ?? 0;
+
+  if (source_revision !== currentRevision) {
+    return send(res, {
+      error: 'Conflict: source_revision does not match current head',
+      current_revision: currentRevision,
+      source_revision
+    }, 409);
+  }
+
+  // 4. 対象コマの存在確認 & 再編集照合 (expected_pose_commit_id)
+  let targetPanel = null;
+  for (const page of master.pages ?? []) {
+    for (const p of page.panels ?? []) {
+      if (p.id === panel_id) {
+        targetPanel = p;
+        break;
+      }
+    }
+    if (targetPanel) break;
+  }
+  if (!targetPanel) {
+    return send(res, { error: `Panel ${panel_id} not found in master script` }, 404);
+  }
+
+  const existingPoseControl = targetPanel.pose_control;
+  if (existingPoseControl && existingPoseControl.commit_id) {
+    // 既存ポーズがある場合：再編集の正当性照合
+    if (!expected_pose_commit_id || expected_pose_commit_id !== existingPoseControl.commit_id) {
+      return send(res, {
+        error: 'Conflict: panel already has a pose commit. Provide matching expected_pose_commit_id to edit.',
+        current_pose_commit_id: existingPoseControl.commit_id,
+        provided_expected: expected_pose_commit_id ?? null
+      }, 409);
+    }
+  } else if (expected_pose_commit_id) {
+    return send(res, {
+      error: 'Conflict: expected_pose_commit_id provided but panel has no existing pose commit',
+      provided_expected: expected_pose_commit_id
+    }, 409);
+  }
+
+  // 5. 素材ファイル名の安全性検証（パス・ディレクトリトラバーサル禁止）
+  const assetFiles = new Set();
+  const knownCharIds = new Set((master.characters ?? []).map(c => c.id));
+  for (const char of characters) {
+    if (!char.character_id || typeof char.character_id !== 'string') {
+      return send(res, { error: 'Invalid character_id' }, 400);
+    }
+    if (!knownCharIds.has(char.character_id)) {
+      return send(res, { error: `Character ${char.character_id} not found in master characters` }, 400);
+    }
+    const assets = char.assets;
+    if (!assets || !assets.pose || !assets.keypoints || !assets.mask) {
+      return send(res, { error: `Missing assets for character ${char.character_id}` }, 400);
+    }
+    for (const type of ['pose', 'keypoints', 'mask']) {
+      const filename = assets[type];
+      if (typeof filename !== 'string' || filename !== basename(filename) || filename.includes('..')) {
+        return send(res, { error: `Illegal file path in assets.${type}` }, 400);
+      }
+      assetFiles.add(filename);
+    }
+  }
+
+  for (const [fieldName, optionalFile] of [['scene_asset', scene_asset], ['composite_previs', composite_previs], ['id_matte_asset', id_matte_asset]]) {
+    if (optionalFile) {
+      if (typeof optionalFile !== 'string' || optionalFile !== basename(optionalFile) || optionalFile.includes('..')) {
+        return send(res, { error: `Illegal file path in ${fieldName}` }, 400);
+      }
+      assetFiles.add(optionalFile);
+    }
+  }
+
+  // 6. Staging 内の素材存在チェック＆内容ハッシュ検証
+  const stagingFiles = {};
+  for (const filename of assetFiles) {
+    const filePath = join(POSES_STAGING_DIR, filename);
+    if (!existsSync(filePath)) {
+      return send(res, { error: `Asset file missing in staging: ${filename}` }, 400);
+    }
+    try {
+      stagingFiles[filename] = await readFile(filePath);
+    } catch (err) {
+      return send(res, { error: `Failed to read asset ${filename}: ${err.message}` }, 400);
+    }
+  }
+
+  const calculatedHash = computeBundleSha256(stagingFiles);
+  if (calculatedHash !== bundle_sha256) {
+    return send(res, {
+      error: 'Bundle hash mismatch',
+      expected: bundle_sha256,
+      actual: calculatedHash
+    }, 400);
+  }
+
+  // 7. アトミック素材確定（Staging -> Permanent）
+  const permDir = join(POSES_DIR, panel_id);
+  await mkdir(permDir, { recursive: true });
+  for (const filename of assetFiles) {
+    const src = join(POSES_STAGING_DIR, filename);
+    const dest = join(permDir, filename);
+    await copyFile(src, dest);
+    try { await unlink(src); } catch (_) {}
+  }
+
+  // 7. 正本更新 & 素材参照コミット
+  const updatedMaster = structuredClone(master);
+  let panelToUpdate = null;
+  for (const page of updatedMaster.pages ?? []) {
+    for (const p of page.panels ?? []) {
+      if (p.id === panel_id) {
+        panelToUpdate = p;
+        break;
+      }
+    }
+    if (panelToUpdate) break;
+  }
+
+  panelToUpdate.pose_control = {
+    mode: 'blender',
+    shot_id: shot_id || null,
+    commit_id,
+    bundle_sha256,
+    scene_file: scene_asset ? `master/poses/${panel_id}/${basename(scene_asset)}` : null,
+    composite_previs: composite_previs ? `master/poses/${panel_id}/${basename(composite_previs)}` : null,
+    id_matte: id_matte_asset ? `master/poses/${panel_id}/${basename(id_matte_asset)}` : null,
+    updated_at: new Date().toISOString()
+  };
+
+  if (!Array.isArray(panelToUpdate.layers)) {
+    panelToUpdate.layers = [];
+  }
+
+  for (const char of characters) {
+    const cid = char.character_id;
+    let charLayer = panelToUpdate.layers.find(l => l.type === 'character' && l.character_id === cid);
+    if (!charLayer) {
+      charLayer = {
+        id: `char_${cid}`,
+        type: 'character',
+        character_id: cid,
+        source: 'manual',
+        transform: { x: 0.5, y: 0.0, scale: 1.0, flip: false, z: typeof char.z_order === 'number' ? char.z_order : panelToUpdate.layers.length + 1 }
+      };
+      panelToUpdate.layers.push(charLayer);
+    } else if (typeof char.z_order === 'number') {
+      charLayer.transform ??= { x: 0.5, y: 0.0, scale: 1.0, flip: false, z: char.z_order };
+      charLayer.transform.z = char.z_order;
+    }
+    if (composite_previs) {
+      charLayer.frame_aligned = true;
+    }
+    if (typeof char.has_occlusion === 'boolean') {
+      charLayer.has_occlusion = char.has_occlusion;
+      if (char.has_occlusion) {
+        charLayer.group_id = `pose_${commit_id}`;
+      }
+    }
+    charLayer.pose_assets = {
+      ...(composite_previs ? { composite: `master/poses/${panel_id}/${basename(composite_previs)}` } : {}),
+      ...(id_matte_asset ? { id_matte: `master/poses/${panel_id}/${basename(id_matte_asset)}` } : {}),
+      pose: `master/poses/${panel_id}/${basename(char.assets.pose)}`,
+      keypoints: `master/poses/${panel_id}/${basename(char.assets.keypoints)}`,
+      mask: `master/poses/${panel_id}/${basename(char.assets.mask)}`,
+      ...(Array.isArray(char.id_color) ? { id_color: char.id_color } : {}),
+      ...(typeof char.camera_distance === 'number' ? { camera_distance: char.camera_distance } : {})
+    };
+  }
+  syncBlenderPoseReferences(panelToUpdate, characters, panel_id, commit_id, stagingFiles, {
+    compositePrevis: composite_previs
+  });
+
+  const commitMsg = `3Dポーズ登録: ${panel_id} [${commit_id}] (${characters.map(c=>c.character_id).join(', ')})`;
+  await createRevision(updatedMaster, commitMsg);
+
+  const newHead = await readJSON(join(DATA, 'head.json'));
+  const newRevNumber = newHead?.number ?? currentRevision + 1;
+
+  // 8. コミット履歴の永続化 (build/ 削除耐性)
+  poseCommits[commit_id] = {
+    commit_id,
+    panel_id,
+    bundle_sha256,
+    source_revision,
+    revision: newRevNumber,
+    revision_id: newHead?.id,
+    created_at: new Date().toISOString()
+  };
+  await atomicJSON(POSE_COMMITS_FILE, poseCommits);
+
+  // 9. Mock ジョブ登録（リトライ可能、失敗しても正本は健全）
+  try {
+    if (!busy) {
+      startOperation('mock', {
+        args: ['--mock', '--panel', panel_id],
+        mode: 'mock',
+        panel: panel_id,
+        output: QA_MOCK,
+        config: CONFIG
+      });
+    }
+  } catch (jobErr) {
+    console.error('Job scheduling error (recoverable):', jobErr);
+  }
+
+  return send(res, {
+    status: 'created',
+    commit_id,
+    revision: newRevNumber,
+    revision_id: newHead?.id,
+    panel_id,
+    bundle_sha256
+  }, 201);
+}
+
+async function handleGetPosePanels(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  const targetPanelId = url.searchParams.get('panel_id');
+
+  const [master, head] = await Promise.all([
+    readJSON(MASTER),
+    readJSON(join(DATA, 'head.json'))
+  ]);
+  if (!master) return send(res, { error: 'Master script not found' }, 500);
+
+  const allPanels = [];
+  for (let pageIdx = 0; pageIdx < (master.pages ?? []).length; pageIdx++) {
+    const page = master.pages[pageIdx];
+    for (let panelIdx = 0; panelIdx < (page.panels ?? []).length; panelIdx++) {
+      const p = page.panels[panelIdx];
+      const characters = new Set();
+      if (p.visual?.character) characters.add(p.visual.character);
+      if (Array.isArray(p.layers)) {
+        for (const l of p.layers) {
+          if (l.type === 'character' && l.character_id) characters.add(l.character_id);
+        }
+      }
+      if (Array.isArray(p.dialogue)) {
+        for (const d of p.dialogue) {
+          if (d.speaker) characters.add(d.speaker);
+        }
+      }
+
+      allPanels.push({
+        panel_id: p.id,
+        page_number: pageIdx + 1,
+        panel_index: panelIdx + 1,
+        direction: p.direction || p.visual?.pose || p.visual?.prompt || '',
+        characters: Array.from(characters),
+        dialogues: (p.dialogue ?? []).map(d => ({ speaker: d.speaker, text: d.text })),
+        pose_control: p.pose_control ?? null,
+        is_registered: !!(p.pose_control && p.pose_control.commit_id)
+      });
+    }
+  }
+
+  for (let i = 0; i < allPanels.length; i++) {
+    allPanels[i].previous_direction = i > 0 ? allPanels[i - 1].direction : null;
+    allPanels[i].next_direction = i < allPanels.length - 1 ? allPanels[i + 1].direction : null;
+  }
+
+  if (targetPanelId) {
+    const found = allPanels.find(p => p.panel_id === targetPanelId);
+    if (!found) return send(res, { error: `Panel ${targetPanelId} not found` }, 404);
+    return send(res, { revision: head?.number ?? 0, panel: found });
+  }
+
+  return send(res, {
+    revision: head?.number ?? 0,
+    total_panels: allPanels.length,
+    registered_panels: allPanels.filter(p => p.is_registered).length,
+    panels: allPanels
+  });
+}
+
 async function route(req,res){
   const url=new URL(req.url,'http://localhost');const path=decodeURIComponent(url.pathname);
   if(req.method==='POST') {
     const origin=req.headers.origin;
     if(origin&&new URL(origin).host!==req.headers.host)return send(res,{error:'Origin mismatch'},403);
-    if(busy)return send(res,{error:'ビルド中です。完了してから操作してください'},409);
-    if(writingSettings)return send(res,{error:'接続設定を保存中です。完了してから操作してください'},409);
+    const draftOnly=path==='/api/draft'||path==='/api/draft/archive';
+    if(busy&&path!=='/api/poses/commit'&&path!=='/api/transcribe'&&!draftOnly)return send(res,{error:'ビルド中です。完了してから操作してください'},409);
+    if(writingSettings&&path!=='/api/transcribe'&&!draftOnly)return send(res,{error:'接続設定を保存中です。完了してから操作してください'},409);
   }
   if(path==='/api/state'&&req.method==='GET')return send(res,await state());
+  if(path==='/api/draft'&&req.method==='GET'){
+    return send(res,{working_draft:await readWorkingDraft()});
+  }
+  if(path==='/api/draft'&&req.method==='POST'){
+    const input=JSON.parse((await body(req)).toString());
+    validateWorkingDraft(input);
+    await checkWorkingDraft(input,input.expected_version);
+    const {base_revision,base_source_hash,master,panel_reasons,overall_reason}=input;
+    const version=randomUUID(),saved_at=new Date().toISOString();
+    await atomicJSON(WORKING_DRAFT,{schema_version:WORKING_DRAFT_SCHEMA,version,saved_at,
+      base_revision,base_source_hash,master,panel_reasons,overall_reason});
+    return send(res,{version,saved_at});
+  }
+  if(path==='/api/draft/archive'&&req.method==='POST'){
+    const {version}=JSON.parse((await body(req)).toString());
+    const saved=await readWorkingDraft();
+    if(!saved||saved.version!==version||sameDraftBase(saved,await readSourceBase())){
+      throw draftConflict('退避対象の作業保存が変わりました。');
+    }
+    const directory=join(DATA,'working-drafts');
+    const file=join(directory,`${saved.version}-${randomUUID()}.json`);
+    await mkdir(directory,{recursive:true});
+    await rename(WORKING_DRAFT,file);
+    return send(res,{archive:rel(file)});
+  }
+  if(path==='/api/transcribe'&&req.method==='POST'){
+    const rawType=String(req.headers['content-type']||'');
+    const reqBuf=await body(req,MAX_AUDIO_BYTES+1024*1024);
+    let audioBytes=reqBuf,mimeType=rawType,filename=url.searchParams.get('filename')||'',language=url.searchParams.get('language')||'ja',panelId=url.searchParams.get('panel_id')||null;
+    if(rawType.toLowerCase().includes('multipart/form-data')){
+      let form;
+      try{form=await new Response(reqBuf,{headers:{'content-type':rawType}}).formData();}
+      catch{return send(res,{error:'multipart/form-data の解析に失敗しました'},400);}
+      const file=form.get('audio')??form.get('file');
+      if(!file||typeof file==='string')return send(res,{error:'音声ファイル (audio) が見つかりません'},400);
+      audioBytes=Buffer.from(await file.arrayBuffer());
+      mimeType=file.type||'audio/webm';
+      filename=file.name||filename;
+      const formLang=form.get('language');if(typeof formLang==='string'&&formLang.trim())language=formLang;
+      const formPanel=form.get('panel_id');if(typeof formPanel==='string'&&formPanel.trim())panelId=formPanel.trim();
+    }
+    const result=await transcribeAudio({
+      audioBytes,
+      mimeType,
+      filename,
+      language,
+      panelId,
+      sanitize:sanitizeText
+    });
+    return send(res,result);
+  }
+  if(path==='/api/poses/panels'&&req.method==='GET')return handleGetPosePanels(req,res);
+  if(path==='/api/poses/commit'&&req.method==='POST')return handlePoseCommit(req,res);
   if(path==='/api/commit'&&req.method==='POST'){
     const data=JSON.parse((await body(req)).toString());validateMaster(data.master);
     for(const page of data.master.pages)for(const p of page.panels)for(const file of [p.asset?.file,p.background?.file,...(p.layers??[]).map(layer=>layer.asset),...(p.sfx??[]).map(item=>item.image)].filter(Boolean))if(!existsSync(join(BUILD,'assets',basename(file))))throw new Error('素材が見つかりません: '+file);
-    await createRevision(data.master,data.message??'正本を更新',null,data.edits??data.intent_records??[]);return send(res,await state());
+    await validateMasterReferenceFiles(data.master,PROJECT);
+    const expected=data.working_draft;
+    if(expected!==undefined){
+      if(!expected?.version)throw new Error('作業保存のバージョンが必要です');
+      const saved=await checkWorkingDraft(expected,expected.version);
+      if(!saved||hash(saved.master)!==hash(data.master)){
+        throw draftConflict('確定する作品データと作業保存が一致しません。');
+      }
+    }
+    const revision=await createRevision(data.master,data.message??'正本を更新',null,data.edits??data.intent_records??[]);
+    const next=await state();
+    if(expected===undefined)return send(res,next);
+    const committedBase={base_revision:revision.id,base_source_hash:revision.source_hash};
+    next.draft_cleared=false;
+    if(sameDraftBase(next.source_base,committedBase)&&next.head.source_hash===revision.source_hash){
+      try {
+        const saved=await readWorkingDraft();
+        if(saved?.version===expected.version&&sameDraftBase(saved,expected)
+          &&sameDraftBase(await readSourceBase(),committedBase)){
+          await unlink(WORKING_DRAFT);
+          next.draft_cleared=true;
+        }
+      }catch(error){
+        console.error('Working Draft cleanup failed:',error.message);
+      }
+    }
+    return send(res,next);
+  }
+  if(path==='/api/reference-asset'&&req.method==='GET'){
+    const relPath=url.searchParams.get('path')??'';
+    const file=await resolveProjectAssetPath(relPath,PROJECT);
+    return serveFile(res,file);
+  }
+  if(path==='/api/reference-asset'&&req.method==='POST'){
+    const panelId=url.searchParams.get('panel')??'';
+    const refId=url.searchParams.get('ref_id')??undefined;
+    const bytes=await body(req);
+    const saved=await saveUploadedReferenceAsset(PROJECT,panelId,bytes,{refId});
+    return send(res,saved);
+  }
+  if(path==='/api/generation-history'&&req.method==='GET'){
+    const panelId=url.searchParams.get('panel')??null;
+    return send(res,{history:await readGenerationHistory(BUILD,panelId)});
+  }
+  if(path==='/api/visual-plan'&&req.method==='GET'){
+    const panelId=url.searchParams.get('panel');
+    if(!panelId)return send(res,{error:'panel クエリが必要です'},400);
+    const [master,settings]=await Promise.all([readJSON(MASTER),readJSON(CONFIG,{mode:'mock'})]);
+    if(!master)return send(res,{error:'正本JSONが見つかりません: master/script.json'},404);
+    const selected=panelRecord(master,panelId);
+    if(!selected)return send(res,{error:'選択したコマが正本にありません: '+panelId},404);
+    return send(res,await readPanelVisualPlanState({buildDir:BUILD,master,page:selected.page,panel:selected.panel,settings}));
+  }
+  if(path==='/api/visual-plan'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const panelId=String(data.panel_id??'').trim();
+    if(!panelId)return send(res,{error:'panel_id が必要です'},400);
+    const [master,settings,head]=await Promise.all([readJSON(MASTER),readJSON(CONFIG,{mode:'mock'}),readJSON(join(DATA,'head.json'))]);
+    if(!master)return send(res,{error:'正本JSONが見つかりません: master/script.json'},404);
+    const selected=panelRecord(master,panelId);
+    if(!selected)return send(res,{error:'選択したコマが正本にありません: '+panelId},404);
+    const saved=await saveManualVisualPlan({
+      buildDir:BUILD,
+      historyDir:HISTORY_DIR,
+      learningDir:LEARNING_DIR,
+      master,
+      page:selected.page,
+      panel:selected.panel,
+      settings,
+      input:data,
+      latestRevision:head
+    });
+    return send(res,saved);
+  }
+  const panelGenerateMatch=path.match(/^\/api\/panels\/([a-zA-Z0-9_-]{1,80})\/generate$/);
+  if(panelGenerateMatch&&req.method==='POST'){
+    const panelId=panelGenerateMatch[1];
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const [master,settings,head]=await Promise.all([readJSON(MASTER),readJSON(CONFIG,{mode:'mock'}),readJSON(join(DATA,'head.json'))]);
+    if(!master)throw new Error('正本JSONが見つかりません: master/script.json');
+    const selected=panelRecord(master,panelId);
+    if(!selected)return send(res,{error:'選択したコマが正本にありません: '+panelId},404);
+    const params={
+      ...(data.parameters??{}),
+      ...(data.target_scope?{target_scope:data.target_scope}:{}),
+      ...(data.target_character_id?{target_character_id:data.target_character_id}:{}),
+      ...(data.target_layer_id?{target_layer_id:data.target_layer_id}:{})
+    };
+    const candidate=await generatePanelWithAdapter({
+      adapter:data.adapter??'auto',
+      master,
+      page:selected.page,
+      panel:selected.panel,
+      settings,
+      buildDir:BUILD,
+      projectRoot:PROJECT,
+      masterPath:MASTER,
+      parameters:params,
+      runPythonCandidate:async({adapter:pyAdapter,targetScope,characterId,layerId})=>{
+        let cfgPath=CONFIG;
+        if(pyAdapter==='comfy'){
+          const localExists=existsSync(LOCAL_CONFIG);
+          cfgPath=localExists?LOCAL_CONFIG:CONFIG;
+          const comfySettings=await readJSON(cfgPath);
+          if(!comfySettings||comfySettings.mode!=='comfy')throw new Error('ComfyUI生成には mode: "comfy" の設定（config/local.json または設定保存）が必要です');
+          assertLocalUrl(comfySettings.comfy_url,'ComfyUI URL');
+          if(comfySettings.planner?.enabled)throw new Error('ComfyUI生成では planner.enabled を false にしてください');
+        }
+        const args=[
+          '--candidate','--panel',panelId,
+          ...(targetScope==='character'?['--target-scope','character']:[]),
+          ...(characterId?['--character-id',String(characterId)]:[]),
+          ...(layerId?['--layer-id',String(layerId)]:[]),
+          ...(pyAdapter==='mock'?['--mock']:[]),
+          ...(head?.id?['--revision',head.id]:[])
+        ];
+        const stdout=await python(args,{output:BUILD,config:cfgPath,master:MASTER});
+        return parseJSONOutput(stdout);
+      }
+    });
+    return send(res,{candidate,history:await readGenerationHistory(BUILD,panelId)});
+  }
+  const panelMaskCutMatch=path.match(/^\/api\/panels\/([a-zA-Z0-9_-]{1,80})\/mask-candidate$/);
+  if(panelMaskCutMatch&&req.method==='POST'){
+    const panelId=panelMaskCutMatch[1];
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const master=await readJSON(MASTER);
+    const selected=panelRecord(master,panelId);
+    if(!selected)return send(res,{error:'選択したコマが正本にありません: '+panelId},404);
+    const candFile=String(data.candidate_file??'');
+    if(!candFile.startsWith('/candidates/'))throw new Error('候補画像パスが不正です');
+    const fullCand=safePath(join(BUILD,'candidates'),candFile.slice(11));
+    if(!existsSync(fullCand))throw new Error('候補画像が見つかりません: '+candFile);
+    const layer=(selected.panel.layers??[]).find(l=>l.id===data.layer_id);
+    const maskRel=layer?.pose_assets?.mask??data.mask_path;
+    if(!maskRel)throw new Error('対象レイヤーの人物マスク (pose_assets.mask) がありません');
+    const fullMask=await resolveProjectAssetPath(maskRel,PROJECT);
+    const maskedName=`masked_${panelId}_${basename(fullCand).replace(/\.[^.]+$/,'')}.png`.replace(/[^a-zA-Z0-9_.-]/g,'_');
+    await mkdir(join(BUILD,'assets'),{recursive:true});
+    const outAssetPath=join(BUILD,'assets',maskedName);
+    await applyMaskCutoutWithPython({candidatePath:fullCand,maskPath:fullMask,outPath:outAssetPath,feather:Number(data.feather??0)});
+    const bytes=await readFile(outAssetPath);
+    const info=inspectPNG(bytes,true);
+    return send(res,{file:'/assets/'+maskedName,...info});
   }
   if(path==='/api/edits'&&req.method==='GET'){
     const revId=url.searchParams.get('revision');
@@ -520,10 +1136,13 @@ async function route(req,res){
       if(!/^[a-f0-9]{12}$/.test(revId))throw new Error('Invalid revision');
       return send(res,await readJSON(join(DATA,'revisions',revId,'edits.json'),[]));
     }
+    const panelId=url.searchParams.get('panel');
+    if(panelId!==null&&!/^[a-zA-Z0-9_-]{1,80}$/.test(panelId))throw new Error('Invalid panel id');
     if(!existsSync(EDITS_LOG))return send(res,[]);
     const content=await readFile(EDITS_LOG,'utf8');
     const list=content.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l);}catch{return null;}}).filter(Boolean);
-    return send(res,list.slice(-100).reverse());
+    const filtered=panelId?list.filter(item=>item.panel_id===panelId):list;
+    return send(res,filtered.slice(-100).reverse());
   }
   if(path==='/api/learning-candidates'&&req.method==='GET'){
     return send(res,await readJSON(SKILL_CANDIDATES,{generated_at:null,total_candidates:0,rules:{name_layout:[],visual_direction:[],prompt_generation:[]}}));
@@ -579,6 +1198,22 @@ async function route(req,res){
   if(path==='/api/comfy/workflows'&&req.method==='GET')return send(res,{
     local:(await readJSON(join(ROOT,'config/local.json'))).workflows,
     klein:(await readJSON(join(ROOT,'config/klein4.json'))).workflows,
+    animagine_i2i:{
+      raw:{
+        workflow:'workflows/character_animagine_i2i.api.json',
+        bindings:{
+          visual_prompt:'2.text',
+          negative_prompt:'3.text',
+          reference_image:'9.image',
+          seed:'5.seed',
+          width:'10.width',
+          height:'10.height',
+          denoise:'5.denoise',
+          filename_prefix:'7.filename_prefix'
+        },
+        outputs:{image:'7'}
+      }
+    }
   });
   if(path==='/api/comfy/loras'&&req.method==='GET')return send(res,{models:await comfyLoras(await readJSON(CONFIG))});
   if(path==='/api/lora/readiness'&&req.method==='GET')return send(res,await checkLoraReadiness(await readJSON(MASTER)));
@@ -625,6 +1260,7 @@ async function route(req,res){
     const zipped=zip(files);res.writeHead(200,{'Content-Type':'application/zip','Content-Disposition':'attachment; filename="manga-artifact.zip"'});return res.end(zipped);
   }
   if(path.startsWith('/assets/'))return serveFile(res,safePath(join(BUILD,'assets'),path.slice(7)));
+  if(path.startsWith('/candidates/'))return serveFile(res,safePath(join(BUILD,'candidates'),path.slice(11)));
   if(path==='/live'||path.startsWith('/live/'))return serveFile(res,safePath(join(BUILD,'live/viewer'),path==='/live'||path==='/live/'?'/index.html':path.slice(5)));
   if(path==='/viewer'||path.startsWith('/viewer/'))return serveFile(res,safePath(join(BUILD,'viewer'),(path==='/viewer'||path==='/viewer/')?'/index.html':path.slice(7)));
   if(path.startsWith('/shared/'))return serveFile(res,safePath(join(ROOT,'shared'),path.slice(7)));
@@ -648,6 +1284,6 @@ if(!existsSync(join(BUILD,'build_manifest.json'))) {
   }
 }
 const port=Number(process.env.PORT??4173),host=process.env.HOST??'127.0.0.1';
-const server=http.createServer((req,res)=>{route(req,res).catch(error=>{if(error.code==='ENOENT')send(res,{error:'Not found'},404);else send(res,{error:sanitizeText(error.message||'Request failed')},400);});});
-server.listen(port,host,()=>console.log(`Manga Gitflow Studio: http://${host}:${port}\nPython: ${PYTHON}`));
+const server=http.createServer((req,res)=>{scheduleRoute(req,res).catch(error=>{if(error.code==='ENOENT')send(res,{error:'Not found'},404);else send(res,{error:sanitizeText(error.message||'Request failed'),...(error.code==='DRAFT_CONFLICT'?{code:error.code}:{})},error.statusCode??400);});});
+server.listen(port,host,()=>console.log(`Manga Gitflow Studio: http://${host}:${server.address().port}\nPython: ${PYTHON}`));
 server.on('error',error=>{console.error(error.message);process.exitCode=1;});

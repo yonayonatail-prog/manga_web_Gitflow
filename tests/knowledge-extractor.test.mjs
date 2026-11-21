@@ -14,7 +14,7 @@ import {
 } from '../shared/knowledge-extractor.mjs';
 import { formatVerificationLog } from '../scripts/extract_knowledge.mjs';
 
-const kurorekishi = JSON.parse(await readFile(new URL('../master/script.json', import.meta.url), 'utf8'));
+const kurorekishi = JSON.parse(await readFile(new URL('./fixtures/kurorekishi-ep1-master.json', import.meta.url), 'utf8'));
 const sample = JSON.parse(await readFile(new URL('../examples/master.json', import.meta.url), 'utf8'));
 
 function makeP001_01Pair() {

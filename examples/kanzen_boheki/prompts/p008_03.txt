@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy dark hair, casual t-shirt, completely motionless, silhouette illuminated only by faint cold monitor light, unblinking eyes, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：utterly numb, completely silent unblinking stare, absolute stillness
+ポーズ：sitting frozen in pitch-black room, staring at the monitor
+カメラ：引いたミディアムショット
+演出：漆黒の自室。画面には黒塗りの四角（████）だけが、誰にも読まれないまま無音で流れていく。ナレーション「完全防壁は、作品の呼吸すら遮断した。」
+追加指示：Foreground young man sitting perfectly still in dark room, faint light on face, surrounded by heavy black void, floating abstract solid black redacted bars, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+deep pitch black room void, faint rectangle glow from monitor, silent floating solid black censor rectangles
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：最終回すらネタバレだァ！！
+（本編ラストカット）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

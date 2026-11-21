@@ -67,6 +67,7 @@ test('Studio manages workflows and trained LoRAs without editing the source', { 
     state = await api(workflows, { mode: 'comfy' });
     assert.deepEqual(state.settings.workflows.raw, raw);
     assert.equal(state.settings.mode, 'comfy');
+    assert.equal(state.settings.characters?.mio, undefined);
     assert.deepEqual((await api('/api/comfy/loras')).models, ['people/character-v1.safetensors']);
     await api(workflows, { ...assignment, lora: 'missing.safetensors', strength: 0.8 }, 400);
     state = await api(workflows, { ...assignment, lora: 'people/character-v1.safetensors', strength: 0.8 });
@@ -76,6 +77,9 @@ test('Studio manages workflows and trained LoRAs without editing the source', { 
     assert.deepEqual(loader.inputs, { model: ['1', 0], lora_name: 'people/character-v1.safetensors', strength_model: 0.8 });
     assert.deepEqual(state.settings.workflows.raw, raw);
     assert.equal((await api(workflows, { ...assignment, spec: null })).settings.characters[charId], undefined);
+    await writeFile(join(project, 'config/local.json'), JSON.stringify({ workflows: presets.local, characters: { [charId]: raw } }, null, 2));
+    state = await api(workflows, { mode: 'comfy' });
+    assert.deepEqual(state.settings.characters[charId], raw);
     assert.equal((await api('/api/state')).head.id, head);
     assert.equal(await readFile(join(project, 'master/script.json'), 'utf8'), sourceBefore);
 

@@ -1,0 +1,32 @@
+{
+  "compiler_skill_id": "manga-compiler-sdxl-animagine",
+  "target_backend": "sdxl_animagine",
+  "version": "1.0.0",
+  "shot_tags": {
+    "wide": "wide shot, full body",
+    "full": "full body",
+    "medium": "medium shot, upper body",
+    "closeup": "close-up, upper body, focus on face",
+    "extreme_closeup": "extreme close-up, face focus",
+    "low_angle": "low angle, dramatic perspective",
+    "overhead": "high angle, overhead view",
+    "dynamic": "dynamic angle, foreshortening",
+    "establishing": "wide shot, establishing shot"
+  },
+  "default_positive_suffix": "fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, simple background, no background, masterpiece, best quality, no text, no balloons, no panel borders",
+  "default_background_suffix": "monochrome manga background, clean ink lineart, screentone, no people, no humans, no text, no balloons, no panel borders",
+  "default_negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, lettering, speech balloons, watermark, extra people, blurry, panel borders",
+  "forbidden_foreground_tokens": [
+    "silhouette",
+    "isolated subject silhouette",
+    "frozen comic silhouette",
+    "stark negative space",
+    "speech balloon",
+    "panel border"
+  ],
+  "default_workflow_overrides": {
+    "cfg": 5.5,
+    "steps": 25
+  },
+  "characters": {}
+}

@@ -1,0 +1,104 @@
+{
+  "compiler_skill_id": "manga-compiler-sdxl-animagine",
+  "target_backend": "sdxl_animagine",
+  "version": "1.0.0",
+  "project_name": "WORLD.psd",
+  "episode": "ep02",
+  "style_positive_tags": "fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+  "default_negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+  "default_workflow_overrides": {
+    "cfg": 5.5,
+    "steps": 25,
+    "sampler_name": "euler_ancestral",
+    "scheduler": "normal"
+  },
+  "characters": {
+    "mio": {
+      "trigger": "mio",
+      "subject_tag": "1boy",
+      "tags": "young Japanese male university freshman, short dark hair, messy morning bedhead, dorm t-shirt",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3,
+      "lora_strength_clip": 1.0
+    },
+    "emi": {
+      "trigger": "emi",
+      "subject_tag": "1girl",
+      "tags": "young Japanese woman without mask, dark shoulder-length hair, faint mouth-corner scar lines, casual indoor outfit",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3,
+      "lora_strength_clip": 1.0
+    },
+    "newscaster": {
+      "trigger": "newscaster",
+      "subject_tag": "1person",
+      "tags": "Japanese TV news anchor in suit at studio desk"
+    },
+    "victim_office": {
+      "trigger": "victim_office",
+      "subject_tag": "1boy",
+      "tags": "48-year-old Japanese salaryman in disheveled suit"
+    },
+    "victim_student": {
+      "trigger": "victim_student",
+      "subject_tag": "1boy",
+      "tags": "18-year-old Japanese male college student, pale shaken face"
+    },
+    "victim_couple_girl": {
+      "trigger": "victim_couple_girl",
+      "subject_tag": "1girl",
+      "tags": "Japanese high school girl in blazer uniform, boyfriend beside her"
+    },
+    "mio_child": {
+      "trigger": "mio",
+      "subject_tag": "1boy",
+      "tags": "young Japanese boy (age 5 kindergarten smock with handmade patches or age 10 soccer jersey)",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.1,
+      "lora_strength_clip": 1.0
+    },
+    "mio_teen": {
+      "trigger": "mio",
+      "subject_tag": "1boy",
+      "tags": "Japanese teenage boy in neat high school uniform",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.2,
+      "lora_strength_clip": 1.0
+    },
+    "relative": {
+      "trigger": "",
+      "subject_tag": "1person",
+      "tags": "friendly middle-aged Japanese relative in casual home clothes"
+    },
+    "mom": {
+      "trigger": "",
+      "subject_tag": "1girl",
+      "tags": "warm Japanese mother in her 40s wearing apron"
+    },
+    "friend_a": {
+      "trigger": "",
+      "subject_tag": "1boy",
+      "tags": "Japanese schoolboy classmate"
+    },
+    "friend_b": {
+      "trigger": "",
+      "subject_tag": "1boy",
+      "tags": "playful Japanese high school boy in uniform"
+    },
+    "system": {
+      "trigger": "",
+      "subject_tag": "no humans",
+      "tags": "abstract screen frame or UI layout without letters"
+    },
+    "narrator": {
+      "trigger": "",
+      "subject_tag": "no humans",
+      "tags": "abstract dark atmospheric vignette without people"
+    },
+    "unknown": {
+      "trigger": "",
+      "subject_tag": "no humans",
+      "tags": "environmental or prop foreground focus only, no people"
+    }
+  }
+}

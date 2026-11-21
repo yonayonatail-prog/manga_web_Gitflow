@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manga Combat Grammar Library",
+  "description": "戦闘・心理戦の演出機能別文法ルール。作家名は命令ではなく出典メタデータとして保持し、複数作品から同一原理が発見された場合は統合・確信度向上を行う。",
+  "type": "object",
+  "required": ["grammars"],
+  "properties": {
+    "grammars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "grammar_id",
+          "category",
+          "name",
+          "principle",
+          "mechanism",
+          "applicable_conditions",
+          "failure_modes",
+          "sources",
+          "review_status"
+        ],
+        "properties": {
+          "grammar_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$",
+            "description": "機能ベースのドット記法ID (例: delayed_reveal.action_consequence_split)"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "information_asymmetry",
+              "prediction_and_reversal",
+              "action_continuity",
+              "delayed_reveal",
+              "cognitive_overload",
+              "spatial_anchoring",
+              "tension_escalation"
+            ],
+            "description": "演出機能の分類"
+          },
+          "name": {
+            "type": "string",
+            "description": "文法の簡潔な名称 (例: 重要動作直前の部分情報提示による予測誘導)"
+          },
+          "principle": {
+            "type": "string",
+            "description": "演出の原理的説明（読者の頭の中でなぜ戦闘・心理戦が成立するのかの説明）"
+          },
+          "mechanism": {
+            "type": "string",
+            "description": "読者の認知心理・視線誘導のメカニズム"
+          },
+          "applicable_conditions": {
+            "type": "array",
+            "description": "この文法を適用すべき条件（どんな状況・意図の時に有効か）",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "failure_modes": {
+            "type": "array",
+            "description": "失敗条件・アンチパターン（どんな時に演出が破綻するか）",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "recommended_beat_structure": {
+            "type": "string",
+            "description": "この文法が要求するビート構成の推奨パターン"
+          },
+          "sources": {
+            "type": "array",
+            "description": "文法の根拠となる出典メタデータ（複数作品・シーンの統合先）",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "author",
+                "work_title",
+                "scene_id",
+                "source_verified",
+                "visual_verified",
+                "referenced_panels",
+                "observation_refs",
+                "hypothesis",
+                "confidence"
+              ],
+              "properties": {
+                "source_id": { "type": "string", "description": "出典ID (例: src_hxh_ch120_p14)" },
+                "author": { "type": "string", "description": "作家名 (例: 冨樫義博)" },
+                "work_title": { "type": "string", "description": "作品名" },
+                "scene_id": { "type": "string", "description": "観測・ビートデータの scene_id" },
+                "source_verified": {
+                  "type": "boolean",
+                  "description": "書誌情報（話数・サブタイトル・シーン・作家）が実在の原典と照合されているか"
+                },
+                "visual_verified": {
+                  "type": "boolean",
+                  "description": "実際の原画像ピクセルを目視・画像照合して観測事実が確認されているか（未確認はfalse）"
+                },
+                "image_refs": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "照合に使用した実在画像ファイルのパス一覧"
+                },
+                "referenced_pages": {
+                  "type": "array",
+                  "items": { "type": "integer" }
+                },
+                "referenced_panels": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^P[0-9]{2,3}_[0-9]{2}$" },
+                  "description": "根拠となったコマID一覧"
+                },
+                "observation_refs": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "根拠となった観測事実の概要・ID（事実のトレーサビリティ）"
+                },
+                "hypothesis": {
+                  "type": "string",
+                  "description": "このシーンにおける演出意図の解釈・推論"
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0,
+                  "description": "解釈の確信度 (0.0〜1.0)"
+                },
+                "alternative_hypotheses": {
+                  "type": "array",
+                  "description": "他の可能性として検討された代替解釈",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          },
+          "review_status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected"],
+            "description": "人間レビューによる採用状況"
+          },
+          "reviewer_notes": {
+            "type": "string",
+            "description": "人間レビュアーによる採否理由・適用制限等のコメント"
+          }
+        }
+      }
+    }
+  }
+}

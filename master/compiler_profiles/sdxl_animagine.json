@@ -1,0 +1,72 @@
+{
+  "compiler_skill_id": "manga-compiler-sdxl-animagine",
+  "target_backend": "sdxl_animagine",
+  "version": "1.0.0",
+  "project_name": "WORLD.psd",
+  "episode": "ep01",
+  "style_positive_tags": "fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, sharp lineart, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+  "default_negative_prompt": "chibi, deformed, sd, cartoon, caricature, stylized anatomy, oversized head, big head, gag manga style, comedic exaggeration, funny face, goofy expression, bold lines, thick lines, heavy lines, thick outlines, marker pen, colored, green clothes, chromatic, colorful, center part, parted bangs, exposed forehead, thick frame glasses, round glasses, anime eyes, big eyes, sparkling eyes, shoujo manga, bishounen, 3d, realistic, photorealistic, heavy shadows, hatching, worst quality, low quality, normal quality, text, speech balloons, watermark, extra people, blurry, panel borders",
+  "default_workflow_overrides": {
+    "cfg": 5.5,
+    "steps": 25,
+    "sampler_name": "euler_ancestral",
+    "scheduler": "normal"
+  },
+  "characters": {
+    "mio": {
+      "trigger": "mio",
+      "subject_tag": "1boy",
+      "tags": "young Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious eyes",
+      "lora_name": "mio_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3,
+      "lora_strength_clip": 1.0,
+      "negative_extra": "center part, parted bangs, exposed forehead, thick frame glasses, round glasses"
+    },
+    "emi": {
+      "trigger": "emi",
+      "subject_tag": "1girl",
+      "tags": "young Japanese woman, slender frame, dark shoulder-length hair, stylish vintage-modern dress coat, crimson-red shoes",
+      "lora_name": "emi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3,
+      "lora_strength_clip": 1.0
+    },
+    "nagi": {
+      "trigger": "nagi",
+      "subject_tag": "1boy",
+      "tags": "androgynous handsome young Japanese administrative official, neat dark hair, sharp composed features, slightly weary eyes, minimalist dark coat and shirt",
+      "lora_name": "nagi_sdxl_v1.safetensors",
+      "lora_strength_model": 1.3,
+      "lora_strength_clip": 1.0
+    },
+    "student_a": {
+      "trigger": "student_a",
+      "subject_tag": "1boy",
+      "tags": "18-year-old Japanese male university student, neat trendy casual clothes, friendly open smile"
+    },
+    "student_b": {
+      "trigger": "student_b",
+      "subject_tag": "1boy",
+      "tags": "18-year-old Japanese male university student, relaxed casual wear, cheerful grin"
+    },
+    "student_c": {
+      "trigger": "student_c",
+      "subject_tag": "1boy",
+      "tags": "18-year-old Japanese male university student, smart casual shirt, pleasant posture"
+    },
+    "system": {
+      "trigger": "",
+      "subject_tag": "no humans",
+      "tags": "abstract translucent geometric holographic UI frame overlay, glowing wireframe border, no letters, no numbers"
+    },
+    "narrator": {
+      "trigger": "",
+      "subject_tag": "no humans",
+      "tags": "dark atmospheric empty frame, no people, no text"
+    },
+    "unknown": {
+      "trigger": "",
+      "subject_tag": "no humans",
+      "tags": "foreground environmental prop focus only, no people, no text"
+    }
+  }
+}

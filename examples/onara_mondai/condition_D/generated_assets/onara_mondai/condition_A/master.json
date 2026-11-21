@@ -1,0 +1,2061 @@
+{
+  "schema_version": "1.1",
+  "title": "エレベーターワンチャンおなら問題（条件A）",
+  "subtitle": "Skillなし・素のLLM 6ページ漫画台本",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "現代日本の商業モノクロ漫画調。強弱のある鋭いGペン主線と抑えたスクリーントーン、密室ラブコメの心理演技と微細な表情変化が際立つクリアな人物描写。",
+    "text": {
+      "font_size": 21,
+      "line_height": 1.35,
+      "font_family": "sans-serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "ore",
+      "name": "俺（高橋）",
+      "prompt": "20代後半の日本人男性会社員（佐伯悠真）。短い黒髪、すっきりした顔立ち、グレーのビジネススーツ、白いワイシャツ、ネクタイ、首から社員証パス、左手に腕時計。"
+    },
+    {
+      "id": "sukiko",
+      "name": "好き子（佐藤）",
+      "prompt": "20代前半の日本人女性会社員（新藤凛）。肩までの暗色セミロングヘアでサイドをピン留めしたハーフアップ風、白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えた清楚な雰囲気。"
+    },
+    {
+      "id": "sukareko",
+      "name": "好かれ子（伊藤）",
+      "prompt": "20代前半の日本人女性会社員（春日美緒）。やや小柄で肩上のショートボブ、左サイドにヘアピン2本、小さなリングピアス、パンツスタイルのビジネススーツ、首から社員証パス。"
+    },
+    {
+      "id": "colleague",
+      "name": "社員たち",
+      "prompt": "オフィスビル1階ロビーでエレベーターを待つ日本の男女会社員たち、ビジネススーツやオフィスカジュアル姿。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc_a1",
+      "name": "状況発生と衝撃",
+      "direction": "14Fから下降中のエレベーター内で突然おならの音が発生。"
+    },
+    {
+      "id": "sc_a2",
+      "name": "葛藤の発生",
+      "direction": "好き子を庇うか、好かれ子とのワンチャンを守るかで悩む俺。"
+    },
+    {
+      "id": "sc_a3",
+      "name": "沈黙の心理戦",
+      "direction": "9Fを通過しながら無言の探り合いが深まる。"
+    },
+    {
+      "id": "sc_a4",
+      "name": "誤爆と決断",
+      "direction": "俺が「お腹が鳴った音」と中途半端に誤魔化し、さらに疑われる。"
+    },
+    {
+      "id": "sc_a5",
+      "name": "クライマックス：崩壊する三角関係",
+      "direction": "3Fで俺の失言から伊藤が察し、佐藤が叫んで自白する。"
+    },
+    {
+      "id": "sc_a6",
+      "name": "オチ・到着",
+      "direction": "1Fに到着し社員たちの前で佐藤が走り去り、俺は一人取り残される。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "sc_a1",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "a_p01_01",
+          "direction": "静まり返ったオフィスビルのエレベーター内。1Fへ向かって下降中（表示ランプ：14F）。三人が適度な距離感で立っている。",
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.2,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d01_01a",
+              "speaker": "ore",
+              "text": "憧れの佐藤さんと、いつも気さくに話しかけてくれる伊藤さん。",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.58,
+                "shape": "thought"
+              }
+            },
+            {
+              "id": "a_d01_01b",
+              "speaker": "ore",
+              "text": "三人きりのエレベーター……少し緊張するな",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.38,
+                "w": 0.35,
+                "h": 0.56,
+                "shape": "thought"
+              }
+            }
+          ],
+          "sfx": [],
+          "screen_text": [
+            {
+              "id": "a_st01",
+              "text": "14F",
+              "anchor": "panel",
+              "rect": {
+                "x": 0.05,
+                "y": 0.04,
+                "w": 0.22,
+                "h": 0.12
+              },
+              "font_family": "sans-serif",
+              "font_size": 18,
+              "color": "#202020"
+            }
+          ],
+          "visual": {
+            "character": "ore",
+            "shot": "wide",
+            "pose": "操作パネルの前に立ち、緊張気味に背筋を伸ばしている",
+            "expression": "少し緊張した表情",
+            "prompt": "静まり返ったオフィスビルのエレベーター内。1Fへ向かって下降中（表示ランプ：14F）。三人が適度な距離感で立っている。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p01_02",
+          "direction": "突然、小さく響く音『ぷす〜……ッ』。全員の動きがピタッと止まる。",
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.35,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "a_sfx01_02",
+              "text": "ぷす〜……ッ",
+              "x": 0.15,
+              "y": 0.68,
+              "w": 0.45,
+              "h": 0.2,
+              "rotation": -5,
+              "font_family": "reggae",
+              "font_size": 30,
+              "color": "#202020"
+            }
+          ],
+          "visual": {
+            "character": "sukiko",
+            "shot": "medium",
+            "pose": "足を揃えて書類を抱えたまま、体全体をピタリと硬直させている",
+            "expression": "目を見開いて凍りついた表情",
+            "prompt": "突然、小さく響く音『ぷす〜……ッ』。全員の動きがピタッと止まる。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10102,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p01_03",
+          "direction": "佐藤（好き子）の顔が真っ赤になり硬直している。冷や汗が伝う。",
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.55,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "tone",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d01_03a",
+              "speaker": "sukiko",
+              "text": "嘘……っ！ 我慢したはずなのに……出ちゃった……！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.63,
+                "y": 0.02,
+                "w": 0.35,
+                "h": 0.66,
+                "shape": "flash"
+              }
+            },
+            {
+              "id": "a_d01_03b",
+              "speaker": "sukiko",
+              "text": "聞こえたよね！？ どうしよう、死にたい……！！",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.38,
+                "w": 0.34,
+                "h": 0.58,
+                "shape": "jagged"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukiko",
+            "shot": "closeup",
+            "pose": "肩をすくめ書類を胸に強く抱きしめてうつむき加減に硬直",
+            "expression": "頬を真っ赤にして冷や汗を浮かべ、パニックで瞳が揺れる羞恥の極み",
+            "prompt": "佐藤（好き子）の顔が真っ赤になり硬直している。冷や汗が伝う。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10103,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p01_04",
+          "direction": "俺と伊藤（好かれ子）が同時にギクッとする。",
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.5,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d01_04a",
+              "speaker": "ore",
+              "text": "えっ……いまの音って……まさか、佐藤さん！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.58,
+                "shape": "jagged"
+              }
+            },
+            {
+              "id": "a_d01_04b",
+              "speaker": "ore",
+              "text": "あの清楚な佐藤さんがおならを……！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.4,
+                "w": 0.35,
+                "h": 0.56,
+                "shape": "jagged"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "a_sfx01_04",
+              "text": "ギクッ",
+              "x": 0.06,
+              "y": 0.08,
+              "w": 0.28,
+              "h": 0.18,
+              "rotation": -12,
+              "font_family": "rock",
+              "font_size": 34,
+              "color": "#202020"
+            }
+          ],
+          "visual": {
+            "character": "ore",
+            "shot": "closeup",
+            "pose": "目だけを横に向けて冷や汗を浮かべ、肩が跳ね上がって硬直",
+            "expression": "驚愕と動揺が混ざった引きつり顔",
+            "prompt": "俺と伊藤（好かれ子）が同時にギクッとする。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10104,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_002",
+      "scene_id": "sc_a2",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "a_p02_01",
+          "direction": "伊藤（好かれ子）が怪訝な表情でキョロキョロと二人を見る。",
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.5,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d02_01a",
+              "speaker": "sukareko",
+              "text": "いまの何……？ もしかして高橋くん？ それとも……まさか佐藤さん？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.6,
+                "shape": "thought"
+              }
+            },
+            {
+              "id": "a_d02_01b",
+              "speaker": "sukareko",
+              "text": "でも佐藤さんがそんなことするわけないし……",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.4,
+                "w": 0.35,
+                "h": 0.56,
+                "shape": "thought"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukareko",
+            "shot": "closeup",
+            "pose": "腕を組んだまま首だけわずかに動かし、横目で二人を窺う",
+            "expression": "眉をひそめた怪訝な疑惑の表情",
+            "prompt": "伊藤（好かれ子）が怪訝な表情でキョロキョロと二人を見る。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10201,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p02_02",
+          "direction": "俺の激しい葛藤。好きな女を救うために名乗り出るべきか悩む。",
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.5,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "tone",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d02_02a",
+              "speaker": "ore",
+              "text": "まずい……！ このままだと佐藤さんが犯人だとバレてしまう！",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.63,
+                "y": 0.02,
+                "w": 0.35,
+                "h": 0.58,
+                "shape": "flash"
+              }
+            },
+            {
+              "id": "a_d02_02b",
+              "speaker": "ore",
+              "text": "好きな女の恥を救うのが男ってもんだろ！ 『俺です』って名乗り出るべきか！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.36,
+                "w": 0.36,
+                "h": 0.62,
+                "shape": "flash"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "ore",
+            "shot": "closeup",
+            "pose": "ネクタイの結び目に手をやり汗を垂らしながら苦悶",
+            "expression": "焦燥と決意の間で揺れる深刻な顔",
+            "prompt": "俺の激しい葛藤。好きな女を救うために名乗り出るべきか悩む。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10202,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p02_03",
+          "direction": "しかし、ふと伊藤を見る俺。好感度とワンチャンの可能性が脳裏をよぎる。",
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d02_03a",
+              "speaker": "ore",
+              "text": "待てよ……！ 伊藤さんは最近、俺に気があるっぽいんだ。",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.56,
+                "shape": "wavy"
+              }
+            },
+            {
+              "id": "a_d02_03b",
+              "speaker": "ore",
+              "text": "ここで『俺がおならをしました』なんて言ったら、伊藤さんからの好感度は一気にゼロ……ワンチャンの可能性が消し飛ぶぞ！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.34,
+                "w": 0.36,
+                "h": 0.64,
+                "shape": "wavy"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "ore",
+            "shot": "medium",
+            "pose": "振り返りかけて横目で後ろを窺い、喉が詰まったように固まる",
+            "expression": "冷や汗ダラダラで血の気が引いた焦り顔",
+            "prompt": "しかし、ふと伊藤を見る俺。好感度とワンチャンの可能性が脳裏をよぎる。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10203,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p02_04",
+          "direction": "佐藤（好き子）は下を向いて震えている。板挟みの俺。",
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d02_04",
+              "speaker": "ore",
+              "text": "佐藤さんを救うか、伊藤さんとのワンチャンを取るか……！？ どうする俺！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.03,
+                "w": 0.36,
+                "h": 0.72,
+                "shape": "jagged"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukiko",
+            "shot": "medium",
+            "pose": "視線を床に落としたまま小さく肩を震わせ、ファイルにしがみつく",
+            "expression": "泣きそうなほど赤面して耐える絶望的な表情",
+            "prompt": "佐藤（好き子）は下を向いて震えている。板挟みの俺。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10204,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_003",
+      "scene_id": "sc_a3",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "a_p03_01",
+          "direction": "エレベーターの階数表示：9F。沈黙が重い。",
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "エレベーターのデジタル階数表示とボタン操作パネルの接写、金属板の質感、人物なし、文字なし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "a_sfx03_01",
+              "text": "ゴオオオ……",
+              "x": 0.15,
+              "y": 0.65,
+              "w": 0.65,
+              "h": 0.22,
+              "rotation": 0,
+              "font_family": "gothic",
+              "font_size": 27,
+              "color": "#202020"
+            }
+          ],
+          "screen_text": [
+            {
+              "id": "a_st03",
+              "text": "9F",
+              "anchor": "panel",
+              "rect": {
+                "x": 0.4,
+                "y": 0.25,
+                "w": 0.22,
+                "h": 0.18
+              },
+              "font_family": "sans-serif",
+              "font_size": 24,
+              "color": "#202020"
+            }
+          ],
+          "no_figures": true
+        },
+        {
+          "id": "a_p03_02",
+          "direction": "佐藤の焦り。庇われてしまうことへの屈辱と恐怖。",
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.5,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "gradient",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d03_02a",
+              "speaker": "sukiko",
+              "text": "誰かが何か言って……！ でも、高橋くんに『僕です』なんて庇われたら、",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.6,
+                "shape": "wavy"
+              }
+            },
+            {
+              "id": "a_d03_02b",
+              "speaker": "sukiko",
+              "text": "私がやったって確信してるってことじゃない！ そんなの余計に恥ずかしいよ……！",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.36,
+                "w": 0.36,
+                "h": 0.62,
+                "shape": "wavy"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukiko",
+            "shot": "closeup",
+            "pose": "顔を俯かせたまま片手で袖を強く握りしめる",
+            "expression": "恥ずかしさと居たたまれなさに震える涙目",
+            "prompt": "佐藤の焦り。庇われてしまうことへの屈辱と恐怖。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10302,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p03_03",
+          "direction": "伊藤がじっと俺を見つめる。嫉妬と疑惑の視線。",
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.55,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d03_03a",
+              "speaker": "sukareko",
+              "text": "高橋くん、さっきから佐藤さんのことばかりチラチラ見てる……。どうして？ まさか高橋くん、佐藤さんを庇おうとしてるの……？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.61,
+                "y": 0.02,
+                "w": 0.37,
+                "h": 0.64,
+                "shape": "thought"
+              }
+            },
+            {
+              "id": "a_d03_03b",
+              "speaker": "sukareko",
+              "text": "高橋くんが好きなのって、私じゃなくて佐藤さんなの……！？",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.38,
+                "w": 0.36,
+                "h": 0.58,
+                "shape": "thought"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukareko",
+            "shot": "closeup",
+            "pose": "腕を組んだ姿勢のまま、鋭い眼差しを真っ直ぐ俺の横顔へ向けている",
+            "expression": "嫉妬と疑念が滲む、笑みの消えたクールで鋭い目つき",
+            "prompt": "伊藤がじっと俺を見つめる。嫉妬と疑惑の視線。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10303,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p03_04",
+          "direction": "俺、冷や汗ダラダラで拳を握りしめ、ついに声を上げる。二人がビクッと俺を見る。",
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d03_04",
+              "speaker": "ore",
+              "text": "あ、あの……！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.64,
+                "y": 0.05,
+                "w": 0.3,
+                "h": 0.46,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.58,
+                  "y": 0.36,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "ore",
+            "shot": "medium",
+            "pose": "両拳を強く握りしめ、勢いよく背筋を伸ばして口を開く",
+            "expression": "必死に覚悟を決めた緊張と冷や汗の顔",
+            "prompt": "俺、冷や汗ダラダラで拳を握りしめ、ついに声を上げる。二人がビクッと俺を見る。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10304,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_004",
+      "scene_id": "sc_a4",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "a_p04_01",
+          "direction": "俺、覚悟を決めて叫ぶ。おならとは言えず中途半端にお腹の音と誤魔化す。",
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.55,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [
+            {
+              "id": "a_ef04_01",
+              "preset": "focus",
+              "intensity": 0.7
+            }
+          ],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d04_01",
+              "speaker": "ore",
+              "text": "す、すみません！ さっきの音、僕のお腹が鳴った音です！！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.63,
+                "y": 0.03,
+                "w": 0.35,
+                "h": 0.72,
+                "shape": "burst",
+                "tail": {
+                  "x": 0.64,
+                  "y": 0.58,
+                  "style": "zigzag"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "ore",
+            "shot": "closeup",
+            "pose": "目を固く閉じて頭を下げ気味にし、大声で叫ぶ",
+            "expression": "汗だくで必死に言い訳を叫ぶ苦悶の顔",
+            "prompt": "俺、覚悟を決めて叫ぶ。おならとは言えず中途半端にお腹の音と誤魔化す。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10401,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p04_02",
+          "direction": "佐藤と伊藤、ぽかんとした顔。沈黙の後、伊藤が冷静にツッコむ。",
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d04_02",
+              "speaker": "sukareko",
+              "text": "え……高橋くん、お腹の音にしては、ちょっと低音すぎない……？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.04,
+                "w": 0.36,
+                "h": 0.68,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.44,
+                  "y": 0.42,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukareko",
+            "shot": "medium",
+            "pose": "少し首を傾げて呆れたようにこちらを見つめている",
+            "expression": "ジト目で冷めた表情、疑い深さ全開",
+            "prompt": "佐藤と伊藤、ぽかんとした顔。沈黙の後、伊藤が冷静にツッコむ。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10402,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p04_03",
+          "direction": "佐藤の内心と焦り。苦しい言い訳に耐えきれず口を開く。",
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.5,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d04_03a",
+              "speaker": "sukiko",
+              "text": "高橋くん……やっぱり私のために嘘をついて庇ってくれてるんだ……。優しい……でも、お腹の音って苦しすぎるよ……！ バレバレだよ……！",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.61,
+                "y": 0.02,
+                "w": 0.37,
+                "h": 0.74,
+                "shape": "wavy"
+              }
+            },
+            {
+              "id": "a_d04_03b",
+              "speaker": "sukiko",
+              "text": "ち、違います！ 高橋くんじゃありません！ 実は……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.4,
+                "w": 0.35,
+                "h": 0.58,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.42,
+                  "y": 0.38,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukiko",
+            "shot": "closeup",
+            "pose": "胸の前で手を組み、いたたまれずに顔を上げて口ごもる",
+            "expression": "涙目で頬を染め、申し訳なさと羞恥が極まった表情",
+            "prompt": "佐藤の内心と焦り。苦しい言い訳に耐えきれず口を開く。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10403,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p04_04",
+          "direction": "伊藤の疑惑が確信に変わる。ジト目。修羅場の空気。",
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.6,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "tone",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d04_04",
+              "speaker": "sukareko",
+              "text": "佐藤さん、なんでそんなに焦ってるの……？ もしかして二人で何か隠してる？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.03,
+                "w": 0.36,
+                "h": 0.72,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.42,
+                  "y": 0.34,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukareko",
+            "shot": "closeup",
+            "pose": "顔を少し近づけ、鋭いジト目で二人の間を見比べる",
+            "expression": "冷ややかで圧のあるジト目、修羅場の空気",
+            "prompt": "伊藤の疑惑が確信に変わる。ジト目。修羅場の空気。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10404,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_005",
+      "scene_id": "sc_a5",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "a_p05_01",
+          "direction": "エレベーター階数表示3F。残り時間がない中、俺が口を滑らせる。",
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.5,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d05_01a",
+              "speaker": "ore",
+              "text": "ち、違うんだ伊藤さん！ 佐藤さんは関係ない！ 俺なんだ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.6,
+                "shape": "jagged",
+                "tail": {
+                  "x": 0.59,
+                  "y": 0.47,
+                  "style": "zigzag"
+                }
+              }
+            },
+            {
+              "id": "a_d05_01b",
+              "speaker": "ore",
+              "text": "全部俺の尻が……じゃなくて、俺の責任なんだ！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.38,
+                "w": 0.35,
+                "h": 0.58,
+                "shape": "jagged"
+              }
+            }
+          ],
+          "sfx": [],
+          "screen_text": [
+            {
+              "id": "a_st05",
+              "text": "3F",
+              "anchor": "panel",
+              "rect": {
+                "x": 0.05,
+                "y": 0.04,
+                "w": 0.18,
+                "h": 0.12
+              },
+              "font_family": "sans-serif",
+              "font_size": 18,
+              "color": "#202020"
+            }
+          ],
+          "visual": {
+            "character": "ore",
+            "shot": "closeup",
+            "pose": "慌てて両手を前に出して大きく振りながら必死に弁明",
+            "expression": "取り乱して顔を真っ赤にした焦り顔",
+            "prompt": "エレベーター階数表示3F。残り時間がない中、俺が口を滑らせる。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10501,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p05_02",
+          "direction": "口を滑らせた俺に、伊藤がショックの表情。俺も慌てて否定する。",
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d05_02a",
+              "speaker": "sukareko",
+              "text": "やっぱり高橋くん、佐藤さんのことが好きなんだね……。そこまでして佐藤さんを守りたいんだ……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.62,
+                "y": 0.02,
+                "w": 0.36,
+                "h": 0.72,
+                "shape": "wavy",
+                "tail": {
+                  "x": 0.58,
+                  "y": 0.36,
+                  "style": "curved"
+                }
+              }
+            },
+            {
+              "id": "a_d05_02b",
+              "speaker": "ore",
+              "text": "えっ！？ いや、そういうわけじゃ……！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.42,
+                "w": 0.34,
+                "h": 0.54,
+                "shape": "jagged"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukareko",
+            "shot": "medium",
+            "pose": "わずかに身を引いて目を伏せ、傷ついたように俺を見る",
+            "expression": "ショックと寂しさが滲んだ冷めた表情",
+            "prompt": "口を滑らせた俺に、伊藤がショックの表情。俺も慌てて否定する。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10502,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p05_03",
+          "direction": "佐藤が涙目で顔を上げ、叫んで自分の罪を告白する。",
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.55,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "日本の現代オフィスビルの狭いエレベーター内部、ステンレスの壁と扉、操作パネルと階数表示、人物なし、文字なし、吹き出しなし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [
+            {
+              "id": "a_ef05_03",
+              "preset": "speed",
+              "intensity": 0.8
+            }
+          ],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d05_03a",
+              "speaker": "sukiko",
+              "text": "やめてください高橋くん！ もうこれ以上、惨めな思いをさせないで……！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.63,
+                "y": 0.02,
+                "w": 0.35,
+                "h": 0.62,
+                "shape": "burst",
+                "tail": {
+                  "x": 0.6,
+                  "y": 0.53,
+                  "style": "zigzag"
+                }
+              }
+            },
+            {
+              "id": "a_d05_03b",
+              "speaker": "sukiko",
+              "text": "私なんです！ 私がおならをしたんですーーっ！！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.02,
+                "y": 0.04,
+                "w": 0.35,
+                "h": 0.64,
+                "shape": "burst"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukiko",
+            "shot": "closeup",
+            "pose": "涙を目に溜めたまま顔をまっすぐ上げ、決死の覚悟で叫ぶ",
+            "expression": "涙を浮かべ顔を真っ赤にしながら悲痛に叫ぶ表情",
+            "prompt": "佐藤が涙目で顔を上げ、叫んで自分の罪を告白する。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10503,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p05_04",
+          "direction": "全員、凍りつく。言葉が出ない空気。",
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.55,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "gradient",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d05_04a",
+              "speaker": "ore",
+              "text": "さ、佐藤さん……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.65,
+                "y": 0.05,
+                "w": 0.3,
+                "h": 0.46,
+                "shape": "dashed",
+                "tail": {
+                  "x": 0.63,
+                  "y": 0.48,
+                  "style": "triangle"
+                }
+              }
+            },
+            {
+              "id": "a_d05_04b",
+              "speaker": "sukareko",
+              "text": "さ、佐藤さん、そこまで言わなくても……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.03,
+                "y": 0.44,
+                "w": 0.35,
+                "h": 0.52,
+                "shape": "dashed"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "ore",
+            "shot": "closeup",
+            "pose": "口を半開きにしたまま石像のように硬直している",
+            "expression": "ショックで目の焦点が合わず凍りついた表情",
+            "prompt": "全員、凍りつく。言葉が出ない空気。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10504,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "page_006",
+      "scene_id": "sc_a6",
+      "layout_id": "custom",
+      "panels": [
+        {
+          "id": "a_p06_01",
+          "direction": "『ポーン』エレベーターが1Fに到着し、ドアが開く。",
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.45,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "オフィスビル1階のエレベーターホール・ロビー、開いたエレベーター扉と奥の廊下、人物なし、文字なし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "a_sfx06_01",
+              "text": "ポーン",
+              "x": 0.25,
+              "y": 0.2,
+              "w": 0.4,
+              "h": 0.22,
+              "rotation": 0,
+              "font_family": "gothic",
+              "font_size": 36,
+              "color": "#202020"
+            }
+          ],
+          "no_figures": true
+        },
+        {
+          "id": "a_p06_02",
+          "direction": "外にはエレベーターを待っていた他の社員たちがズラリと並んでいる。",
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.2,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "オフィスビル1階のエレベーターホール・ロビー、開いたエレベーター扉と奥の廊下、人物なし、文字なし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d06_02",
+              "speaker": "colleague",
+              "text": "あ、お疲れ様です……あれ？ どうしたの？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.03,
+                "y": 0.04,
+                "w": 0.34,
+                "h": 0.6,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.42,
+                  "y": 0.34,
+                  "style": "triangle"
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "colleague",
+            "shot": "wide",
+            "pose": "数人のオフィス社員がドアの前で待ち構え、不思議そうに中を覗き込む",
+            "expression": "怪訝で戸惑った表情",
+            "prompt": "外にはエレベーターを待っていた他の社員たちがズラリと並んでいる。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10602,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p06_03",
+          "direction": "佐藤は泣きながら猛ダッシュで逃げていく。伊藤は「最低……」と俺を一瞥して去っていく。",
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.2,
+            "flip": false,
+            "rect": {
+              "x": 0.51,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "オフィスビル1階のエレベーターホール・ロビー、開いたエレベーター扉と奥の廊下、人物なし、文字なし",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d06_03a",
+              "speaker": "sukiko",
+              "text": "うわああああん！",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.65,
+                "y": 0.05,
+                "w": 0.3,
+                "h": 0.58,
+                "shape": "burst",
+                "tail": {
+                  "x": 0.58,
+                  "y": 0.38,
+                  "style": "zigzag"
+                }
+              }
+            },
+            {
+              "id": "a_d06_03b",
+              "speaker": "sukareko",
+              "text": "最低……",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.04,
+                "y": 0.56,
+                "w": 0.28,
+                "h": 0.36,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "sukiko",
+            "shot": "wide",
+            "pose": "両手で顔を覆うようにしてロビー奥へ猛ダッシュで走り去る",
+            "expression": "大粒の涙を浮かべて真っ赤な顔を隠す泣き顔",
+            "prompt": "佐藤は泣きながら猛ダッシュで逃げていく。伊藤は「最低……」と俺を一瞥して去っていく。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10603,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "a_p06_04",
+          "direction": "一人エレベーター内に取り残された俺の呆然とした顔。",
+          "layout": {
+            "slot": 4,
+            "x": 0.5,
+            "y": -0.04,
+            "scale": 1.4,
+            "flip": false,
+            "rect": {
+              "x": 0.0,
+              "y": 0.507,
+              "w": 0.49,
+              "h": 0.493
+            }
+          },
+          "background": {
+            "type": "gradient",
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1.6,
+              "flip": false
+            }
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "a_d06_04",
+              "speaker": "ore",
+              "text": "佐藤さんの尊厳も守れず、伊藤さんからの好感度も失い……俺に残ったのは、ただの気まずさだけだった……",
+              "direction": "vertical",
+              "type": "thought",
+              "balloon": {
+                "x": 0.03,
+                "y": 0.03,
+                "w": 0.36,
+                "h": 0.8,
+                "shape": "box"
+              }
+            }
+          ],
+          "sfx": [],
+          "visual": {
+            "character": "ore",
+            "shot": "closeup",
+            "pose": "広いエレベーターの中に一人ぽつんと立ち尽くし、肩を落としている",
+            "expression": "魂が抜けたように呆然とした虚無の表情",
+            "prompt": "一人エレベーター内に取り残された俺の呆然とした顔。。白背景でキャラクター単体を描写、テキストや吹き出しや枠線は描かない。",
+            "seed": 10604,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ]
+    }
+  ]
+}

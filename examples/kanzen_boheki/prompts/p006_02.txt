@@ -1,0 +1,23 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオルの両手＆雑誌目次：two masculine hands holding open thick printed weekly manga magazine, clean manga ink lineart
+
+【演技と画角】
+構図：雑誌の目次ページ（Table of Contents）のドキュメンタリー的クローズアップ。指先が最後から2番目の掲載タイトルの位置を静かに示している。
+カメラ：タイト・クローズアップ
+演出：因果関係を断定せず、かつて表紙・看板だった作品が巻末近くに掲載されている客観的現実のみを見せる。
+追加指示：Close-up of hands holding manga anthology contents page, printed table of contents list with serial title placed near very bottom of list, no readable text, no balloons, no panel borders
+
+【背景】
+paper texture of printed weekly manga paper, fine screentone dots
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+
+【連続性】
+前のコマ：数か月後、コンビニの立ち読み（quiet everyday calm, casual neutral look）
+次のコマ：ずいぶん、後ろに来たな（subtle quiet melancholy, dry reflective eyes looking slightly down）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

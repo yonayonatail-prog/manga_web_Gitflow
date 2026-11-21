@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { expandCompositionPresets, COMPOSITION_PRESETS } from '../shared/composition-presets.mjs';
+import { expandCompositionPresets, COMPOSITION_PRESETS, detectCompositionPreset, applyCompositionPreset } from '../shared/composition-presets.mjs';
 
-const currentMaster = JSON.parse(await readFile(new URL('../master/script.json', import.meta.url), 'utf8'));
-const ep1v2 = JSON.parse(await readFile(new URL('../examples/kurorekishi/ep2/episode01-master-v2.json', import.meta.url), 'utf8'));
+const currentMaster = JSON.parse(await readFile(new URL('./fixtures/kurorekishi-ep1-master.json', import.meta.url), 'utf8'));
+const ep1v2 = JSON.parse(await readFile(new URL('./fixtures/kurorekishi-ep1-v2.json', import.meta.url), 'utf8'));
 const ep2v1 = JSON.parse(await readFile(new URL('../examples/kurorekishi/epi1/episode02-master-v1.json', import.meta.url), 'utf8'));
 const sample = JSON.parse(await readFile(new URL('../examples/master.json', import.meta.url), 'utf8'));
 
@@ -91,4 +91,46 @@ test('Studio client hooks both JSON import paths through applyMasterPack and sho
   assert.ok(appJs.includes("$('#import-json').onchange="), '#import-json onchange handler must exist');
   assert.ok(appJs.includes("applyMasterPack(await file.text(),"), '#import-json must use applyMasterPack');
   assert.ok(appJs.includes('esc(draft.subtitle||\'第1話\')'), 'header pill should display draft.subtitle');
+});
+
+test('COMPOSITION_PRESETS exposes semantic labels, setup_react_reveal, and UI template picker helpers', async () => {
+  assert.ok(Object.hasOwn(COMPOSITION_PRESETS, 'setup_react_reveal'));
+  for (const [id, preset] of Object.entries(COMPOSITION_PRESETS)) {
+    assert.equal(typeof preset.label, 'string', `${id} must have label`);
+    assert.ok(preset.label.length > 0, `${id} label must be non-empty`);
+    assert.equal(typeof preset.description, 'string', `${id} must have description`);
+    assert.ok(preset.description.length > 0, `${id} description must be non-empty`);
+  }
+
+  const singlePage = {
+    id: 'page_single',
+    scene_id: currentMaster.pages[0].scene_id,
+    layout_id: 'full',
+    panels: [structuredClone(currentMaster.pages[0].panels[0])]
+  };
+  let seq = 0;
+  const { page: expandedPage, removedPanels } = applyCompositionPreset(
+    singlePage,
+    'setup_react_reveal',
+    (src, slot) => ({ ...structuredClone(src), id: `blank_${++seq}`, layout: { ...src.layout, slot } })
+  );
+  assert.equal(expandedPage.panels.length, 3);
+  assert.equal(removedPanels.length, 0);
+  assert.equal(detectCompositionPreset(expandedPage), 'setup_react_reveal');
+
+  const customized = structuredClone(expandedPage);
+  customized.composition.tree.a = 0.72;
+  assert.equal(detectCompositionPreset(customized), null);
+
+  const { page: shrunkPage, removedPanels: shrunkRemoved } = applyCompositionPreset(
+    expandedPage,
+    'hold_on_reaction'
+  );
+  assert.equal(shrunkPage.panels.length, 2);
+  assert.equal(shrunkRemoved.length, 1);
+  assert.equal(detectCompositionPreset(shrunkPage), 'hold_on_reaction');
+
+  const appJs = await readFile(new URL('../public/app.mjs', import.meta.url), 'utf8');
+  assert.ok(appJs.includes('page-template-select'), 'app.mjs must render page-template-select');
+  assert.ok(appJs.includes('applyPageTemplateSelection('), 'app.mjs must wire applyPageTemplateSelection');
 });

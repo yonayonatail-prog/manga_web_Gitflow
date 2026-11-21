@@ -1,3 +1,5 @@
+import { buildReferencePromptGuidance } from '../shared/reference-assets.mjs';
+
 export const TUTORIAL_STEPS=[
   {
     kicker:'STEP 1 · まずは短く',
@@ -132,15 +134,26 @@ export function createBrainstormPrompt(master){
   return `あなたは漫画編集者です。次の作品を、1ページ4コマで最後まで読める短い漫画に整理してください。\n\n作品タイトル：${master.title}\n登場人物：\n${characters}\n現在の方向性：${master.subtitle??'未定'}\n\n次の形式で3案ください。\n1. 一文のあらすじ\n2. 各コマで起きること（1〜4）\n3. 各コマの話者と短い台詞\n4. 最後のコマに残る感情\n\n設定を勝手に確定せず、曖昧な点は質問してください。画像は作らず、漫画の構成だけを提案してください。`;
 }
 
-export function createPanelPrompt(master,page,panel,format='detailed'){
-  const character=master.characters?.find(c=>c.id===panel.visual.character);
+export function createPanelPrompt(master,page,panel,format='detailed',options={}){
+  const targetScope=options?.targetScope==='character'?'character':'panel';
+  const targetCharId=targetScope==='character'&&options?.characterId?options.characterId:panel.visual.character;
+  const character=master.characters?.find(c=>c.id===targetCharId);
   const index=page.panels.indexOf(panel),previous=page.panels[index-1],next=page.panels[index+1];
   const shots={wide:'ロングショット',medium:'ミディアムショット',closeup:'クローズアップ',extreme_closeup:'表情の極端なアップ'};
   const continuity=[previous&&`前のコマ：${previous.direction}`,next&&`次のコマ：${next.direction}`].filter(Boolean).join('\n')||'単独のコマ';
+  const refGuidance=buildReferencePromptGuidance(panel,{
+    targetScope,
+    characterId:options?.characterId??targetCharId,
+    layerId:options?.layerId??null
+  });
+  const refSuffix=refGuidance?`\n\n${refGuidance}`:'';
+  const targetBanner=targetScope==='character'
+    ?`\n※生成対象は人物「${character?.name??targetCharId}」(${targetCharId})単体の透明背景レイヤーです。3Dプリビズと手描きラフの位置・カメラパースを厳密に保ちつつ、他人物や背景は描かず当該人物のみを仕上げてください。`
+    :'';
   const provider=format==='gemini'?'Geminiで画像を生成してください。':format==='gpt'?'GPTの画像生成で作成してください。':'';
-  const core=`${character?.name??panel.visual.character}。${character?.prompt??''} ${panel.visual.pose}。表情は${panel.visual.expression}。${shots[panel.visual.shot]??panel.visual.shot}。${panel.direction}。背景は${panel.background.prompt??panel.background.type}。${panel.visual.prompt}`;
-  if(format==='gemini')return `${provider}\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n${character?.name??panel.visual.character}：${character?.prompt??'外見設定を維持'}\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：${panel.visual.expression}\nポーズ：${panel.visual.pose}\nカメラ：${shots[panel.visual.shot]??panel.visual.shot}\n演出：${panel.direction}\n追加指示：${panel.visual.prompt}\n\n【背景】\n${panel.background.prompt??panel.background.type}\n作品全体：${master.style?.visual??'漫画調'}\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n${continuity}\n\n【出力形式・必須】\n${panel.visual.width}×${panel.visual.height}px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。`;
+  const core=`${character?.name??targetCharId}。${character?.prompt??''} ${panel.visual.pose}。表情は${panel.visual.expression}。${shots[panel.visual.shot]??panel.visual.shot}。${panel.direction}。背景は${panel.background.prompt??panel.background.type}。${panel.visual.prompt}`;
+  if(format==='gemini'&&targetScope!=='character')return `${provider}\n漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。\n\n【人物】\n${character?.name??targetCharId}：${character?.prompt??'外見設定を維持'}\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：${panel.visual.expression}\nポーズ：${panel.visual.pose}\nカメラ：${shots[panel.visual.shot]??panel.visual.shot}\n演出：${panel.direction}\n追加指示：${panel.visual.prompt}\n\n【背景】\n${panel.background.prompt??panel.background.type}\n作品全体：${master.style?.visual??'漫画調'}\n人物と背景を自然になじませ、一枚の完成したコマ絵にする。\n\n【連続性】\n${continuity}${refSuffix}\n\n【出力形式・必須】\n${panel.visual.width}×${panel.visual.height}px。背景込み・透過不要のJPEG／JPG画像として出力する。\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。`;
   const outputRule='背景は完全に透明にし、透過アルファチャンネルを保持したPNG（RGBA）ファイルで出力する。JPEG／JPGは透明情報を持てないため使用しない。WebP／GIFを使う場合も透明情報を必ず保持する。';
-  if(format==='short')return `${core}\n${panel.visual.width}×${panel.visual.height}px。${outputRule} 台詞、文字、吹き出し、コマ枠なし。`;
-  return `${provider}\n漫画の1コマ用の編集可能な人物素材です。\n\n【人物】\n${character?.name??panel.visual.character}：${character?.prompt??'外見設定を維持'}\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：${panel.visual.expression}\nポーズ：${panel.visual.pose}\nカメラ：${shots[panel.visual.shot]??panel.visual.shot}\n演出：${panel.direction}\n追加指示：${panel.visual.prompt}\n\n【背景・雰囲気の参考】\n${panel.background.prompt??panel.background.type}\n作品全体：${master.style?.visual??'漫画調'}\nこの背景情報は照明・色・雰囲気の参考にだけ使い、背景そのものは描かない。\n\n【連続性】\n${continuity}\n\n【出力形式・必須】\n${panel.visual.width}×${panel.visual.height}px。人物は塗りのある前景として明瞭に。${outputRule}\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。`;
+  if(format==='short')return `${core}${targetBanner}${refGuidance?`\n${refGuidance}`:''}\n${panel.visual.width}×${panel.visual.height}px。${outputRule} 台詞、文字、吹き出し、コマ枠なし。`;
+  return `${provider}\n漫画の1コマ用の編集可能な人物素材です。${targetBanner}\n\n【人物】\n${character?.name??targetCharId}：${character?.prompt??'外見設定を維持'}\n服装・外見は前後のコマと同一。\n\n【演技と画角】\n表情：${panel.visual.expression}\nポーズ：${panel.visual.pose}\nカメラ：${shots[panel.visual.shot]??panel.visual.shot}\n演出：${panel.direction}\n追加指示：${panel.visual.prompt}\n\n【背景・雰囲気の参考】\n${panel.background.prompt??panel.background.type}\n作品全体：${master.style?.visual??'漫画調'}\nこの背景情報は照明・色・雰囲気の参考にだけ使い、背景そのものは描かない。\n\n【連続性】\n${continuity}${refSuffix}\n\n【出力形式・必須】\n${panel.visual.width}×${panel.visual.height}px。人物は塗りのある前景として明瞭に。${outputRule}\n台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。`;
 }

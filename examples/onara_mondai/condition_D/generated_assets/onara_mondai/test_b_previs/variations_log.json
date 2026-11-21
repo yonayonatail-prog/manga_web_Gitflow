@@ -1,0 +1,323 @@
+[
+  {
+    "name": "var_panicked_lookup_flat",
+    "http_status": 200,
+    "elapsed_s": 52.86,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel. Image 1: Character identity reference (use ONLY the young man in gray suit, short black hair, dark tie, white shirt, ID lanyard; ignore all Japanese text labels, arrows, and multi-view sheet borders). Image 2: Strict 3D previs composition, elevator room geometry, camera angle, and body pose reference. Preserve the character's exact facial features, hairstyle, gray business suit, and ID lanyard from Image 1. Follow the exact spatial layout, camera perspective, body pose, arm reaching right to press the elevator button console, other hand near his chest, stainless elevator doors, handrail, and ceiling display from Image 2. Expression & gaze: deeply flustered and horrified, eyes wide open in cold sweat, clenching teeth tightly, tilting his head up slightly to stare awkwardly at the ceiling indicator pretending nothing happened. Transform Image 2 cleanly into crisp black-and-white manga ink line art with screentone shading. Blank LED displays with zero digits, no text, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1013310>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=78406>"
+                  }
+                }
+              ]
+            }
+          ],
+          "height": 1024,
+          "width": 768,
+          "num_inference_steps": 30,
+          "true_cfg_scale": 4.5,
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, multiple characters, extra arms, extra hands, 3d clay render, plastic mannequin, speech bubble, text, Japanese characters, kanji, kana, numbers, LED digits, watermark, character sheet labels, arrows, panel border",
+          "seed": 50204
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 1737,
+      "executionTime": 48794,
+      "id": "sync-333ed7d0-b574-422f-ba48-608f242e160e-e1",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=1671970>"
+                  },
+                  "peak_memory_mb": 59184,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.500102003570646,
+                    "stage_0_gen_ms": 47791.303396224976
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795131347,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-d7e4f529365549be",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 162,
+          "prompt_tokens_details": null,
+          "total_tokens": 163
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "hk17cp5xtfhcxt"
+    },
+    "image_saved": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_b_previs\\var_panicked_lookup_flat.png",
+    "output_size": [
+      768,
+      1024
+    ],
+    "raw_max_chroma": 14
+  },
+  {
+    "name": "var_poker_face_flat",
+    "http_status": 200,
+    "elapsed_s": 52.11,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel. Image 1: Character identity reference (use ONLY the young man in gray suit, short black hair, dark tie, white shirt, ID lanyard; ignore all Japanese text labels, arrows, and multi-view sheet borders). Image 2: Strict 3D previs composition, elevator room geometry, camera angle, and body pose reference. Preserve the character's exact facial features, hairstyle, gray business suit, and ID lanyard from Image 1. Follow the exact spatial layout, camera perspective, body pose, arm reaching right to press the elevator button console, other hand near his chest, stainless elevator doors, handrail, and ceiling display from Image 2. Expression & gaze: stiff, forced polite poker face with a slightly strained tight smile, trying to act completely innocent and calm while averting his eyes toward the elevator doors. Transform Image 2 cleanly into crisp black-and-white manga ink line art with screentone shading. Blank LED displays with zero digits, no text, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1013310>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=78406>"
+                  }
+                }
+              ]
+            }
+          ],
+          "height": 1024,
+          "width": 768,
+          "num_inference_steps": 30,
+          "true_cfg_scale": 4.5,
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, multiple characters, extra arms, extra hands, 3d clay render, plastic mannequin, speech bubble, text, Japanese characters, kanji, kana, numbers, LED digits, watermark, character sheet labels, arrows, panel border",
+          "seed": 50204
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 109,
+      "executionTime": 49116,
+      "id": "sync-d5a3fd3b-b757-4102-9fc8-922f87899f2f-e2",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=1444834>"
+                  },
+                  "peak_memory_mb": 59184,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.6032709788996726,
+                    "stage_0_gen_ms": 48206.68935775757
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795131399,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-3a20b11c8eee4738",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 160,
+          "prompt_tokens_details": null,
+          "total_tokens": 161
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "hk17cp5xtfhcxt"
+    },
+    "image_saved": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_b_previs\\var_poker_face_flat.png",
+    "output_size": [
+      768,
+      1024
+    ],
+    "raw_max_chroma": 17
+  },
+  {
+    "name": "param_test_wide_steps15_flat",
+    "http_status": 200,
+    "elapsed_s": 24.61,
+    "request_schema": {
+      "input": {
+        "openai_route": "/v1/chat/completions",
+        "openai_input": {
+          "model": "Qwen/Qwen-Image-Edit-2511",
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a monochrome black-and-white Japanese manga panel. Image 1: Character identity reference (use ONLY the young man in gray suit, short black hair, dark tie, white shirt, ID lanyard; ignore all Japanese text labels, arrows, and multi-view sheet borders). Image 2: Strict 3D previs composition, elevator room geometry, camera angle, and body pose reference. Preserve the character's exact facial features, hairstyle, gray business suit, and ID lanyard from Image 1. Follow the exact spatial layout, camera perspective, body pose, arm reaching right to press the elevator button console, other hand near his chest, stainless elevator doors, handrail, and ceiling display from Image 2. Expression & gaze: nervous side glance with a small bead of sweat, tense lips. Transform Image 2 cleanly into crisp black-and-white manga ink line art with screentone shading. Blank LED displays with zero digits, no text, no speech bubbles, no panel border."
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=1013310>"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "image_url": {
+                    "url": "<data_uri len=78406>"
+                  }
+                }
+              ]
+            }
+          ],
+          "height": 512,
+          "width": 896,
+          "num_inference_steps": 15,
+          "true_cfg_scale": 4.5,
+          "negative_prompt": "color, colored, red, pink, blush tint, blue, yellow, multiple characters, extra arms, extra hands, 3d clay render, plastic mannequin, speech bubble, text, Japanese characters, kanji, kana, numbers, LED digits, watermark, character sheet labels, arrows, panel border",
+          "seed": 50204
+        }
+      }
+    },
+    "response_summary": {
+      "delayTime": 106,
+      "executionTime": 22147,
+      "id": "sync-b2b02eb3-d1d2-4fb0-8070-aaebd9de9a58-e1",
+      "output": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": [
+                {
+                  "image_url": {
+                    "url": "<data_uri len=927630>"
+                  },
+                  "peak_memory_mb": 59184,
+                  "stage_durations": {
+                    "queue_wait_ms": 0.5525120068341494,
+                    "stage_0_gen_ms": 21490.467071533203
+                  },
+                  "type": "image_url"
+                }
+              ],
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1795131451,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-84cb21c0ae6e43dc",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "Qwen/Qwen-Image-Edit-2511",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 1,
+          "completion_tokens_details": null,
+          "prompt_tokens": 145,
+          "prompt_tokens_details": null,
+          "total_tokens": 146
+        }
+      },
+      "status": "COMPLETED",
+      "workerId": "hk17cp5xtfhcxt"
+    },
+    "image_saved": "c:\\works\\manga_web_Gitflow\\examples\\onara_mondai\\test_b_previs\\param_test_wide_steps15_flat.png",
+    "output_size": [
+      896,
+      512
+    ],
+    "raw_max_chroma": 15
+  }
+]

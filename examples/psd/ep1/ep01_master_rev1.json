@@ -7,7 +7,7 @@
     "height": 1120
   },
   "style": {
-    "visual": "Japanese monochrome cinematic horror-comedy manga, bold expressive ink lineart, controlled screen tones, stark negative space, subtle selective crimson accents for horror props; absolutely no lettering, UI text, speech balloons, or panel borders baked into generated imagery",
+    "visual": "現代日本のシネマティックなホラーコメディ・モノクロ漫画。強弱のある鋭いペン主線と抑えたスクリーントーン、深い陰影のコントラストを基調とし、恐怖演出や重要な小道具（赤い靴・巨大な真紅の外科剪刀・血・警告UI）のみに限定的な深紅のアクセントを効かせる作風。",
     "text": {
       "font_size": 16,
       "line_height": 1.3,
@@ -18,47 +18,47 @@
     {
       "id": "mio",
       "name": "久遠 澪",
-      "prompt": "18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart, no text, no balloons, no panel borders, no baked background"
+      "prompt": "久遠 澪（18歳・大学1年生男性）。自然な黒髪ショート、春物のカジュアルジャケットの下にTシャツとジーンズ。不安と計算高さが滲む表情豊かな目元。"
     },
     {
       "id": "emi",
       "name": "咲間 エミ",
-      "prompt": "Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart, no text, no balloons, no panel borders, no baked background"
+      "prompt": "咲間 エミ（若い日本人女性）。細身の長身、肩までの黒髪、品のあるレトロモダン調ドレスコート、目を引く真紅の靴（※場面により白い衛生マスクや巨大な真紅の外科剪刀を携える）。"
     },
     {
       "id": "nagi",
       "name": "白波瀬 凪",
-      "prompt": "Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart, no text, no balloons, no panel borders, no baked background"
+      "prompt": "白波瀬 凪（中性的で端正な顔立ちの若手行政官男性）。整った黒髪、理知的で冷静だがわずかに業務疲れの滲む目元、ミニマルな現代風ダークコートとシャツ。"
     },
     {
       "id": "student_a",
       "name": "学生A",
-      "prompt": "18-year-old Japanese male university student, neat trendy casual clothes, friendly open smile, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "学生A（18歳・日本人男子大学生）。清潔感のある今どきの私服、人懐っこく屈託のない笑顔。"
     },
     {
       "id": "student_b",
       "name": "学生B",
-      "prompt": "18-year-old Japanese male university student, relaxed casual wear, cheerful grin, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "学生B（18歳・日本人男子大学生）。肩の力の抜けたラフな私服、気さくで陽気な笑顔。"
     },
     {
       "id": "student_c",
       "name": "学生C",
-      "prompt": "18-year-old Japanese male university student, smart casual shirt, pleasant conversational posture, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "学生C（18歳・日本人男子大学生）。きちんとしたカジュアルシャツ、穏やかで会話に馴染んだ佇まい。"
     },
     {
       "id": "system",
       "name": "端末UI／ログ",
-      "prompt": "Non-character abstract translucent geometric UI hologram frame overlay without any readable letters or digits, clean manga monochrome vector lines, no text, no balloons, no panel borders"
+      "prompt": "登場人物ではない抽象的な半透明・幾何学ホログラム端末の枠フレーム表示（枠線や発光表現のみで、読める文字や数字は含めない）。"
     },
     {
       "id": "narrator",
       "name": "ナレーション／テロップ",
-      "prompt": "Non-character abstract dark atmospheric frame without people or readable lettering, no text, no balloons, no panel borders"
+      "prompt": "登場人物や読める文字を含まない、暗い余白・空間演出用フレーム。"
     },
     {
       "id": "unknown",
       "name": "情景・小物",
-      "prompt": "Non-character environmental or prop foreground illustration only, no people, no text, no balloons, no panel borders"
+      "prompt": "登場人物を含まない、状況説明用の小道具・情景単体の描写対象。"
     }
   ],
   "scenes": [
@@ -145,9 +145,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "mio walking forward with hands shoved deep in jacket pockets, head slightly down, glaring sullenly at the ground",
-            "expression": "sullen pout with sharp irritated eyes, bitter sour look, clicking tongue",
-            "prompt": "mio, young Japanese male college student, walking down street at night with hands shoved in jacket pockets, sullen irritated pout, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "ジャケットのポケットに両手を深く突っ込み、わずかに俯いて路面の空き缶を睨みながら手前へ歩く",
+            "expression": "不機嫌に口を尖らせ、苛立った鋭い目つきで小さく舌打ちする険しい表情",
+            "prompt": "飲み会帰りの夜道で不貞腐れた導入。足元の空き缶へ落ちる険しい視線と、背後に滲む鬱屈した空気を際立たせる",
             "seed": 60101,
             "model": "workflow_default",
             "width": 768,
@@ -176,7 +176,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet dark asphalt alley at night, streetlights reflecting on wet pavement, monochrome manga background, screentone, no people, no text",
+            "prompt": "夜の濡れた暗いアスファルトの裏路地。濡れた路面に街灯の光が反射している",
             "transform": {
               "x": 0,
               "y": 0,
@@ -222,9 +222,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "low-angle dramatic looking up shot, chin tilted upward, shouting angrily upward toward streetlight",
-            "expression": "deeply annoyed, scowling with contempt, shouting bitterly, sour angry grimace",
-            "prompt": "mio, low angle view looking up at young Japanese man, shouting angrily with bitter resentment, scowling face, streetlight rim lighting, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "街灯を見上げる極端なローアングル（煽り画角）で顎を上げ、夜空へ向かって吐き捨てるように叫ぶ",
+            "expression": "軽蔑と深い苛立ちに顔を歪め、苦々しく吐き捨てるような怒りの叫び顔",
+            "prompt": "煽り構図と街灯からの逆光リムライトで輪郭を強調し、鬱憤が一気に爆発する感情のピークとして描く",
             "seed": 60102,
             "model": "workflow_default",
             "width": 768,
@@ -253,7 +253,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night sky and glowing streetlight lens flare seen from extreme low angle, monochrome manga screentone, no people, no text",
+            "prompt": "極端なローアングルから見上げた夜空と、眩しく滲む街灯のレンズフレア",
             "transform": {
               "x": 0,
               "y": 0,
@@ -299,9 +299,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "close-up of college student sneaker shoe lightly bumping into an empty crushed aluminum soda can on wet asphalt",
-            "expression": "feet only, no face visible",
-            "prompt": "mio sneaker, close-up of young man sneaker bumping into a battered crushed aluminum soda can on wet street ground, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "濡れたアスファルトを歩く大学生のスニーカー先が、路上に落ちていた潰れたアルミ空き缶に軽くコツンと当たる足元クローズアップ",
+            "expression": "足元のみのカット（顔・表情は画面外）",
+            "prompt": "スニーカーの先と潰れた空き缶の接触点に視線を集中させ、直後の大ゴマ蹴り上げへの静かな溜めを作る",
             "seed": 60103,
             "model": "workflow_default",
             "width": 768,
@@ -330,7 +330,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet asphalt ground with small puddle edge and pebbles, close-up ground texture, monochrome manga background, screentone, no people, no text",
+            "prompt": "小さな水たまりの縁と小石が散らばる濡れたアスファルト地面の接写",
             "transform": {
               "x": 0,
               "y": 0,
@@ -369,9 +369,9 @@
           "visual": {
             "character": "mio",
             "shot": "full",
-            "pose": "mio dynamic full-body action, kicking powerfully with right leg high in the air, sending a crushed aluminum can flying violently toward the camera viewer",
-            "expression": "angry shouting explosive face, venting pent-up rage",
-            "prompt": "mio, dynamic full-body manga action shot, young Japanese man fiercely kicking an empty crushed aluminum can with right foot high in the air, explosive kick pose, intense furious shouting face, motion lines, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "右足を頭上高くまで思い切り振り抜き、潰れた空き缶を手前のカメラ方向へ激しく蹴り飛ばすダイナミックな全身アクション",
+            "expression": "溜め込んだ鬱憤をすべて吐き出すように口を大きく開いて怒鳴る、爆発的な叫び顔",
+            "prompt": "ページの主役となる特大アクションゴマ。蹴り足の勢いと運動線、手前へ飛び出す空き缶による視線誘導を強く意識する",
             "seed": 60104,
             "model": "workflow_default",
             "width": 896,
@@ -400,7 +400,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night city backstreet with intense radial dynamic action speed lines originating from kick point, monochrome manga, high contrast, screentone, no people, no text",
+            "prompt": "蹴り出した一点から放射状の激しい集中線・アクション線が走る夜の都会の裏通り、強めの明暗コントラスト",
             "transform": {
               "x": 0,
               "y": 0,
@@ -452,9 +452,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "extreme close-up of face and widened eyes, frozen in sudden realization and shock, mouth slightly open",
-            "expression": "shocked realization, pupils shrunk in dismay, sweating bullet, oh-crap expression",
-            "prompt": "mio, extreme close-up of young Japanese man eyes and face, eyes wide with sudden terror and shock, sweat drop, gasping oh no expression, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "顔と大きく見開いた目元に寄った極端な表情クローズアップ。違和感に気づいて一瞬動きが凍りつき、口を小さく開ける",
+            "expression": "軸足が滑った瞬間に血の気が引き、瞳孔が縮んで冷や汗を浮かべる「まずい！」という呆然・驚愕の表情",
+            "prompt": "顔と瞳の焦点を切り取り、直後の無様な大転倒に向けてコミカルな緊張の間（ま）を作る",
             "seed": 60105,
             "model": "workflow_default",
             "width": 768,
@@ -483,7 +483,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "stark shock flash background, fine radiating stress lines, monochrome manga, screentone, no people, no text",
+            "prompt": "閃光のように放射状の細い緊張線・ストレス線が走る白抜き寄りのショック背景",
             "transform": {
               "x": 0,
               "y": 0,
@@ -524,9 +524,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "mio losing balance completely, feet slipping forward on wet ground, upper body tilting backward in mid-air, arms flailing desperately",
-            "expression": "panicked helpless grimace, flailing frantically",
-            "prompt": "mio, slipping and falling backward, flailing arms in midair losing balance on wet ground, comedic tumbling action, panicked comical expression, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "濡れた路面で両足が前方に滑り抜け、中空でバランスを完全に失って真後ろへ大きく傾きながら両腕を必死に振り回す",
+            "expression": "どうにもならない焦りと情けなさが入り混じった、コミカルで慌てふためいた悲鳴顔",
+            "prompt": "宙に浮く瞬間と手足のバタつきを強調したコミカルな転倒アクション表現",
             "seed": 60106,
             "model": "workflow_default",
             "width": 768,
@@ -555,7 +555,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet dark street surface with dynamic angled speed lines showing sudden loss of balance, monochrome manga screentone, no people, no text",
+            "prompt": "急角度のスピード線が走り、一瞬で体勢が崩れたことを示す濡れた暗い路上",
             "transform": {
               "x": 0,
               "y": 0,
@@ -594,9 +594,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "tight close-up of woman shoulder only seen from behind, cropped at shoulder line, an empty crushed aluminum can striking her right shoulder with small impact spark, no head or face visible",
-            "expression": "shoulder only, no head, no face visible",
-            "prompt": "emi, tight close-up of young woman right shoulder only seen from behind, cropped below neck line, an empty crushed aluminum can striking her shoulder cleanly with small impact lines, no face, no head visible, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "前方を歩く若い女性の後ろ姿のうち、首元より下・右肩周辺だけをタイトに切り取ったクローズアップ。飛んできた潰れたアルミ缶が肩口にコツンと命中し小さな衝撃が散る",
+            "expression": "肩口のみのカット（頭部・顔は一切映さない）",
+            "prompt": "顔や頭部を意図的に画面外へ外し、不審感と次の引きコマへの余白を残すタイトな背面肩クローズアップ",
             "seed": 60107,
             "model": "workflow_default",
             "width": 768,
@@ -625,7 +625,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark night alley background with small impact starburst lines around shoulder, monochrome manga screentone, no people, no text",
+            "prompt": "暗い夜道の中、肩の命中点周囲にだけ小さな衝撃のスパーク線が走る",
             "transform": {
               "x": 0,
               "y": 0,
@@ -664,9 +664,9 @@
           "visual": {
             "character": "mio",
             "shot": "wide",
-            "pose": "mio collapsed sitting flat in a big water puddle on wet asphalt street, soaking wet clothes, water splashing, bewildered pathetic defeat expression, empty can lying nearby",
-            "expression": "dazed bewildered look sitting in puddle, completely defeated",
-            "prompt": "mio, young Japanese man sitting defeated in a large street puddle at night, soaking wet clothes, splash water drops, bewildered pathetic expression, empty crushed can on wet ground nearby, fine lineart, delicate lineart, thin lines, clean manga ink lineart, monochrome, screentone, white background, masterpiece, best quality, no text, no balloons, no panel borders",
+            "pose": "濡れたアスファルトの大きな水たまりに「ばしゃっ」と尻餅をついて座り込み、服をびしょ濡れにして呆然とする。脇には蹴った空き缶が転がっている",
+            "expression": "水たまりに座り込んだまま状況が飲み込めず、情けなく呆けきった敗北感ある表情",
+            "prompt": "跳ね上がる水しぶきとずぶ濡れの情けない姿を広めに捉え、運命の遭遇と回想テロップへ繋ぐオチ",
             "seed": 60108,
             "model": "workflow_default",
             "width": 896,
@@ -695,7 +695,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet night street with large water puddle rippling with splash rings; on the right foreground edge, heavily cropped dark back view silhouette of a mysterious woman standing silently with red shoes, streetlights reflected in puddle surface, monochrome manga background, screentone, no text",
+            "prompt": "波紋と水しぶきが広がる大きな水たまりがある夜の路地。右手前にだけ赤い靴を履いた謎の女性の後ろ姿が暗く見切れて立ち、水面に街灯が映る",
             "transform": {
               "x": 0,
               "y": 0,
@@ -757,9 +757,9 @@
           "visual": {
             "character": "mio",
             "shot": "wide",
-            "pose": "sitting alone at edge of izakaya tatami table holding glass, watching classmates",
-            "expression": "tense guarded expression",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), wide shot, sitting alone at edge of izakaya tatami table holding glass, watching classmates, tense guarded expression, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "居酒屋の貸切座敷テーブルの端に一人だけ少し距離を置いて座り、グラスを手にしたまま周囲の同級生たちを窺う",
+            "expression": "周囲に馴染めず身を固くし、警戒心と少しの緊張が滲む硬い表情",
+            "prompt": "賑やかな座敷の中で一人だけ浮かずに孤立している疎外感・距離感を際立たせる引き気味の構図",
             "seed": 81200,
             "model": "workflow_default",
             "width": 1024,
@@ -788,7 +788,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "warm Japanese izakaya private room for university welcome party, low tables, empty plates, no people, no text, no balloons"
+            "prompt": "大学の新入生歓迎会が行われている温かい灯りの居酒屋の貸切座敷。低い卓と空の皿が並ぶ"
           },
           "effects": [],
           "manual_override": false,
@@ -835,9 +835,9 @@
           "visual": {
             "character": "student_a",
             "shot": "medium",
-            "pose": "laughing warmly beside friend student_b at neighboring table",
-            "expression": "friendly carefree smile",
-            "prompt": "Foreground subject only (18-year-old Japanese male university student, neat trendy casual clothes, friendly open smile, clean manga ink lineart), medium shot, laughing warmly beside friend student_b at neighboring table, friendly carefree smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "隣のテーブルで友人（学生Bら）と肩を並べ、気さくに身を乗り出して楽しげに笑い合う",
+            "expression": "人懐っこく自然体で屈託のない朗らかな笑顔",
+            "prompt": "ごく自然に輪を作っている他学生たちの温かい雰囲気を切り取り、主人公との温度差を強調する",
             "seed": 81201,
             "model": "workflow_default",
             "width": 1024,
@@ -866,7 +866,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "izakaya private banquet room background, soft ambient lighting, no people, no text, no balloons"
+            "prompt": "柔らかい暖色の照明が灯る居酒屋の貸切宴会座敷"
           },
           "effects": [],
           "manual_override": false,
@@ -962,9 +962,9 @@
           "visual": {
             "character": "student_a",
             "shot": "medium",
-            "pose": "turning toward mio warmly waving hand in invitation while mio stiffens",
-            "expression": "genuinely kind smile",
-            "prompt": "Foreground subject only (18-year-old Japanese male university student, neat trendy casual clothes, friendly open smile, clean manga ink lineart), medium shot, turning toward mio warmly waving hand in invitation while mio stiffens, genuinely kind smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "主人公の方へ体を向け、悪意なく親しげに手を振りながら気さくに声をかけて誘う（その誘いに主人公側が思わず強張る位置関係）",
+            "expression": "純粋で親切な悪意のない笑顔",
+            "prompt": "相手側だけに柔らかな気遣いのトーンが感じられ、澪との埋めがたい温度差が刺さる構図",
             "seed": 81202,
             "model": "workflow_default",
             "width": 1024,
@@ -993,7 +993,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "split atmospheric background: warm textured screentone memories behind classmates versus stark empty white void behind mio, no people, no text, no balloons"
+            "prompt": "左右でコントラストを分けた心理的背景：クラスメイトの背後には温かく柔らかなトーン、澪の背後には完全に無地の白い余白"
           },
           "effects": [
             {
@@ -1057,9 +1057,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "forcing a tight crooked polite smile, eyes shadowed",
-            "expression": "wounded pride behind strained grin",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), closeup shot, forcing a tight crooked polite smile, eyes shadowed, wounded pride behind strained grin, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "顔に寄ったアップ。目元に影を落としながらも、ぎこちなく引きつった愛想笑いを無理やり作る",
+            "expression": "プライドを傷つけられ卑屈になりながらも、無理に口元だけ持ち上げた引きつり笑顔",
+            "prompt": "自己防衛から曖昧な生返事をしてしまう澪の内面の屈折を、目元の影と白い余白で際立たせる",
             "seed": 81203,
             "model": "workflow_default",
             "width": 1024,
@@ -1141,9 +1141,9 @@
           "visual": {
             "character": "student_a",
             "shot": "wide",
-            "pose": "waving cheerfully from open rear door of departing taxi while mio waves stiffly from curb",
-            "expression": "cheerful farewell",
-            "prompt": "Foreground subject only (18-year-old Japanese male university student, neat trendy casual clothes, friendly open smile, clean manga ink lineart), wide shot, waving cheerfully from open rear door of departing taxi while mio waves stiffly from curb, cheerful farewell, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "居酒屋を出た夜道で、客待ちタクシーの開いた後部ドア越しに明るく手を振り、歩道側の澪はぎこちなく手を振り返す距離感",
+            "expression": "悪気も屈託もない明るく爽やかな別れの笑顔",
+            "prompt": "歩道に取り残される澪と軽やかに去る友人の対比を見せる店先の別れ際ショット",
             "seed": 81204,
             "model": "workflow_default",
             "width": 768,
@@ -1172,7 +1172,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night city street outside izakaya, waiting taxis along curb, no people, no text, no balloons"
+            "prompt": "居酒屋の店先の夜の通り。縁石に沿って客待ちのタクシーが停まっている"
           },
           "effects": [],
           "manual_override": false,
@@ -1231,9 +1231,9 @@
           "visual": {
             "character": "student_a",
             "shot": "wide",
-            "pose": "getting casually into the back seat of a waiting city taxi outside the izakaya as the taxi pulls away, while mio stands alone on the sidewalk watching",
-            "expression": "carefree natural smile inside departing taxi",
-            "prompt": "Foreground subject only (18-year-old Japanese male university student, neat trendy casual clothes, friendly open smile, clean manga ink lineart), wide shot, getting casually into the back seat of a waiting city taxi outside the izakaya while mio stands alone on sidewalk, carefree natural smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "居酒屋前の歩道で、当たり前のように客待ちタクシーの後部座席へスルリと乗り込みドアを閉めて発車していく姿（見送る側の寂しさを際立たせる）",
+            "expression": "車内から自然体で気楽に微笑む無頓着な笑顔",
+            "prompt": "生活レベルの差を無自覚に突きつける場面として、タクシーに乗り込む自然な仕草を広めに捉える",
             "seed": 81206,
             "model": "workflow_default",
             "width": 1024,
@@ -1262,7 +1262,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night street outside izakaya, city taxi door closing and pulling away from curb, no people, no text, no balloons"
+            "prompt": "夜の居酒屋前の通り。タクシーのドアが閉まり、縁石から車道へ滑り出していく"
           },
           "effects": [],
           "manual_override": false,
@@ -1293,9 +1293,9 @@
           "visual": {
             "character": "mio",
             "shot": "wide",
-            "pose": "standing hunched on empty sidewalk watching distant taxi tail lights vanish",
-            "expression": "cynical bitter pout",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), wide shot, standing hunched on empty sidewalk watching distant taxi tail lights vanish, cynical bitter pout, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "人気のない暗い歩道に一人背中を丸めて立ち、遠ざかるタクシーのテールランプを見送りながら吐き捨てるように呟く",
+            "expression": "諦めと僻みが混ざり、口角を歪めて皮肉っぽく不貞腐れた表情",
+            "prompt": "2ページ目締めの大ゴマ。小さく丸まった背中と遠く消える光との対比で、1ページ目の「ガチャ」連呼へ直結させる",
             "seed": 81205,
             "model": "workflow_default",
             "width": 1024,
@@ -1324,7 +1324,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark urban street at night with receding tail light streaks, no people, no text, no balloons"
+            "prompt": "遠ざかるタクシーの赤いテールランプの光の筋だけが伸びる、暗い夜の都会の歩道"
           },
           "effects": [
             {
@@ -1435,9 +1435,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "pushing himself up on palms out of muddy puddle, wiping wet cheek",
-            "expression": "grimacing in pain and daze",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), medium shot, pushing himself up on palms out of muddy puddle, wiping wet cheek, grimacing in pain and daze, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "泥と水たまりに両手をついて身体を起こしかけ、片手で濡れた頬を拭う",
+            "expression": "転倒の痛みと困惑に眉をひそめ、まだ頭が追いついていない痛い・呆けた顔",
+            "prompt": "コールドオープン直後の現在時間へ視点を戻すミディアムショット",
             "seed": 81300,
             "model": "workflow_default",
             "width": 1024,
@@ -1466,7 +1466,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet night alley beside puddle, no people, no text, no balloons"
+            "prompt": "水たまりのすぐ脇の濡れた夜の裏路地"
           },
           "effects": [],
           "manual_override": false,
@@ -1505,9 +1505,9 @@
           "visual": {
             "character": "unknown",
             "shot": "detail",
-            "pose": "close-up ground-level view of dented empty aluminum can rolling uphill across wet dark asphalt ripples",
-            "expression": "inanimate eerie motion",
-            "prompt": "Foreground prop only, dented empty aluminum can rolling uphill across wet dark asphalt alley pavement at night, water ripples, clean Japanese monochrome manga ink lineart, no people, no text, no balloons, no panel borders, no baked background",
+            "pose": "濡れた暗いアスファルトの路面上をローアングル地面すれすれで捉え、潰れたアルミ空き缶が物理法則に反して坂をゴロゴロと上り転がっていく小物アップ",
+            "expression": "表情なし（無生物の空き缶アップ）",
+            "prompt": "物理法則を無視して転がる空き缶そのものに焦点を当て、日常コメディから一気に怪異の気配へ切り替える",
             "seed": 81301,
             "model": "workflow_default",
             "width": 1024,
@@ -1536,7 +1536,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "sloped dark asphalt alley at night, aluminum can rolling uphill to stop near crimson red shoes, no readable text, no balloons"
+            "prompt": "夜の上り坂になった暗いアスファルト路地。転がり上がった空き缶が真紅の靴のすぐそばでピタリと止まる"
           },
           "effects": [],
           "manual_override": false,
@@ -1567,9 +1567,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "still on hands and knees, ducking head deeply in panicked apology",
-            "expression": "flustered terrified apology",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), medium shot, still on hands and knees, ducking head deeply in panicked apology, flustered terrified apology, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "水たまりの脇で両手と膝をついたまま、とっさに頭を深く下げて平謝りする情けない姿勢",
+            "expression": "事の重大さにまだ気づいていないまま、反射的に怯えて慌てふためく平謝りの顔",
+            "prompt": "小市民的で情けない謝罪ポーズを捉え、直後に訪れる圧倒的恐怖との落差を作る",
             "seed": 81302,
             "model": "workflow_default",
             "width": 1024,
@@ -1598,7 +1598,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet alley pavement at night, no people, no text, no balloons"
+            "prompt": "夜の濡れた裏路地の舗装路面"
           },
           "effects": [],
           "manual_override": false,
@@ -1637,9 +1637,9 @@
           "visual": {
             "character": "emi",
             "shot": "full_body",
-            "pose": "dramatic low-angle full-body vertical shot looking up from ground level at emi standing in dark alley, wearing conspicuous crimson-red shoes with the kicked empty aluminum can resting right at her feet, white surgical mask covering lower face",
-            "expression": "eerily calm unreadable eyes above mask",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), full_body shot, standing still looking down, wearing white surgical mask covering lower face and conspicuous crimson-red shoes, eerily calm unreadable eyes above mask, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "地面すれすれの極端なローアングル（煽り構図）の縦長全身カット。暗い路地に真っ直ぐ立ち下を見下ろす。口元は白い衛生マスクで覆われ、目立つ真紅の靴の足元には蹴られた空き缶が転がっている",
+            "expression": "白いマスクの上から感情の読めない、不気味なほど静かで冷たく澄んだ眼差し",
+            "prompt": "エミ初登場の縦長・変形大ゴマ。逆光に浮かぶ立ち姿と、足元の潰れた空き缶・真紅の靴のコントラストを鮮烈に見せる",
             "seed": 81303,
             "model": "workflow_default",
             "width": 768,
@@ -1668,7 +1668,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dimly lit backlit Japanese back alley at night, long shadow, no people, no text, no balloons"
+            "prompt": "街灯のわずかな逆光が長い影を落とす、薄暗く静まり返った夜の日本の裏路地"
           },
           "effects": [
             {
@@ -1750,9 +1750,9 @@
           "visual": {
             "character": "emi",
             "shot": "wide",
-            "pose": "facing kneeling mio across narrow moonlit dorm alley, wearing white surgical mask and red shoes",
-            "expression": "chilling stillness",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), wide shot, facing kneeling mio across narrow moonlit dorm alley, wearing white surgical mask and red shoes, chilling stillness, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "狭い月明かりの路地で、白い衛生マスクと真紅の靴を身に着けたまま微動だにせず真っ直ぐ佇み、腰を抜かした澪と正面から対峙する",
+            "expression": "背筋が凍るような静謐さと無表情の威圧感",
+            "prompt": "第1話タイトル『WORLD.psd』を背負う対峙ワイドカット。静寂と不気味な立ち姿を際立たせる",
             "seed": 81305,
             "model": "workflow_default",
             "width": 1024,
@@ -1781,7 +1781,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "quiet narrow concrete back alley at night under moonlight and lone streetlamp, no people, no text, no balloons"
+            "prompt": "月明かりと一本だけの街灯に照らされた、静かで狭いコンクリート裏路地"
           },
           "effects": [
             {
@@ -1832,9 +1832,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "single-character medium shot of mio sitting on ground raising one hand with nervous awkward smile",
-            "expression": "nervous awkward smile",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), single-character medium shot facing camera, raising hand awkwardly with nervous smile, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "路上に尻餅をついたまま、片手を気まずそうに少し上げて相手を見上げる単体バストアップ",
+            "expression": "恐怖を必死に誤魔化そうと、引きつって緊張した愛想笑い",
+            "prompt": "主人公単体の「受け→投げ」芝居として、戸惑いと引きつり笑いを正面寄りで捉える",
             "seed": 81400,
             "model": "workflow_default",
             "width": 1024,
@@ -1863,7 +1863,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark quiet alley, no people, no text, no balloons"
+            "prompt": "暗く静まり返った裏路地"
           },
           "effects": [],
           "manual_override": false,
@@ -1922,9 +1922,9 @@
           "visual": {
             "character": "emi",
             "shot": "extreme_closeup",
-            "pose": "tight macro view of white surgical mask edge with thin black stitching thread barely peeking from beneath fabric",
-            "expression": "cold unwavering eyes",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), extreme_closeup shot, tight macro view of white surgical mask edge with thin black stitching thread barely peeking from beneath fabric, cold unwavering eyes, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "エミの顔下半分・白い衛生マスクの縁だけに極端に迫ったマクロクローズアップ。白い布の隙間から黒い縫合糸がわずかに覗いている",
+            "expression": "揺るぎなく冷たく見据える瞳（白いマスクの下から不穏な気配）",
+            "prompt": "人物単体の超アップで白いマスクの質感と黒糸の違和感を観察させ、無言の圧力を与える",
             "seed": 81401,
             "model": "workflow_default",
             "width": 1024,
@@ -1991,9 +1991,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "single-character medium shot of mio glancing down then flashing a shameless flattering thumbs-up smile",
-            "expression": "awkwardly lecherous flattering grin",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), single-character medium shot, flashing shameless flattering smile with thumbs up, isolated subject silhouette, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "エミの胸元あたりへ一瞬不謹慎な視線を落としてから、調子よく親指を立てて「最高です」と媚びを売る単体ショット",
+            "expression": "恐怖に勝る下心と世渡りの卑屈さが滲む、にやついた調子の良い媚び笑い",
+            "prompt": "他人物を映さず澪単体の表情・親指立てアクションに絞り、緊張の中の滑稽さを立てる",
             "seed": 81402,
             "model": "workflow_default",
             "width": 1024,
@@ -2022,7 +2022,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark alley background, no people, no text, no balloons"
+            "prompt": "暗い裏路地の背景"
           },
           "effects": [],
           "manual_override": false,
@@ -2061,9 +2061,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "single-character front-facing closeup of emi leaning forward desperately toward camera with tears brimming in eyes above white surgical mask",
-            "expression": "fragile tearful desperate eyes",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, consistent character identity, clean manga ink lineart), single-character front-facing closeup shot leaning toward viewer, tears brimming in desperate eyes above white surgical mask, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "カメラ（＝澪の主観視点）へ向かって真っ直ぐ身を乗り出す単体正面クローズアップ。白いマスクの上の瞳に大粒の涙をいっぱいに溜めている",
+            "expression": "今にも壊れそうに脆く、涙に濡れて必死に縋りつくような切実な瞳",
+            "prompt": "先ほどの冷たさから一変し、読者（視点）へ至近距離で迫る切実な懇願「投げ」の演出",
             "seed": 81403,
             "model": "workflow_default",
             "width": 1024,
@@ -2092,7 +2092,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark wet alley asphalt, no people, no text, no balloons"
+            "prompt": "夜の濡れた暗いアスファルト路地"
           },
           "effects": [
             {
@@ -2161,9 +2161,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "single-character medium shot of mio sweating nervously and nodding hastily with a flustered smile",
-            "expression": "flustered uneasy smile",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), single-character medium shot, sweating nervously and nodding hastily with flustered uneasy smile, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "気迫に押され、冷や汗を流しながら落ち着きなく慌てて何度も頷く単体バストアップ",
+            "expression": "焦りと冷や汗にまみれ、必死に取り繕う落ち着きのないぎこちない笑顔",
+            "prompt": "前のコマの懇願に対する即時の「受け」として、澪単体の気弱な動揺を描く",
             "seed": 81404,
             "model": "workflow_default",
             "width": 768,
@@ -2192,7 +2192,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark alley background, no people, no text, no balloons"
+            "prompt": "暗い裏路地"
           },
           "effects": [],
           "manual_override": false,
@@ -2231,9 +2231,9 @@
           "visual": {
             "character": "emi",
             "shot": "extreme_closeup",
-            "pose": "tight close-up focused on lower face and mouth area as pale fingers gently pull down the top edge of the white surgical mask just enough to give a subtle glimpse of black stitching at the corner of the mouth",
-            "expression": "subtle chilling glimpse of stitched corner behind half-lowered mask",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, consistent character identity, clean manga ink lineart), extreme_closeup shot focused on lower face and mouth area, white fingers slowly pulling surgical mask halfway down to reveal just a subtle glimpse of black stitching thread at corner of mouth, mask still partially held by hand, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "暗がりの中で口元・顔下半分だけに寄った極端なクローズアップ。白い細長い指先がマスクの上端をそっと半分だけ引き下げ、口角から覗く黒い縫合糸をわずかに見せる（マスクはまだ指に掛けたまま）",
+            "expression": "半ばずらしたマスクの隙間から覗く口角の黒い縫い目と、背筋が凍る静けさ",
+            "prompt": "マスクを完全に脱ぎ切らず、外しかけの指先と口角の黒糸のチラ見せだけで止め、次ページへの強烈な「引き」を作る",
             "seed": 81405,
             "model": "workflow_default",
             "width": 768,
@@ -2309,9 +2309,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "single-character closeup of emi dropping the white surgical mask completely away from her face, revealing black stitches taut across mouth corners",
-            "expression": "desperate unstable hope",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, consistent character identity, clean manga ink lineart), single-character closeup shot removing white surgical mask completely away in hand, black stitches across corners of mouth, desperate unstable hope in eyes, no scissors, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "白い衛生マスクを手から完全に放して顔から外し、口の両端を走る黒い縫合糸があらわになった単体クローズアップ（※まだ鋏は持っていない）",
+            "expression": "恐怖と期待が入り混じり、今にも崩れ落ちそうに切迫した危うい希望の眼差し",
+            "prompt": "5ページ冒頭でマスクを完全に脱ぎ切るエミ単体の「投げ」。口元の黒い縫合糸と必死な瞳を克明に描く",
             "seed": 81500,
             "model": "workflow_default",
             "width": 1024,
@@ -2378,9 +2378,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "black zigzag threads snapping violently apart as mouth splits wide toward both ears",
-            "expression": "monstrous wide-open jaw horror",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), closeup shot, black zigzag threads snapping violently apart as mouth splits wide toward both ears, monstrous wide-open jaw horror, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "口を縫っていた黒いジグザグの糸がブチブチと激しく弾け切れ、裂けた口が両耳元へ向かって大きくガバッと開く単体大迫力クローズアップ",
+            "expression": "縫合が破断して人間離れした大口が剥き出しになる、恐怖極まる怪異の本性",
+            "prompt": "5-1ページ最大の主役大ゴマ。ちぎれる黒糸と破断の衝撃を凄まじいホラー迫力で描く",
             "seed": 81501,
             "model": "workflow_default",
             "width": 1024,
@@ -2409,7 +2409,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "jagged black ink horror vignette and radial tension lines, no people, no text, no balloons"
+            "prompt": "ギザギザした黒インクの稲妻めいたホラーノイズと荒々しい放射状集中線"
           },
           "effects": [
             {
@@ -2450,9 +2450,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "scrambling backward on rear in terror, jerking head sideways to avert eyes",
-            "expression": "pale visceral terror",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), medium shot, scrambling backward on rear in terror, jerking head sideways to avert eyes, pale visceral terror, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "路上に腰を抜かしたまま恐怖で後ろへ這い下がり、反射的に顔を真横へ逸らして視線を背ける横長単体リアクション",
+            "expression": "血の気が完全に引き、極限の恐怖に引きつって目を逸らすパニック顔",
+            "prompt": "エミと混ぜず澪単体の横長リアクション芸として、恐怖で反射的に目を逸らす瞬間を切り取る",
             "seed": 81502,
             "model": "workflow_default",
             "width": 1024,
@@ -2519,9 +2519,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "single-character closeup of emi with light vanishing completely from her eyes, staring down in dead silence",
-            "expression": "hollow cold devastation",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, consistent character identity, clean manga ink lineart), single-character closeup shot, light vanishing completely from eyes, hollow cold devastation, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "瞳から一切の光が消え、暗い中から動かないまま冷たく見下ろすエミ単体のクローズアップ",
+            "expression": "すべてに失望して感情の灯が消えた、虚無的で底冷えする絶望の眼差し",
+            "prompt": "直前の恐怖との落差を生む静かな「投げ」カット。瞳のハイライトを消した無音の威圧感",
             "seed": 81503,
             "model": "workflow_default",
             "width": 1024,
@@ -2620,9 +2620,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "single-character horizontal closeup of mio frozen in pale shock, cold sweat dripping down cheek as he realizes his mistake",
-            "expression": "pale frozen dread and stammering shock",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), single-character closeup shot, frozen in pale shock with cold sweat, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "顔を横に向けたまま、相手の指摘を聞いた瞬間にギクリと全身が硬直し、頬を冷や汗が伝う横長単体アップ",
+            "expression": "自分の失態を悟って血の気が引き、凍りついたように言葉を詰まらせる怯え顔",
+            "prompt": "前ページの「今、目、逸らしたね」をそのまま受ける澪単体の横長リアクション",
             "seed": 81510,
             "model": "workflow_default",
             "width": 1024,
@@ -2689,9 +2689,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "single-character medium shot of emi rising slowly with trembling shoulders, expression twisting from heartbreak to murderous rage",
-            "expression": "agonized furious glare",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, consistent character identity, clean manga ink lineart), single-character medium shot rising slowly, expression twisting from grief to rage, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "肩を小刻みに震わせながらゆっくりと立ち上がり、悲痛な思いから一転して激しい憎悪へ表情を歪める単体ミディアムショット",
+            "expression": "裏切られたような苦悶と痛みが混ざり合い、激しい殺意へ転じる怨嗟の睨み顔",
+            "prompt": "他人物を映さずエミ単体の芝居として、「ジョージ」への執着と失望の深さを際立たせる",
             "seed": 81504,
             "model": "workflow_default",
             "width": 768,
@@ -2720,7 +2720,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark alley shadows closing in, no people, no text, no balloons"
+            "prompt": "周囲からじわじわと迫り来るような暗い路地の影"
           },
           "effects": [
             {
@@ -2789,9 +2789,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "single-character wide horizontal shot of mio recoiling backward on the wet ground as a dark ominous shadow looms over him",
-            "expression": "wide-eyed breathless terror",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), single-character medium shot recoiling backward on ground in terror, dark shadow falling across him, no other people, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "濡れた路上に尻餅をついたまま、目の前で膨れ上がる異様なプレッシャーと覆いかぶさる暗い影に息を呑んで仰け反る横長ショット",
+            "expression": "目を見開き息を止めたまま、迫る殺意に押し潰されそうな極度の恐怖顔",
+            "prompt": "エミの投げる殺気を正面から受け止める澪単体の横長リアクションコマ",
             "seed": 81511,
             "model": "workflow_default",
             "width": 1024,
@@ -2820,7 +2820,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark oppressive shadow spreading across wet alley pavement, radial tension, no people, no text, no balloons"
+            "prompt": "濡れた路地一面に重苦しく覆いかぶさってくる暗い影と放射状の緊張線"
           },
           "effects": [
             {
@@ -2869,9 +2869,9 @@
           "visual": {
             "character": "emi",
             "shot": "full_body",
-            "pose": "low-angle towering pose manifesting oversized crimson-red surgical scissors nearly as tall as her body, mouth split in fury",
-            "expression": "manic wrathful scream",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), full_body shot, low-angle towering pose manifesting oversized crimson-red surgical scissors nearly as tall as her body, mouth split in fury, manic wrathful scream, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "ローアングルからそびえ立つように見上げた全身ポーズ。身丈ほどもある巨大な真紅の外科剪刀を出現させ、口を大きく裂いて咆哮する",
+            "expression": "狂気と激しい怒りに満ちて口を大きく裂きながら絶叫する、凄絶な咆哮顔",
+            "prompt": "ページ下半分ぶち抜きの特大クライマックスゴマ。モノクロの闇の中で巨大な真紅の剪刀が際立つコントラスト",
             "seed": 81505,
             "model": "workflow_default",
             "width": 768,
@@ -2900,7 +2900,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dramatic high-contrast night alley with radial speed lines, no people, no text, no balloons"
+            "prompt": "闇夜を鋭く裂くような放射状スピード線と激しい明暗コントラストの裏路地"
           },
           "effects": [
             {
@@ -3048,9 +3048,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "throwing hands up defensively from ground, crying out in pure panic",
-            "expression": "tearful frantic panic",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), medium shot, throwing hands up defensively from ground, crying out in pure panic, tearful frantic panic, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "地面に倒れた体勢のまま思わず両手を挙げて身を守ろうとし、泣きべそをかきながら絶叫する",
+            "expression": "理不尽な状況に涙目でパニックになり、必死に叫び返す情けない驚愕顔",
+            "prompt": "怪異の迫力に対する一般大学生の等身大でコミカルな悲鳴リアクション",
             "seed": 81600,
             "model": "workflow_default",
             "width": 1024,
@@ -3079,7 +3079,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark alley with motion blur lines, no people, no text, no balloons"
+            "prompt": "動揺とスピード感を滲ませる暗い裏路地のブレ線"
           },
           "effects": [
             {
@@ -3128,9 +3128,9 @@
           "visual": {
             "character": "emi",
             "shot": "full_body",
-            "pose": "detaching giant crimson scissors into twin surgical blades, lunging downward with both hands",
-            "expression": "ferocious bloodshot glare",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), full_body shot, detaching giant crimson scissors into twin surgical blades, lunging downward with both hands, ferocious bloodshot glare, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "巨大な真紅の外科剪刀を二本の剣（二刀流の巨大な刃）に分離し、両手に構えて上空から斜め下方へ全力で踏み込み振り下ろす全身ポーズ",
+            "expression": "血走った瞳で標的を鋭く射抜き、狂おしい怒りで睨みつける凄惨な形相",
+            "prompt": "斜めのコマ境界線に沿って画面をザンと切り裂く動的変形大ゴマ。真紅の双刃の斬撃軌道を主役に据える",
             "seed": 81601,
             "model": "workflow_default",
             "width": 1024,
@@ -3159,7 +3159,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "steep diagonal dark alley, slashing motion lines, no people, no text, no balloons"
+            "prompt": "急角度に傾いた暗い夜路地と、斜めに走る激しい斬撃モーション線"
           },
           "effects": [
             {
@@ -3228,9 +3228,9 @@
           "visual": {
             "character": "unknown",
             "shot": "detail",
-            "pose": "utility pole and streetlamp post sliced cleanly in half along a sharp diagonal slash trajectory, sparks flying as the upper half slides off into darkness",
-            "expression": "inanimate dramatic cut",
-            "prompt": "Foreground prop only, concrete utility pole and metal streetlamp sliced cleanly diagonally in half along a sharp slash line, sparks and severed cables, top half sliding off, clean Japanese monochrome manga ink lineart, no people, no text, no readable letters, no balloons, no panel borders, no baked background",
+            "pose": "道路脇のコンクリート電信柱（街灯柱）が、前コマの斜め斬撃そのままの軌道でスパッと斜め真っ二つに切断され、切断面から火花を散らしながら上部が闇へ滑り落ちる",
+            "expression": "人物なし・無生物の破壊演出のみ",
+            "prompt": "斜め変形大ゴマの斬撃軌道をそのまま受け継ぎ、電柱真っ二つの物理破壊をシャープに描く",
             "seed": 81602,
             "model": "workflow_default",
             "width": 768,
@@ -3259,7 +3259,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night alley steel streetlamp post snapping diagonally apart, sparks and fading bulb glow, no people, no text, no balloons"
+            "prompt": "夜の路地で金属街灯付き電柱が斜めに切断されて崩れ落ち、火花と消えかかる電灯の光が散る"
           },
           "effects": [
             {
@@ -3300,9 +3300,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "leaping upright out of stumble, scrambling into frantic sprint",
-            "expression": "gasping pale shock",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), medium shot, leaping upright out of stumble, scrambling into frantic sprint, gasping pale shock, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "転びかけた状態から恐怖でバネのように跳ね起き、一目散に全速力の逃走へ飛び出す",
+            "expression": "血の気を失って息を呑み、跳び上がるように驚き怯える顔",
+            "prompt": "「ヒュッ」と体ごと跳ねて逃げ出す、爆発的なスタートダッシュの一瞬を切り取る",
             "seed": 81603,
             "model": "workflow_default",
             "width": 768,
@@ -3331,7 +3331,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "darkening alley background, no people, no text, no balloons"
+            "prompt": "さらに暗さを増していく裏路地"
           },
           "effects": [
             {
@@ -3380,9 +3380,9 @@
           "visual": {
             "character": "mio",
             "shot": "full_body",
-            "pose": "sprinting wildly down alley, overshooting dropped smartphone on asphalt, skidding back to snatch it, then bolting again",
-            "expression": "frantic desperate scramble",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), full_body shot, sprinting wildly down alley, overshooting dropped smartphone on asphalt, skidding back to snatch it, then bolting again, frantic desperate scramble, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "必死で走り抜けようとしながら路面に落としたスマートフォンを一度通り過ぎ、慌てて急ブレーキで戻って拾い上げ、再び全力で走り去る一連の動き",
+            "expression": "必死すぎて滑稽なほど焦りまくった死に物狂いの顔",
+            "prompt": "命の危機でもスマホだけは諦めず拾いに戻る情けなさと人間味を、複数の残像線・動きの軌跡で見せる",
             "seed": 81604,
             "model": "workflow_default",
             "width": 768,
@@ -3411,7 +3411,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark alley pavement with dropped smartphone outline, dynamic multiple motion trails, no people, no text, no balloons"
+            "prompt": "落ちたスマートフォンの輪郭が残る暗い路地路面と、行ったり来たりの複数モーション軌跡線"
           },
           "effects": [
             {
@@ -3452,9 +3452,9 @@
           "visual": {
             "character": "mio",
             "shot": "wide",
-            "pose": "dramatic low-angle worm's-eye view from wet asphalt looking up at mio sprinting desperately in foreground while emi charges right behind him in the dark alley wielding twin crimson blades",
-            "expression": "screaming tearful terror",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), dramatic low-angle worm's-eye wide shot from ground level, sprinting forward in tearful terror while pursued from behind by emi with twin crimson blades, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "濡れたアスファルトすれすれの超ローアングル（ワームズアイ煽り構図）から、手前へ向かって泣き叫びながら必死に全力疾走する澪と、すぐ背後の闇から二本の真紅の刃を振り上げて猛追するエミをダイナミックに捉える",
+            "expression": "涙と鼻水を浮かべて助けを呼び叫ぶ、生々しい恐怖パニック顔",
+            "prompt": "単調な走りカットを打破する、地面すれすれの迫力満点ローアングルチェイス構図（真紅の双刃が街灯を切り裂きながら迫る）",
             "seed": 81605,
             "model": "workflow_default",
             "width": 768,
@@ -3483,7 +3483,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "pitch dark residential dorm back alley, second severed streetlamp going dark, no people, no text, no balloons"
+            "prompt": "真っ暗な学生寮裏手の路地。二本目の街灯柱が切断されて灯りが消えていく"
           },
           "effects": [
             {
@@ -3552,9 +3552,9 @@
           "visual": {
             "character": "mio",
             "shot": "wide",
-            "pose": "glancing up mid-sprint at long rows of completely dark unresponsive student dormitory windows in eerie soundless void",
-            "expression": "chilling realization freeze",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), wide shot, glancing up mid-sprint at long rows of completely dark unresponsive student dormitory windows in eerie soundless void, chilling realization freeze, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "走りながらハッと顔を上げて振り返り、すぐ脇にそびえる学生寮の真っ暗な無反応の窓の列を見上げるワイド構図",
+            "expression": "周りの世界から音も人も消えている異常事態に気づき、背筋が凍りつく硬直した顔",
+            "prompt": "どれほど叫んでも誰一人窓を開けない、異常な「隔離状態」への気付きを描く引き構図",
             "seed": 81606,
             "model": "workflow_default",
             "width": 640,
@@ -3583,7 +3583,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "row of dark unlit student dormitory apartment windows along silent night alley, uncanny isolation, no people, no text, no balloons"
+            "prompt": "静まり返った夜路地沿いに何十と並び、一つとして明かりの点かない暗い学生寮の窓列。異様な孤絶感"
           },
           "effects": [
             {
@@ -3634,9 +3634,9 @@
           "visual": {
             "character": "emi",
             "shot": "wide",
-            "pose": "extreme dynamic perspective pointing oversized crimson-red scissors tips directly forward into camera lens from low-angle under gleaming full moon",
-            "expression": "cold ethereal moonlight glare",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), wide shot, extreme dynamic perspective pointing oversized crimson-red scissors tips directly forward into camera lens from low-angle under gleaming full moon, cold ethereal moonlight glare, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "背後の大きな満月を背負い、ローアングルから極端な遠近感（パース）を効かせて巨大な真紅の外科剪刀の切っ先をレンズ（＝読者／澪の視点）へ真っ直ぐ突きつける威圧大ゴマ",
+            "expression": "月光に照らされ、氷のように冷たく幻想的で容赦のない威圧の眼差し",
+            "prompt": "澪の主観視点から見上げる圧倒的恐怖とスローモーション的迫力を、極端なパースで描く",
             "seed": 81700,
             "model": "workflow_default",
             "width": 1024,
@@ -3707,9 +3707,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "looking down from above at mio sitting flat on ground in panic, pressing palms together crying and frantically apologizing",
-            "expression": "miserable tearful comical apology",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, expressive anxious and calculating eyes, consistent identity, clean manga ink lineart), high-angle shot looking down at mio sitting flat on wet ground in panic, pressing palms together crying and frantically apologizing, miserable tearful comical apology, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "上から見下ろすハイアングル（エミ視点）。行き止まりのコンクリートに尻餅をついたまま両手をピタッと合わせて拝み倒し、涙ながらに必死で命乞いする",
+            "expression": "涙と鼻水にまみれ、情けなさ全開で懺悔しながら命乞いするコミカルな泣き顔",
+            "prompt": "処刑寸前のシリアスと「胸見てました！」という卑屈な本音白状のギャップを見せるエミ俯瞰構図",
             "seed": 81701,
             "model": "workflow_default",
             "width": 1024,
@@ -3778,9 +3778,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "head lolling lifelessly backward with comic blank white fainting eyes",
-            "expression": "deadpan white-eyed faint",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, consistent identity, clean manga ink lineart), closeup shot, head lolling lifelessly backward with comic blank white fainting eyes, completely knocked out cold, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "顔アップ。限界を超えた恐怖で一瞬で意識を失い、ガクンと首を後ろへ垂らして完全に脱力する",
+            "expression": "ギャグ漫画的に黒目が消えて真っ白になり、魂が抜けた無表情の白目失神顔",
+            "prompt": "直前の恐怖から一転し、ギャグめいた白目失神で戦闘フェーズから自然退場させる表情クローズアップ",
             "seed": 81702,
             "model": "workflow_default",
             "width": 1024,
@@ -3841,9 +3841,9 @@
           "visual": {
             "character": "mio",
             "shot": "wide",
-            "pose": "unconscious limp body slumped down against the base and diagonal severed trunk of the sliced concrete utility pole",
-            "expression": "peacefully unconscious",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, consistent identity, clean manga ink lineart), wide shot, unconscious limp body slumped down against the severed base of sliced utility pole on pavement, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "真っ二つに折れ傾いたコンクリート電信柱の根元と斜めの残骸に寄りかかるように、力なくバタンと横たわって気絶している全身カット",
+            "expression": "力を完全に抜いて無防備に眠りこけている気絶顔",
+            "prompt": "折れた電柱残骸と無防備な体の配置を広く見せる全身引きショット",
             "seed": 81704,
             "model": "workflow_default",
             "width": 1024,
@@ -3904,9 +3904,9 @@
           "visual": {
             "character": "emi",
             "shot": "detail",
-            "pose": "blade halted abruptly mid-swing before an illuminated digital holographic interface panel breaking through empty space",
-            "expression": "shocked halted stare",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), detail shot, blade halted abruptly mid-swing before an illuminated digital holographic interface panel breaking through empty space, shocked halted stare, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "振り下ろされた真紅の剪刀の刃先が、空間に亀裂のように割り込んだ光る幾何学ホログラムパネルの寸前で急停止するディテールショット",
+            "expression": "予期せぬデジタルパネルの割り込みに目を剥いて動きを止める驚愕の視線",
+            "prompt": "怪異とデジタル空間レイヤーシステムが正面衝突する、第1話後半への転換点",
             "seed": 81703,
             "model": "workflow_default",
             "width": 1024,
@@ -4000,9 +4000,9 @@
           "visual": {
             "character": "nagi",
             "shot": "wide",
-            "pose": "high-angle birds-eye wide view of dark dead-end alley: unconscious mio slumped by severed pole, emi turning with scissors, and nagi stepping calmly from a glowing dimensional frame",
-            "expression": "distant three-way encounter",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), high-angle birds-eye wide shot, standing calmly in alley, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "上空からの見下ろし（俯瞰）ワイド構図。折れた電柱脇で気絶している澪、鋏を構えて振り返るエミ、そして光る次元の枠から静かに降り立つ凪の三者の位置関係を明瞭に捉える",
+            "expression": "距離を取った冷静な様子（俯瞰からの三者対峙）",
+            "prompt": "凪の登場による三者の位置関係を整理する俯瞰の横長導入コマ",
             "seed": 81800,
             "model": "workflow_default",
             "width": 1024,
@@ -4091,9 +4091,9 @@
           "visual": {
             "character": "nagi",
             "shot": "medium",
-            "pose": "composed bust shot with hand in dark coat pocket, weary half-lidded administrative gaze",
-            "expression": "composed weary bureaucratic face",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), medium shot, composed bust shot with hand in dark coat pocket, weary half-lidded administrative gaze, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "黒いダークコートのポケットに片手を入れたまま立ち尽くす、落ち着いた凪単体のバストアップ",
+            "expression": "業務疲れをわずかに滲ませつつ感情を見せない、平坦で涼しいお役所職員の無表情",
+            "prompt": "怪異の現場でも一切動じない事務官としての温度差を単体バストアップで示す",
             "seed": 81801,
             "model": "workflow_default",
             "width": 1024,
@@ -4162,9 +4162,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "glaring furiously toward viewer while gripping giant surgical scissors aggressively",
-            "expression": "murderous glaring hostility",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), medium shot, glaring furiously toward viewer while gripping giant surgical scissors aggressively, murderous glaring hostility, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "巨大な外科剪刀を荒々しく握りしめ、正面（凪の視点）を激しく睨み返すミディアムショット",
+            "expression": "作業を邪魔された激しい怒りで牙を剥く、殺意剥き出しの敵意顔",
+            "prompt": "凪の目線から捉えた、激昂して襲いかからんばかりの迫力ある対峙構図",
             "seed": 81802,
             "model": "workflow_default",
             "width": 1024,
@@ -4253,9 +4253,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "slamming hand against concrete alley wall pinning nagi in a kabedon stance while thrusting giant scissors blade directly at nagi neck",
-            "expression": "intense fanatical interrogation",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), medium shot, slamming hand against concrete alley wall pinning nagi in a kabedon stance while thrusting giant scissors blade directly at nagi neck, intense fanatical interrogation, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "路地のコンクリート壁際へ凪を追い詰め、片手を壁にバンと突いて（壁ドン体勢）至近距離から巨大な剪刀の刃先を凪の喉元へ突きつける",
+            "expression": "獲物を逃さない狂信的な執念が籠った、至近距離の厳しい問い詰め顔",
+            "prompt": "一見すると絶体絶命に追い詰められた凪とエミの至近距離対峙を見せるページ末の強い引き大ゴマ",
             "seed": 81803,
             "model": "workflow_default",
             "width": 1024,
@@ -4374,9 +4374,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "drawing crimson scissors blade tightly across nagi neck in furious outburst",
-            "expression": "furious manic scream",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, consistent character identity, clean manga ink lineart), closeup shot, drawing crimson scissors blade tightly across nagi neck in furious outburst, furious manic scream, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "激昂したまま真紅の剪刀の刃を凪の首筋に強く引き絞り、浅く切りつけるクローズアップ",
+            "expression": "抑えの効かなくなった激しい怒りで叫び上げる、狂乱の絶叫顔",
+            "prompt": "躊躇なく刃を引く緊迫した暴力の瞬間を至近距離で捉える",
             "seed": 81810,
             "model": "workflow_default",
             "width": 1024,
@@ -4468,9 +4468,9 @@
           "visual": {
             "character": "nagi",
             "shot": "extreme_closeup",
-            "pose": "tight extreme macro of pale throat where a single crimson bead of blood trickles down from a thin razor scratch",
-            "expression": "calm untouched pulse",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, minimalist contemporary dark official coat, clean manga ink lineart), extreme_closeup shot, tight macro of pale throat where a single bead of blood trickles down from a thin scratch, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "凪の白い首筋の皮膚に引かれたごく細い切り傷から、一滴の鮮やかな血がツーッと垂れ落ちる極端なマクロアップ",
+            "expression": "皮膚クローズアップのため表情なし（微動だにしない静かな脈動）",
+            "prompt": "確かに刃が届いた生身の実感を、白い肌と一筋の赤い血のコントラストだけで見せる極小コマ",
             "seed": 81811,
             "model": "workflow_default",
             "width": 768,
@@ -4531,9 +4531,9 @@
           "visual": {
             "character": "nagi",
             "shot": "closeup",
-            "pose": "side profile bust shot turning completely translucent and ghost-like as opacity fades away",
-            "expression": "cool unruffled profile",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features, clean manga ink lineart), closeup shot, side profile bust shot turning completely translucent and ghost-like as opacity fades away, cool unruffled profile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "凪の横顔バストアップ。首筋の傷ごと体の輪郭が半透明・幽霊のように透過して背景へ溶け透けていく",
+            "expression": "痛みにも攻撃にもまるで動じない、涼しげで落ち着いた横顔",
+            "prompt": "システム表示の透過度0%に呼応し、実体がデジタルに透けていく異様で冷静な視覚演出",
             "seed": 81812,
             "model": "workflow_default",
             "width": 1024,
@@ -4610,9 +4610,9 @@
           "visual": {
             "character": "nagi",
             "shot": "medium",
-            "pose": "standing completely unharmed with coat neat as emi stares in utter disbelief with wide trembling eyes",
-            "expression": "weary administrative calm",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features, clean manga ink lineart), medium shot, standing completely unharmed with coat neat, weary administrative calm, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "コートも乱れず完全に無傷のまま平然と立ち、空振りに終わって驚愕するエミへ淡々と窓口案内を返す",
+            "expression": "疲れ気味の平坦な落ち着きと、淡々とした事務的無表情",
+            "prompt": "巨大剪刀の空振りと凪の圧倒的な肩透かし感の対比を描くミディアムショット",
             "seed": 81804,
             "model": "workflow_default",
             "width": 1024,
@@ -4708,9 +4708,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "unconscious on pavement beside severed utility pole, limp and helpless",
-            "expression": "deeply unconscious",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, natural short dark hair, casual spring jacket over t-shirt and jeans, consistent identity, clean manga ink lineart), medium shot, unconscious on pavement beside severed utility pole, limp and helpless, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "切断された電信柱の傍らの路上で、依然として気を失って力なく転がっている無防備な姿",
+            "expression": "深く意識を失って完全に弛緩した気絶顔",
+            "prompt": "すぐ近くのターゲットが無力なまま倒れている危機感を思い出させるつなぎカット",
             "seed": 81910,
             "model": "workflow_default",
             "width": 1024,
@@ -4758,9 +4758,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "spinning around sharply away from nagi to lunge directly toward unconscious mio",
-            "expression": "blind frantic wrath",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), medium shot, spinning around sharply away from nagi to lunge directly toward unconscious mio, blind frantic wrath, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "凪への攻撃を即座に切り上げ、素早く身を翻して倒れている澪の方へ一直線に突進する",
+            "expression": "見境のない激しい怒りと殺意に駆られた、狂乱の突進顔",
+            "prompt": "標的転換のスピード感と切迫した殺意を見せる動きの大きいミディアムショット",
             "seed": 81900,
             "model": "workflow_default",
             "width": 1024,
@@ -4839,9 +4839,9 @@
           "visual": {
             "character": "emi",
             "shot": "wide",
-            "pose": "high-angle shot from behind emi raising giant crimson scissors high above head with both hands aiming down at unconscious mio",
-            "expression": "ferocious raised silhouette",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), high-angle shot from behind raising giant crimson scissors high above head with both hands, ferocious raised silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "エミの背後やや上空からの俯瞰（ハイアングル背面図）。倒れた澪を見下ろし、巨大な真紅の外科剪刀を両手で頭上高く力いっぱい振りかぶる",
+            "expression": "背後上空構図（振り上げた両腕とコートの背中から溢れる凄まじい敵意）",
+            "prompt": "振り下ろす寸前の溜めと偽物への憎悪を、背面俯瞰の構図で力強く見せる",
             "seed": 81911,
             "model": "workflow_default",
             "width": 1024,
@@ -4920,9 +4920,9 @@
           "visual": {
             "character": "emi",
             "shot": "full_body",
-            "pose": "dramatic low-angle shot lunging downward with full body weight driving massive scissors blades straight down toward viewer",
-            "expression": "frenzied murderous fury",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), dynamic low-angle full_body shot lunging downward with full body weight driving massive scissors blades straight down toward viewer, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "路面すれすれのアオリ構図から、体重をすべて乗せて振り上げた巨大な真紅の剪刀を手前のカメラ（澪）めがけて全力で振り下ろす全身突撃",
+            "expression": "標的を確実に仕留めようとする、抑制の効かない狂乱の殺意顔",
+            "prompt": "直前で展開される凪の結界（LOCAL MASK）と正面激突する寸前の、大迫力クライマックス大ゴマ",
             "seed": 81903,
             "model": "workflow_default",
             "width": 1024,
@@ -5016,9 +5016,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "tears and fierce hatred in eyes, pushing blades desperately against sparking rectangular geometric barrier, glaring across at nagi",
-            "expression": "defiant fanatical hatred",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), closeup shot, tears and fierce hatred in eyes, pushing blades desperately against sparking barrier, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "目の前で火花を散らす四角い幾何学バリア（青白い結界）へ巨大な剪刀の刃を力いっぱい押し当て、向こう側の凪を必死に睨みつけるクローズアップ",
+            "expression": "目に涙を滲ませつつ激しい憎悪と執念を燃やし、「絶対に消えてやらない」と抗う狂信的な睨み顔",
+            "prompt": "結界への激突と、「死神」と誤認したまま本音を叫ぶ感情の衝突を描く対峙アップ",
             "seed": 81904,
             "model": "workflow_default",
             "width": 768,
@@ -5147,9 +5147,9 @@
           "visual": {
             "character": "nagi",
             "shot": "medium",
-            "pose": "standing composedly beside a glowing holographic quarantine status window, looking calmly across at emi",
-            "expression": "cool administrative explanation",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features, clean manga ink lineart), medium shot, standing composedly beside a glowing holographic quarantine status window, looking calmly across at emi, cool administrative explanation, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "半透明の光る「QUARANTINE」端末ウィンドウの脇に端正な姿勢で立ち、結界越しのエミを静かに見据えて職務説明をする",
+            "expression": "感情に流されず事実だけを淡々と伝える、冷静で事務的な表情",
+            "prompt": "激昂する怪異に対してあくまで公務として淡々と線引きをする凪のクールな対比",
             "seed": 82010,
             "model": "workflow_default",
             "width": 1024,
@@ -5231,9 +5231,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "leaning desperately into scissors against barrier yet pausing with a fragile, hollow flicker in her eyes",
-            "expression": "tragic confused compulsion",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), medium shot, leaning desperately into scissors against barrier yet pausing with a fragile, hollow flicker in her eyes, tragic confused compulsion, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "結界に刃を押し当てたまま、ふと動きが鈍り、自分自身でも何に突き動かされているのか分からなくなったように迷い揺れる",
+            "expression": "凶暴な衝動の奥で、ふと虚ろで哀しげに揺れる戸惑いと苦痛の表情",
+            "prompt": "外部の強制プロトコル（怪異の筋書き）に縛られるエミ自身の悲劇性と違和感を滲ませる",
             "seed": 82001,
             "model": "workflow_default",
             "width": 1024,
@@ -5300,9 +5300,9 @@
           "visual": {
             "character": "nagi",
             "shot": "closeup",
-            "pose": "sharp alert reaction as spiderweb cracks radiate across rectangular barrier under scissors tip",
-            "expression": "sharp tension shock",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features, clean manga ink lineart), closeup shot, sharp alert reaction as spiderweb cracks radiate across rectangular barrier under scissors tip, sharp tension shock, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "剪刀の先端から結界バリアへ蜘蛛の巣状の予期せぬ亀裂が広がるのを目の当たりにし、初めて険しく警戒するクローズアップ",
+            "expression": "想定外のシステム異常に気づき、一瞬で空気が張り詰める鋭い緊張と驚きの目つき",
+            "prompt": "余裕だった凪の顔に初めて明確な緊張走る緊迫のアップ",
             "seed": 82000,
             "model": "workflow_default",
             "width": 1024,
@@ -5331,7 +5331,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "cracking glowing digital glass lines in dark alley, red warning reflections, no people, no text, no balloons"
+            "prompt": "暗い路地の空中に張られたデジタルガラスめいた結界に広がる亀裂と、赤い警告光の反射"
           },
           "effects": [
             {
@@ -5403,9 +5403,9 @@
           "visual": {
             "character": "nagi",
             "shot": "medium",
-            "pose": "raising hand swiftly to expand diagnostic holographic windows in the air with sharp analytical focus",
-            "expression": "sharp analytical determination",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features, clean manga ink lineart), medium shot, raising hand swiftly to expand diagnostic holographic windows in the air with sharp analytical focus, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "空中へ素早く片手をかざし、診断用の半透明ホログラムウィンドウを複数展開して分析に入る",
+            "expression": "即座に分析モードへ切り替わった、鋭く冷静なプロの観察眼",
+            "prompt": "感情ではなくログ・データで異常の原因を突き止める行政官としてのシャープな所作",
             "seed": 82003,
             "model": "workflow_default",
             "width": 1024,
@@ -5472,9 +5472,9 @@
           "visual": {
             "character": "system",
             "shot": "detail",
-            "pose": "clean geometric holographic diagnostic database window frame glowing brightly against dark alley sky",
-            "expression": "unbiased digital output",
-            "prompt": "Non-character abstract translucent geometric UI hologram frame overlay without readable letters or digits, clean manga monochrome vector lines, floating in dark night alley, no text, no balloons, no panel borders",
+            "pose": "暗い路地の夜空に浮かび上がる、整理された幾何学ホログラムデータベースの枠フレームクローズアップ",
+            "expression": "人物なし（無機質なデジタル端末パネル）",
+            "prompt": "読める文字を絵に含めず、データベースUI枠の光と空間存在感だけを描くシステムカット",
             "seed": 82004,
             "model": "workflow_default",
             "width": 768,
@@ -5503,7 +5503,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "translucent geometric UI panel glowing against dark alley night sky, no people, no text, no balloons"
+            "prompt": "暗い夜路地の空間に青白く浮かび発光する、半透明・幾何学的なシステムUIパネル枠"
           },
           "effects": [],
           "manual_override": false,
@@ -5544,9 +5544,9 @@
           "visual": {
             "character": "nagi",
             "shot": "wide",
-            "pose": "aiming holographic terminal scanner beam gently down toward unconscious mio lying on pavement",
-            "expression": "calm routine procedural check",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), wide shot, aiming holographic terminal scanner beam gently down toward unconscious mio lying on pavement, calm routine procedural check, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "路上に気絶して倒れている澪の方へホログラム端末のスキャン光を静かに向け、何気ない手続きの一環として照会をかける",
+            "expression": "あくまで通常業務の一環として確認を行う落ち着いた事務的無表情",
+            "prompt": "とんでもない真実を引き当てる前振りとして、淡々とスキャンを行う引きショット",
             "seed": 82100,
             "model": "workflow_default",
             "width": 768,
@@ -5575,7 +5575,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night alley with subtle vertical scan plane over asphalt, no people, no text, no balloons"
+            "prompt": "夜の路地のアスファルト上へ垂直な薄いスキャン面が走る光景"
           },
           "effects": [],
           "manual_override": false,
@@ -5649,9 +5649,9 @@
           "visual": {
             "character": "nagi",
             "shot": "medium",
-            "pose": "freezing mid-motion staring at terminal result, glancing wide-eyed between emi and unconscious mio",
-            "expression": "rare unguarded genuine shock",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), medium shot, freezing mid-motion staring at terminal result, glancing wide-eyed between emi and unconscious mio, rare unguarded genuine shock, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "端末の照会結果を見て思わず動きが凍りつき、呆然と目を見開いたまま倒れた澪とエミを交互に見比べる",
+            "expression": "いつもの冷静さが吹き飛び、素で驚き固まった率直な困惑・呆然顔",
+            "prompt": "同じ瞬間に凪とエミがまったく同じ「……え？」に落ちる温度差と対比を際立たせる",
             "seed": 82101,
             "model": "workflow_default",
             "width": 768,
@@ -5680,7 +5680,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "glowing holographic light on nagi and emi faces, no people, no text, no balloons"
+            "prompt": "凪とエミの顔を照らし出す淡いホログラム端末の光"
           },
           "effects": [],
           "manual_override": false,
@@ -5794,9 +5794,9 @@
           "visual": {
             "character": "emi",
             "shot": "full_body",
-            "pose": "fingers going completely limp, giant crimson surgical scissors slipping from hand and clattering onto wet asphalt",
-            "expression": "hollow stunned disbelief",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), full_body shot, fingers going completely limp, giant crimson surgical scissors slipping from hand and clattering onto wet asphalt, hollow stunned disbelief, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "全身から力が抜け落ちたように指が緩み、手から滑り落ちた巨大な真紅の外科剪刀が濡れたアスファルトにガシャンと転がり落ちる全身ショット",
+            "expression": "衝撃で頭が真っ白になり、すべてが信じられないような虚脱と呆然の顔",
+            "prompt": "武器が手から離れて地面に落ちる＝殺意と戦闘意思の完全喪失をはっきり示す全身表現",
             "seed": 82102,
             "model": "workflow_default",
             "width": 768,
@@ -5825,7 +5825,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wet night alley asphalt with fallen giant crimson scissors beside red shoes, no people, no text, no balloons"
+            "prompt": "濡れた夜の裏路地のアスファルト。赤い靴の傍らに巨大な真紅の外科剪刀が落ちている"
           },
           "effects": [],
           "manual_override": false,
@@ -5877,9 +5877,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "gazing down at unconscious mio with hands pressed trembling to chest, eyes shimmering with tears of tenderness",
-            "expression": "overwhelmed fragile yearning",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), medium shot, gazing down at unconscious mio with hands pressed trembling to chest, eyes shimmering with tears of tenderness, overwhelmed fragile yearning, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "気絶した澪を見下ろしながら両手を震える胸元へ押し当て、目元に優しく熱い涙を滲ませる",
+            "expression": "狂気や恐怖が一瞬で消え去り、愛しい人をようやく見つけた切実で儚い純愛の眼差し",
+            "prompt": "怪異から恋する少女へと一瞬で反転する感情の振り幅を美しく捉える",
             "seed": 82103,
             "model": "workflow_default",
             "width": 768,
@@ -5908,7 +5908,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "soft quiet night alley light, no people, no text, no balloons"
+            "prompt": "静まり返った夜の裏路地に差し込む柔らかな光"
           },
           "effects": [
             {
@@ -6063,9 +6063,9 @@
           "visual": {
             "character": "system",
             "shot": "detail",
-            "pose": "close-up corner frame of floating holographic administrative terminal pulsing quietly while inspector gazes away",
-            "expression": "inanimate ominous UI pulse",
-            "prompt": "close-up corner frame of floating holographic administrative terminal pulsing quietly while inspector gazes away, inanimate ominous UI pulse, clean Japanese monochrome manga ink lineart, no people, no text, no readable letters, no balloons, no panel borders, no baked background",
+            "pose": "空中端末パネルの片隅をズームしたクローズアップ。管理官が別アラートへ視線を逸らしている間に、端の実行ログが静かに明滅している",
+            "expression": "人物の顔なし（不穏に脈打つ端末枠の一部）",
+            "prompt": "凪が気づかない間に謎のトリガーが引かれたことを読者にだけ伝える核心的伏線カット",
             "seed": 82200,
             "model": "workflow_default",
             "width": 1024,
@@ -6127,9 +6127,9 @@
           "visual": {
             "character": "nagi",
             "shot": "medium",
-            "pose": "whipping head toward sudden glaring red emergency popup on main hologram screen",
-            "expression": "blank startled confusion",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), medium shot, whipping head toward sudden glaring red emergency popup on main hologram screen, blank startled confusion, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "メインスクリーンに突如点滅した真っ赤な緊急警告ポップアップへ向かって、思わずハッと顔を振り向ける",
+            "expression": "予期しない大規模アラートに目を丸くし、「……は？」と素で戸惑う驚きの顔",
+            "prompt": "端末からの強烈な赤警告光が顔を照らし、前コマの隠れたログを見逃す自然な導線を作る",
             "seed": 82201,
             "model": "workflow_default",
             "width": 1024,
@@ -6158,7 +6158,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "reddish alarm glow over dark alley air, no people, no text, no balloons"
+            "prompt": "暗い路地の空気に滲む、警報の真っ赤な照り返し"
           },
           "effects": [],
           "manual_override": false,
@@ -6225,9 +6225,9 @@
           "visual": {
             "character": "nagi",
             "shot": "closeup",
-            "pose": "operating holographic Tokyo city map rapidly with both hands as glowing warning dots multiply across map",
-            "expression": "sweating startled panic",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), closeup shot, operating holographic Tokyo city map rapidly with both hands as glowing warning dots multiply across map, sweating startled panic, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "空中に展開した東京都心のホログラム地図を両手で素早く操作し、都内各地で赤い警告光点が1から32へと爆発的に増殖し続けるのを目の当たりにする",
+            "expression": "冷や汗を流して完全に平静を失い、「ちょっと待ってください」と焦りまくるパニック顔",
+            "prompt": "一人の怪異騒ぎから都市規模の大量発生パニックへ一気にスケールアップする",
             "seed": 82202,
             "model": "workflow_default",
             "width": 1024,
@@ -6256,7 +6256,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "abstract holographic map grid of Tokyo dotted with multiplying glowing markers, no readable words, no people, no text, no balloons"
+            "prompt": "無数の光点がみるみる増え続ける抽象的な東京都市地図ホログラムグリッド（※読める地名文字は入れない）"
           },
           "effects": [
             {
@@ -6320,9 +6320,9 @@
           "visual": {
             "character": "emi",
             "shot": "full_body",
-            "pose": "walking calmly empty-handed straight through faint glowing barrier boundary that offers zero resistance without weapon, as nagi reaches out too late",
-            "expression": "serene entranced devotion",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), full_body shot, walking calmly empty-handed straight through faint glowing barrier boundary that offers zero resistance without weapon, as nagi reaches out too late, serene entranced devotion, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "武器を一切持たない素手の状態で、淡く光る結界境界線をまるで何の抵抗もないようにスーッと平然と通り抜け、慌てて手を伸ばす凪の手が届かない",
+            "expression": "完全に心酔し、穏やかで恍惚とした深い愛情の表情",
+            "prompt": "「攻撃意思がない素手だから結界が止められない」という設定どおり、境界線を滑らかに素通りする全身描写",
             "seed": 82203,
             "model": "workflow_default",
             "width": 1024,
@@ -6351,7 +6351,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "faint translucent boundary frame allowing unarmed figure through smoothly, night alley, no people, no text, no balloons"
+            "prompt": "丸腰の人物を抵抗なく通してしまう、淡く透き通った夜路地の境界フレーム"
           },
           "effects": [],
           "manual_override": false,
@@ -6423,9 +6423,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "scooping unconscious white-eyed mio effortlessly into her arms in bridal carry, smiling blissfully back at panicked nagi",
-            "expression": "blissful radiant yandere smile",
-            "prompt": "Foreground subject only (Young Japanese woman, slim silhouette, dark shoulder-length hair, stylish vintage-modern dress coat, conspicuous crimson-red shoes, consistent character identity, clean manga ink lineart), medium shot, scooping unconscious white-eyed mio effortlessly into her arms in bridal carry, smiling blissfully back at panicked nagi, blissful radiant yandere smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "白目を剥いて気絶したままの澪を軽々とお姫様抱っこで抱え上げ、慌てふためく凪の方へ振り返りながら満面の幸せそうな笑みを浮かべて立ち去る",
+            "expression": "狂気じみた幸せに満ち溢れた、眩しく可憐なヤンデレ笑顔",
+            "prompt": "ホラーの加害者がお姫様抱っこで被害者を連れ去るヤンデレヒロインへと反転する第1話最大の落差",
             "seed": 82204,
             "model": "workflow_default",
             "width": 1024,
@@ -6454,7 +6454,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "night alley edges beginning to dissolve into translucent layer fade, no people, no text, no balloons"
+            "prompt": "空間の端から半透明に溶けて境界が曖昧に消え始めていく夜の裏路地"
           },
           "effects": [
             {
@@ -6523,9 +6523,9 @@
           "visual": {
             "character": "nagi",
             "shot": "closeup",
-            "pose": "torn between overlapping critical emergency alerts and escaping duo, gritting teeth in frustration",
-            "expression": "stressed torn exasperation",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), closeup shot, torn between overlapping critical emergency alerts and escaping duo, gritting teeth in frustration, stressed torn exasperation, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "目の前で次々と多重に重なり合う真っ赤な緊急市民被害アラートの枠と、逃げ去る二人の間で板挟みになり歯を食いしばる",
+            "expression": "あまりの多忙と緊急事態の板挟みに限界寸前で歯を噛み締める、ストレス爆発寸前の苦悶顔",
+            "prompt": "物理的に二人を追えない事務官ならではの緊急理由を重ねた警告枠で表現",
             "seed": 82205,
             "model": "workflow_default",
             "width": 1024,
@@ -6554,7 +6554,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "overlapping red hologram warning borders in dark air, no readable text, no people, no balloons"
+            "prompt": "暗い空間に何重にも重なり点滅する赤いホログラム緊急警告フレーム"
           },
           "effects": [],
           "manual_override": false,
@@ -6608,9 +6608,9 @@
           "visual": {
             "character": "nagi",
             "shot": "wide",
-            "pose": "standing completely alone in empty dark dead-end alley after duo vanished, tilting head back slowly toward night sky",
-            "expression": "hollow exhausted resignation",
-            "prompt": "Foreground subject only (Androgynous handsome young Japanese administrative official, neat dark-haired young man with sharp composed features and slightly weary eyes, minimalist contemporary dark official coat and shirt, clean manga ink lineart), wide shot, standing completely alone in empty dark dead-end alley after duo vanished, tilting head back slowly toward night sky, hollow exhausted resignation, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "二人が消え去った空っぽの暗い行き止まり路地にただ一人取り残され、夜空へ向かってゆっくりと脱力して仰け反る引きの全身ショット",
+            "expression": "すべてを諦め、魂が抜けたように疲れ果てて虚無に沈んだ事務員の顔",
+            "prompt": "大パニックの直後に「始末書、何枚ですかこれ」の事務コメディで一気に温度を落として第1話を締める",
             "seed": 82206,
             "model": "workflow_default",
             "width": 1024,
@@ -6639,7 +6639,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "empty desolate concrete alley at night with extinguished streetlamps, no people, no text, no balloons"
+            "prompt": "街灯も消え誰もいなくなった、空っぽで荒涼とした夜のコンクリート行き止まり路地"
           },
           "effects": [
             {

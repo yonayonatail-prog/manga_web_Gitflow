@@ -1,0 +1,70 @@
+{
+  "scene_id": "scene_sample_tactical_turn",
+  "tactical_context": "至近距離での間合いの奪い合い。Aのトランプ手品による視線誘導と、Bのカウンター狙いの読み合い。",
+  "beats": [
+    {
+      "beat_id": "beat_01",
+      "actor": "reader_and_both",
+      "action_type": "perception",
+      "tactical_intent": "両者の安全距離（間合い5m）の客観的提示と膠着した緊張のセットアップ",
+      "information_state": {
+        "actor_awareness": "5mの間合いでは通常突進は迎撃されると認識",
+        "opponent_awareness": "5mの間合いを維持していれば迎撃可能と認識",
+        "reader_awareness": "両者の間合いと膠着状態を理解"
+      },
+      "panel_mapping": {
+        "mapping_type": "one_to_one",
+        "panel_ids": ["P14_01"],
+        "breakdown_explanation": "ワイドショット1コマで両者の距離感を視覚的に固定"
+      }
+    },
+    {
+      "beat_id": "beat_02",
+      "actor": "char_b",
+      "action_type": "tactical_analysis",
+      "tactical_intent": "相手の予兆を察知し、次に来る攻撃の手順を予測してカウンターの照準を合わせる",
+      "information_state": {
+        "actor_awareness": "手元の微動から投擲攻撃が来ると確信",
+        "opponent_awareness": "手元を見せることで相手に投擲を警戒させている（意図的誘導）",
+        "reader_awareness": "Bの焦りとAの手元のアップを交互に見せられ、攻撃直前だと予測"
+      },
+      "panel_mapping": {
+        "mapping_type": "one_to_many",
+        "panel_ids": ["P14_02", "P14_03"],
+        "breakdown_explanation": "1つの戦術分析ビートを「Bの注視・焦り（P14_02）」と「注視対象であるAの手元（P14_03）」の2コマに分解し、読者にも同じものを注視させる"
+      }
+    },
+    {
+      "beat_id": "beat_03",
+      "actor": "char_a",
+      "action_type": "feint_attempt",
+      "tactical_intent": "指先のカードを消す極小動作を行い、相手の視線を右手元に完全に縛り付ける",
+      "information_state": {
+        "actor_awareness": "相手の視線が手元に100%固定されたことを確認、移動を開始",
+        "opponent_awareness": "カードが消えた瞬間に放たれると誤認し、正面へ全力突進・迎撃",
+        "reader_awareness": "ページ最下段で「スッ」と消えた手元だけを見せられ、何が起きたか次のページまで保留される"
+      },
+      "panel_mapping": {
+        "mapping_type": "one_to_one",
+        "panel_ids": ["P14_04"],
+        "breakdown_explanation": "ページ最下段の横長コマで極小動作を提示し、めくりへの強烈なフック（ヒキ）を作る"
+      }
+    },
+    {
+      "beat_id": "beat_04",
+      "actor": "char_b",
+      "action_type": "counter_reaction",
+      "tactical_intent": "正面の空振りと、背後への回り込みに気付いた瞬間の認知的パニック",
+      "information_state": {
+        "actor_awareness": "正面に敵がおらず、背後にいることに直前で気付く",
+        "opponent_awareness": "完全な死角を取り、仕留める体勢に入っている",
+        "reader_awareness": "めくった瞬間、空振りのBと背後のAを同時に把握し、ブラフの全貌を理解"
+      },
+      "panel_mapping": {
+        "mapping_type": "one_to_one",
+        "panel_ids": ["P15_01"],
+        "breakdown_explanation": "めくり直後の大ゴマ1コマで、結果（空振り）と真相（背後回り込み）を一撃で開示"
+      }
+    }
+  ]
+}

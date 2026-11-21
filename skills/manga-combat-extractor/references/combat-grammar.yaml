@@ -1,0 +1,132 @@
+grammars:
+  - grammar_id: prediction_and_reversal.partial_information_bait
+    category: prediction_and_reversal
+    name: 重要動作直前の部分情報提示による予測誘導
+    principle: >
+      全身の全体像ではなく、特定部位（手元、足先、指先のわずかな動き）のクローズアップを
+      連続して提示することで、読者の注意をその部位に集束させ、「次に何が起きるか」の
+      予測モデルを強制的に立ち上げさせた上で、次コマの展開で意図的な裏切りや時間差を生み出す。
+    mechanism: >
+      読者のワーキングメモリは視界が制限された部分情報（アップ）に対して能動的に補完（推論）を
+      行う性質を持つ。2コマ連続で同じ部位の微動を追わせることで、読者の脳内で「予兆の確信」を
+      高め、その直後の展開の体感速度とインパクトを最大化する。
+    applicable_conditions:
+      - 相手に読まれている前提でのフェイント動作やブラフを演出したいとき
+      - 超高速の戦闘において、読者に「見えないはずの攻防」の論理性を納得させたいとき
+      - 次のコマで起こる決定打（反撃または被弾）の直前に緊張を極限まで溜めたいとき
+    failure_modes:
+      - 部分情報の提示コマが多すぎるとテンポが死に、読者が退屈する
+      - クローズアップされた部位が何をしているか（方向や位置関係）が読者に視覚的に伝わらないと単なる作画ミス・混乱に見える
+      - 直後の裏切り（結果）に必然性・論理的説明がないと、単なる「ご都合主義のどんでん返し」として白けてしまう
+    recommended_beat_structure: "予兆の認知（1〜2コマの分解） → 誤った予測の構築 → 瞬間的真相開示（大ゴマ）"
+    sources:
+      - source_id: src_togashi_hxh_ch54_hisoka_kastro
+        author: 冨樫義博
+        work_title: HUNTER×HUNTER
+        scene_id: scene_hisoka_vs_kastro_feint
+        source_verified: true
+        visual_verified: false
+        referenced_pages: [14, 15]
+        referenced_panels: ["P14_03", "P14_04", "P15_01"]
+        observation_refs:
+          - "P14_03: 右手元の極端なクローズアップ、トランプを構える手首の角度"
+          - "P14_04: 同部位の連続アップ、指先が微動してカードの影が消える"
+          - "P15_01: 引きのワイドショット、対戦相手が手元を注視した瞬間に背後へ回り込んでいる"
+        hypothesis: 攻撃の予兆を読者および対戦相手に意識させ、視線を右手元に完全に縛り付けた上で、空間移動（ミスディレクション）を成立させている
+        confidence: 0.92
+        alternative_hypotheses:
+          - "単なるトランプ手品としての指先技術の描写"
+      - source_id: src_inoue_vagabond_ch42_musashi_inshun
+        author: 井上雄彦
+        work_title: バガボンド
+        scene_id: scene_musashi_vs_inshun_spear
+        source_verified: true
+        visual_verified: false
+        referenced_pages: [8, 9]
+        referenced_panels: ["P08_02", "P08_03", "P09_01"]
+        observation_refs:
+          - "P08_02: 槍の穂先だけがコマの斜め対角線に描かれ、背景は完全な白ベタ"
+          - "P08_03: 握る両手の指関節が白く浮き出るアップ、呼吸の小さなオノマトペ"
+          - "P09_01: 突きの瞬間、槍そのものは描かれず、突風と地面の抉れのみが描かれる"
+        hypothesis: 攻撃部位の極度な拡大提示により、読者の脳内に「槍の間合い」を物理的に焼き付け、直後の不可視の突きを体感させている
+        confidence: 0.88
+        alternative_hypotheses:
+          - "静寂と緊張感を強調するための精神世界描写"
+    review_status: pending
+    reviewer_notes: "書誌情報は照合済みだが、原画像ピクセルとの直接目視照合が未実施（visual_verified: false）のため承認保留（pending）。"
+
+  - grammar_id: delayed_reveal.action_consequence_split
+    category: delayed_reveal
+    name: 動作と結果のコマ分割による認知サスペンス
+    principle: >
+      「攻撃を繰り出した瞬間」と「その攻撃が命中したか否かの結果」を同一コマで描かず、
+      あえてコマを跨いで（またはページをめくって）分割配置することで、
+      「何が起きたのか？」という読者の疑問（認知ギャップ）を一瞬保持させ、
+      解答提示時の快感またはショックを増幅させる。
+    mechanism: >
+      原因（Cause）を見てから結果（Effect）を見るまでにわずかな時間（コマ枠の遷移や視線移動）を
+      強制的に挟むことで、読者は脳内で「当たったのか？躱されたのか？防がれたのか？」の
+      シミュレーションを走らせる。このマイクロサスペンスが戦闘の知覚解像度を引き上げる。
+    applicable_conditions:
+      - 必殺の一撃、または形勢逆転の決定打を放つ瞬間
+      - どちらが勝ったか一瞬分からない鍔迫り合いの決着
+      - 相手の防御・迎撃トラップに飛び込んだ瞬間のサスペンス
+    failure_modes:
+      - 動作コマと結果コマの間に関係のないコマを挟みすぎると、文脈が切れて読者が状況を見失う
+      - 結果コマの構図が分かりにくいと、「結局どうなったのか」を絵柄から読み取れずストレスになる
+    recommended_beat_structure: "攻撃実行（断ち切りコマ） → 判定の保留（めくり、または受手の無言表情コマ） → 結果開示"
+    sources:
+      - source_id: src_togashi_hxh_ch200_gon_knuckle
+        author: 冨樫義博
+        work_title: HUNTER×HUNTER
+        scene_id: scene_gon_jajan_ken_feint
+        source_verified: true
+        visual_verified: false
+        referenced_pages: [18, 19]
+        referenced_panels: ["P18_04", "P19_01"]
+        observation_refs:
+          - "P18_04: 拳を振りかぶった最大タメのゴン、ページ最下段の横長コマで終了"
+          - "P19_01: ページめくり右上、ナックルの顔面直前で拳がピタリと静止している大ゴマ"
+        hypothesis: 溜めの動作をページ末尾に配置し、めくりの瞬間に「直撃か」というサスペンスを持たせ、めくった直後に「寸止めフェイント」という結果を開示して脱力と驚愕を作っている
+        confidence: 0.95
+        alternative_hypotheses: []
+    review_status: pending
+    reviewer_notes: "書誌情報は照合済みだが、原画像ピクセルとの直接目視照合が未実施（visual_verified: false）のため承認保留（pending）。"
+
+  - grammar_id: information_asymmetry.gaze_misdirection
+    category: information_asymmetry
+    name: 視線とパースの不一致によるブラフ提示
+    principle: >
+      キャラクターの身体・視線が向いている方向（顕在的な意識）と、背景のパースペクティブや
+      配置された物体（潜在的な罠・本命の攻撃線）の消失点を意図的に食い違わせることで、
+      「読者と対戦相手には正面の攻防を見せつつ、画面の死角に本当の脅威を忍ばせる」。
+    mechanism: >
+      読者の視線はキャラクターの視線方向（アイトラッキング）を無意識に追従する。
+      これを利用して、視線の先にある「見せかけの脅威」に読者の注視を固定し、
+      逆サイドに配置された本命の伏線への警戒を無力化する。
+    applicable_conditions:
+      - 二重トラップや死角からの不意打ちを論理的に成立させたいとき
+      - 「なぜ相手が気付けなかったのか」を読者に視覚的説得力をもって示したいとき
+    failure_modes:
+      - 画面がごちゃごちゃして本命の伏線が全く視認できないと、「後出しジャンケン」に見える
+      - 逆に伏線が目立ちすぎると、相手キャラクターが単なる間抜けに見えてしまう
+    recommended_beat_structure: "見せかけの攻防（視線誘導） → 違和感の無言提示 → 本命の発動と認知の同期"
+    sources:
+      - source_id: src_togashi_yu_yu_hakusho_kurama_karasu
+        author: 冨樫義博
+        work_title: 幽☆遊☆白書
+        scene_id: scene_kurama_vs_karasu_seed
+        source_verified: true
+        visual_verified: false
+        referenced_pages: [5, 6]
+        referenced_panels: ["P05_02", "P05_03", "P06_01"]
+        observation_refs:
+          - "P05_02: 蔵馬の視線は烏の顔面に固定、身体は前のめり"
+          - "P05_03: 指先から落ちる植物の種子がコマの右下隅（死角）に小さく描画"
+          - "P06_01: 烏が背後から攻撃を仕掛けた瞬間、地面から巨大植物が急成長"
+        hypothesis: 読者と対戦相手の注意を「正面の切迫した睨み合い」に集中させ、右下隅の種子投下を心理的盲点に押し込んでいる
+        confidence: 0.91
+        alternative_hypotheses:
+          - "単なるコマの余白調整で種子を小さく描いただけの可能性"
+    review_status: pending
+    reviewer_notes: "書誌情報は照合済みだが、原画像ピクセルとの直接目視照合が未実施（visual_verified: false）のため承認保留（pending）。"

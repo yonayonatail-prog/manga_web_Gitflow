@@ -1,0 +1,537 @@
+{
+  "pipeline": "qwen_runpod_pipeline",
+  "endpoint_id": "6tign8cgzbemn8",
+  "model": "Qwen/Qwen-Image-Edit-2511",
+  "grayscale_guard_applied": true,
+  "items": {
+    "d_p01_01": {
+      "panel_id": "d_p01_01",
+      "character": "ore",
+      "reference_characters": [
+        "ore",
+        "sukiko",
+        "sukareko"
+      ],
+      "seed": 40101,
+      "plan_digest": "d41a1be28bc0a53b6d647227429beda8f5e0e68a3eed10f3024546d589c5abb4",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "reference_sheet_sha256s": [
+        "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+        "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+        "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc"
+      ],
+      "previs_image": null,
+      "previs_sha256": null,
+      "openai_route": "/v1/chat/completions",
+      "output_file": "d_p01_01.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a monochrome black-and-white Japanese manga panel featuring multiple distinct characters from their reference sheets (Image 1, Image 2, and any additional reference images). Preserve each character's exact facial features, hairstyle, clothing, and accessories faithfully without blending traits between characters; completely ignore all Japanese text labels, arrows, palette squares, and multi-view character sheet borders in every reference image. Shot and framing: wide shot, full body. Pose and action: Image 1: tall young man in medium gray business suit, dark tie, white shirt, ID lanyard, short spiky black hair. Image 2: tall feminine woman with long wavy half-up dark hair (no earrings), white long-sleeve blouse tucked into dark pleated skirt, holding a document folder, ID lanyard. Image 3: petite shorter woman with chin-length bob haircut, two hairclips on side bangs, small hoop earrings, dark tailored jacket and trousers (empty hands, no folder), ID lanyard. Elevator interior wide shot facing forward: foreground center stands the man from Image 1 in gray suit facing ahead; back right stands the long-haired blouse-and-skirt woman from Image 2 holding her binder; back left stands the shorter bob-haired blazer woman from Image 3 with empty hands. Facial expression: quiet relaxed post-work expressions. Background: inside a narrow stainless-steel modern office elevator with metal doors, handrail, and unlit blank wall indicator panel, completely blank screens with zero numbers or letters. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, fused bodies, merged faces, extra arms, extra heads, character sheet labels, arrows",
+      "job_id": "ff08ab7f-7d01-4992-862a-fef51f47b89a-e2",
+      "worker_id": "w3zws135zmv213",
+      "delay_time_ms": 5645,
+      "execution_time_ms": 68358,
+      "wall_elapsed_s": 80.21
+    },
+    "d_p01_03": {
+      "panel_id": "d_p01_03",
+      "character": "sukiko",
+      "seed": 40103,
+      "plan_digest": "46458069db09ff198f7e85cdca809c78d7c7465ba97c694e5b18b68e0842b160",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p01_03.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: shoulders stiff and frozen rigid, clutching her document folder tightly against her chest, staring straight down at the floor. Facial expression: intense embarrassment and panic depicted strictly with monochrome black-and-white manga diagonal ink hatching lines across cheeks and ears, clenched teeth, sweat drop. Background: inside a modern Japanese office elevator with unlit neutral metal doors and handrails. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, floor numbers, glowing LED",
+      "job_id": "dbae80c8-5ea6-49f2-9e47-a99336a2483d-e1",
+      "worker_id": "hk17cp5xtfhcxt",
+      "delay_time_ms": 2074,
+      "execution_time_ms": 27802,
+      "wall_elapsed_s": 33.43
+    },
+    "d_p01_04": {
+      "panel_id": "d_p01_04",
+      "character": "sukareko",
+      "seed": 40104,
+      "plan_digest": "83381d13658cbef931128d4164a92373805eda286a1dcac2233c79ec224f463f",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "output_file": "d_p01_04.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 13,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: standing straight, glancing sideways for a split second then averting eyes awkwardly downward. Facial expression: brief startled glance shifting immediately to guarded composed awkward expression. Background: inside a modern Japanese office elevator with plain brushed metal walls. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "c9602af8-a784-49db-b9d6-785d126c76eb-e2",
+      "worker_id": "hk17cp5xtfhcxt",
+      "delay_time_ms": 58316,
+      "execution_time_ms": 28094,
+      "wall_elapsed_s": 92.89
+    },
+    "d_p02_01": {
+      "panel_id": "d_p02_01",
+      "character": "ore",
+      "seed": 40201,
+      "plan_digest": "516f1859b8f72b38dcd008a69c2a3279c96f62038c2a409df07d144db332c9d3",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "output_file": "d_p02_01.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: standing upright near elevator wall, turning eyes subtly aside while starting to part lips as if about to speak up. Facial expression: earnest conflicted expression of quiet resolve. Background: inside a modern Japanese office elevator with plain brushed metal doors. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "6ed58a14-d96d-4bb5-93eb-eaffc6684479-e2",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 42076,
+      "execution_time_ms": 27735,
+      "wall_elapsed_s": 76.76
+    },
+    "d_p02_02": {
+      "panel_id": "d_p02_02",
+      "character": "sukareko",
+      "seed": 40202,
+      "plan_digest": "35db2f50af8d17fc6568af48fbffd11e2000c3b12fa2d123c8170ba7e7c173b3",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "output_file": "d_p02_02.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: gentle side profile view looking subtly upward in the quiet elevator. Facial expression: calm observant expression with slight worried softness in eyes. Background: inside a modern Japanese office elevator with unlit brushed metal panel. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "f3bb9e96-fff5-4fa5-9b61-5c0755e220b3-e1",
+      "worker_id": "hezmkdg7ll17db",
+      "delay_time_ms": 16202,
+      "execution_time_ms": 27831,
+      "wall_elapsed_s": 50.69
+    },
+    "d_p02_03": {
+      "panel_id": "d_p02_03",
+      "character": "ore",
+      "seed": 40203,
+      "plan_digest": "f436d7d03b910425aea2d5c8062e64652edbf9d00e28b81e37d923d99b34216e",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "output_file": "d_p02_03.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 15,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: medium shot, upper body and waist up. Pose and action: shutting mouth tight, craning neck upward to stare unnaturally at the elevator ceiling, one bare hand reaching awkwardly to touch an unlit wall button. Facial expression: strained awkward forced smile with cold sweat drops on cheek, feigning innocence. Background: inside a modern Japanese office elevator with unlit neutral button panel and metal doors. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, floor numbers, glowing LED",
+      "job_id": "7344dcf8-2e80-4fbf-91ce-8e63743e6908-e2",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 13540,
+      "execution_time_ms": 27975,
+      "wall_elapsed_s": 46.02
+    },
+    "d_p02_04": {
+      "panel_id": "d_p02_04",
+      "character": "sukiko",
+      "seed": 40204,
+      "plan_digest": "c7af7396ddda1c9b23290304b0d2c747eeb6217be10e9c83011587840cd9b4b1",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p02_04.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 17,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: tilting chin slightly upward while hugging document folder tightly, looking sideways with a sharp suspicious stare. Facial expression: cold skeptical wide-eyed gaze mixed with bewildered discomfort. Background: inside a modern Japanese office elevator with heavy screentone mood shading. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "6a522ad9-abb4-429d-a98d-0c1645d3b74e-e2",
+      "worker_id": "hezmkdg7ll17db",
+      "delay_time_ms": 152,
+      "execution_time_ms": 27411,
+      "wall_elapsed_s": 33.6
+    },
+    "d_p03_01": {
+      "panel_id": "d_p03_01",
+      "character": "ore",
+      "seed": 40301,
+      "plan_digest": "aef1bb71eb3695b00ad0f097f271486e1cedf0b43d665d7422670d5676288670",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "output_file": "d_p03_01.png",
+      "output_size": [
+        1024,
+        512
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 26,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: medium shot, upper body and waist up. Pose and action: shoulders tense inside suit jacket, leaning slightly forward while parting mouth urgently to speak, full head cleanly framed inside the wide horizontal view. Facial expression: anxious desperate resolved expression with small cold sweat drop on temple, brow furrowed. Background: horizontal wide panoramic shot inside a modern Japanese office elevator, brushed stainless steel walls and metal doors extending cleanly edge-to-edge to both left and right frame borders, unlit neutral button panel, no blank sidebars. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, white bars, blank margins, pillarbox, empty white borders, centered square frame, tears, crying, weeping",
+      "job_id": "7e816221-38e0-4227-8a63-ff3c9d07bc0c-e1",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 66838,
+      "execution_time_ms": 23585,
+      "wall_elapsed_s": 100.51
+    },
+    "d_p03_02": {
+      "panel_id": "d_p03_02",
+      "character": "sukareko",
+      "seed": 40302,
+      "plan_digest": "9a3121cef2dc2161a5f21f6cbad0ba18418f77bfc70f92b2167722f61d3c136b",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "output_file": "d_p03_02.png",
+      "output_size": [
+        1024,
+        512
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 23,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: standing upright with both arms lowered naturally down out of frame at sides, chin slightly tucked as eyes suddenly snap wide open in sharp alert realization, lips pressed closed tightly. Facial expression: intense alert calculating wide eyes under bangs gripped by sudden urgency and determination, mouth firmly closed, silent shock. Background: horizontal wide panoramic shot inside a modern Japanese office elevator with dramatic monochrome halftone screentone contrast extending completely edge-to-edge to both left and right frame borders, no blank sidebars. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, holding jacket lapels, pulling open jacket, grabbing collar, raised hands, fists, open mouth, shouting, screaming, white bars, blank margins",
+      "job_id": "4b87cab2-f7c6-4bc7-8814-623690c596cd-e2",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 87724,
+      "execution_time_ms": 14514,
+      "wall_elapsed_s": 108.91
+    },
+    "d_p03_03": {
+      "panel_id": "d_p03_03",
+      "character": "sukareko",
+      "seed": 40303,
+      "plan_digest": "26797552bf5080389c5dab3b0127d50bf2c93cf8bd242627d0d69926763d13d2",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "output_file": "d_p03_03.png",
+      "output_size": [
+        1024,
+        768
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 18,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: medium shot, upper body and waist up. Pose and action: stepping forward energetically while raising one bare open hand up cheerfully to interrupt. Facial expression: brightly forced energetic smile with slightly stiff strained cheeks and a small sweat drop. Background: inside a modern Japanese office elevator with plain brushed metal doors and unlit panel. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "c3853634-5f56-4fd7-a080-8f386a09a7f8-e2",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 16959,
+      "execution_time_ms": 27824,
+      "wall_elapsed_s": 49.56
+    },
+    "d_p04_01": {
+      "panel_id": "d_p04_01",
+      "character": "ore",
+      "reference_characters": [
+        "ore",
+        "sukiko"
+      ],
+      "seed": 40401,
+      "plan_digest": "24573b457df103590037108df57936c9a179d7eba9198256fe95153ea4b26d2b",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "reference_sheet_sha256s": [
+        "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+        "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50"
+      ],
+      "previs_image": null,
+      "previs_sha256": null,
+      "openai_route": "/v1/chat/completions",
+      "output_file": "d_p04_01.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 18,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a monochrome black-and-white Japanese manga panel featuring multiple distinct characters from their reference sheets (Image 1, Image 2, and any additional reference images). Preserve each character's exact facial features, hairstyle, clothing, and accessories faithfully without blending traits between characters; completely ignore all Japanese text labels, arrows, palette squares, and multi-view character sheet borders in every reference image. Shot and framing: medium shot, upper body and waist up. Pose and action: Image 1: tall young man in medium gray business suit, dark tie, white shirt, ID lanyard, short spiky black hair. Image 2: tall feminine woman with long wavy half-up dark hair (no earrings), white long-sleeve blouse tucked into dark pleated skirt, holding a document folder, ID lanyard. Dramatic medium two-shot inside the elevator: on the right stands the man from Image 1 and on the left stands the long-haired skirted woman from Image 2 holding her folder, both jolting bolt-upright and freezing simultaneously in shock. Facial expression: wide terrified shock eyes, mouths gaping open together in synchronized panic, fine sweat droplets on temples only. Background: inside a narrow stainless-steel modern office elevator with metal doors, handrail, and unlit blank wall indicator panel, completely blank screens with zero numbers or letters with faint vertical manga shock speedlines behind them. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, fused bodies, merged faces, extra arms, extra heads, character sheet labels, arrows",
+      "job_id": "12e63dd7-7d3a-4225-b8eb-c40f2532020f-e1",
+      "worker_id": "reo9l7q2lbv2um",
+      "delay_time_ms": 1796,
+      "execution_time_ms": 56298,
+      "wall_elapsed_s": 63.98
+    },
+    "d_p04_02": {
+      "panel_id": "d_p04_02",
+      "character": "ore",
+      "seed": 40402,
+      "plan_digest": "c8ed573b847d1acff0c3b6b0732ae89de47b48b6d5815dc8b73ca1a8770308ad",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "output_file": "d_p04_02.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 19,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: standing motionless with darting eyes glancing left and right rapidly in total confusion. Facial expression: sweating profusely with panicked bewildered eyes and parted tense lips. Background: inside a modern Japanese office elevator with plain metal doors. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "b3af3664-998d-4e86-913a-4169d76af1e7-e2",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 6142,
+      "execution_time_ms": 17162,
+      "wall_elapsed_s": 27.12
+    },
+    "d_p04_03": {
+      "panel_id": "d_p04_03",
+      "character": "sukiko",
+      "seed": 40403,
+      "plan_digest": "79ca72ef8c1353870cde25e1a2919bbe0ea2d58c25699dc658cc60ab46076f4e",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p04_03.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 15,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: biting lower lip tightly while clutching document folder to chest, glancing sideways uneasily. Facial expression: mortified guilty and tormented expression depicted strictly with monochrome black-and-white manga diagonal ink hatching lines across cheeks, trembling eyes. Background: inside a modern Japanese office elevator with unlit brushed metal walls. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "8f575538-88b3-46c0-a8e4-3f7151b73e58-e1",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 160,
+      "execution_time_ms": 28088,
+      "wall_elapsed_s": 33.23
+    },
+    "d_p04_04": {
+      "panel_id": "d_p04_04",
+      "character": "sukareko",
+      "seed": 40404,
+      "plan_digest": "6fdcb33ba9baf44659a5a8a6ae4eb0ada20ce1ccfd72dde62ba093b6fa449e64",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "output_file": "d_p04_04.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 16,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: freezing stiffly mid-motion right after speaking out loud, both empty hands clenched nervously near waist. Facial expression: flustered self-conscious panic depicted strictly with monochrome black-and-white manga diagonal ink hatching lines across cheeks, wide embarrassed eyes and sweat drop. Background: inside a modern Japanese office elevator with plain unlit panel. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "928b628c-384d-4079-ab32-a82f6dd0b429-e1",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 156,
+      "execution_time_ms": 16398,
+      "wall_elapsed_s": 22.28
+    },
+    "d_p05_01": {
+      "panel_id": "d_p05_01",
+      "character": "ore",
+      "seed": 40501,
+      "plan_digest": "1e776beeb24691b587c7193c16387cfc6889fdaca9280d03e5169026d9b5cfda",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "output_file": "d_p05_01.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 15,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: leaning forward desperately raising both bare hands near chest while shouting urgently. Facial expression: frantic desperate out-of-control shouting expression with wide open mouth and heavy sweat drops. Background: inside a modern Japanese office elevator with unlit neutral metal panel. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "99134514-176d-4fa7-9c42-3ebc09e4c263-e2",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 17855,
+      "execution_time_ms": 16666,
+      "wall_elapsed_s": 40.12
+    },
+    "d_p05_02": {
+      "panel_id": "d_p05_02",
+      "character": "sukareko",
+      "reference_characters": [
+        "sukareko",
+        "ore"
+      ],
+      "seed": 40502,
+      "plan_digest": "ede1aa4b4011552f530ddc6113546e2cc25db8199723d02fc117158d3340cd7a",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "reference_sheet_sha256s": [
+        "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+        "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1"
+      ],
+      "previs_image": null,
+      "previs_sha256": null,
+      "openai_route": "/v1/chat/completions",
+      "output_file": "d_p05_02.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 13,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a monochrome black-and-white Japanese manga panel featuring multiple distinct characters from their reference sheets (Image 1, Image 2, and any additional reference images). Preserve each character's exact facial features, hairstyle, clothing, and accessories faithfully without blending traits between characters; completely ignore all Japanese text labels, arrows, palette squares, and multi-view character sheet borders in every reference image. Shot and framing: medium shot, upper body and waist up. Pose and action: Image 1: petite shorter woman with chin-length bob haircut, two hairclips on side bangs, small hoop earrings, dark tailored jacket and trousers (empty hands, no folder), ID lanyard. Image 2: tall young man in medium gray business suit, dark tie, white shirt, ID lanyard, short spiky black hair. Medium two-shot inside the elevator: on the lower-left stands the shorter bob-haired woman from Image 1 leaning forward while both her hands firmly grab the suit jacket sleeve of the taller man from Image 2 standing on the right. Facial expression: woman from Image 1 shouting passionately with monochrome black-and-white diagonal ink hatching lines across cheeks; man from Image 2 startled and looking down awkwardly with sweat drop on temple skin only. Background: inside a narrow stainless-steel modern office elevator with metal doors, handrail, and unlit blank wall indicator panel, completely blank screens with zero numbers or letters. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, fused bodies, merged faces, extra arms, extra heads, character sheet labels, arrows",
+      "job_id": "91554a60-e182-4fdd-b465-336e68e97074-e1",
+      "worker_id": "d06705pbpkpaub",
+      "delay_time_ms": 2473,
+      "execution_time_ms": 49696,
+      "wall_elapsed_s": 58.05
+    },
+    "d_p05_03": {
+      "panel_id": "d_p05_03",
+      "character": "sukiko",
+      "seed": 40503,
+      "plan_digest": "e74125d35cb04cdc51ddafaa1ab4534b28dae954e9c05d7a7c46da529ea1d2ce",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p05_03.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 17,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: medium shot, upper body and waist up. Pose and action: gripping the stainless steel elevator handrail tightly with one bare hand while turning face away stiffly, other hand holding folder. Facial expression: frozen grim tense expression staring stiffly away, deeply troubled and hurt. Background: inside a modern Japanese office elevator with brushed steel handrail and heavy screentone mood. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "7beb103d-cbad-4706-97c6-83105613b504-e2",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 6263,
+      "execution_time_ms": 16607,
+      "wall_elapsed_s": 27.95
+    },
+    "d_p05_04": {
+      "panel_id": "d_p05_04",
+      "character": "sukiko",
+      "seed": 40504,
+      "plan_digest": "38e1d0d4da7fdddfdc7cc8eb78a3759ef3c8b58cadd15da86e1720e084a7d5e2",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p05_04.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 22,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: shoulders hunched and rigid, clenching teeth tightly in silent inner torment while holding folder. Facial expression: dark agonizing self-loathing and despair shadowed across downcast eyes and furrowed brows. Background: inside a modern Japanese office elevator with dark moody screentone gradient. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "6ee18f0b-ad6a-434b-95e3-f67a028cfbbe-e2",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 13568,
+      "execution_time_ms": 16560,
+      "wall_elapsed_s": 33.6
+    },
+    "d_p06_01": {
+      "panel_id": "d_p06_01",
+      "character": "sukiko",
+      "seed": 40601,
+      "plan_digest": "355342f05311fbf7995bd15854021bdd12b334da2bc56827ce444fd698686700",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p06_01.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: lifting chin slightly while clutching folder, lips just starting to part as if whispering a hesitant syllable. Facial expression: trembling conflicted eyes hesitating on the verge of speaking. Background: inside a modern Japanese office elevator with doors beginning to slide slightly open behind. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "1508a41b-8984-4804-8c37-4ad48dc8f67e-e2",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 171,
+      "execution_time_ms": 27887,
+      "wall_elapsed_s": 33.18
+    },
+    "d_p06_02": {
+      "panel_id": "d_p06_02",
+      "character": "sukiko",
+      "seed": 40602,
+      "plan_digest": "d33abd48fc35ba58ae790196dbf29da18f5d690997e2d3446601eacf9266fc20",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p06_02.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 15,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: standing upright holding her document folder calmly in front of her, both hands neatly on the folder. Facial expression: completely suppressing emotion, cold composed mask-like slight smile with closed lips gently curved upward, distant icy half-lidded unsmiling eyes, totally calm and unreadable. Background: inside a modern Japanese office elevator with plain brushed metal doors and unlit panel. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, wrist grabbed, third arm, sweat drops, blushing, panic, shocked face, open mouth",
+      "job_id": "8c24c602-9851-4ca4-9f0c-7a06cbe52278-e1",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 13466,
+      "execution_time_ms": 16475,
+      "wall_elapsed_s": 34.5
+    },
+    "d_p06_03": {
+      "panel_id": "d_p06_03",
+      "character": "ore",
+      "reference_characters": [
+        "ore",
+        "sukareko"
+      ],
+      "seed": 40603,
+      "plan_digest": "3679492b9b616430950f45035f982af54c5e07daea5fb9243f643f1db48b5237",
+      "sheet_sha256": "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+      "reference_sheet_sha256s": [
+        "a8158d511fc165595cf7be61970b6b5e68f4b85f2453269e74aea9005793f1a1",
+        "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc"
+      ],
+      "previs_image": null,
+      "previs_sha256": null,
+      "openai_route": "/v1/chat/completions",
+      "output_file": "d_p06_03.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a monochrome black-and-white Japanese manga panel featuring multiple distinct characters from their reference sheets (Image 1, Image 2, and any additional reference images). Preserve each character's exact facial features, hairstyle, clothing, and accessories faithfully without blending traits between characters; completely ignore all Japanese text labels, arrows, palette squares, and multi-view character sheet borders in every reference image. Shot and framing: medium shot, upper body and waist up. Pose and action: Image 1: tall young man in medium gray business suit, dark tie, white shirt, ID lanyard, short spiky black hair. Image 2: petite shorter woman with chin-length bob haircut, two hairclips on side bangs, small hoop earrings, dark tailored jacket and trousers (empty hands, no folder), ID lanyard. Medium two-shot inside the elevator with sliding doors partly open behind left: the man from Image 1 lunges half a step forward reaching toward the open door, stopped short in mid-stride because the shorter bob-haired woman from Image 2 behind right still grips his suit sleeve tightly. Facial expression: man from Image 1 desperate panicked plea staring toward the lobby exit; woman from Image 2 frozen wide-eyed blank stare. Background: opened brushed stainless-steel elevator doors showing quiet empty hallway edge, unlit blank indicator, zero digits. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth, fused bodies, merged faces, extra arms, extra heads, character sheet labels, arrows",
+      "job_id": "4753eb42-7b10-45c7-8e05-98c0e9b50899-e1",
+      "worker_id": "d06705pbpkpaub",
+      "delay_time_ms": 130,
+      "execution_time_ms": 50011,
+      "wall_elapsed_s": 54.65
+    },
+    "d_p06_04": {
+      "panel_id": "d_p06_04",
+      "character": "sukareko",
+      "seed": 40604,
+      "plan_digest": "6f3a5eeed496620ed7ec769f6b55e5d6f8548e2680a83b1634381d8f0cba28a6",
+      "sheet_sha256": "6b4e164334344aff8623d8126a1346d1b41ddbfce305116ce853c190c7a7f7bc",
+      "output_file": "d_p06_04.png",
+      "output_size": [
+        768,
+        1024
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 14,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: close-up shot, head and shoulders. Pose and action: standing stiffly frozen inside elevator looking out toward the open doorway with empty hands slightly raised in shock. Facial expression: blank dumbfounded wide-eyed expression completely caught off guard, mouth slightly open. Background: inside a modern Japanese office elevator with unlit neutral metal panel. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "b782da8c-94de-4ab6-9277-a63fdedacf32-e2",
+      "worker_id": "wthbz6rs5f3xi6",
+      "delay_time_ms": 161,
+      "execution_time_ms": 28090,
+      "wall_elapsed_s": 36.48
+    },
+    "d_p06_05": {
+      "panel_id": "d_p06_05",
+      "character": "sukiko",
+      "seed": 40605,
+      "plan_digest": "b2699ec1ff7ec60622156c891aec36d7b3d7ee3f70538888100729f6aa7d24ca",
+      "sheet_sha256": "7b44c0d2d135002054eca3007e13b949e79a0f127e5d2c97f358c55332b81e50",
+      "output_file": "d_p06_05.png",
+      "output_size": [
+        1024,
+        768
+      ],
+      "raw_max_rgb_chroma_before_grayscale_guard": 15,
+      "grayscale_guard_applied": true,
+      "prompt": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1. Shot and framing: wide shot, full body. Pose and action: seen from behind in an office lobby corridor around a corner, crouching down small against the corridor wall and covering her face with both hands. Facial expression: back view with head bowed low in quiet lonely shame and regret. Background: modern office building lobby corridor outside elevator area, plain hallway wall and tiled floor, monochrome manga background. Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+      "negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+      "job_id": "430fc778-7f24-4e87-8c89-1f100003f42f-e1",
+      "worker_id": "5kn3fmxpmpp8au",
+      "delay_time_ms": 154,
+      "execution_time_ms": 16068,
+      "wall_elapsed_s": 22.2
+    }
+  }
+}

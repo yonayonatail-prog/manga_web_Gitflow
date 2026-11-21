@@ -8,7 +8,7 @@ import { demoCut } from '../server/png.mjs';
 import { planBatchAssetMatches } from '../shared/batch-match.mjs';
 
 const sample = JSON.parse(await readFile(new URL('../examples/master.json', import.meta.url), 'utf8'));
-const ep1v2 = JSON.parse(await readFile(new URL('../examples/kurorekishi/ep2/episode01-master-v2.json', import.meta.url), 'utf8'));
+const ep1v2 = JSON.parse(await readFile(new URL('./fixtures/kurorekishi-ep1-v2.json', import.meta.url), 'utf8'));
 const ep2v1 = JSON.parse(await readFile(new URL('../examples/kurorekishi/epi1/episode02-master-v1.json', import.meta.url), 'utf8'));
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -27,9 +27,9 @@ test('batch asset matching handles episode prefixes, duplicate suffixes, mismatc
   assert.equal(plan1.matches.find(m => m.panel.id === 'p005_01')?.file.name, 'ep01_p005_01.jpg');
   assert.equal(plan1.matches.find(m => m.panel.id === 'p001_01')?.targetName, 'ep01_p001_01.png');
 
-  // Ep2 master + ep2 images (39 unique panels; ep02_p001_06 not present yet, deduplicates ep02_p005_03-2)
+  // Ep2 master + ep2 images (40 unique panels including ep02_p001_06, deduplicates ep02_p005_03-2)
   const plan2 = planBatchAssetMatches(ep2Files, ep2v1);
-  assert.equal(plan2.matches.length, 39);
+  assert.equal(plan2.matches.length, 40);
   assert.equal(plan2.errorMessage, null);
   assert.equal(plan2.matches.find(m => m.panel.id === 'p005_03')?.file.name, 'ep02_p005_03.jpg');
 
@@ -49,7 +49,7 @@ test('batch asset matching handles episode prefixes, duplicate suffixes, mismatc
     ...ep2Files
   ];
   const planCombined = planBatchAssetMatches(combined, ep2v1);
-  assert.equal(planCombined.matches.length, 39);
+  assert.equal(planCombined.matches.length, 40);
   assert.equal(planCombined.matches.find(m => m.panel.id === 'p001_01')?.file.name, 'ep02_p001_01.jpg');
   assert.equal(planCombined.matches.find(m => m.panel.id === 'p001_02')?.file.name, 'ep02_p001_02.jpg');
   assert.deepEqual(planCombined.skippedDerivatives.sort(), ['p001_01_clean_bg.png', 'p001_01_mask.png']);

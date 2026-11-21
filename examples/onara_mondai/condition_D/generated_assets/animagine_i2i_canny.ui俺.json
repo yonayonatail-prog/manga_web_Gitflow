@@ -1,0 +1,1345 @@
+{
+  "id": "9ac48cb0-fc7d-4d83-8f6f-9398652d4dfd",
+  "revision": 0,
+  "last_node_id": 62,
+  "last_link_id": 115,
+  "nodes": [
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        360,
+        -280
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            102
+          ]
+        }
+      ],
+      "title": "05 Negative prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "chibi, super deformed, abstract, surreal, neon, cyberpunk, rainbow, blue skin, 3d render, untextured mesh, mannequin, lowres, blurry, worst quality, extra limbs, distorted face, text, watermark"
+      ],
+      "widgets_values_named": {
+        "text": "chibi, super deformed, abstract, surreal, neon, cyberpunk, rainbow, blue skin, 3d render, untextured mesh, mannequin, lowres, blurry, worst quality, extra limbs, distorted face, text, watermark"
+      }
+    },
+    {
+      "id": 41,
+      "type": "SeedNode",
+      "pos": [
+        860,
+        540
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedNode"
+      },
+      "widgets_values": [
+        813103847596709,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "seed": 813103847596709,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 42,
+      "type": "SolidMask",
+      "pos": [
+        -930,
+        620
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            77
+          ]
+        }
+      ],
+      "title": "14 White fill",
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "widgets_values": [
+        1,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 1,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 44,
+      "type": "SimpleMath+",
+      "pos": [
+        -570,
+        1060
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "a",
+          "shape": 7,
+          "type": "INT,FLOAT",
+          "link": 80
+        },
+        {
+          "name": "b",
+          "shape": 7,
+          "type": "INT,FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            85
+          ]
+        },
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "20 Height rounded UP to 8",
+      "properties": {
+        "Node name for S&R": "SimpleMath+"
+      },
+      "widgets_values": [
+        "((a + 7) // 8) * 8"
+      ],
+      "widgets_values_named": {
+        "value": "((a + 7) // 8) * 8"
+      }
+    },
+    {
+      "id": 45,
+      "type": "PreviewImage",
+      "pos": [
+        -120,
+        820
+      ],
+      "size": [
+        280,
+        220
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 82
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "17 Padded input - same size as Canny",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 49,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        860,
+        110
+      ],
+      "size": [
+        320,
+        220
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 101
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 102
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 86
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 87
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            94
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            95
+          ]
+        }
+      ],
+      "title": "09 Canny control (0.75)",
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "widgets_values": [
+        0.75,
+        0,
+        0.85
+      ],
+      "widgets_values_named": {
+        "strength": 0.75,
+        "start_percent": 0,
+        "end_percent": 0.85
+      }
+    },
+    {
+      "id": 51,
+      "type": "Canny",
+      "pos": [
+        480,
+        360
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 91
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            87,
+            92
+          ]
+        }
+      ],
+      "title": "07 Reference Canny edges",
+      "properties": {
+        "Node name for S&R": "Canny"
+      },
+      "widgets_values": [
+        0.3,
+        0.7
+      ],
+      "widgets_values_named": {
+        "low_threshold": 0.3,
+        "high_threshold": 0.7
+      }
+    },
+    {
+      "id": 53,
+      "type": "KSampler",
+      "pos": [
+        1240,
+        110
+      ],
+      "size": [
+        320,
+        262
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 93
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 94
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 95
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 109
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            97
+          ]
+        }
+      ],
+      "title": "10 Generate (SDXL 832x1152)",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20260904,
+        "fixed",
+        32,
+        6.0,
+        "euler_ancestral",
+        "normal",
+        1.0
+      ],
+      "widgets_values_named": {
+        "seed": 20260904,
+        "control_after_generate": "fixed",
+        "steps": 32,
+        "cfg": 6.0,
+        "sampler_name": "euler_ancestral",
+        "scheduler": "normal",
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 54,
+      "type": "VAEDecode",
+      "pos": [
+        1600,
+        110
+      ],
+      "size": [
+        260,
+        160
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 97
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 98
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            105
+          ]
+        }
+      ],
+      "title": "11 Decode",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 55,
+      "type": "SimpleMath+",
+      "pos": [
+        -570,
+        840
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "a",
+          "shape": 7,
+          "type": "INT,FLOAT",
+          "link": 78
+        },
+        {
+          "name": "b",
+          "shape": 7,
+          "type": "INT,FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            84
+          ]
+        },
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "19 Width rounded UP to 8",
+      "properties": {
+        "Node name for S&R": "SimpleMath+"
+      },
+      "widgets_values": [
+        "((a + 7) // 8) * 8"
+      ],
+      "widgets_values_named": {
+        "value": "((a + 7) // 8) * 8"
+      }
+    },
+    {
+      "id": 56,
+      "type": "GetImageSize",
+      "pos": [
+        -930,
+        840
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 79
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            78
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            80
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "18 Original dimensions",
+      "properties": {
+        "Node name for S&R": "GetImageSize"
+      }
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        360,
+        -20
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 103
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            101
+          ]
+        }
+      ],
+      "title": "04 Positive prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, 1boy, 26yo japanese man, short messy black hair, parted bangs, dark eyes, grey suit jacket, grey trousers, white shirt, necktie, inside elevator, looking up, manga panel, monochrome, black and white, screentone, clean lineart"
+      ],
+      "widgets_values_named": {
+        "text": "masterpiece, best quality, 1boy, 26yo japanese man, short messy black hair, parted bangs, dark eyes, grey suit jacket, grey trousers, white shirt, necktie, inside elevator, looking up, manga panel, monochrome, black and white, screentone, clean lineart"
+      }
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        -1260,
+        240
+      ],
+      "size": [
+        320,
+        314
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            99
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            100
+          ]
+        }
+      ],
+      "title": "02 ① Reference (Canny only)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "スクリーンショット 2026-11-21 065203 (1).png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "スクリーンショット 2026-11-21 065203 (1).png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 57,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        -620,
+        280
+      ],
+      "size": [
+        280,
+        180
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 99
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 81
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 100
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            79,
+            83
+          ]
+        }
+      ],
+      "title": "16 Flatten transparency to white",
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        true
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": true
+      }
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [
+        1920,
+        110
+      ],
+      "size": [
+        320,
+        270
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 105
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "12 Save candidate",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "PNE/mituisi_manga_panel"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "PNE/mituisi_manga_panel"
+      }
+    },
+    {
+      "id": 47,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -120,
+        -220
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            93
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            103,
+            104
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            88,
+            98
+          ]
+        }
+      ],
+      "title": "01 Model",
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "animagine-xl-4.0-opt.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "animagine-xl-4.0-opt.safetensors"
+      }
+    },
+    {
+      "id": 46,
+      "type": "ImagePadKJ",
+      "pos": [
+        -240,
+        340
+      ],
+      "size": [
+        300,
+        220
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 83
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "target_width",
+          "shape": 7,
+          "type": "INT",
+          "link": 84
+        },
+        {
+          "name": "target_height",
+          "shape": 7,
+          "type": "INT",
+          "link": 85
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            82,
+            91
+          ]
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "03 Padded Canny source",
+      "properties": {
+        "Node name for S&R": "ImagePadKJ"
+      },
+      "widgets_values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        "color",
+        "255, 255, 255"
+      ],
+      "widgets_values_named": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0,
+        "extra_padding": 0,
+        "pad_mode": "color",
+        "color": "255, 255, 255"
+      }
+    },
+    {
+      "id": 43,
+      "type": "MaskToImage",
+      "pos": [
+        -930,
+        420
+      ],
+      "size": [
+        240,
+        140
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 77
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "title": "15 White image",
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 52,
+      "type": "PreviewImage",
+      "pos": [
+        860,
+        760
+      ],
+      "size": [
+        280,
+        220
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 92
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "13 Reference Canny preview",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 48,
+      "type": "ControlNetLoader",
+      "pos": [
+        480,
+        560
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            86
+          ]
+        }
+      ],
+      "title": "08 SDXL ControlNet Canny",
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "widgets_values": [
+        "controlnet-canny-sdxl.safetensors"
+      ],
+      "widgets_values_named": {
+        "control_net_name": "controlnet-canny-sdxl.safetensors"
+      }
+    },
+    {
+      "id": 58,
+      "type": "LoadImage",
+      "pos": [
+        -1260,
+        640
+      ],
+      "size": [
+        320,
+        314
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            110
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "03 ② Face Reference (入力用)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "俺.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "俺.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 59,
+      "type": "PreviewImage",
+      "pos": [
+        -1260,
+        1000
+      ],
+      "size": [
+        320,
+        240
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 110
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "03b Face Reference preview",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 60,
+      "type": "EmptyLatentImage",
+      "pos": [
+        860,
+        360
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "title": "06 Empty Latent (832x1152)",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1152,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 832,
+        "height": 1152,
+        "batch_size": 1
+      }
+    }
+  ],
+  "links": [
+    [
+      77,
+      42,
+      0,
+      43,
+      0,
+      "MASK"
+    ],
+    [
+      78,
+      56,
+      0,
+      55,
+      0,
+      "INT"
+    ],
+    [
+      79,
+      57,
+      0,
+      56,
+      0,
+      "IMAGE"
+    ],
+    [
+      80,
+      56,
+      1,
+      44,
+      0,
+      "INT"
+    ],
+    [
+      81,
+      43,
+      0,
+      57,
+      1,
+      "IMAGE"
+    ],
+    [
+      82,
+      46,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      83,
+      57,
+      0,
+      46,
+      0,
+      "IMAGE"
+    ],
+    [
+      84,
+      55,
+      0,
+      46,
+      2,
+      "INT"
+    ],
+    [
+      85,
+      44,
+      0,
+      46,
+      3,
+      "INT"
+    ],
+    [
+      86,
+      48,
+      0,
+      49,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      87,
+      51,
+      0,
+      49,
+      3,
+      "IMAGE"
+    ],
+    [
+      88,
+      47,
+      2,
+      49,
+      4,
+      "VAE"
+    ],
+    [
+      91,
+      46,
+      0,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
+      92,
+      51,
+      0,
+      52,
+      0,
+      "IMAGE"
+    ],
+    [
+      93,
+      47,
+      0,
+      53,
+      0,
+      "MODEL"
+    ],
+    [
+      94,
+      49,
+      0,
+      53,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      95,
+      49,
+      1,
+      53,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      97,
+      53,
+      0,
+      54,
+      0,
+      "LATENT"
+    ],
+    [
+      98,
+      47,
+      2,
+      54,
+      1,
+      "VAE"
+    ],
+    [
+      99,
+      2,
+      0,
+      57,
+      0,
+      "IMAGE"
+    ],
+    [
+      100,
+      2,
+      1,
+      57,
+      2,
+      "MASK"
+    ],
+    [
+      101,
+      4,
+      0,
+      49,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      102,
+      5,
+      0,
+      49,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      103,
+      47,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      104,
+      47,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      105,
+      54,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      106,
+      41,
+      0,
+      53,
+      4,
+      "INT"
+    ],
+    [
+      109,
+      60,
+      0,
+      53,
+      3,
+      "LATENT"
+    ],
+    [
+      110,
+      58,
+      0,
+      59,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        420,
+        240
+      ]
+    },
+    "frontendVersion": "1.57.4",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

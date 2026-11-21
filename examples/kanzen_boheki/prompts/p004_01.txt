@@ -1,0 +1,23 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+情景・グラフィック：heroic fantasy manga hero character displayed on promotional magazine cover graphic, bold anime illustration on book cover, clean manga ink lineart
+
+【演技と画角】
+構図：雑誌の公式アカウントによる通常の新刊発売告知ポスト。表紙を飾る主人公の勇ましいイラストカット。
+カメラ：ワイド・告知カット
+演出：公式側は至って普通のPR活動を行っている。
+追加指示：Promotional magazine cover layout with handsome heroic anime warrior figure, clean lineart, no readable text, no balloons, no panel borders
+
+【背景】
+sleek digital social media announcement banner, clean modern layout, screentone shading
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+
+【連続性】
+前のコマ：存在証明か！？（extreme comedic exasperation, shouting with wide open mouth, bulging cartoon vein）
+次のコマ：公式ブロック推奨運動（extreme righteous anger, veins bulging on forehead, gritting teeth aggressively）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

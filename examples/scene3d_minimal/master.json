@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.1",
+  "title": "Scene3D Minimal Fixture",
+  "subtitle": "Test fixture for MangaGitFlow v0.3",
+  "page_size": { "width": 800, "height": 1120 },
+  "style": {
+    "visual": "Monochrome ink manga, clean lines, no text",
+    "text": { "font_size": 16, "line_height": 1.4, "font_family": "sans-serif" }
+  },
+  "characters": [
+    { "id": "char_a", "name": "主人公A", "prompt": "young boy with short black hair" }
+  ],
+  "scenes": [
+    { "id": "scene_classroom", "direction": "放課後の教室、夕日が差し込んでいる" }
+  ],
+  "scene_assets": [
+    {
+      "id": "asset_classroom",
+      "name": "放課後教室",
+      "source_image": {
+        "file": "/assets/scene_classroom_source.png",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "generator": {
+        "adapter": "infinisplat_v1",
+        "model_version": "v1.0",
+        "params": { "iterations": 1000 },
+        "seed": 42
+      },
+      "locked": true,
+      "active_rev": 1,
+      "revisions": [
+        {
+          "scene_rev": 1,
+          "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "generator": {
+            "adapter": "infinisplat_v1",
+            "model_version": "v1.0",
+            "params": { "iterations": 1000 },
+            "seed": 42
+          },
+          "artifact_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "artifact_format": "3dgs_ply",
+          "frame_spec": "mgf-frame-1",
+          "home_fov_y_deg": 60,
+          "norm_matrix": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_01",
+      "scene_id": "scene_classroom",
+      "layout_id": "custom",
+      "trim": { "margin_top": 40, "margin_bottom": 40, "margin_inside": 40, "margin_outside": 40 },
+      "bleed_mm": 3,
+      "composition": {
+        "gutter_px": 12,
+        "tree": {
+          "t": "split", "dir": "v", "a": 0.5, "b": 0.5,
+          "c": [
+            { "t": "leaf", "panel_id": "p001_01" },
+            { "t": "split", "dir": "h", "a": 0.5, "b": 0.5,
+              "c": [
+                { "t": "leaf", "panel_id": "p001_02" },
+                { "t": "leaf", "panel_id": "p001_03" }
+              ]
+            }
+          ]
+        }
+      },
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "教室全景、タチキリと3DGS背景",
+          "bleed": ["top", "left"],
+          "visual": { "character": "char_a", "shot": "wide", "pose": "standing", "expression": "calm", "prompt": "boy in classroom", "seed": 10, "model": "workflow_default", "width": 512, "height": 512 },
+          "line": { "width": 1 },
+          "segment": { "target": "person", "invert": false, "feather": 2 },
+          "layout": { "slot": 1, "x": 0.5, "y": 0, "scale": 1, "flip": false, "rect": { "x": 0, "y": 0, "w": 0.5, "h": 1 } },
+          "background": {
+            "type": "scene3d",
+            "scene": {
+              "asset_id": "asset_classroom",
+              "scene_rev": 1,
+              "camera": {
+                "spec": "mgf-camera-1",
+                "position": [0, 0, 0],
+                "rotation": [0, 0, 0, 1],
+                "fov_y_deg": 60
+              },
+              "style": { "id": "default_manga", "seed": 100 }
+            }
+          },
+          "dialogue": [
+            { "id": "d001_01", "speaker": "char_a", "text": "放課後か…", "direction": "vertical", "type": "speech", "balloon": { "x": 0.2, "y": 0.1, "w": 0.2, "h": 0.3, "shape": "ellipse" } }
+          ],
+          "asset": { "source": "generated", "locked": false, "file": null }
+        },
+        {
+          "id": "p001_02",
+          "direction": "無人コマ（背景のみ、人物生成スキップ）",
+          "no_figures": true,
+          "layout": { "slot": 2, "x": 0.5, "y": 0, "scale": 1, "flip": false, "rect": { "x": 0.5, "y": 0, "w": 0.5, "h": 0.5 } },
+          "background": {
+            "type": "scene3d",
+            "scene": {
+              "asset_id": "asset_classroom",
+              "scene_rev": 1,
+              "camera": {
+                "spec": "mgf-camera-1",
+                "position": [0.2, 0, -0.1],
+                "rotation": [0, 0.13, 0, 0.991],
+                "fov_y_deg": 60
+              },
+              "style": { "id": "default_manga", "seed": 101 }
+            }
+          },
+          "dialogue": [],
+          "screen_text": [
+            { "id": "st001_01", "text": "黒板の日直", "anchor": "panel", "rect": { "x": 0.1, "y": 0.1, "w": 0.3, "h": 0.1 } }
+          ]
+        },
+        {
+          "id": "p001_03",
+          "direction": "ぶち抜き演出コマ（コマ枠を越えて飛び出す）",
+          "visual": { "character": "char_a", "shot": "medium", "pose": "reaching out", "expression": "surprised", "prompt": "boy reaching hand", "seed": 12, "model": "workflow_default", "width": 512, "height": 512 },
+          "line": { "width": 1 },
+          "segment": { "target": "person", "invert": false, "feather": 2 },
+          "layout": { "slot": 3, "x": 0.5, "y": 0, "scale": 1.2, "flip": false, "rect": { "x": 0.5, "y": 0.5, "w": 0.5, "h": 0.5 } },
+          "layers": [
+            { "id": "bg_p03", "type": "background", "clip": "panel" },
+            {
+              "id": "char_reach", "type": "character", "character_id": "char_a", "source": "primary",
+              "asset": null, "clip": "page",
+              "transform": { "x": 0.5, "y": 0, "scale": 1.3, "flip": false, "z": 15 }
+            }
+          ],
+          "background": {
+            "type": "scene3d",
+            "scene": {
+              "asset_id": "asset_classroom",
+              "scene_rev": 1,
+              "camera": {
+                "spec": "mgf-camera-1",
+                "position": [-0.2, 0, -0.1],
+                "rotation": [0, -0.13, 0, 0.991],
+                "fov_y_deg": 60
+              },
+              "style": { "id": "default_manga", "seed": 102 }
+            }
+          },
+          "dialogue": [
+            { "id": "d001_03", "speaker": "char_a", "text": "あっ！", "direction": "vertical", "type": "speech", "balloon": { "x": 0.1, "y": 0.1, "w": 0.2, "h": 0.2, "shape": "flash" } }
+          ],
+          "asset": { "source": "generated", "locked": false, "file": null }
+        }
+      ]
+    }
+  ]
+}

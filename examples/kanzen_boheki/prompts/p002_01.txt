@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy casual dark hair, casual t-shirt, relatable appearance, friendly casual smile, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：casual relaxed smile
+ポーズ：sitting relaxed, holding smartphone with right hand, tapping screen with thumb
+カメラ：ミディアムショット
+演出：トオルがベッド脇でスマホを片手に、素直な好意的な感想を何気なく呟く。
+追加指示：Foreground young man sitting casually with smartphone, tapping thumb, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+cozy modern bedroom interior, bed edge, soft evening room lighting, screentone shading
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：深夜0時、言語崩壊したタイムライン（bewildered and exasperated）
+次のコマ：自警団からの善意の凸（stern self-righteous glare, intense gaze through glasses）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

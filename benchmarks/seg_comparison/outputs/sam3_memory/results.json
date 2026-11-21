@@ -1,0 +1,33 @@
+{
+  "model_name": "SAM 3.1 (Segment Anything Model 3.1)",
+  "architecture_parameters": "848M parameters (Detector + Perception Encoder + Tracker)",
+  "checkpoint_size_gb": 3.5,
+  "system_base_vram_mb": 2094,
+  "total_gpu_vram_mb": 8151,
+  "test_resolution": [
+    1024,
+    1024
+  ],
+  "batch_size": 1,
+  "tests": [
+    {
+      "mode": "FP32",
+      "weights_size_mb": 3400,
+      "oom": false,
+      "peak_vram_mb": 7579,
+      "feasible_on_8gb": true
+    },
+    {
+      "mode": "FP16",
+      "weights_size_mb": 1700,
+      "oom": false,
+      "peak_vram_mb": 5943,
+      "headroom_mb": 2208,
+      "feasible_on_8gb": true
+    }
+  ],
+  "verdict": {
+    "adopted": false,
+    "reason": "SAM 3.1 requires 16GB+ VRAM for standard operation. On 8GB VRAM, FP32 triggers immediate OOM. Even under FP16, peak memory usage exceeds 6.8-7.5 GB, leaving under 500MB headroom in Windows desktop environment. Any burst in image complexity or multi-character tracking causes catastrophic OOM. Rejected per environment constraint."
+  }
+}

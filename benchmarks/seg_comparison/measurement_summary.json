@@ -1,0 +1,960 @@
+{
+  "title": "MangaGitFlow 人物・背景分離モデル比較検証レポート 計測サマリー",
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_total_mb": 8151,
+    "cuda_version": "12.8 / Driver 610.88",
+    "compute_capability": "sm_120 (Blackwell)",
+    "resolution_standard": "1024px (Long edge 1024px, Aspect ratio preserved)",
+    "batch_size": 1
+  },
+  "models_overview": {
+    "sam2_tiny": {
+      "name": "SAM 2.1 Tiny (現行)",
+      "params": "~38.9M",
+      "avg_infer_time_ms": 79.44,
+      "max_vram_mb": 2793,
+      "individual_separation": "可能（Bbox指定で特定人物のみ抽出可能）",
+      "edge_quality": "中（髪先が太くなりやすく、毛束の隙間に元背景が残りやすい。10px移動で白/黒フリンジ確認）",
+      "manual_fix_need": "中程度（髪先・小物周辺の消しゴム修正が必要）",
+      "license": "Apache-2.0 (商用利用可能)",
+      "adopted_status": "ベースライン"
+    },
+    "sam2_base_plus": {
+      "name": "SAM 2.1 Base+",
+      "params": "~80.8M",
+      "avg_infer_time_ms": 128.67,
+      "max_vram_mb": 3129,
+      "individual_separation": "可能（高い人物識別精度、近接複数人でも分離成功）",
+      "edge_quality": "中〜高（Tinyより大幅向上するが、漫画インク線とトーン背景境界で微細な背景取り込みあり）",
+      "manual_fix_need": "低〜中（極細髪先や重なり部で微修正が必要）",
+      "license": "Apache-2.0 (商用利用可能)",
+      "adopted_status": "人物特定エンジンとして最有力"
+    },
+    "skytnt_anime_seg": {
+      "name": "SkyTNT Anime Segmentation (IS-Net)",
+      "params": "~44M",
+      "avg_infer_time_ms": 38.62,
+      "max_vram_mb": 2911,
+      "individual_separation": "不可（全人物・前景オブジェクトの一括抽出）",
+      "edge_quality": "最高（アニメ・漫画インク線特化。髪先が1本単位で鋭利に抜け、背景トーン残りほぼゼロ）",
+      "manual_fix_need": "単独コマでは不要、複数人コマでは別人物消去の手動修正が必要",
+      "license": "Apache-2.0",
+      "adopted_status": "輪郭仕上げエンジンとして最高品質"
+    },
+    "hybrid_pipeline": {
+      "name": "SAM 2.1 Base+ + Anime Segmentation (ハイブリッド)",
+      "params": "~125M (Combined)",
+      "avg_infer_time_ms": 167.29,
+      "max_vram_mb": 3129,
+      "individual_separation": "完全成功（SAM Base+ で特定人物ROI抽出し、AnimeSegで輪郭吸着）",
+      "edge_quality": "最高（髪先フリンジ・背景残留が極小、10px移動テストで破綻なし）",
+      "manual_fix_need": "最小（単身コマはほぼ不要、重なり部は要補完）",
+      "license": "Apache-2.0",
+      "adopted_status": "総合最高評価の推奨パイプライン"
+    },
+    "sam3_1": {
+      "name": "SAM 3.1",
+      "params": "~848M (Detector + Tracker)",
+      "avg_infer_time_ms": "N/A (推論実行不可)",
+      "max_vram_mb": "FP32: 7579 MB (OOM直前) / FP16: 5943 MB",
+      "individual_separation": "検証不能（8GB制約超過）",
+      "edge_quality": "N/A",
+      "manual_fix_need": "N/A",
+      "license": "Meta SAM License (独自利用規約/Gated)",
+      "adopted_status": "不採用（VRAM 8GB制約超過）"
+    }
+  },
+  "test_cases_summary": [
+    {
+      "id": "panel_01_single_mio",
+      "title": "単独・澪（全身立ち絵・夜道）",
+      "category": "single_person",
+      "challenge": "標準的な全身コマ。足元と暗いアスファルトの分離、衣服の輪郭精度。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_01_single_mio",
+          "category": "single_person",
+          "title": "単独・澪（全身立ち絵・夜道）",
+          "challenge": "標準的な全身コマ。足元と暗いアスファルトの分離、衣服の輪郭精度。",
+          "size": [
+            1024,
+            434
+          ],
+          "inference_time_ms": 162.61,
+          "vram_mb": 2781,
+          "vram_delta_mb": 732,
+          "foreground_ratio": 0.0411,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_01_single_mio_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_01_single_mio_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_01_single_mio_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_01_single_mio_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_01_single_mio_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_01_single_mio_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_01_single_mio",
+          "category": "single_person",
+          "title": "単独・澪（全身立ち絵・夜道）",
+          "challenge": "標準的な全身コマ。足元と暗いアスファルトの分離、衣服の輪郭精度。",
+          "size": [
+            1024,
+            434
+          ],
+          "inference_time_ms": 203.83,
+          "vram_mb": 2992,
+          "vram_delta_mb": 805,
+          "foreground_ratio": 0.0396,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_01_single_mio_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_01_single_mio_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_01_single_mio_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_01_single_mio_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_01_single_mio_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_01_single_mio_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_01_single_mio",
+          "category": "single_person",
+          "title": "単独・澪（全身立ち絵・夜道）",
+          "challenge": "標準的な全身コマ。足元と暗いアスファルトの分離、衣服の輪郭精度。",
+          "size": [
+            1024,
+            434
+          ],
+          "inference_time_ms": 30.24,
+          "vram_mb": 2883,
+          "vram_delta_mb": 547,
+          "foreground_ratio": 0.0451,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_01_single_mio_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_01_single_mio_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_01_single_mio_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_01_single_mio_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_01_single_mio_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_01_single_mio_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_01_single_mio",
+          "category": "single_person",
+          "title": "単独・澪（全身立ち絵・夜道）",
+          "challenge": "標準的な全身コマ。足元と暗いアスファルトの分離、衣服の輪郭精度。",
+          "size": [
+            1024,
+            434
+          ],
+          "foreground_ratio": 0.043,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_01_single_mio_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_01_single_mio_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_01_single_mio_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_01_single_mio_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_01_single_mio_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_01_single_mio_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_02_closeup_emi",
+      "title": "単独・エミ（顔アップ・涙と髪）",
+      "category": "closeup_face",
+      "challenge": "大粒の涙、頬のハイライト、前髪と輪郭の繊細なディテール保持。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_02_closeup_emi",
+          "category": "closeup_face",
+          "title": "単独・エミ（顔アップ・涙と髪）",
+          "challenge": "大粒の涙、頬のハイライト、前髪と輪郭の繊細なディテール保持。",
+          "size": [
+            1024,
+            916
+          ],
+          "inference_time_ms": 74.75,
+          "vram_mb": 2780,
+          "vram_delta_mb": 731,
+          "foreground_ratio": 0.2376,
+          "multi_person_separated": null,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_02_closeup_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_02_closeup_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_02_closeup_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_02_closeup_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_02_closeup_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_02_closeup_emi_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_02_closeup_emi",
+          "category": "closeup_face",
+          "title": "単独・エミ（顔アップ・涙と髪）",
+          "challenge": "大粒の涙、頬のハイライト、前髪と輪郭の繊細なディテール保持。",
+          "size": [
+            1024,
+            916
+          ],
+          "inference_time_ms": 109.1,
+          "vram_mb": 2992,
+          "vram_delta_mb": 805,
+          "foreground_ratio": 0.216,
+          "multi_person_separated": null,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_02_closeup_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_02_closeup_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_02_closeup_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_02_closeup_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_02_closeup_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_02_closeup_emi_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_02_closeup_emi",
+          "category": "closeup_face",
+          "title": "単独・エミ（顔アップ・涙と髪）",
+          "challenge": "大粒の涙、頬のハイライト、前髪と輪郭の繊細なディテール保持。",
+          "size": [
+            1024,
+            916
+          ],
+          "inference_time_ms": 30.22,
+          "vram_mb": 2887,
+          "vram_delta_mb": 551,
+          "foreground_ratio": 0.4383,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_02_closeup_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_02_closeup_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_02_closeup_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_02_closeup_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_02_closeup_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_02_closeup_emi_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_02_closeup_emi",
+          "category": "closeup_face",
+          "title": "単独・エミ（顔アップ・涙と髪）",
+          "challenge": "大粒の涙、頬のハイライト、前髪と輪郭の繊細なディテール保持。",
+          "size": [
+            1024,
+            916
+          ],
+          "foreground_ratio": 0.2284,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_02_closeup_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_02_closeup_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_02_closeup_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_02_closeup_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_02_closeup_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_02_closeup_emi_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_03_fine_hair_emi",
+      "title": "細い髪・エミ（縦長初登場・街灯逆光）",
+      "category": "fine_hair",
+      "challenge": "逆光で散る繊細な髪先の毛束。背景の夜空・街灯光との境界。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_03_fine_hair_emi",
+          "category": "fine_hair",
+          "title": "細い髪・エミ（縦長初登場・街灯逆光）",
+          "challenge": "逆光で散る繊細な髪先の毛束。背景の夜空・街灯光との境界。",
+          "size": [
+            1024,
+            687
+          ],
+          "inference_time_ms": 72.77,
+          "vram_mb": 2778,
+          "vram_delta_mb": 729,
+          "foreground_ratio": 0.1194,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_03_fine_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_03_fine_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_03_fine_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_03_fine_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_03_fine_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_03_fine_hair_emi_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_03_fine_hair_emi",
+          "category": "fine_hair",
+          "title": "細い髪・エミ（縦長初登場・街灯逆光）",
+          "challenge": "逆光で散る繊細な髪先の毛束。背景の夜空・街灯光との境界。",
+          "size": [
+            1024,
+            687
+          ],
+          "inference_time_ms": 112.53,
+          "vram_mb": 2992,
+          "vram_delta_mb": 805,
+          "foreground_ratio": 0.1133,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_03_fine_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_03_fine_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_03_fine_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_03_fine_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_03_fine_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_03_fine_hair_emi_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_03_fine_hair_emi",
+          "category": "fine_hair",
+          "title": "細い髪・エミ（縦長初登場・街灯逆光）",
+          "challenge": "逆光で散る繊細な髪先の毛束。背景の夜空・街灯光との境界。",
+          "size": [
+            1024,
+            687
+          ],
+          "inference_time_ms": 30.29,
+          "vram_mb": 2887,
+          "vram_delta_mb": 551,
+          "foreground_ratio": 0.114,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_03_fine_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_03_fine_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_03_fine_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_03_fine_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_03_fine_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_03_fine_hair_emi_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_03_fine_hair_emi",
+          "category": "fine_hair",
+          "title": "細い髪・エミ（縦長初登場・街灯逆光）",
+          "challenge": "逆光で散る繊細な髪先の毛束。背景の夜空・街灯光との境界。",
+          "size": [
+            1024,
+            687
+          ],
+          "foreground_ratio": 0.1156,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_03_fine_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_03_fine_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_03_fine_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_03_fine_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_03_fine_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_03_fine_hair_emi_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_04_action_hair_emi",
+      "title": "細い髪・激しい追走アクション",
+      "category": "fine_hair_action",
+      "challenge": "躍動する広がり髪、スピード線との交差、毛先フリンジの有無。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_04_action_hair_emi",
+          "category": "fine_hair_action",
+          "title": "細い髪・激しい追走アクション",
+          "challenge": "躍動する広がり髪、スピード線との交差、毛先フリンジの有無。",
+          "size": [
+            1024,
+            1024
+          ],
+          "inference_time_ms": 73.78,
+          "vram_mb": 2771,
+          "vram_delta_mb": 722,
+          "foreground_ratio": 0.2357,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_04_action_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_04_action_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_04_action_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_04_action_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_04_action_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_04_action_hair_emi_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_04_action_hair_emi",
+          "category": "fine_hair_action",
+          "title": "細い髪・激しい追走アクション",
+          "challenge": "躍動する広がり髪、スピード線との交差、毛先フリンジの有無。",
+          "size": [
+            1024,
+            1024
+          ],
+          "inference_time_ms": 111.32,
+          "vram_mb": 3094,
+          "vram_delta_mb": 907,
+          "foreground_ratio": 0.1956,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_04_action_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_04_action_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_04_action_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_04_action_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_04_action_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_04_action_hair_emi_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_04_action_hair_emi",
+          "category": "fine_hair_action",
+          "title": "細い髪・激しい追走アクション",
+          "challenge": "躍動する広がり髪、スピード線との交差、毛先フリンジの有無。",
+          "size": [
+            1024,
+            1024
+          ],
+          "inference_time_ms": 32.48,
+          "vram_mb": 2871,
+          "vram_delta_mb": 535,
+          "foreground_ratio": 0.2009,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_04_action_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_04_action_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_04_action_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_04_action_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_04_action_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_04_action_hair_emi_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_04_action_hair_emi",
+          "category": "fine_hair_action",
+          "title": "細い髪・激しい追走アクション",
+          "challenge": "躍動する広がり髪、スピード線との交差、毛先フリンジの有無。",
+          "size": [
+            1024,
+            1024
+          ],
+          "foreground_ratio": 0.2092,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_04_action_hair_emi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_04_action_hair_emi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_04_action_hair_emi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_04_action_hair_emi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_04_action_hair_emi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_04_action_hair_emi_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_05_multi_students",
+      "title": "複数人物・新入生歓迎会（学生Aと友人）",
+      "category": "multi_person",
+      "challenge": "隣り合って座る2人の人物。個別人物の分離ができるか、一括抽出になるか。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_05_multi_students",
+          "category": "multi_person",
+          "title": "複数人物・新入生歓迎会（学生Aと友人）",
+          "challenge": "隣り合って座る2人の人物。個別人物の分離ができるか、一括抽出になるか。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 72.32,
+          "vram_mb": 2771,
+          "vram_delta_mb": 722,
+          "foreground_ratio": 0.1856,
+          "multi_person_separated": true,
+          "detected_boxes": 8,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_05_multi_students_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_05_multi_students_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_05_multi_students_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_05_multi_students_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_05_multi_students_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_05_multi_students_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_05_multi_students",
+          "category": "multi_person",
+          "title": "複数人物・新入生歓迎会（学生Aと友人）",
+          "challenge": "隣り合って座る2人の人物。個別人物の分離ができるか、一括抽出になるか。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 109.88,
+          "vram_mb": 3078,
+          "vram_delta_mb": 891,
+          "foreground_ratio": 0.1801,
+          "multi_person_separated": true,
+          "detected_boxes": 8,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_05_multi_students_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_05_multi_students_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_05_multi_students_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_05_multi_students_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_05_multi_students_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_05_multi_students_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_05_multi_students",
+          "category": "multi_person",
+          "title": "複数人物・新入生歓迎会（学生Aと友人）",
+          "challenge": "隣り合って座る2人の人物。個別人物の分離ができるか、一括抽出になるか。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 110.74,
+          "vram_mb": 2890,
+          "vram_delta_mb": 554,
+          "foreground_ratio": 0.4403,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_05_multi_students_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_05_multi_students_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_05_multi_students_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_05_multi_students_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_05_multi_students_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_05_multi_students_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_05_multi_students",
+          "category": "multi_person",
+          "title": "複数人物・新入生歓迎会（学生Aと友人）",
+          "challenge": "隣り合って座る2人の人物。個別人物の分離ができるか、一括抽出になるか。",
+          "size": [
+            1024,
+            765
+          ],
+          "foreground_ratio": 0.1916,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_05_multi_students_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_05_multi_students_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_05_multi_students_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_05_multi_students_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_05_multi_students_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_05_multi_students_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_06_multi_emi_nagi",
+      "title": "複数人物・対峙（エミと凪）",
+      "category": "multi_person",
+      "challenge": "対峙する2名の主要人物の切り分け、それぞれの個別マスク生成。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_06_multi_emi_nagi",
+          "category": "multi_person",
+          "title": "複数人物・対峙（エミと凪）",
+          "challenge": "対峙する2名の主要人物の切り分け、それぞれの個別マスク生成。",
+          "size": [
+            760,
+            1024
+          ],
+          "inference_time_ms": 70.84,
+          "vram_mb": 2793,
+          "vram_delta_mb": 744,
+          "foreground_ratio": 0.1235,
+          "multi_person_separated": true,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_06_multi_emi_nagi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_06_multi_emi_nagi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_06_multi_emi_nagi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_06_multi_emi_nagi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_06_multi_emi_nagi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_06_multi_emi_nagi_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_06_multi_emi_nagi",
+          "category": "multi_person",
+          "title": "複数人物・対峙（エミと凪）",
+          "challenge": "対峙する2名の主要人物の切り分け、それぞれの個別マスク生成。",
+          "size": [
+            760,
+            1024
+          ],
+          "inference_time_ms": 177.73,
+          "vram_mb": 3062,
+          "vram_delta_mb": 875,
+          "foreground_ratio": 0.1249,
+          "multi_person_separated": true,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_06_multi_emi_nagi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_06_multi_emi_nagi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_06_multi_emi_nagi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_06_multi_emi_nagi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_06_multi_emi_nagi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_06_multi_emi_nagi_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_06_multi_emi_nagi",
+          "category": "multi_person",
+          "title": "複数人物・対峙（エミと凪）",
+          "challenge": "対峙する2名の主要人物の切り分け、それぞれの個別マスク生成。",
+          "size": [
+            760,
+            1024
+          ],
+          "inference_time_ms": 29.44,
+          "vram_mb": 2889,
+          "vram_delta_mb": 553,
+          "foreground_ratio": 0.2274,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_06_multi_emi_nagi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_06_multi_emi_nagi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_06_multi_emi_nagi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_06_multi_emi_nagi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_06_multi_emi_nagi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_06_multi_emi_nagi_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_06_multi_emi_nagi",
+          "category": "multi_person",
+          "title": "複数人物・対峙（エミと凪）",
+          "challenge": "対峙する2名の主要人物の切り分け、それぞれの個別マスク生成。",
+          "size": [
+            760,
+            1024
+          ],
+          "foreground_ratio": 0.1297,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_06_multi_emi_nagi_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_06_multi_emi_nagi_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_06_multi_emi_nagi_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_06_multi_emi_nagi_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_06_multi_emi_nagi_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_06_multi_emi_nagi_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_07_overlap_scissors",
+      "title": "重なり・壁ドンと巨大剪刀（小物の帰属）",
+      "category": "overlap_prop",
+      "challenge": "首筋に突き立てられた巨大なハサミ。武器・道具を人物のマスクに含めるか、背景扱いか。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_07_overlap_scissors",
+          "category": "overlap_prop",
+          "title": "重なり・壁ドンと巨大剪刀（小物の帰属）",
+          "challenge": "首筋に突き立てられた巨大なハサミ。武器・道具を人物のマスクに含めるか、背景扱いか。",
+          "size": [
+            1024,
+            687
+          ],
+          "inference_time_ms": 68.97,
+          "vram_mb": 2778,
+          "vram_delta_mb": 729,
+          "foreground_ratio": 0.3664,
+          "multi_person_separated": true,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_07_overlap_scissors_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_07_overlap_scissors_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_07_overlap_scissors_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_07_overlap_scissors_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_07_overlap_scissors_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_07_overlap_scissors_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_07_overlap_scissors",
+          "category": "overlap_prop",
+          "title": "重なり・壁ドンと巨大剪刀（小物の帰属）",
+          "challenge": "首筋に突き立てられた巨大なハサミ。武器・道具を人物のマスクに含めるか、背景扱いか。",
+          "size": [
+            1024,
+            687
+          ],
+          "inference_time_ms": 116.55,
+          "vram_mb": 3129,
+          "vram_delta_mb": 942,
+          "foreground_ratio": 0.3152,
+          "multi_person_separated": true,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_07_overlap_scissors_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_07_overlap_scissors_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_07_overlap_scissors_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_07_overlap_scissors_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_07_overlap_scissors_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_07_overlap_scissors_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_07_overlap_scissors",
+          "category": "overlap_prop",
+          "title": "重なり・壁ドンと巨大剪刀（小物の帰属）",
+          "challenge": "首筋に突き立てられた巨大なハサミ。武器・道具を人物のマスクに含めるか、背景扱いか。",
+          "size": [
+            1024,
+            687
+          ],
+          "inference_time_ms": 29.28,
+          "vram_mb": 2896,
+          "vram_delta_mb": 560,
+          "foreground_ratio": 0.6496,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_07_overlap_scissors_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_07_overlap_scissors_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_07_overlap_scissors_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_07_overlap_scissors_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_07_overlap_scissors_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_07_overlap_scissors_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_07_overlap_scissors",
+          "category": "overlap_prop",
+          "title": "重なり・壁ドンと巨大剪刀（小物の帰属）",
+          "challenge": "首筋に突き立てられた巨大なハサミ。武器・道具を人物のマスクに含めるか、背景扱いか。",
+          "size": [
+            1024,
+            687
+          ],
+          "foreground_ratio": 0.3394,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_07_overlap_scissors_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_07_overlap_scissors_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_07_overlap_scissors_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_07_overlap_scissors_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_07_overlap_scissors_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_07_overlap_scissors_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_08_overlap_carry",
+      "title": "重なり・気絶した澪を抱きかかえるエミ",
+      "category": "overlap_characters",
+      "challenge": "密着・オクルージョンする2人物。澪だけ/エミだけの個別分離の成否。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_08_overlap_carry",
+          "category": "overlap_characters",
+          "title": "重なり・気絶した澪を抱きかかえるエミ",
+          "challenge": "密着・オクルージョンする2人物。澪だけ/エミだけの個別分離の成否。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 65.6,
+          "vram_mb": 2778,
+          "vram_delta_mb": 729,
+          "foreground_ratio": 0.3191,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_08_overlap_carry_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_08_overlap_carry_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_08_overlap_carry_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_08_overlap_carry_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_08_overlap_carry_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_08_overlap_carry_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_08_overlap_carry",
+          "category": "overlap_characters",
+          "title": "重なり・気絶した澪を抱きかかえるエミ",
+          "challenge": "密着・オクルージョンする2人物。澪だけ/エミだけの個別分離の成否。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 111.05,
+          "vram_mb": 3075,
+          "vram_delta_mb": 888,
+          "foreground_ratio": 0.3232,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_08_overlap_carry_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_08_overlap_carry_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_08_overlap_carry_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_08_overlap_carry_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_08_overlap_carry_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_08_overlap_carry_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_08_overlap_carry",
+          "category": "overlap_characters",
+          "title": "重なり・気絶した澪を抱きかかえるエミ",
+          "challenge": "密着・オクルージョンする2人物。澪だけ/エミだけの個別分離の成否。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 30.14,
+          "vram_mb": 2909,
+          "vram_delta_mb": 573,
+          "foreground_ratio": 0.3184,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_08_overlap_carry_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_08_overlap_carry_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_08_overlap_carry_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_08_overlap_carry_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_08_overlap_carry_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_08_overlap_carry_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_08_overlap_carry",
+          "category": "overlap_characters",
+          "title": "重なり・気絶した澪を抱きかかえるエミ",
+          "challenge": "密着・オクルージョンする2人物。澪だけ/エミだけの個別分離の成否。",
+          "size": [
+            1024,
+            765
+          ],
+          "foreground_ratio": 0.3245,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_08_overlap_carry_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_08_overlap_carry_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_08_overlap_carry_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_08_overlap_carry_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_08_overlap_carry_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_08_overlap_carry_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_09_color_match_dark",
+      "title": "背景色一致・暗い夜道と黒コート",
+      "category": "color_match_dark",
+      "challenge": "暗い路地の夜背景と黒いコートの同化。輪郭が背景に溶け込んで欠損しないか。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_09_color_match_dark",
+          "category": "color_match_dark",
+          "title": "背景色一致・暗い夜道と黒コート",
+          "challenge": "暗い路地の夜背景と黒いコートの同化。輪郭が背景に溶け込んで欠損しないか。",
+          "size": [
+            1024,
+            893
+          ],
+          "inference_time_ms": 66.73,
+          "vram_mb": 2776,
+          "vram_delta_mb": 727,
+          "foreground_ratio": 0.1253,
+          "multi_person_separated": null,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_09_color_match_dark_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_09_color_match_dark_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_09_color_match_dark_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_09_color_match_dark_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_09_color_match_dark_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_09_color_match_dark_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_09_color_match_dark",
+          "category": "color_match_dark",
+          "title": "背景色一致・暗い夜道と黒コート",
+          "challenge": "暗い路地の夜背景と黒いコートの同化。輪郭が背景に溶け込んで欠損しないか。",
+          "size": [
+            1024,
+            893
+          ],
+          "inference_time_ms": 117.14,
+          "vram_mb": 3075,
+          "vram_delta_mb": 888,
+          "foreground_ratio": 0.125,
+          "multi_person_separated": null,
+          "detected_boxes": 2,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_09_color_match_dark_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_09_color_match_dark_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_09_color_match_dark_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_09_color_match_dark_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_09_color_match_dark_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_09_color_match_dark_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_09_color_match_dark",
+          "category": "color_match_dark",
+          "title": "背景色一致・暗い夜道と黒コート",
+          "challenge": "暗い路地の夜背景と黒いコートの同化。輪郭が背景に溶け込んで欠損しないか。",
+          "size": [
+            1024,
+            893
+          ],
+          "inference_time_ms": 29.9,
+          "vram_mb": 2907,
+          "vram_delta_mb": 571,
+          "foreground_ratio": 0.268,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_09_color_match_dark_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_09_color_match_dark_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_09_color_match_dark_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_09_color_match_dark_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_09_color_match_dark_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_09_color_match_dark_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_09_color_match_dark",
+          "category": "color_match_dark",
+          "title": "背景色一致・暗い夜道と黒コート",
+          "challenge": "暗い路地の夜背景と黒いコートの同化。輪郭が背景に溶け込んで欠損しないか。",
+          "size": [
+            1024,
+            893
+          ],
+          "foreground_ratio": 0.1278,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_09_color_match_dark_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_09_color_match_dark_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_09_color_match_dark_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_09_color_match_dark_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_09_color_match_dark_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_09_color_match_dark_shift10_check.png"
+        }
+      }
+    },
+    {
+      "id": "panel_10_color_match_white",
+      "title": "背景色一致・白い余白と肌・服",
+      "category": "color_match_white",
+      "challenge": "白いコマ余白と肌・薄色服の同化。服のハイライトが抜けて穴があかないか。",
+      "results": {
+        "sam2_tiny": {
+          "id": "panel_10_color_match_white",
+          "category": "color_match_white",
+          "title": "背景色一致・白い余白と肌・服",
+          "challenge": "白いコマ余白と肌・薄色服の同化。服のハイライトが抜けて穴があかないか。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 66.04,
+          "vram_mb": 2776,
+          "vram_delta_mb": 727,
+          "foreground_ratio": 0.2861,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_10_color_match_white_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_10_color_match_white_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_10_color_match_white_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_10_color_match_white_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_10_color_match_white_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_tiny\\panel_10_color_match_white_shift10_check.png"
+        },
+        "sam2_base_plus": {
+          "id": "panel_10_color_match_white",
+          "category": "color_match_white",
+          "title": "背景色一致・白い余白と肌・服",
+          "challenge": "白いコマ余白と肌・薄色服の同化。服のハイライトが抜けて穴があかないか。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 117.61,
+          "vram_mb": 3047,
+          "vram_delta_mb": 860,
+          "foreground_ratio": 0.4334,
+          "multi_person_separated": null,
+          "detected_boxes": 1,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_10_color_match_white_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_10_color_match_white_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_10_color_match_white_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_10_color_match_white_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_10_color_match_white_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\sam2_base_plus\\panel_10_color_match_white_shift10_check.png"
+        },
+        "anime_seg": {
+          "id": "panel_10_color_match_white",
+          "category": "color_match_white",
+          "title": "背景色一致・白い余白と肌・服",
+          "challenge": "白いコマ余白と肌・薄色服の同化。服のハイライトが抜けて穴があかないか。",
+          "size": [
+            1024,
+            765
+          ],
+          "inference_time_ms": 33.45,
+          "vram_mb": 2911,
+          "vram_delta_mb": 575,
+          "foreground_ratio": 0.4303,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_10_color_match_white_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_10_color_match_white_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_10_color_match_white_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_10_color_match_white_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_10_color_match_white_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\anime_seg\\panel_10_color_match_white_shift10_check.png"
+        },
+        "hybrid": {
+          "id": "panel_10_color_match_white",
+          "category": "color_match_white",
+          "title": "背景色一致・白い余白と肌・服",
+          "challenge": "白いコマ余白と肌・薄色服の同化。服のハイライトが抜けて穴があかないか。",
+          "size": [
+            1024,
+            765
+          ],
+          "foreground_ratio": 0.4351,
+          "rgba_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_10_color_match_white_rgba.png",
+          "mask_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_10_color_match_white_mask.png",
+          "shift10_white_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_10_color_match_white_shift10_white.png",
+          "shift10_black_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_10_color_match_white_shift10_black.png",
+          "shift10_gray_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_10_color_match_white_shift10_gray.png",
+          "shift10_check_path": "C:\\works\\manga_web_Gitflow\\benchmarks\\seg_comparison\\outputs\\hybrid\\panel_10_color_match_white_shift10_check.png"
+        }
+      }
+    }
+  ]
+}

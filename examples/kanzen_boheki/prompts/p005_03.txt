@@ -1,0 +1,29 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+自警団＆トオル（ツーショット）：
+自警団：Japanese young man, round glasses, hands pressed together in pious prayer, serene ecstatic smile, holy tone aura
+トオル：Japanese young man, messy dark hair, slumped posture, dead tired eyes scrolling phone
+clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+自警団：hands joined in reverent prayer, blissful glowing smile as if in paradise
+トオル：dry blank stare, mechanically flicking index finger on screen, totally disillusioned
+カメラ：ミディアムショット（2人のコントラスト）
+演出：自警団「これぞ誰も傷つかない理想郷……！」に対し、トオル「会話が一切成立してないだろ」。
+追加指示：Split contrast composition: blissful praying otaku on one side, dead-eyed bored young man on the other side, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+split background: warm glowing screentone behind jikeidan, dark muted shadow behind toru
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：「存在を確認」「合掌」のみのTL（構図：SNSタイムラインの整然とした画面。すべての投稿が全く同じ長さ、同じ記号的配置で並んでいる。）
+次のコマ：数か月後、コンビニの立ち読み（quiet everyday calm, casual neutral look）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

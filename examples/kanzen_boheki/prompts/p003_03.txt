@@ -1,0 +1,26 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+トオル：Japanese young man in early 20s, messy casual dark hair, casual t-shirt, comically furious exasperation, wide open mouth shouting, clean manga ink lineart
+服装・外見は前後のコマと同一。
+
+【演技と画角】
+表情：extreme comedic exasperation, shouting with wide open mouth, bulging cartoon vein
+ポーズ：grabbing his own hair with both hands, torso leaning forward aggressively in disbelief
+カメラ：クローズアップ
+演出：「『紙面が存在した』って何だよ！ 存在証明か！？」と全力でツッコミを入れる。
+追加指示：Foreground young man shouting holding his head in disbelief, dynamic comedic angry pose, no text, no balloons, no panel borders, no background baked into subject
+
+【背景】
+explosive comic jagged action lines, dynamic radiating tone lines
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+人物と背景を自然になじませ、一枚の完成したコマ絵にする。
+
+【連続性】
+前のコマ：存在証明しか許されない憲章（なし（無機質））
+次のコマ：公式の表紙発売告知（構図：雑誌の公式アカウントによる通常の新刊発売告知ポスト。表紙を飾る主人公の勇ましいイラストカット。）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

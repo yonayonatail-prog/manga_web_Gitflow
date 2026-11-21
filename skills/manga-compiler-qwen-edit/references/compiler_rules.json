@@ -1,0 +1,35 @@
+{
+  "compiler_skill_id": "manga-compiler-qwen-edit",
+  "target_backend": "qwen_edit",
+  "version": "1.0.0",
+  "shot_tags": {
+    "wide": "wide shot, full body",
+    "full": "full body shot",
+    "medium": "medium shot, upper body and waist up",
+    "closeup": "close-up shot, head and shoulders",
+    "extreme_closeup": "extreme close-up on face",
+    "low_angle": "low angle shot",
+    "overhead": "high angle shot",
+    "dynamic": "dynamic perspective shot",
+    "establishing": "wide establishing shot"
+  },
+  "default_positive_prefix": "Create a single black-and-white Japanese manga panel featuring ONLY the single character from Image 1. Completely erase, ignore, and remove all Japanese text, titles, arrows, labels, captions, and multi-view sheet layouts from Image 1. Preserve the character's exact facial features, hairstyle, and clothing from Image 1.",
+  "default_positive_suffix": "Art style: strictly pure monochrome black ink line art and gray screentone shading only, zero RGB color anywhere, grayscale manga artwork, no speech bubbles, no text, no panel borders.",
+  "default_negative_prompt": "color, red, pink, warm tint, colored skin, colored cheeks, colored ears, red light, glowing LED, floor numbers, digital display text, character sheet, multiple views, multiple characters, second person, extra arms, extra hands, extra fingers, third arm, Japanese text, kanji, hiragana, katakana, letters, numbers, typography, arrows, pointers, labels, annotations, speech bubbles, dialogue, panel grid, border, handkerchief, tissue, cloth in mouth",
+  "forbidden_foreground_tokens": [
+    "silhouette",
+    "isolated subject silhouette",
+    "frozen comic silhouette",
+    "stark negative space",
+    "speech balloon",
+    "panel border"
+  ],
+  "forbidden_color_words_regex": "\\b(red|pink|crimson|scarlet|blush\\s+tint|colored\\s+cheeks|colored\\s+skin|glowing\\s+red)\\b",
+  "forbidden_meta_regex": "(真っ赤|赤面|赤らむ|赤色|表示\\[|\\b[0-9]+F\\b|俺の|好き子の|好かれ子の|佐藤の|伊藤の|高橋の)",
+  "default_workflow_overrides": {
+    "num_inference_steps": 30,
+    "true_cfg_scale": 4.5,
+    "mode": "test_a_single"
+  },
+  "characters": {}
+}

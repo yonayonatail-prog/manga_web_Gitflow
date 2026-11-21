@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "title": "WORLD.psd",
   "subtitle": "第2話「俺は俺だと思っていた」",
   "page_size": {
@@ -7,7 +7,7 @@
     "height": 1120
   },
   "style": {
-    "visual": "Japanese monochrome cinematic horror-comedy manga, bold expressive ink lineart, controlled screen tones, stark negative space, subtle selective crimson accents for horror props; absolutely no lettering, UI text, speech balloons, or panel borders baked into generated imagery",
+    "visual": "現代日本のシネマティックなホラーコメディ・モノクロ漫画。強弱のある鋭いペン主線と抑えたスクリーントーン、深い陰影のコントラストを基調とし、朝の柔らかな日常光と恐怖・狂気・過去回想の暗い影の落差を際立たせる作風（恐怖小道具や重要な違和感にのみ限定的な深紅アクセントを用いる）。",
     "text": {
       "font_size": 16,
       "line_height": 1.3,
@@ -18,77 +18,77 @@
     {
       "id": "mio",
       "name": "久遠 澪",
-      "prompt": "18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "久遠 澪（18歳・大学1年生男性）。自然な黒髪ショート、寮のカジュアルなTシャツ姿に寝起きの少し跳ねた寝癖。不安や困惑が滲みやすい豊かな表情。"
     },
     {
       "id": "emi",
       "name": "咲間 エミ",
-      "prompt": "Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "咲間 エミ（若い日本人女性・第2話ではマスクなし）。肩までの黒髪、口角の両端にうっすらと縫合痕の細い傷跡が残る柔らかな微笑み、落ち着いた部屋着・私服。無邪気で一途なヤンデレの空気感。"
     },
     {
       "id": "newscaster",
       "name": "ニュースキャスター",
-      "prompt": "Japanese TV news anchor in neat business suit sitting at studio desk, serious expression, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "ニュースキャスター（日本人）。きちんとしたビジネススーツを着て報道スタジオのデスクに座り、真剣な表情で原稿を読む。"
     },
     {
       "id": "victim_office",
       "name": "会社員（48）",
-      "prompt": "48-year-old Japanese salaryman in suit, disheveled tie, pale shaken face, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "会社員（48歳・日本人男性）。スーツ姿でネクタイが少し乱れ、恐怖に血の気を引かせて青ざめた顔。"
     },
     {
       "id": "victim_student",
       "name": "大学生（18）",
-      "prompt": "18-year-old Japanese male college student in casual clothes, traumatized pale face covering mouth with hand, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "大学生（18歳・日本人男性）。カジュアルな私服姿。恐怖の記憶に吐き気を催すように青ざめ、片手で口元を覆っている。"
     },
     {
       "id": "victim_couple_girl",
       "name": "高校生カップル（彼女）",
-      "prompt": "Japanese high school girl in blazer school uniform, arms crossed with irritated pout, boyfriend nervously shrinking beside her, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "高校生カップル・彼女（日本人女子高生）。ブレザー制服姿で腕を組み不機嫌に膨れっ面。隣には気まずそうに萎縮した彼氏。"
     },
     {
       "id": "mio_child",
       "name": "久遠 澪（幼少期・小学生）",
-      "prompt": "Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "久遠 澪（幼少期・5歳／小学生・10歳）。5歳時は母の手作りワッペンが縫い付けられた幼稚園スモック、10歳時はサッカーユニフォーム姿。真っ直ぐで誇らしげな自信に満ちた目。"
     },
     {
       "id": "mio_teen",
       "name": "久遠 澪（中高生時代）",
-      "prompt": "Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "久遠 澪（中高生時代・15〜17歳）。きちんと着こなした学生服姿。周囲を見下す冷ややかな目元が、次第に張り詰めた孤独と緊張を帯びていく。"
     },
     {
       "id": "relative",
       "name": "親戚",
-      "prompt": "Friendly middle-aged Japanese relative in casual home clothes, clapping warmly with proud smile, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "親戚（中年日本人）。気さくな普段着の室内着姿。優しく誇らしげな笑顔で拍手している。"
     },
     {
       "id": "mom",
       "name": "澪の母",
-      "prompt": "Warm Japanese mother in her early 40s wearing apron over everyday clothes, gentle proud smile, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "澪の母（40代前半の日本人女性）。普段着の上にエプロン姿。息子に信頼と誇りを向ける柔らかな笑顔。"
     },
     {
       "id": "friend_a",
       "name": "友人A",
-      "prompt": "Japanese schoolboy classmate in soccer jersey or high school uniform, friendly hesitant face, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "友人A（同級生の男子）。サッカーユニフォームまたは高校制服姿。人の良さそうな少し戸惑った表情。"
     },
     {
       "id": "friend_b",
       "name": "友人B",
-      "prompt": "Playful Japanese high school boy in uniform, teasing grin turning abruptly awkward, clean manga ink lineart, no text, no balloons, no baked background"
+      "prompt": "友人B（お調子者の男子高校生）。学生服姿。からかうような軽い笑顔から、急に場が凍りついて気まずくなる。"
     },
     {
       "id": "system",
       "name": "画面表示／SNS",
-      "prompt": "Non-character abstract screen frame or messaging UI layout without readable glyphs, no text, no balloons, no panel borders"
+      "prompt": "登場人物ではない抽象的なモニター画面・SNSメッセージUI枠表現（枠線・レイアウトのみで、読める文字や数字は含めない）。"
     },
     {
       "id": "narrator",
       "name": "ナレーション／テロップ",
-      "prompt": "Non-character abstract atmospheric vignette without people or readable lettering, no text, no balloons, no panel borders"
+      "prompt": "登場人物や読める文字を含まない、回想・心情の余白や暗部演出フレーム。"
     },
     {
       "id": "unknown",
       "name": "情景・小物",
-      "prompt": "Non-character environmental or prop foreground illustration only, no people, no text, no balloons, no panel borders"
+      "prompt": "人物を含まない、モニター画面・書類・情景・小道具単体の描写対象。"
     }
   ],
   "scenes": [
@@ -140,9 +140,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "snuggled close on pillow beside sleeping mio under morning blanket, resting cheek near his shoulder",
-            "expression": "blissful loving morning smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, snuggled close on pillow beside sleeping mio under morning blanket, resting cheek near his shoulder, blissful loving morning smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "朝の布団の中でぐっすり眠る澪のすぐ隣、同じ枕元にぴたりと寄り添い、彼の肩近くに頬を寄せて覗き込む",
+            "expression": "幸せに満ち溢れた穏やかな愛情と、朝の甘い微笑み",
+            "prompt": "第1話の恐怖から一転した朝の日常ラブコメ風の導入。寄り添う距離の近さと無防備な寝顔の対比",
             "seed": 82100,
             "model": "workflow_default",
             "width": 1024,
@@ -171,7 +171,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "sunlit simple university dorm room bed and pillow, soft morning window curtains, no people, no text, no balloons"
+            "prompt": "朝の光が柔らかに差し込む質素なワンルーム学生寮のベッドと枕元、薄い窓カーテン越しの日差し"
           },
           "effects": [],
           "manual_override": false,
@@ -225,9 +225,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "propping chin in palm gazing down tenderly at sleeping mio face",
-            "expression": "fond slightly wistful smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), closeup shot, propping chin in palm gazing down tenderly at sleeping mio face, fond slightly wistful smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "枕元に肘をついて手のひらに顎を乗せ、眠り続ける澪の寝顔を愛おしそうに上から覗き込む顔アップ",
+            "expression": "優しさとわずかな懐かしさが入り混じる、穏やかで一途な微笑み",
+            "prompt": "前の容姿（ジョージ）との違いを噛み締めながらも受け入れている危うい愛情表現を寄りで捉える",
             "seed": 82101,
             "model": "workflow_default",
             "width": 1024,
@@ -256,7 +256,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "soft morning pillow shadows, no people, no text, no balloons"
+            "prompt": "朝日が落ちる柔らかな白い枕の皺と陰影"
           },
           "effects": [
             {
@@ -305,9 +305,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "holding smartphone aloft taking cheerful peace-sign two-shot selfie beside deeply sleeping mio",
-            "expression": "playful winking selfie smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, holding smartphone aloft taking cheerful peace-sign two-shot selfie beside deeply sleeping mio, playful winking selfie smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "熟睡中の澪のすぐ横でスマートフォンを高く掲げ、片手でピースサインを作って楽しげにツーショット自撮りを撮る",
+            "expression": "おどけて可愛くウィンクする、無邪気で明るい自撮り笑顔",
+            "prompt": "昭和の怪異でありながらスマホ自撮りを使いこなす無邪気なギャップと、ぐっすり眠り続ける澪との温度差",
             "seed": 82102,
             "model": "workflow_default",
             "width": 1024,
@@ -336,7 +336,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "bright morning dorm room bed, soft camera flash glow, no people, no text, no balloons"
+            "prompt": "朝の明るい光とスマートフォンの柔らかなカメラフラッシュが差し込む学生寮ベッド周り"
           },
           "effects": [],
           "manual_override": false,
@@ -403,9 +403,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "setting phone down and hugging sleeping mio tightly to chest, eyes half-lidded",
-            "expression": "sweet smile with dark possessive gleam",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), closeup shot, setting phone down and hugging sleeping mio tightly to chest, eyes half-lidded, sweet smile with dark possessive gleam, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "スマホを横に置き、眠る澪の身体を胸元へぎゅっと強く抱き寄せて目を細める顔アップ",
+            "expression": "甘い笑みを浮かべながらも、目の奥に決して離さない暗い執着の光が宿る",
+            "prompt": "「今度は絶対に死なせない」という台詞に呼応し、急に重いトーンへ沈む緩急のクローズアップ",
             "seed": 82103,
             "model": "workflow_default",
             "width": 1024,
@@ -434,7 +434,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dimmer shadow beneath bedsheet fold, no people, no text, no balloons"
+            "prompt": "掛け布団の皺の奥に落ちるやや暗めの陰影"
           },
           "effects": [
             {
@@ -503,9 +503,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "turning head drowsily on pillow, half-open droopy eyes and snorting faintly in sleep",
-            "expression": "dopey half-asleep grimace",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, turning head drowsily on pillow, half-open droopy eyes and snorting faintly in sleep, dopey half-asleep grimace, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "枕の上で眠そうに少し顔を背け、半開きの眠たげな目のまま小さく「んごっ」と鼻を鳴らす寝顔アップ",
+            "expression": "緊迫感を一撃で台無しにする、間の抜けた無自覚な寝ぼけ顔",
+            "prompt": "直前の重い空気を情けない寝言・鼻鳴らし一発でコミカルに崩すクローズアップ",
             "seed": 82104,
             "model": "workflow_default",
             "width": 768,
@@ -534,7 +534,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "white pillow crease, no people, no text, no balloons"
+            "prompt": "白い枕カバーの柔らかな皺のみ"
           },
           "effects": [],
           "manual_override": false,
@@ -573,9 +573,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "clasping both hands against blushing cheeks, thrilled as if mio answered",
-            "expression": "overjoyed shojo-like sparkle smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, clasping both hands against blushing cheeks, thrilled as if mio answered, overjoyed shojo-like sparkle smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "寝言をお返事だと勝手に思い込み、頬をほんのり赤らめて両手で嬉しそうに頬を包む",
+            "expression": "少女漫画のようにキラキラと目を輝かせ、有頂天になって喜ぶ純真な笑顔",
+            "prompt": "まるで話が噛み合っていないエミの浮かぶような浮かれぶりを強調し、次ページのホラー速報との落差を最大化",
             "seed": 82105,
             "model": "workflow_default",
             "width": 768,
@@ -604,7 +604,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "warm sparkling screentone bubbles, no people, no text, no balloons"
+            "prompt": "明るく浮かれた雰囲気を表す温かいキラキラとした装飾トーン"
           },
           "effects": [
             {
@@ -660,9 +660,9 @@
           "visual": {
             "character": "newscaster",
             "shot": "medium",
-            "pose": "sitting upright at TV news desk reading breaking report from cue papers",
-            "expression": "grave solemn expression",
-            "prompt": "Foreground subject only (Japanese TV news anchor in neat business suit sitting at studio desk, serious expression, clean manga ink lineart), medium shot, sitting upright at TV news desk reading breaking report from cue papers, grave solemn expression, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "ニューススタジオのデスクに背筋を伸ばして座り、手元の速報原稿を見ながら深刻な面持ちで報道を読み上げる（寮のテレビ画面内）",
+            "expression": "連続襲撃事件の深刻さを伝える、引き締まった真面目な表情",
+            "prompt": "現実社会へ拡散した事件の重大さを伝える、学生寮のテレビモニター越しニュース映像表現",
             "seed": 82200,
             "model": "workflow_default",
             "width": 1024,
@@ -691,7 +691,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "television studio news backdrop framed by small dorm room TV bezel, no readable text, no people, no balloons"
+            "prompt": "学生寮の小さなテレビモニターの枠で縁取られた、テレビニューススタジオ背景（※読めるテロップ文字は描かない）"
           },
           "effects": [],
           "manual_override": false,
@@ -725,9 +725,9 @@
           "visual": {
             "character": "unknown",
             "shot": "wide",
-            "pose": "4-panel split security camera monitor grid showing eerie white-masked women standing at urban stations and alleys",
-            "expression": "uncanny still surveillance figures",
-            "prompt": "4-panel split security camera monitor grid showing eerie white-masked women standing at urban stations and alleys, uncanny still surveillance figures, clean Japanese monochrome manga ink lineart, no people, no text, no readable letters, no balloons, no panel borders, no baked background",
+            "pose": "4分割の防犯カメラモニター画面レイアウト。駅前・地下道・住宅街・コンビニ前の夜の映像それぞれに、白い衛生マスクの女性が静かに佇んでいる",
+            "expression": "カメラ越しに微動だにせず立つ、不気味で無機質な監視映像の佇まい",
+            "prompt": "都内複数地点に同時に出現した白マスク怪異の異常性を、4分割監視カメラ映像だけで端的に見せる",
             "seed": 82201,
             "model": "workflow_default",
             "width": 1024,
@@ -756,7 +756,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "four-way CCTV monitor grid showing train station, underpass, convenience store front, and street at night, no readable words, no balloons"
+            "prompt": "4分割された夜の駅前・地下道・住宅街通り・コンビニ前の監視カメラ映像グリッド（※文字は入れない）"
           },
           "effects": [
             {
@@ -800,9 +800,9 @@
           "visual": {
             "character": "victim_office",
             "shot": "medium",
-            "pose": "holding trembling hands out beside both cheeks to demonstrate wide split mouth in street interview",
-            "expression": "pale terrified expression",
-            "prompt": "Foreground subject only (48-year-old Japanese salaryman in suit, disheveled tie, pale shaken face, clean manga ink lineart), medium shot, holding trembling hands out beside both cheeks to demonstrate wide split mouth in street interview, pale terrified expression, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "街頭インタビューカメラの前で、震える両手を自分の頬の両脇へ広げて「口がこんなに裂けていて…」と身振りで示す",
+            "expression": "思い出した恐怖で顔面蒼白になり、怯えきった生々しい恐怖の表情",
+            "prompt": "一般人の目撃証言を通じた生々しいリアリティのある恐怖描写（テレビ画面枠内）",
             "seed": 82202,
             "model": "workflow_default",
             "width": 1024,
@@ -831,7 +831,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "daytime Tokyo street news interview backdrop inside TV frame, no readable text, no people, no balloons"
+            "prompt": "テレビインタビュー枠内の昼間の東京の街角"
           },
           "effects": [],
           "manual_override": false,
@@ -870,9 +870,9 @@
           "visual": {
             "character": "victim_student",
             "shot": "medium",
-            "pose": "pressing trembling hand over mouth and turning gaze downward away from camera mic",
-            "expression": "nauseous pale trauma",
-            "prompt": "Foreground subject only (18-year-old Japanese male college student in casual clothes, traumatized pale face covering mouth with hand, clean manga ink lineart), medium shot, pressing trembling hand over mouth and turning gaze downward away from camera mic, nauseous pale trauma, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "震える手で口元を押さえ、トラウマを思い出して耐えきれずにカメラのマイクから視線を下へ逸らす",
+            "expression": "吐き気とフラッシュバックで青ざめ、言葉を続けるのが限界な生々しい心的外傷の顔",
+            "prompt": "主人公と同年代の大学生被害者を見せることで、昨夜の異常性の恐ろしさを際立たせる",
             "seed": 82203,
             "model": "workflow_default",
             "width": 1024,
@@ -901,7 +901,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "daytime campus street TV interview framing, no readable text, no people, no balloons"
+            "prompt": "テレビインタビュー枠内の昼間の大学周辺街路"
           },
           "effects": [],
           "manual_override": false,
@@ -940,9 +940,9 @@
           "visual": {
             "character": "victim_couple_girl",
             "shot": "medium",
-            "pose": "crossing arms indignantly glaring toward camera while nervous boyfriend shrinks beside her",
-            "expression": "annoyed jealous scowl",
-            "prompt": "Foreground subject only (Japanese high school girl in blazer school uniform, arms crossed with irritated pout, boyfriend nervously shrinking beside her, clean manga ink lineart), medium shot, crossing arms indignantly glaring toward camera while nervous boyfriend shrinks beside her, annoyed jealous scowl, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "カメラに向かって腕を組み不機嫌そうに睨み、隣の彼氏がビクビクと縮こまっている街頭インタビューカット",
+            "expression": "怪異への恐怖より彼氏の浮気疑いに腹を立てて睨む、怒り・嫉妬混じりの膨れっ面",
+            "prompt": "緊迫した被害証言の最後にカップルの修羅場を挟み、本作らしいブラックコメディの緩急をつける",
             "seed": 82204,
             "model": "workflow_default",
             "width": 768,
@@ -971,7 +971,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "busy shopping street TV interview backdrop, no readable text, no people, no balloons"
+            "prompt": "テレビインタビュー枠内の賑やかな昼間の商店街"
           },
           "effects": [],
           "manual_override": false,
@@ -1010,9 +1010,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "clicking TV remote with one hand to black out screen while leaning directly over waking mio on bed, hair draping over him",
-            "expression": "sultry affectionate smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, clicking TV remote with one hand to black out screen while leaning directly over waking mio on bed, hair draping over him, sultry affectionate smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "片手でテレビリモコンを押してニュース画面を真っ黒に消し、同時にベッドで目覚めかけた澪の上へ覆いかぶさって長い黒髪が垂れかかる",
+            "expression": "艶やかで甘く、有無を言わさぬ親密さを帯びた微笑み",
+            "prompt": "外の事件映像を遮断し、「事後ではないのに事後っぽい密着状態」を作ってめくり後の笑いへ繋ぐ引きカット",
             "seed": 82205,
             "model": "workflow_default",
             "width": 640,
@@ -1041,7 +1041,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "morning dorm room beside dark powered-off television, no people, no text, no balloons"
+            "prompt": "電源が切れて真っ暗になったテレビの傍らの、朝の静かな学生寮の一室"
           },
           "effects": [
             {
@@ -1089,9 +1089,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "straddling blanket leaning closely over mio chest in suggestive morning-after posture while mio freezes bright red",
-            "expression": "soft teasing intimate smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, straddling blanket leaning closely over mio chest in suggestive morning-after posture while mio freezes bright red, soft teasing intimate smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "朝の布団にまたがるようにして澪の胸元近くまで身を乗り出し、甘い声で囁きかける（下の澪は真っ赤になって硬直している）",
+            "expression": "からかうように優しく、親密な距離を楽しむ柔らかな微笑み",
+            "prompt": "昭和のブラウン管テレビの思い出話を交えつつ、見た目だけは完全に事後ラブコメの構図をやり切る",
             "seed": 82300,
             "model": "workflow_default",
             "width": 1024,
@@ -1120,7 +1120,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "sunlit dorm bedsheets, warm intimate screentone, no people, no text, no balloons"
+            "prompt": "朝日が差し込む学生寮の布団シーツと温かい柔らかなトーン"
           },
           "effects": [
             {
@@ -1169,9 +1169,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "blinking rapidly then freezing motionless in deadpan blank stare",
-            "expression": "utterly blank deadpan face",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, blinking rapidly then freezing motionless in deadpan blank stare, utterly blank deadpan face, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "何度か瞬きを繰り返したあと、急に動きを完全に止めて真顔のまま見返す顔クローズアップ",
+            "expression": "感情が綺麗に抜け落ちて冷え切った、一切の迷いがない虚無の真顔",
+            "prompt": "甘いムードを一言「……誰？」で真っ二つに叩き斬る白い余白の対比クローズアップ",
             "seed": 82301,
             "model": "workflow_default",
             "width": 768,
@@ -1253,9 +1253,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "pouting adorably and pressing chest firmly forward against mio torso while mio arches back panicking",
-            "expression": "spoiled pouting smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, pouting adorably and pressing chest firmly forward against mio torso while mio arches back panicking, spoiled pouting smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "可愛らしく頬を膨らませながら、反り返って慌てる澪の胸元へ自分の胸をぐいっと押し付ける密着ポーズ",
+            "expression": "「またそんな意地悪言って」と甘えて拗ねた可愛らしい微笑み",
+            "prompt": "第1話でも弱点だった澪の煩悩を無自覚に突きまくる至近距離ラブコメ攻め",
             "seed": 82302,
             "model": "workflow_default",
             "width": 1024,
@@ -1284,7 +1284,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "rumpled dorm bedsheet background, no people, no text, no balloons"
+            "prompt": "乱れた学生寮のベッドシーツ背景"
           },
           "effects": [],
           "manual_override": false,
@@ -1336,9 +1336,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "avoiding eye contact nervously toward bottom-right, waving hands awkwardly in sweaty flustered laugh",
-            "expression": "sweaty flustered awkward grin",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), medium shot, avoiding eye contact nervously toward bottom-right, waving hands awkwardly in sweaty flustered laugh, sweaty flustered awkward grin, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "寮の壁際へ追い詰められ、右下へ視線を泳がせながら両手を慌ただしく振って、冷や汗をかきつつ言い訳する",
+            "expression": "昨夜の恐怖を飲み会介抱と勘違いして照れと焦りが混ざった、情けなくも必死な愛想笑い",
+            "prompt": "命からがら逃げた昨夜の記憶が飛んでいる主人公の小市民的で情けない言い訳をコミカルに描く",
             "seed": 82303,
             "model": "workflow_default",
             "width": 768,
@@ -1367,7 +1367,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dorm room wall corner, no people, no text, no balloons"
+            "prompt": "ワンルーム学生寮の部屋の壁際コーナー"
           },
           "effects": [],
           "manual_override": false,
@@ -1406,9 +1406,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "pulling blanket up to chin, peeking sideways with half-hopeful half-terrified expression",
-            "expression": "blushing anxious side-glance",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, pulling blanket up to chin, peeking sideways with half-hopeful half-terrified expression, blushing anxious side-glance, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "顎まで布団を引き上げて頬を染め、期待と警戒が半々の様子で横目からちらりと相手を窺う顔アップ",
+            "expression": "頬を赤らめつつ変な勘繰りをしてしまい、ソワソワと落ち着かない横目の表情",
+            "prompt": "勘違いが最高潮に膨らんだところで、次ページの真実宣告へ叩き落とす落差の溜めカット",
             "seed": 82304,
             "model": "workflow_default",
             "width": 768,
@@ -1437,7 +1437,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "rumpled morning pillow, no people, no text, no balloons"
+            "prompt": "シワの寄った朝の枕元"
           },
           "effects": [],
           "manual_override": false,
@@ -1483,9 +1483,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "placing both hands gently on mio shoulders and gazing intently into his eyes",
-            "expression": "earnest unwavering conviction",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, placing both hands gently on mio shoulders and gazing intently into his eyes, earnest unwavering conviction, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "澪の両肩にそっと両手を置き、迷いのない真っ直ぐな視線で目を見つめ返すミディアムショット",
+            "expression": "昨日見た魂の記録を揺るぎなく信じ切っている、真剣で曇りのない確信の瞳",
+            "prompt": "冗談ではなく純粋な本気であることが伝わり、空気の温度を切り替え始める一コマ",
             "seed": 82400,
             "model": "workflow_default",
             "width": 768,
@@ -1514,7 +1514,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "morning sunlit dorm bedroom, no people, no text, no balloons"
+            "prompt": "朝の光が差し込む学生寮の寝室"
           },
           "effects": [],
           "manual_override": false,
@@ -1553,9 +1553,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "blush fading abruptly, eyebrows knitting slightly at unfamiliar name",
-            "expression": "serious puzzled frown",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, blush fading abruptly, eyebrows knitting slightly at unfamiliar name, serious puzzled frown, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "顔の赤みがサーッと一瞬で引き、聞き慣れない名前の響きに微かに眉をひそめる顔クローズアップ",
+            "expression": "ラブコメの浮かれ気分が一瞬で冷め、違和感に引っかかる真面目で険しい表情",
+            "prompt": "白い余白の中で感情が一気にシリアスな自己疑問へ切り替わる転換アップ",
             "seed": 82401,
             "model": "workflow_default",
             "width": 768,
@@ -1622,9 +1622,9 @@
           "visual": {
             "character": "emi",
             "shot": "medium",
-            "pose": "wrapping arms happily around mio neck with bright naive smile while mio arms drop stiffly",
-            "expression": "cheerful carefree affection",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), medium shot, wrapping arms happily around mio neck with bright naive smile while mio arms drop stiffly, cheerful carefree affection, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "明るく無邪気な笑顔で澪の首に腕を回して抱きつく（対照的に澪の両腕は力なくダランと下がり硬直している位置関係）",
+            "expression": "相手を傷つけるつもりが微塵もない、屈託なく明るい純粋な愛情の笑顔",
+            "prompt": "悪気のない「生まれ変わり」宣告が、特別でありたかった澪の逆鱗に無自覚で触れる瞬間",
             "seed": 82402,
             "model": "workflow_default",
             "width": 768,
@@ -1653,7 +1653,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "bright dorm window light, no people, no text, no balloons"
+            "prompt": "窓から差し込む明るい朝の光"
           },
           "effects": [],
           "manual_override": false,
@@ -1692,9 +1692,9 @@
           "visual": {
             "character": "mio",
             "shot": "extreme_closeup",
-            "pose": "pupils shrinking in cold shock over emi shoulder, dark shadow sweeping across face",
-            "expression": "hollow shaken dread",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), extreme_closeup shot, pupils shrinking in cold shock over emi shoulder, dark shadow sweeping across face, hollow shaken dread, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "エミの肩越しに正面を見つめたまま瞳孔が小さく縮み、顔半分に暗い影が差していく目元中心の超クローズアップ",
+            "expression": "足元が崩れるような空虚さと、静かに広がる不穏な恐怖・動揺の瞳",
+            "prompt": "「俺が、誰かの（代わり）？」という問いが突き刺さり、次ページの過去回想へ直結させる引きアップ",
             "seed": 82403,
             "model": "workflow_default",
             "width": 768,
@@ -1723,7 +1723,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "darkening screentone shadow engulfing frame, no people, no text, no balloons"
+            "prompt": "画面全体をじわじわと浸食していく暗いスクリーントーンの影"
           },
           "effects": [
             {
@@ -1838,9 +1838,9 @@
           "visual": {
             "character": "mio_child",
             "shot": "medium",
-            "pose": "5-year-old boy in kindergarten smock covered with mother's handmade sewn patches, holding up 4 fingers proudly as relative claps",
-            "expression": "beaming triumphant pride",
-            "prompt": "Foreground subject only (Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart), medium shot, 5-year-old boy in kindergarten smock covered with mother's handmade sewn patches, holding up 4 fingers proudly as relative claps, beaming triumphant pride, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "母の手作りワッペンがたくさん縫い付けられた幼稚園スモックを着た5歳の澪が、誇らしげに指を4本立てて見せ、隣で親戚が嬉しそうに拍手している",
+            "expression": "大人の期待を一身に浴びて輝く、無邪気で得意げな満面の自信顔",
+            "prompt": "手作りワッペンの細やかな愛情と、幼児期から特別扱いされて育った原風景を温かく描く回想コマ",
             "seed": 82500,
             "model": "workflow_default",
             "width": 1024,
@@ -1869,7 +1869,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "warm traditional Japanese living room flashback tone, no people, no text, no balloons"
+            "prompt": "温かい雰囲気が満ちた昔の実家の居間（回想トーン）"
           },
           "effects": [
             {
@@ -1938,9 +1938,9 @@
           "visual": {
             "character": "mio_child",
             "shot": "wide",
-            "pose": "young boy surrounded by awards, art prizes, and applauding family silhouettes",
-            "expression": "radiant effortless confidence",
-            "prompt": "Foreground subject only (Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart), wide shot, young boy surrounded by awards, art prizes, and applauding family silhouettes, radiant effortless confidence, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "数々の賞状や絵画コンクールの表彰盾、拍手する家族や大人たちの温かい人影に囲まれて立つ幼少期の澪（ワイド構図）",
+            "expression": "何でも褒められ満たされた、澄んで自信に満ち溢れた無敵の笑顔",
+            "prompt": "「全部得意だった。全部褒められた」という幼児期の全能感を一気に束ねて見せる回想ショット",
             "seed": 82501,
             "model": "workflow_default",
             "width": 1024,
@@ -1969,7 +1969,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "soft bright nostalgic memory haze, no people, no text, no balloons"
+            "prompt": "淡く明るい回想の光と柔らかなグラデーション"
           },
           "effects": [
             {
@@ -2013,9 +2013,9 @@
           "visual": {
             "character": "mio_child",
             "shot": "full_body",
-            "pose": "10-year-old boy kicking decisive soccer goal with triumphant smirk while teammates cheer behind",
-            "expression": "cocky triumphant grin",
-            "prompt": "Foreground subject only (Young Japanese boy (age 5 in kindergarten smock with handmade sewn patches, or age 10 in soccer jersey), bright proud confident eyes, clean manga ink lineart), full_body shot, 10-year-old boy kicking decisive soccer goal with triumphant smirk while teammates cheer behind, cocky triumphant grin, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "サッカーユニフォーム姿の10歳の澪が、背後で同級生たちが歓声を上げる中、力強く右足を振り抜いて見事なシュートを決める全身アクション",
+            "expression": "自信とわずかな傲慢さが混ざり始めた、得意げでニヤリとした勝者の笑み",
+            "prompt": "勉強だけでなく運動でも主役だった万能期と、少しずつ増長していく子供時代の変化を描く",
             "seed": 82502,
             "model": "workflow_default",
             "width": 1024,
@@ -2044,7 +2044,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "afternoon school soccer pitch with goal net, motion lines, no people, no text, no balloons"
+            "prompt": "放課後の夕方、学校の校庭サッカーピッチとゴールネット、動きを強調するアクション線"
           },
           "effects": [
             {
@@ -2126,9 +2126,9 @@
           "visual": {
             "character": "mio_teen",
             "shot": "medium",
-            "pose": "15-year-old boy slinging school bag over shoulder heading out while apron-clad mother waves warmly from kitchen",
-            "expression": "bored detached teen gaze",
-            "prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), medium shot, 15-year-old boy slinging school bag over shoulder heading out while apron-clad mother waves warmly from kitchen, bored detached teen gaze, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "学生服に通学鞄を肩へ掛け玄関へ向かう15歳の澪と、台所からエプロン姿で穏やかに手を振る母親",
+            "expression": "すべてが思い通りになり過ぎて、どこか退屈そうで冷めた中高生の無関心な目つき",
+            "prompt": "恵まれた家庭環境と母の揺るぎない信頼が「自分は特別」という前提を固めていった思春期回想",
             "seed": 82503,
             "model": "workflow_default",
             "width": 1024,
@@ -2157,7 +2157,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "neat warm suburban Japanese home entryway, no people, no text, no balloons"
+            "prompt": "整った温かい郊外の実家のリビングと玄関口"
           },
           "effects": [],
           "manual_override": false,
@@ -2231,9 +2231,9 @@
           "visual": {
             "character": "unknown",
             "shot": "detail",
-            "pose": "close shot of national mock exam percentile sheet and rank bars lying casually on study desk",
-            "expression": "inanimate academic prestige",
-            "prompt": "close shot of national mock exam percentile sheet and rank bars lying casually on study desk, inanimate academic prestige, clean Japanese monochrome manga ink lineart, no people, no text, no readable letters, no balloons, no panel borders, no baked background",
+            "pose": "学習机の上に無造作に放り出された全国模試の成績スコアシートと、上位突出を示す順位グラフの接写（文字は絵に描かない）",
+            "expression": "人物なし（成績上位の圧倒的ステータスを示す静物カット）",
+            "prompt": "印字文字や数値は吹き出し層に任せ、高い順位バーと成績表の存在感だけで優越意識を視覚化",
             "seed": 82504,
             "model": "workflow_default",
             "width": 768,
@@ -2262,7 +2262,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "wooden study desk with clean exam report layout and rank chart bars without readable words or numbers, no people, no balloons"
+            "prompt": "木目の学習机と、きれいな順位チャート線・バーだけが見える模擬試験用紙（※読める文字・数字は入れない）"
           },
           "effects": [
             {
@@ -2306,9 +2306,9 @@
           "visual": {
             "character": "mio_teen",
             "shot": "closeup",
-            "pose": "leaning elbow by classroom window looking sideways over classmates with aloof superiority",
-            "expression": "cold smug detachment",
-            "prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), closeup shot, leaning elbow by classroom window looking sideways over classmates with aloof superiority, cold smug detachment, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "放課後の教室の窓辺に肘をつき、斜めの視線で他の同級生たちを静かに見下ろすクローズアップ",
+            "expression": "「俺はお前らとは違う」と信じ切った、冷たくプライドの高い優越の目つき",
+            "prompt": "逆光の中で肥大化した「特別意識」を強く刻み、次ページの崩壊と孤立へ繋ぐ引きクローズアップ",
             "seed": 82505,
             "model": "workflow_default",
             "width": 768,
@@ -2337,7 +2337,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "high school classroom backlit by afternoon window sun, no people, no text, no balloons"
+            "prompt": "午後の西日が逆光で差し込む放課後の高校教室"
           },
           "effects": [
             {
@@ -2388,9 +2388,9 @@
           "visual": {
             "character": "friend_a",
             "shot": "medium",
-            "pose": "smiling classmate reaching toward mio desk only to draw hand back awkwardly as mio snaps textbook shut",
-            "expression": "awkward strained smile",
-            "prompt": "Foreground subject only (Japanese schoolboy classmate in soccer jersey or high school uniform, friendly hesitant face, clean manga ink lineart), medium shot, smiling classmate reaching toward mio desk only to draw hand back awkwardly as mio snaps textbook shut, awkward strained smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "昼休みの教室で親切に声をかけて近づいてきた友人Aの手が、澪が教科書をパタンと閉じたことで気まずく引っ込められる",
+            "expression": "拒絶されたことに戸惑い、苦笑いで場を取り繕う友人Aの気まずい笑顔",
+            "prompt": "周囲の悪意ではなく、澪自身の壁が人間関係を遠ざけていく過程を描くミディアムショット",
             "seed": 82600,
             "model": "workflow_default",
             "width": 1024,
@@ -2419,7 +2419,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "high school classroom desks at lunch break, no people, no text, no balloons"
+            "prompt": "昼休みの高校教室の机と椅子並み"
           },
           "effects": [],
           "manual_override": false,
@@ -2458,9 +2458,9 @@
           "visual": {
             "character": "friend_b",
             "shot": "medium",
-            "pose": "joking classmate freezing mid-laugh upon meeting mio icy contemptuous glare",
-            "expression": "sudden uncomfortable freeze",
-            "prompt": "Foreground subject only (Playful Japanese high school boy in uniform, teasing grin turning abruptly awkward, clean manga ink lineart), medium shot, joking classmate freezing mid-laugh upon meeting mio icy contemptuous glare, sudden uncomfortable freeze, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "軽いノリでからかいながら笑いかけていた友人Bが、澪の氷のように冷たい一睨みを受けて言葉を詰まらせ固まる",
+            "expression": "軽口の笑顔が凍りつき、思わず気まずく表情を強張らせる友人Bの戸惑い顔",
+            "prompt": "対等な冗談すら許せない澪の過剰なプライドが決定的な断絶を生む決定的瞬間",
             "seed": 82601,
             "model": "workflow_default",
             "width": 1024,
@@ -2489,7 +2489,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "high school hallway lockers, no people, no text, no balloons"
+            "prompt": "ロッカーが並ぶ高校の廊下"
           },
           "effects": [],
           "manual_override": false,
@@ -2528,9 +2528,9 @@
           "visual": {
             "character": "mio_teen",
             "shot": "detail",
-            "pose": "hands gripping glowing smartphone in dark bedroom, chin illuminated faintly from below by blank chat UI bubbles",
-            "expression": "tense clenched jaw",
-            "prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), detail shot, hands gripping glowing smartphone in dark bedroom, chin illuminated faintly from below by blank chat UI bubbles, tense clenched jaw, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "暗い自室の中で光るスマートフォンを両手で強く握り締め、画面の下からの淡い青白い光に顎と唇が照らされる手元〜口元ディテール",
+            "expression": "屈辱と孤独に奥歯をぐっと強く噛み締める、張り詰めた緊張の顎",
+            "prompt": "SNSグループからの実質的な除外を、暗い部屋のスマートフォンの明かりだけで冷酷に演出（テキスト自体はUI吹き出し層で表現）",
             "seed": 82602,
             "model": "workflow_default",
             "width": 1024,
@@ -2559,7 +2559,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "dark bedroom shadows around glowing smartphone silhouette without baked text, no people, no balloons"
+            "prompt": "暗い寝室の影と、文字を持たない淡く光るチャット画面の照り返し"
           },
           "effects": [
             {
@@ -2663,9 +2663,9 @@
           "visual": {
             "character": "mio_teen",
             "shot": "full_body",
-            "pose": "driving right fist violently into bedroom wall in dark room, shoulders trembling",
-            "expression": "tearful humiliated rage",
-            "prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), full_body shot, driving right fist violently into bedroom wall in dark room, shoulders trembling, tearful humiliated rage, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "暗い自室の壁に向かって右拳を力いっぱい叩きつけ、肩を震わせる全身ショット",
+            "expression": "涙と屈辱、行き場のない激しい怒りで顔をくしゃくしゃに歪めた慟哭の表情",
+            "prompt": "「俺はお前らとは違う」という言葉が優越から孤独な悲鳴へ反転する第2話回想の感情的ピーク",
             "seed": 82603,
             "model": "workflow_default",
             "width": 768,
@@ -2694,7 +2694,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "cracked plaster shadow on dim bedroom wall, sharp impact focus lines, no people, no text, no balloons"
+            "prompt": "薄暗い自室の壁に走ったわずかな亀裂の影と、打撃点からの鋭い衝撃集中線"
           },
           "effects": [
             {
@@ -2756,9 +2756,9 @@
           "visual": {
             "character": "mio_teen",
             "shot": "medium",
-            "pose": "standing motionless with fist still pressed against wall, head bowed low in heavy silence",
-            "expression": "silent exhausted emptiness",
-            "prompt": "Foreground subject only (Japanese teenage boy (age 15-17) in neatly worn school uniform, aloof sharp eyes growing tense and isolated, clean manga ink lineart), medium shot, standing motionless with fist still pressed against wall, head bowed low in heavy silence, silent exhausted emptiness, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "壁に拳を押し当てたまま一切動かず、深くうなだれて完全に静まり返るミディアムショット",
+            "expression": "叫び尽くしたあと、すべてが空っぽになって力尽きた無音の虚無顔",
+            "prompt": "直前の激しい叫びのあと、効果音も台詞もない完全な無音の間を作って現在時間へ戻す",
             "seed": 82604,
             "model": "workflow_default",
             "width": 640,
@@ -2787,7 +2787,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "quiet shadowed corner of dark bedroom, no people, no text, no balloons"
+            "prompt": "暗い自室の隅の静まり返った深い影"
           },
           "effects": [
             {
@@ -2822,9 +2822,9 @@
           "visual": {
             "character": "emi",
             "shot": "closeup",
-            "pose": "gentle loving close-up back in present morning dorm room, smiling warmly without a trace of malice",
-            "expression": "tender innocent nostalgic smile",
-            "prompt": "Foreground subject only (Young Japanese woman without surgical mask, dark shoulder-length hair, feminine smile with delicate faint scar lines near mouth corners, stylish casual indoor outfit, affectionate yandere aura, clean manga ink lineart), closeup shot, gentle loving close-up back in present morning dorm room, smiling warmly without a trace of malice, tender innocent nostalgic smile, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "再び現在の朝の寮の一室。柔らかな朝光の中で、一切の悪意なく懐かしげに微笑むエミの優しい正面クローズアップ",
+            "expression": "ただ愛おしそうに昔の人を褒める、無邪気で温かく純粋な微笑み",
+            "prompt": "エミに悪意が一切ないからこそ、前世の男と比較される澪の心が最も深く抉られる残酷な対比",
             "seed": 82700,
             "model": "workflow_default",
             "width": 1024,
@@ -2853,7 +2853,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "bright morning sunlight through dorm curtains, no people, no text, no balloons"
+            "prompt": "カーテン越しに柔らかな朝の陽光が差し込む学生寮の部屋"
           },
           "effects": [
             {
@@ -2902,9 +2902,9 @@
           "visual": {
             "character": "mio",
             "shot": "closeup",
-            "pose": "silent close-up of mio eyes staring back at her, stripped of all defensiveness",
-            "expression": "hollow stunned quiet",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), closeup shot, silent close-up of mio eyes staring back at her, stripped of all defensiveness, hollow stunned quiet, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "白い光に輪郭を縁取られ、反論も防衛もできずに相手の瞳を見つめ返すだけの顔クローズアップ",
+            "expression": "張り詰めていたプライドの鎧が完全に剥がれ落ち、言葉を失って立ち尽くす空虚な驚き顔",
+            "prompt": "ずっと特別だと信じてきた男の自我が、前世の比較によって静かに崩れ落ちる無言の間",
             "seed": 82701,
             "model": "workflow_default",
             "width": 1024,
@@ -2966,9 +2966,9 @@
           "visual": {
             "character": "mio",
             "shot": "medium",
-            "pose": "sitting halfway up in bed staring blankly into quiet room space, leaving wide contemplative negative space",
-            "expression": "quiet existential emptiness",
-            "prompt": "Foreground subject only (18-year-old Japanese male university freshman, short natural dark hair, casual dorm t-shirt and messy morning bedhead, expressive anxious face, clean manga ink lineart), medium shot, sitting halfway up in bed staring blankly into quiet room space, leaving wide contemplative negative space, quiet existential emptiness, isolated subject silhouette, clean Japanese monochrome manga ink lineart, no text, no balloons, no panel borders, no baked background",
+            "pose": "朝のベッドの上に半身を起こしたまま、画面右側に広い静かな余白を残して虚空をぼんやり見つめる引きのミディアムショット",
+            "expression": "自分は何者なのかという根源的な問いに飲み込まれた、静かで空っぽな呆然顔",
+            "prompt": "第2話タイトル「俺は俺だと思っていた」と「……俺は？」のモノローグに呼応する、大きな余白を使った余韻の大ゴマ引き",
             "seed": 82702,
             "model": "workflow_default",
             "width": 1024,
@@ -2997,7 +2997,7 @@
           },
           "background": {
             "type": "image",
-            "prompt": "spacious quiet morning dorm room with ample negative space on right, soft window light, no people, no text, no balloons"
+            "prompt": "画面右側に広い余白を残した、朝の静かな学生寮の部屋と柔らかな窓光"
           },
           "effects": [
             {

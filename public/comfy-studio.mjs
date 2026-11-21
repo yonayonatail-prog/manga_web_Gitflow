@@ -41,6 +41,7 @@ export function openComfyStudio({ modal, heading, esc, options, api, notify, get
       <p id="comfy-current" class="help-text"></p>
       <div class="comfy-actions">
         <button class="small" id="comfy-preset-local">Animagine XL の設定</button>
+        <button class="small" id="comfy-preset-i2i">Animagine I2I の設定</button>
         <button class="small" id="comfy-preset-klein">FLUX.2 Klein の設定</button>
         <label class="comfy-file field"><span class="field-title">Export (API) JSON を選択</span><input type="file" id="comfy-import" accept=".json,application/json"></label>
       </div>
@@ -64,6 +65,7 @@ export function openComfyStudio({ modal, heading, esc, options, api, notify, get
       find('inherit').hidden = scope !== 'characters' || !spec;
       const sharedStage = scope === 'workflows' && ['line', 'segment'].includes(key);
       find('preset-local').textContent = sharedStage ? '同梱の設定' : 'Animagine XL の設定';
+      find('preset-i2i').hidden = sharedStage || (scope === 'workflows' && key !== 'raw');
       find('preset-klein').hidden = sharedStage;
       find('import').value = '';
       status.textContent = '';
@@ -75,13 +77,13 @@ export function openComfyStudio({ modal, heading, esc, options, api, notify, get
       await save({ mode: mode === 'comfy' ? 'mock' : 'comfy' }, '制作ビルドのモードを変更しました');
       if (content.contains(editor)) await workflowTab();
     }, status);
-    for (const name of ['local', 'klein']) {
-      find(`preset-${name}`).onclick = event => run(event.currentTarget, async () => {
+    for (const [btnSuffix, presetKey] of [['local', 'local'], ['i2i', 'animagine_i2i'], ['klein', 'klein']]) {
+      find(`preset-${btnSuffix}`).onclick = event => run(event.currentTarget, async () => {
         const selected = selector.value;
         presets ??= await api('/api/comfy/workflows');
         if (selector.value !== selected || !content.contains(editor)) return;
         const stage = target().scope === 'characters' ? 'raw' : target().key;
-        editor.value = JSON.stringify(presets[name][stage], null, 2);
+        editor.value = JSON.stringify(presets[presetKey][stage], null, 2);
         status.textContent = 'プリセットを読み込みました。割り当てを保存してください。';
       }, status);
     }

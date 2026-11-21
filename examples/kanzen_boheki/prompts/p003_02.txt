@@ -1,0 +1,24 @@
+Geminiで画像を生成してください。
+漫画の1コマとして、そのまま使える背景込みの完成画像を作ってください。
+
+【人物】
+情景・文書：no humans, official regulation bulletin board, abstract rule document with heavily redacted censor bars, clean manga ink lineart
+
+【演技と画角】
+表情：なし（無機質）
+構図：厳格な規約文書のフラットな構図。箇条書きの黒い伏字バー、チェックボックス、厳めしい公的文書のようなレイアウト。
+カメラ：ワイド・ドキュメントショット
+演出：『キャラ名・固有名詞禁止』『感情表現禁止』『本日、紙面が存在した、という事実のみ投稿可能』という異常な規約の不気味さ。
+追加指示：Abstract document with heavy black censor lines, formal warning layout, no readable text, no balloons, no panel borders
+
+【背景】
+pure white page, neat monochrome ruling lines and censored rectangular boxes
+作品全体：Japanese monochrome manga, crisp ink lineart, clean screentone, expressive characters, sharp lineart; no lettering, speech bubbles, or border lines baked into imagery
+
+【連続性】
+前のコマ：マナー憲章（第14版）の掲示（proud and confident, smug triumphant smile）
+次のコマ：存在証明か！？（extreme comedic exasperation, shouting with wide open mouth, bulging cartoon vein）
+
+【出力形式・必須】
+768×1024px。背景込み・透過不要のJPEG／JPG画像として出力する。
+台詞、文字、ルビ、吹き出し、効果音、コマ枠、ページ番号は絶対に描かない。余白に文字を書かない。

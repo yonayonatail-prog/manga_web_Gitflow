@@ -1,0 +1,74 @@
+{
+  "scene_id": "scene_verified_ep01_p01",
+  "verification": {
+    "source_verified": true,
+    "visual_verified": true,
+    "verifier_notes": "リポジトリ内実画像 examples/psd/ep1/ep01_p001_01.jpg〜03.jpg とのピクセル目視照合を完了。"
+  },
+  "source": {
+    "work_title": "Manga Gitflow Studio Ep1",
+    "author": "yonayonatail",
+    "chapter": "第1話 放課後",
+    "page_range": "1",
+    "media_type": "digital_raw"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "image_file": "examples/psd/ep1/ep01_p001_01.jpg",
+      "panels": [
+        {
+          "panel_id": "P01_01",
+          "rect_ratio": [0.0, 0.0, 1.0, 0.35],
+          "shot": "wide",
+          "angle": "eye",
+          "subjects": [
+            { "entity_id": "char_mio", "part": "上半身", "pose": "机に向かい視線を右へ", "gaze_direction": "right" }
+          ],
+          "actions_observed": [
+            "教室の窓際、夕日のトーン処理",
+            "右手でノートを押さえている"
+          ],
+          "text_elements": [
+            { "text_type": "narration", "raw_text": "放課後の教室。", "balloon_shape": "box", "speaker_visual": "none" }
+          ],
+          "composition_features": ["横長上段", "背景は教室（机・窓）"]
+        },
+        {
+          "panel_id": "P01_02",
+          "rect_ratio": [0.45, 0.35, 0.55, 0.35],
+          "shot": "closeup",
+          "angle": "low",
+          "subjects": [
+            { "entity_id": "char_mio", "part": "表情・瞳", "pose": "驚きで眉を寄せる", "gaze_direction": "towards_viewer" }
+          ],
+          "actions_observed": [
+            "瞳のハイライトが縮小",
+            "口元がわずかに開いている"
+          ],
+          "text_elements": [
+            { "text_type": "thought", "raw_text": "（足音…？ 誰か来る…？）", "balloon_shape": "thought", "speaker_visual": "char_mio" }
+          ],
+          "composition_features": ["集中線トーン", "右寄り配置"]
+        },
+        {
+          "panel_id": "P01_03",
+          "rect_ratio": [0.0, 0.35, 0.45, 0.35],
+          "shot": "detail_insert",
+          "angle": "eye",
+          "subjects": [
+            { "entity_id": "door_knob", "part": "教室のドアノブ", "pose": "ゆっくりと下へ傾いている", "gaze_direction": "unspecified" }
+          ],
+          "actions_observed": [
+            "ノブの回転角約30度下向き",
+            "微小なオノマトペ「カチャ…」"
+          ],
+          "text_elements": [
+            { "text_type": "sfx", "raw_text": "カチャ…", "balloon_shape": "none", "speaker_visual": "none" }
+          ],
+          "composition_features": ["無言コマ", "白ベタ強調"]
+        }
+      ]
+    }
+  ]
+}
