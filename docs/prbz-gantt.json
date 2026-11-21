@@ -52,9 +52,162 @@
       "errors": [
         "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
       ],
+      "generation_input_status": "ready_for_generation",
+      "generation_summary": [
+        {
+          "character": "ハル",
+          "error": null,
+          "key": "a73a3587d8bb27fcfbc2e3c74f1e40d58aec42d2aca71ce38b4f1fe5293afa3d",
+          "phase": "generating",
+          "prompt_id": "f95d8910-8c2a-4069-a70a-f8c8cce6462b"
+        }
+      ],
       "inspection_status": "invalid_assets",
       "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
       "missing": [],
+      "normalization": {
+        "alignment": "not_verified",
+        "aspect_delta": 0.0002710782719146376,
+        "assets": {
+          "p001_01_prbz.png": {
+            "bytes": 190444,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              2461,
+              4782
+            ],
+            "path": "599005b2c185c4e8faf018e83c7e3607c4aa6a43fcd43b0b67e897c4bb60f038/p001_01_prbz.png",
+            "sha256": "057ab5abafb46d44c71ad561fd4663e2cb2344ebf195abbacf081d788f86a994",
+            "source_bytes": 6934729,
+            "source_dimensions": [
+              2461,
+              4782
+            ],
+            "source_path": "p001_01_prbz.png",
+            "source_sha256": "de46251c9a32d5b6bf1e1be8f9cd4fd2ea61623380707392cc3e95e1325f1ad6",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.160503860219423,
+                0.1606022584692597
+              ]
+            }
+          },
+          "p001_01_prbz_ハル_青.png": {
+            "bytes": 143911,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              1863,
+              3621
+            ],
+            "path": "599005b2c185c4e8faf018e83c7e3607c4aa6a43fcd43b0b67e897c4bb60f038/p001_01_prbz_ハル_青.png",
+            "sha256": "610efcae55fb78890cc4dfccb936b404e4c2360f97b2db88ec2bfcd41eefc0fc",
+            "source_bytes": 1473535,
+            "source_dimensions": [
+              1863,
+              3621
+            ],
+            "source_path": "p001_01_prbz_ハル_青.png",
+            "source_sha256": "d4ba47580585985015b13a13a65d2d6ddc37edc767255cba37d40bdcfc4be9be",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.21202361782071927,
+                0.212096106048053
+              ]
+            }
+          },
+          "p001_01_prbz_ミオ_赤.png": {
+            "bytes": 137387,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              1863,
+              3621
+            ],
+            "path": "599005b2c185c4e8faf018e83c7e3607c4aa6a43fcd43b0b67e897c4bb60f038/p001_01_prbz_ミオ_赤.png",
+            "sha256": "34fd90e721e20f8ecee7c7500d8fe7596e3c2749bd51461dbbe233cc556a0cbe",
+            "source_bytes": 1320369,
+            "source_dimensions": [
+              1863,
+              3621
+            ],
+            "source_path": "p001_01_prbz_ミオ_赤.png",
+            "source_sha256": "74decc6bb5a7bcb2545f1462c32208a504f785b9bcc58b911e15eb0eae6ff35b",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.21202361782071927,
+                0.212096106048053
+              ]
+            }
+          }
+        },
+        "canvas": [
+          512,
+          768
+        ],
+        "content_box": [
+          395,
+          768
+        ],
+        "derived_bytes": 471742,
+        "key": "599005b2c185c4e8faf018e83c7e3607c4aa6a43fcd43b0b67e897c4bb60f038",
+        "notes": [
+          "uniform scale and centered padding; no crop",
+          "same canvas does not prove same camera or composition"
+        ],
+        "policy": {
+          "background": "white",
+          "canvas": [
+            512,
+            768
+          ],
+          "fit": "contain",
+          "max_aspect_delta": 0.01,
+          "orientation": "exif_transpose",
+          "resample": "LANCZOS",
+          "upscale": false,
+          "version": 1
+        },
+        "reasons": [],
+        "source_bytes": 9728633,
+        "source_fingerprint": "aedee9109212e8b2be676f5cbfddac61d6164169109e1ced35e354bf4d37a19b",
+        "status": "ready",
+        "version": 1
+      },
       "panel_id": "p001_01",
       "path": "p001_01",
       "required_count": 3,
@@ -64,7 +217,7 @@
         "p001_01_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "invalid_assets",
+      "status": "generating",
       "title": "傘は一本",
       "work": "雨の日の相合い傘"
     },
@@ -120,9 +273,153 @@
       "errors": [
         "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
       ],
+      "generation_input_status": "ready_for_generation",
       "inspection_status": "invalid_assets",
       "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
       "missing": [],
+      "normalization": {
+        "alignment": "not_verified",
+        "aspect_delta": 0.0002710782719146376,
+        "assets": {
+          "p001_02_prbz.png": {
+            "bytes": 180998,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              2461,
+              4782
+            ],
+            "path": "c70e6f3a3d28a8cbad0960b9572c15033f5a16eb32b5db56657bb371a2417349/p001_02_prbz.png",
+            "sha256": "d235a020534ce6ed1509a1bccc28f35ce64d44b2ae72eafaf21ebe8c900473ec",
+            "source_bytes": 4379329,
+            "source_dimensions": [
+              2461,
+              4782
+            ],
+            "source_path": "p001_02_prbz.png",
+            "source_sha256": "37475751b7f7738441f34f8a4aa502ac9124ef756e5fd96649ae90b596b27ced",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.160503860219423,
+                0.1606022584692597
+              ]
+            }
+          },
+          "p001_02_prbz_ハル_青.png": {
+            "bytes": 135227,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              1863,
+              3621
+            ],
+            "path": "c70e6f3a3d28a8cbad0960b9572c15033f5a16eb32b5db56657bb371a2417349/p001_02_prbz_ハル_青.png",
+            "sha256": "d180386a6929b039a9511a1bf1e4ec6a9e161025f21b2c9ac4d69425d027e4bf",
+            "source_bytes": 1260800,
+            "source_dimensions": [
+              1863,
+              3621
+            ],
+            "source_path": "p001_02_prbz_ハル_青 (1).png",
+            "source_sha256": "ed8c978143291f239df7e05ef405e8b71fa32ca75e0cc06b6fc2f6e2a4d4dccc",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.21202361782071927,
+                0.212096106048053
+              ]
+            }
+          },
+          "p001_02_prbz_ミオ_赤.png": {
+            "bytes": 167701,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              1863,
+              3621
+            ],
+            "path": "c70e6f3a3d28a8cbad0960b9572c15033f5a16eb32b5db56657bb371a2417349/p001_02_prbz_ミオ_赤.png",
+            "sha256": "e8fd3db0035f124a59545130201c0268d73efa4c486097cf04874e0961d54859",
+            "source_bytes": 1457314,
+            "source_dimensions": [
+              1863,
+              3621
+            ],
+            "source_path": "p001_02_prbz_ミオ_赤 (1).png",
+            "source_sha256": "6fbe0d4b7aeb5b1f7951d0a0a51ff9cdaa2955a81fa2a28aac49899ebb3a7a09",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.21202361782071927,
+                0.212096106048053
+              ]
+            }
+          }
+        },
+        "canvas": [
+          512,
+          768
+        ],
+        "content_box": [
+          395,
+          768
+        ],
+        "derived_bytes": 483926,
+        "key": "c70e6f3a3d28a8cbad0960b9572c15033f5a16eb32b5db56657bb371a2417349",
+        "notes": [
+          "uniform scale and centered padding; no crop",
+          "same canvas does not prove same camera or composition"
+        ],
+        "policy": {
+          "background": "white",
+          "canvas": [
+            512,
+            768
+          ],
+          "fit": "contain",
+          "max_aspect_delta": 0.01,
+          "orientation": "exif_transpose",
+          "resample": "LANCZOS",
+          "upscale": false,
+          "version": 1
+        },
+        "reasons": [],
+        "source_bytes": 7097443,
+        "source_fingerprint": "9a7798c88c8c642dbbffb246f722bcedfbcb68b2467a96d92d73bb01ade761a5",
+        "status": "ready",
+        "version": 1
+      },
       "panel_id": "p001_02",
       "path": "p001_02",
       "required_count": 3,
@@ -132,7 +429,7 @@
         "p001_02_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "invalid_assets",
+      "status": "ready_for_generation",
       "title": "こっち、入る？",
       "work": "雨の日の相合い傘"
     },
@@ -188,9 +485,153 @@
       "errors": [
         "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
       ],
+      "generation_input_status": "ready_for_generation",
       "inspection_status": "invalid_assets",
       "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
       "missing": [],
+      "normalization": {
+        "alignment": "not_verified",
+        "aspect_delta": 0.0002710782719146376,
+        "assets": {
+          "p001_03_prbz.png": {
+            "bytes": 184072,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              2461,
+              4782
+            ],
+            "path": "2ba6d01257a75b335f9561cb02304b7e6960f3fbb96845f7e86ffeadc6ddb8f8/p001_03_prbz.png",
+            "sha256": "6c326d30702dec7c9e901d0687c5a7d18cb6a959dd22b6f0fbd3d3e8d4fdd5a5",
+            "source_bytes": 4743740,
+            "source_dimensions": [
+              2461,
+              4782
+            ],
+            "source_path": "p001_03_prbz.png",
+            "source_sha256": "7edcd5ebc8d71bd8b282fde03a67f044d13a3ca0d1791bd33ee8d426c1e8cf4a",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.160503860219423,
+                0.1606022584692597
+              ]
+            }
+          },
+          "p001_03_prbz_ハル_青.png": {
+            "bytes": 188976,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              1863,
+              3621
+            ],
+            "path": "2ba6d01257a75b335f9561cb02304b7e6960f3fbb96845f7e86ffeadc6ddb8f8/p001_03_prbz_ハル_青.png",
+            "sha256": "6cc014a850cffc541ccfcda78b9a92d3d9523287c849ee53438f96b172f00d13",
+            "source_bytes": 1680173,
+            "source_dimensions": [
+              1863,
+              3621
+            ],
+            "source_path": "p001_03_prbz_ハル_青 (1).png",
+            "source_sha256": "4ca22bd394c3f5808f36e217d63f078e2070a9241e91b77947c5809cd9ee492f",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.21202361782071927,
+                0.212096106048053
+              ]
+            }
+          },
+          "p001_03_prbz_ミオ_赤.png": {
+            "bytes": 137998,
+            "dimensions": [
+              512,
+              768
+            ],
+            "exif_orientation": 1,
+            "oriented_dimensions": [
+              1863,
+              3621
+            ],
+            "path": "2ba6d01257a75b335f9561cb02304b7e6960f3fbb96845f7e86ffeadc6ddb8f8/p001_03_prbz_ミオ_赤.png",
+            "sha256": "c2e1b9b9706ed5c65a710ab8e9ae6ca2738cccd8b5be5a3333fa9d39b47156ae",
+            "source_bytes": 1214488,
+            "source_dimensions": [
+              1863,
+              3621
+            ],
+            "source_path": "p001_03_prbz_ミオ_赤 (1).png",
+            "source_sha256": "b56785a156343dd06030dfb89eeed2658b04b85f17e6f7b221a9aa900adf0308",
+            "transform": {
+              "offset": [
+                58,
+                0
+              ],
+              "resized": [
+                395,
+                768
+              ],
+              "scale_xy": [
+                0.21202361782071927,
+                0.212096106048053
+              ]
+            }
+          }
+        },
+        "canvas": [
+          512,
+          768
+        ],
+        "content_box": [
+          395,
+          768
+        ],
+        "derived_bytes": 511046,
+        "key": "2ba6d01257a75b335f9561cb02304b7e6960f3fbb96845f7e86ffeadc6ddb8f8",
+        "notes": [
+          "uniform scale and centered padding; no crop",
+          "same canvas does not prove same camera or composition"
+        ],
+        "policy": {
+          "background": "white",
+          "canvas": [
+            512,
+            768
+          ],
+          "fit": "contain",
+          "max_aspect_delta": 0.01,
+          "orientation": "exif_transpose",
+          "resample": "LANCZOS",
+          "upscale": false,
+          "version": 1
+        },
+        "reasons": [],
+        "source_bytes": 7638401,
+        "source_fingerprint": "2e768013544129085e76ffff381caf7f2668b6f3b24873d4ec9ff587e92741aa",
+        "status": "ready",
+        "version": 1
+      },
       "panel_id": "p001_03",
       "path": "p001_03",
       "required_count": 3,
@@ -200,12 +641,12 @@
         "p001_03_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "invalid_assets",
+      "status": "ready_for_generation",
       "title": "近すぎた帰り道",
       "work": "雨の日の相合い傘"
     }
   ],
-  "scanned_at": "2026-11-21T15:20:47.327100+00:00",
+  "scanned_at": "2026-11-21T16:35:35.711393+00:00",
   "version": 2,
   "warnings": []
 }
