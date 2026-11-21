@@ -6,6 +6,6 @@
 |---|---|---|---:|---|---|---|---|---|---|---|---|
 | 雨の日の相合い傘 | p001_01 | 傘は一本 | 3/3 | なし | awaiting_selection | invalid_assets | ready 512×768 | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
 | 雨の日の相合い傘 | p001_02 | こっち、入る？ | 3/3 | なし | awaiting_selection | invalid_assets | ready 512×768 | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
-| 雨の日の相合い傘 | p001_03 | 近すぎた帰り道 | 3/3 | なし | generating | invalid_assets | ready 512×768 | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
+| 雨の日の相合い傘 | p001_03 | 近すぎた帰り道 | 3/3 | なし | awaiting_selection | invalid_assets | ready 512×768 | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
 
 ※ 開始日・期限が未設定のコマは表のみ表示します。

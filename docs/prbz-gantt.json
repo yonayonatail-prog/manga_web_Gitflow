@@ -521,7 +521,7 @@
           "character": "ミオ",
           "error": null,
           "key": "85dbe8c90af48d4cd0b0169d0a697df04cef0677bac331fa5129a3d0e34ec532",
-          "phase": "generating",
+          "phase": "awaiting_selection",
           "prompt_id": "d7215d77-a798-42c5-91c7-15381730c8ec"
         }
       ],
@@ -680,12 +680,12 @@
         "p001_03_prbz_ミオ_赤.png"
       ],
       "start": null,
-      "status": "generating",
+      "status": "awaiting_selection",
       "title": "近すぎた帰り道",
       "work": "雨の日の相合い傘"
     }
   ],
-  "scanned_at": "2026-11-21T16:43:09.068963+00:00",
+  "scanned_at": "2026-11-21T16:44:31.181124+00:00",
   "version": 2,
   "warnings": []
 }
