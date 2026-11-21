@@ -1,0 +1,211 @@
+{
+  "panels": [
+    {
+      "arrived_count": 3,
+      "assets": {
+        "p001_01_prbz.png": {
+          "accepted_references": [
+            "p001_01_prbz.png"
+          ],
+          "dimensions": [
+            2461,
+            4782
+          ],
+          "references": [
+            "p001_01_prbz.png"
+          ],
+          "sha256": "de46251c9a32d5b6bf1e1be8f9cd4fd2ea61623380707392cc3e95e1325f1ad6"
+        },
+        "p001_01_prbz_ハル_青.png": {
+          "accepted_references": [
+            "p001_01_prbz_ハル_青.png"
+          ],
+          "dimensions": [
+            1863,
+            3621
+          ],
+          "references": [
+            "p001_01_prbz_ハル_青.png"
+          ],
+          "sha256": "d4ba47580585985015b13a13a65d2d6ddc37edc767255cba37d40bdcfc4be9be"
+        },
+        "p001_01_prbz_ミオ_赤.png": {
+          "accepted_references": [
+            "p001_01_prbz_ミオ_赤.png"
+          ],
+          "dimensions": [
+            1863,
+            3621
+          ],
+          "references": [
+            "p001_01_prbz_ミオ_赤.png"
+          ],
+          "sha256": "74decc6bb5a7bcb2545f1462c32208a504f785b9bcc58b911e15eb0eae6ff35b"
+        }
+      },
+      "available": [
+        "p001_01_prbz.png",
+        "p001_01_prbz_ハル_青.png",
+        "p001_01_prbz_ミオ_赤.png"
+      ],
+      "due": null,
+      "errors": [
+        "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
+      ],
+      "inspection_status": "invalid_assets",
+      "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
+      "missing": [],
+      "panel_id": "p001_01",
+      "path": "p001_01",
+      "required_count": 3,
+      "required_files": [
+        "p001_01_prbz.png",
+        "p001_01_prbz_ハル_青.png",
+        "p001_01_prbz_ミオ_赤.png"
+      ],
+      "start": null,
+      "status": "invalid_assets",
+      "title": "傘は一本",
+      "work": "雨の日の相合い傘"
+    },
+    {
+      "arrived_count": 3,
+      "assets": {
+        "p001_02_prbz.png": {
+          "accepted_references": [
+            "p001_02_prbz.png"
+          ],
+          "dimensions": [
+            2461,
+            4782
+          ],
+          "references": [
+            "p001_02_prbz.png"
+          ],
+          "sha256": "37475751b7f7738441f34f8a4aa502ac9124ef756e5fd96649ae90b596b27ced"
+        },
+        "p001_02_prbz_ハル_青.png": {
+          "accepted_references": [
+            "p001_02_prbz_ハル_青 (1).png"
+          ],
+          "dimensions": [
+            1863,
+            3621
+          ],
+          "references": [
+            "p001_02_prbz_ハル_青 (1).png"
+          ],
+          "sha256": "ed8c978143291f239df7e05ef405e8b71fa32ca75e0cc06b6fc2f6e2a4d4dccc"
+        },
+        "p001_02_prbz_ミオ_赤.png": {
+          "accepted_references": [
+            "p001_02_prbz_ミオ_赤 (1).png"
+          ],
+          "dimensions": [
+            1863,
+            3621
+          ],
+          "references": [
+            "p001_02_prbz_ミオ_赤 (1).png"
+          ],
+          "sha256": "6fbe0d4b7aeb5b1f7951d0a0a51ff9cdaa2955a81fa2a28aac49899ebb3a7a09"
+        }
+      },
+      "available": [
+        "p001_02_prbz.png",
+        "p001_02_prbz_ハル_青.png",
+        "p001_02_prbz_ミオ_赤.png"
+      ],
+      "due": null,
+      "errors": [
+        "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
+      ],
+      "inspection_status": "invalid_assets",
+      "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
+      "missing": [],
+      "panel_id": "p001_02",
+      "path": "p001_02",
+      "required_count": 3,
+      "required_files": [
+        "p001_02_prbz.png",
+        "p001_02_prbz_ハル_青.png",
+        "p001_02_prbz_ミオ_赤.png"
+      ],
+      "start": null,
+      "status": "invalid_assets",
+      "title": "こっち、入る？",
+      "work": "雨の日の相合い傘"
+    },
+    {
+      "arrived_count": 3,
+      "assets": {
+        "p001_03_prbz.png": {
+          "accepted_references": [
+            "p001_03_prbz.png"
+          ],
+          "dimensions": [
+            2461,
+            4782
+          ],
+          "references": [
+            "p001_03_prbz.png"
+          ],
+          "sha256": "7edcd5ebc8d71bd8b282fde03a67f044d13a3ca0d1791bd33ee8d426c1e8cf4a"
+        },
+        "p001_03_prbz_ハル_青.png": {
+          "accepted_references": [
+            "p001_03_prbz_ハル_青 (1).png"
+          ],
+          "dimensions": [
+            1863,
+            3621
+          ],
+          "references": [
+            "p001_03_prbz_ハル_青 (1).png"
+          ],
+          "sha256": "4ca22bd394c3f5808f36e217d63f078e2070a9241e91b77947c5809cd9ee492f"
+        },
+        "p001_03_prbz_ミオ_赤.png": {
+          "accepted_references": [
+            "p001_03_prbz_ミオ_赤 (1).png"
+          ],
+          "dimensions": [
+            1863,
+            3621
+          ],
+          "references": [
+            "p001_03_prbz_ミオ_赤 (1).png"
+          ],
+          "sha256": "b56785a156343dd06030dfb89eeed2658b04b85f17e6f7b221a9aa900adf0308"
+        }
+      },
+      "available": [
+        "p001_03_prbz.png",
+        "p001_03_prbz_ハル_青.png",
+        "p001_03_prbz_ミオ_赤.png"
+      ],
+      "due": null,
+      "errors": [
+        "canvas size mismatch: all required PNGs must have identical width/height and match canvas"
+      ],
+      "inspection_status": "invalid_assets",
+      "last_detected_at": "2026-11-21T15:19:49.604521+00:00",
+      "missing": [],
+      "panel_id": "p001_03",
+      "path": "p001_03",
+      "required_count": 3,
+      "required_files": [
+        "p001_03_prbz.png",
+        "p001_03_prbz_ハル_青.png",
+        "p001_03_prbz_ミオ_赤.png"
+      ],
+      "start": null,
+      "status": "invalid_assets",
+      "title": "近すぎた帰り道",
+      "work": "雨の日の相合い傘"
+    }
+  ],
+  "scanned_at": "2026-11-21T15:20:47.327100+00:00",
+  "version": 2,
+  "warnings": []
+}

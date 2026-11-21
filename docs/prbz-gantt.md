@@ -1,10 +1,11 @@
 # プリビズ制作進行表
 
-まだDrive同期フォルダの走査は行われていません。
+自動検収はPNG形式・解像度・キャンバスサイズまで。カメラ・構図一致は後工程で確認します。
 
-```powershell
-python tools/prbz_manager.py prepare --manifest examples/prbz-panels.json --root "<Drive同期フォルダ>/作品名/prbz依頼"
-python tools/prbz_manager.py scan --root "<Drive同期フォルダ>/作品名/prbz依頼" --output docs/prbz-gantt.md
-```
+| 作品 | コマ | 演出タイトル | 到着/必要 | 不足ファイル | 状態 | 開始予定日 | 完了予定日 | 最終検知日時 | 検収エラー |
+|---|---|---|---:|---|---|---|---|---|---|
+| 雨の日の相合い傘 | p001_01 | 傘は一本 | 3/3 | なし | invalid_assets | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
+| 雨の日の相合い傘 | p001_02 | こっち、入る？ | 3/3 | なし | invalid_assets | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
+| 雨の日の相合い傘 | p001_03 | 近すぎた帰り道 | 3/3 | なし | invalid_assets | — | — | 2026-11-21T15:19:49.604521+00:00 | canvas size mismatch: all required PNGs must have identical width/height and match canvas |
 
-予定日をmanifestに設定するとMermaidガントが生成されます。実ファイル到着状況は表に出ます。
+※ 開始日・期限が未設定のコマは表のみ表示します。
