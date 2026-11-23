@@ -1,0 +1,134 @@
+{
+  "baton_id": "ep01_baton_01a",
+  "insert_after_page_id": "page_001",
+  "pages": [
+    {
+      "id": "page_004",
+      "scene_id": "scene_02",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p004_01",
+          "staging_mode": "direction_first",
+          "coupling_mode": "separated",
+          "previs_scope": "none",
+          "interaction_type": "monologue",
+          "direction": "ベッド端に腰掛けた奈緒の冷めた横顔。真治の言葉を受け流す静かな間。",
+          "direction_note": "通常線画（normal）で感情の温度差を記号的に提示",
+          "requires_previs": false,
+          "line_style": "normal",
+          "visual": {
+            "character": "nao",
+            "shot": "medium_close",
+            "pose": "sitting on edge of bed, turning profile slightly away",
+            "expression": "calm neutral eyes, faint cold smile",
+            "prompt": "Foreground Japanese woman with loose wavy brown hair, off-shoulder cream knit dress, sitting calmly in profile with cool detached gaze, white background, clean cutout, no text, no balloons, no panel borders"
+          },
+          "layer_prompts": {
+            "nao": "Japanese woman with loose wavy brown hair, off-shoulder cream knit dress, side profile with cool detached expression, clean monochrome manga lineart, white background, clean cutout, no text, no balloons, no panel borders"
+          },
+          "background": {
+            "type": "white"
+          },
+          "dialogue": [
+            {
+              "speaker": "nao",
+              "text": "……そうだね。今だけは、ね",
+              "type": "speech",
+              "balloon_shape": "ellipse"
+            }
+          ],
+          "sfx": []
+        },
+        {
+          "id": "p004_02",
+          "staging_mode": "pose_first",
+          "coupling_mode": "separated",
+          "previs_scope": "single",
+          "interaction_type": "detail_part",
+          "direction": "決めゴマ直前の小ゴマ。プリビズの構図通りにワイシャツの襟元へ伸びる指先と口元を切り出す。",
+          "direction_note": "I2I破綻を防ぐためパーツクローズアップで構成",
+          "requires_previs": true,
+          "line_style": "normal",
+          "visual": {
+            "character": "nao",
+            "shot": "extreme_close_up",
+            "pose": "slender fingers lightly hooking open shirt collar, lips slightly parted",
+            "expression": "restrained breath, composed lips",
+            "prompt": "Close-up of Japanese woman slender fingers gently hooking unbuttoned white shirt collar, loose brown hair strand, calm lips, standard monochrome manga lineart, white background, clean cutout, no text, no balloons, no panel borders"
+          },
+          "layer_prompts": {
+            "nao": "Close-up detail of Japanese woman fingers gripping open shirt collar, subtle knit sleeve shifted, standard monochrome manga lineart, white background, clean cutout, no text, no balloons, no panel borders"
+          },
+          "background": {
+            "type": "tone"
+          },
+          "dialogue": [
+            {
+              "speaker": "nao",
+              "text": "（どこまで無防備でいられるかな）",
+              "type": "thought",
+              "balloon_shape": "thought"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "スッ…",
+              "strength": "soft",
+              "font_family": "gothic"
+            }
+          ]
+        },
+        {
+          "id": "p004_03",
+          "staging_mode": "pose_first",
+          "coupling_mode": "coupled",
+          "previs_scope": "group",
+          "interaction_type": "intimacy",
+          "direction": "3Dプリビズに従い、赤(奈緒)が青(真治)の上へ覆いかぶさり襟元を軽く掴んだまま耳元へ寄る。",
+          "direction_note": "感情ピークの大ゴマのため細密画モード（detailed）へ切替",
+          "requires_previs": true,
+          "line_style": "detailed",
+          "visual": {
+            "character": "nao",
+            "shot": "close_up",
+            "pose": "leaning over supine man while gently holding unbuttoned collar",
+            "expression": "half-closed eyes, subtle flush, restrained breath",
+            "prompt": "Two figures in close physical contact matching previs: Japanese woman leaning close over supine man, shifting weight onto one palm beside his shoulder while gripping his unbuttoned shirt collar, loose wavy brown hair falling forward, half-closed eyes, white background, clean cutout, no text, no balloons, no panel borders"
+          },
+          "layer_prompts": {
+            "nao": "Japanese woman leaning forward, loose wavy brown hair, off-shoulder cream knit dress slightly shifted, soft alluring gaze with hidden detachment, detailed monochrome manga lineart, white background, clean cutout, no text, no balloons, no panel borders",
+            "shinji": "Japanese man lying back, neat dark hair, unbuttoned white dress shirt at collar, eyes half shut in complacency, detailed monochrome manga lineart, white background, clean cutout, no text, no balloons, no panel borders"
+          },
+          "background": {
+            "type": "night",
+            "prompt": "dimly lit hotel bedroom, warm indirect bedside lamp glow, no people, no text"
+          },
+          "dialogue": [
+            {
+              "speaker": "nao",
+              "text": "……ね、もっと力抜いていいよ",
+              "type": "speech",
+              "balloon_shape": "wavy"
+            },
+            {
+              "speaker": "nao",
+              "text": "（ほら、まだ園子さんの匂いが残ってる）",
+              "type": "thought",
+              "balloon_shape": "thought"
+            }
+          ],
+          "sfx": [
+            {
+              "text": "サワ…",
+              "strength": "soft",
+              "font_family": "gothic"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_state": "真治: 仰向けのまま完全に主導権を委ねている / 奈緒: 襟を掴み耳元まで距離をゼロに詰めた状態 / 感情温度: 甘やかな没入と内面の冷めた執着の対比",
+  "applied_rule_ids": ["G4-001", "G4-003"]
+}

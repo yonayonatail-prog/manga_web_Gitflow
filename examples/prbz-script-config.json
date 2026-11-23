@@ -1,0 +1,10 @@
+{
+  "colors": { "yui": "青", "ren": "赤" },
+  "panels": {
+    "p001_01": {
+      "title": "窓辺のためらい",
+      "character_ids": ["yui"],
+      "lighting": "窓から差す夕日"
+    }
+  }
+}

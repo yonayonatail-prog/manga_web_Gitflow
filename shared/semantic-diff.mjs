@@ -251,6 +251,25 @@ export function extractExplicitDirectionNotes(master) {
           directionNote: panelNote
         });
       }
+      const panelRequest = typeof panel.direction_request === 'string' ? panel.direction_request : '';
+      if (panelRequest.trim() !== '') {
+        notes.push({
+          origin: 'human_explicit',
+          inferred: false,
+          scope: 'panel',
+          field: 'panel_direction_request',
+          pageId,
+          pageIndex,
+          panelId,
+          panelSlot,
+          dialogueId: null,
+          dialogueIndex: null,
+          speakerId: panel.visual?.character ?? null,
+          speakerName: chars.get(panel.visual?.character) ?? panel.visual?.character ?? '',
+          dialogueText: null,
+          directionNote: panelRequest
+        });
+      }
       (panel.dialogue ?? []).forEach((d, dIndex) => {
         const note = typeof d.direction_note === 'string' ? d.direction_note : '';
         if (note.trim() === '') return;
@@ -362,7 +381,7 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
         return undefined;
       };
 
-      // コマ単位の明示的な演出意図 (panel.direction_note)
+      // コマ単位の明示的な演出意図 (panel.direction_note) および追加指示 (panel.direction_request)
       const oldPanelNote = typeof oldPanel?.direction_note === 'string' ? oldPanel.direction_note : '';
       const newPanelNote = typeof newPanel.direction_note === 'string' ? newPanel.direction_note : '';
       if (newPanelNote.trim() !== '') {
@@ -386,6 +405,30 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
         };
         panelExplicitIntents.push(panelIntentRecord);
         allExplicitIntents.push(panelIntentRecord);
+      }
+      const oldPanelRequest = typeof oldPanel?.direction_request === 'string' ? oldPanel.direction_request : '';
+      const newPanelRequest = typeof newPanel.direction_request === 'string' ? newPanel.direction_request : '';
+      if (newPanelRequest.trim() !== '') {
+        const panelRequestRecord = {
+          origin: 'human_explicit',
+          inferred: false,
+          scope: 'panel',
+          field: 'panel_direction_request',
+          pageId,
+          pageIndex,
+          panelId,
+          panelSlot: newPanel.layout?.slot ?? (panelIndex + 1),
+          dialogueId: null,
+          dialogueIndex: null,
+          speakerId: newPanel.visual?.character ?? null,
+          speakerName: character,
+          dialogueText: null,
+          directionNote: newPanelRequest,
+          previousDirectionNote: oldPanelRequest.trim() ? oldPanelRequest : null,
+          changed: oldPanelRequest !== newPanelRequest
+        };
+        panelExplicitIntents.push(panelRequestRecord);
+        allExplicitIntents.push(panelRequestRecord);
       }
 
       // セリフ単位の明示的な制作意図 (direction_note) は推測情報とは独立して抽出
@@ -936,6 +979,24 @@ export function analyzeSemanticDiff(oldMaster, newMaster) {
             summary: newPanelNote.trim()
               ? `コマ演出意図メモ: 「${newPanelNote.slice(0, 40)}${newPanelNote.length > 40 ? '…' : ''}」`
               : 'コマ演出意図メモを削除'
+          });
+        }
+
+        // スマホ1_Queueからの追加・修正演出指示 (panel.direction_request)
+        if (oldPanelRequest !== newPanelRequest) {
+          diffs.push({
+            path: `pages.${pageIndex}.panels.${panelIndex}.direction_request`,
+            field: 'panel_direction_request',
+            label: 'コマ追加演出指示',
+            skillCategory: 'visual_direction',
+            origin: 'human_explicit',
+            inferred: false,
+            isExplicitIntent: true,
+            before: oldPanel.direction_request ?? null,
+            after: newPanel.direction_request ?? null,
+            summary: newPanelRequest.trim()
+              ? `追加演出指示: 「${newPanelRequest.slice(0, 40)}${newPanelRequest.length > 40 ? '…' : ''}」`
+              : '追加演出指示を削除'
           });
         }
 

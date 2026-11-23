@@ -1,0 +1,50 @@
+{
+  "scanned_at": "2026-11-21T11:12:13.917884+00:00",
+  "panels": [
+    {
+      "panel_id": "p001_01",
+      "work": "雨の日の相合い傘",
+      "status": "waiting_prbz",
+      "available": [],
+      "missing": [
+        "p001_01_prbz.png",
+        "p001_01_prbz_ハル_青.png",
+        "p001_01_prbz_ミオ_赤.png"
+      ],
+      "start": null,
+      "due": null,
+      "title": "傘は一本",
+      "path": "examples\\ame_no_kaerimichi\\prbz依頼\\p001_01"
+    },
+    {
+      "panel_id": "p001_02",
+      "work": "雨の日の相合い傘",
+      "status": "waiting_prbz",
+      "available": [],
+      "missing": [
+        "p001_02_prbz.png",
+        "p001_02_prbz_ハル_青.png",
+        "p001_02_prbz_ミオ_赤.png"
+      ],
+      "start": null,
+      "due": null,
+      "title": "こっち、入る？",
+      "path": "examples\\ame_no_kaerimichi\\prbz依頼\\p001_02"
+    },
+    {
+      "panel_id": "p001_03",
+      "work": "雨の日の相合い傘",
+      "status": "waiting_prbz",
+      "available": [],
+      "missing": [
+        "p001_03_prbz.png",
+        "p001_03_prbz_ハル_青.png",
+        "p001_03_prbz_ミオ_赤.png"
+      ],
+      "start": null,
+      "due": null,
+      "title": "近すぎた帰り道",
+      "path": "examples\\ame_no_kaerimichi\\prbz依頼\\p001_03"
+    }
+  ]
+}

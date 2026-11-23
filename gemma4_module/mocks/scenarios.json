@@ -1,0 +1,148 @@
+{
+  "suite_version": "1.1.0",
+  "description": "Deterministic QA test suite covering valid cases, Layer 2 semantic drift advisory case, and all 7 mandatory invalid categories.",
+  "scenarios": [
+    {
+      "test_id": "valid_chunk01_previs",
+      "type": "single_pair",
+      "description": "正常系1: 3Dプリビズ＋ラフ付き、3人登場、初期チャンク",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/valid/chunk01_previs_output.json",
+      "expected_pass_fail": "PASS",
+      "expected_error_codes": [],
+      "expected_layer2_statuses": ["PASS", "WARN"]
+    },
+    {
+      "test_id": "valid_chunk02_continuation",
+      "type": "single_pair",
+      "description": "正常系2: 前チャンクnext_state継承、根拠付きstate_transitions",
+      "input_path": "mocks/valid/chunk02_continuation_input.json",
+      "output_path": "mocks/valid/chunk02_continuation_output.json",
+      "expected_pass_fail": "PASS",
+      "expected_error_codes": [],
+      "expected_layer2_statuses": ["PASS", "WARN"]
+    },
+    {
+      "test_id": "valid_seq_chunk01_to_chunk02",
+      "type": "chunk_sequence",
+      "description": "正常系3: 複数チャンク間のnext_state→previous_state連結整合性",
+      "chunks": [
+        {
+          "input_path": "mocks/valid/chunk01_previs_input.json",
+          "output_path": "mocks/valid/chunk01_previs_output.json"
+        },
+        {
+          "input_path": "mocks/valid/chunk02_continuation_input.json",
+          "output_path": "mocks/valid/chunk02_continuation_output.json"
+        }
+      ],
+      "expected_pass_fail": "PASS",
+      "expected_error_codes": [],
+      "expected_layer2_statuses": ["PASS", "WARN"]
+    },
+    {
+      "test_id": "warn_chunk02_semantic_drift",
+      "type": "single_pair",
+      "description": "第2層検収系: 第1層構造はPASS、第2層LLM意味的検証が演出意図反転をWARN/FAIL検知（非確定参考）",
+      "input_path": "mocks/valid/chunk02_continuation_input.json",
+      "output_path": "mocks/valid/chunk02_semantic_warn_output.json",
+      "expected_pass_fail": "PASS",
+      "expected_error_codes": [],
+      "expected_layer2_statuses": ["WARN", "FAIL"]
+    },
+    {
+      "test_id": "invalid_01_schema_missing_fields",
+      "type": "single_pair",
+      "description": "異常系1: JSON Schema必須項目欠損（direction/i2i_prompts/next_state欠落）",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_schema_missing_field_output.json",
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_SCHEMA_OUTPUT_INVALID"]
+    },
+    {
+      "test_id": "invalid_02_id_mismatch",
+      "type": "single_pair",
+      "description": "異常系2: scene_id・panel_id・character_id不整合",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_id_mismatch_output.json",
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": [
+        "ERR_SCENE_ID_MISMATCH",
+        "ERR_PANEL_ID_MISMATCH",
+        "ERR_CHARACTER_ID_UNKNOWN"
+      ]
+    },
+    {
+      "test_id": "invalid_03_previs_constraint_violation",
+      "type": "single_pair",
+      "description": "異常系3: プリビズ指定時の人物欠落・カメラ制約違反・スロット違反・参照欠落",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_previs_violation_output.json",
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": [
+        "ERR_REQUIRED_CHARACTER_MISSING",
+        "ERR_PREVIS_CHARACTER_MISMATCH",
+        "ERR_PREVIS_CAMERA_VIOLATION",
+        "ERR_PREVIS_SLOT_VIOLATION",
+        "ERR_PREVIS_REF_MISSING"
+      ]
+    },
+    {
+      "test_id": "invalid_04_state_continuity_jump",
+      "type": "single_pair",
+      "description": "異常系4: 前チャンクnext_stateからの根拠なき衣装・位置・所持品ワープ",
+      "input_path": "mocks/valid/chunk02_continuation_input.json",
+      "output_path": "mocks/invalid/err_state_continuity_output.json",
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_STATE_UNEXPLAINED_JUMP"]
+    },
+    {
+      "test_id": "invalid_05a_truncated_output",
+      "type": "single_pair",
+      "description": "異常系5a: 出力途中切れ（トークン上限等でJSON未完了）",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_truncated_output.raw.txt",
+      "raw_output": true,
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_OUTPUT_TRUNCATED"]
+    },
+    {
+      "test_id": "invalid_05b_malformed_json",
+      "type": "single_pair",
+      "description": "異常系5b: 不正JSON（構文エラー）",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_malformed_json.raw.txt",
+      "raw_output": true,
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_JSON_SYNTAX_ERROR"]
+    },
+    {
+      "test_id": "invalid_05c_markdown_wrapped",
+      "type": "single_pair",
+      "description": "異常系5c: Markdownコードフェンス混入出力",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_markdown_wrapped.raw.txt",
+      "raw_output": true,
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_OUTPUT_MARKDOWN_WRAPPED"]
+    },
+    {
+      "test_id": "invalid_06_unapproved_rule_injection",
+      "type": "single_pair",
+      "description": "異常系6: 採用済みSkill以外（Candidate/未登録ID）のルール混入",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_unapproved_rule_output.json",
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_UNAPPROVED_RULE_INJECTION"]
+    },
+    {
+      "test_id": "invalid_07_i2i_prompt_contamination",
+      "type": "single_pair",
+      "description": "異常系7: 人物別I2I作画プロンプトへの吹き出し・コマ枠・背景混入",
+      "input_path": "mocks/valid/chunk01_previs_input.json",
+      "output_path": "mocks/invalid/err_prompt_contamination_output.json",
+      "expected_pass_fail": "FAIL",
+      "expected_error_codes": ["ERR_I2I_PROMPT_CONTAMINATION"]
+    }
+  ]
+}

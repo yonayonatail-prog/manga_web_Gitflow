@@ -95,10 +95,17 @@ export function stageInput(master,page,panel,stage,settings={}) {
   const scene=master.scenes.find(s=>s.id===page.scene_id);
   const character=master.characters.find(c=>c.id===panel.visual?.character);
   switch(stage) {
-    case 'script':return {direction:panel.direction,scene:scene?.direction};
+    case 'script': {
+      const inp = {direction:panel.direction,scene:scene?.direction};
+      if(typeof panel.direction_request==='string'&&panel.direction_request.trim()!=='')inp.direction_request=panel.direction_request.trim();
+      return inp;
+    }
     case 'visual': {
       if (panel.no_figures) return null;
       const inp = {character,shot:panel.visual.shot,pose:panel.visual.pose,expression:panel.visual.expression,prompt:panel.visual.prompt,style:master.style.visual};
+      if (typeof panel.direction_request==='string'&&panel.direction_request.trim()!=='') {
+        inp.direction_request = panel.direction_request.trim();
+      }
       if (panel.human_name_override?.visual_prompt) {
         inp.human_name_override = { visual_prompt: panel.human_name_override.visual_prompt };
       }
@@ -289,6 +296,35 @@ export function validateMaster(master) {
       validatePanelReferenceAssets(panel, required);
       identifier(panel.id);required(typeof panel.direction==='string','コマにdirectionが必要です');
       if(panel.direction_note!==undefined)required(typeof panel.direction_note==='string'&&panel.direction_note.length<=2000,'コマの演出意図（制作メモ）は2000文字以内の文字列にしてください');
+      if (panel.direction_request!==undefined)required(typeof panel.direction_request==='string'&&panel.direction_request.length<=2000,'コマの追加演出指示（direction_request）は2000文字以内の文字列にしてください');
+      if (panel.staging_mode !== undefined) required(['direction_first', 'pose_first'].includes(panel.staging_mode), `staging_mode が不正です: ${panel.staging_mode}`);
+      if (panel.coupling_mode !== undefined) required(['separated', 'coupled'].includes(panel.coupling_mode), `coupling_mode が不正です: ${panel.coupling_mode}`);
+      if (panel.previs_scope !== undefined) required(['none', 'single', 'group'].includes(panel.previs_scope), `previs_scope が不正です: ${panel.previs_scope}`);
+      if (panel.interaction_type !== undefined) required(typeof panel.interaction_type === 'string' && panel.interaction_type.trim() && panel.interaction_type.length <= 80, 'interaction_type は1〜80文字の文字列にしてください');
+      if (panel.requires_previs !== undefined) required(typeof panel.requires_previs === 'boolean', 'requires_previs はbooleanにしてください');
+      if (panel.line_style !== undefined) required(['normal', 'detailed'].includes(panel.line_style), `line_style が不正です: ${panel.line_style}`);
+      if (panel.layer_prompts !== undefined) {
+        required(panel.layer_prompts && typeof panel.layer_prompts === 'object' && !Array.isArray(panel.layer_prompts), 'layer_prompts はオブジェクトで指定してください');
+        const lpKeys = Object.keys(panel.layer_prompts);
+        required(lpKeys.length <= 20, 'layer_prompts は20件以内にしてください');
+        for (const cid of lpKeys) {
+          required(/^[a-zA-Z0-9_-]{1,80}$/.test(cid) && master.characters.some(c => c.id === cid), `layer_prompts の人物が見つかりません: ${cid}`);
+          required(typeof panel.layer_prompts[cid] === 'string' && panel.layer_prompts[cid].length <= 2000, `layer_prompts.${cid} は2000文字以内の文字列にしてください`);
+        }
+      }
+      if (panel.character_ids !== undefined) {
+        required(Array.isArray(panel.character_ids) && panel.character_ids.length <= 20, 'character_ids は20件以内の配列にしてください');
+        const seenCharIds = new Set();
+        for (const cid of panel.character_ids) {
+          required(typeof cid === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(cid), `character_ids のIDが不正です: ${cid}`);
+          required(!seenCharIds.has(cid), `character_ids に重複があります: ${cid}`);
+          seenCharIds.add(cid);
+          required(master.characters.some(c => c.id === cid), `character_ids の人物が見つかりません: ${cid}`);
+        }
+        if (panel.no_figures === true) {
+          required(panel.character_ids.length === 0, 'no_figures: true のコマに character_ids は指定できません');
+        }
+      }
 
       if (panel.human_name_override !== undefined) {
         const hno = panel.human_name_override;

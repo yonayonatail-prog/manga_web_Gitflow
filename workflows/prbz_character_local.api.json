@@ -1,0 +1,412 @@
+{
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "previs_guide.png"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "47",
+        1
+      ],
+      "text": [
+        "64",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "47",
+        1
+      ],
+      "text": "chibi, super deformed, 3d render, untextured mesh, mannequin, bald, color, colorful, multiple people, 2girls, 2boys, character sheet, reference sheet, split screen, lowres, blurry, worst quality, extra limbs, distorted face, text, watermark, speech bubble, panel border, background, speed lines, barefoot"
+    }
+  },
+  "12": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "54",
+        0
+      ],
+      "filename_prefix": "MangaGitflow/previs_raw"
+    }
+  },
+  "41": {
+    "class_type": "SeedNode",
+    "inputs": {
+      "seed": 20260904
+    }
+  },
+  "42": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1.0,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "43": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "42",
+        0
+      ]
+    }
+  },
+  "46": {
+    "class_type": "ImageResizeKJv2",
+    "inputs": {
+      "image": [
+        "57",
+        0
+      ],
+      "width": 832,
+      "height": 1152,
+      "upscale_method": "lanczos",
+      "keep_proportion": "pad_edge",
+      "pad_color": "255, 255, 255",
+      "crop_position": "center",
+      "divisible_by": 1,
+      "device": "cpu"
+    }
+  },
+  "47": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "animagine-xl-4.0-opt.safetensors"
+    }
+  },
+  "48": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-canny-sdxl.safetensors"
+    }
+  },
+  "49": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "control_net": [
+        "48",
+        0
+      ],
+      "image": [
+        "51",
+        0
+      ],
+      "vae": [
+        "47",
+        2
+      ],
+      "strength": 0.55,
+      "start_percent": 0.0,
+      "end_percent": 0.68
+    }
+  },
+  "51": {
+    "class_type": "Canny",
+    "inputs": {
+      "image": [
+        "46",
+        0
+      ],
+      "low_threshold": 0.05,
+      "high_threshold": 0.16
+    }
+  },
+  "53": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "84",
+        0
+      ],
+      "positive": [
+        "49",
+        0
+      ],
+      "negative": [
+        "49",
+        1
+      ],
+      "latent_image": [
+        "60",
+        0
+      ],
+      "seed": [
+        "41",
+        0
+      ],
+      "steps": 28,
+      "cfg": 6.0,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 1.0
+    }
+  },
+  "54": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "53",
+        0
+      ],
+      "vae": [
+        "47",
+        2
+      ]
+    }
+  },
+  "57": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "2",
+        0
+      ],
+      "source": [
+        "43",
+        0
+      ],
+      "mask": [
+        "2",
+        1
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": true
+    }
+  },
+  "58": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "face_ref.png"
+    }
+  },
+  "60": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 832,
+      "height": 1152,
+      "batch_size": 1
+    }
+  },
+  "64": {
+    "class_type": "Text Concatenate",
+    "inputs": {
+      "text_a": [
+        "67",
+        0
+      ],
+      "text_b": "",
+      "text_c": [
+        "68",
+        0
+      ],
+      "delimiter": ", ",
+      "clean_whitespace": "true"
+    }
+  },
+  "67": {
+    "class_type": "Text String",
+    "inputs": {
+      "text": "masterpiece, best quality, solo adult character, monochrome manga ink, clean lineart, white-filled silhouette, isolated foreground, simple white background"
+    }
+  },
+  "68": {
+    "class_type": "Text String",
+    "inputs": {
+      "text": ""
+    }
+  },
+  "81": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "58",
+        0
+      ],
+      "source": [
+        "43",
+        0
+      ],
+      "mask": [
+        "58",
+        1
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": true
+    }
+  },
+  "82": {
+    "class_type": "PrepImageForClipVision",
+    "inputs": {
+      "image": [
+        "81",
+        0
+      ],
+      "interpolation": "LANCZOS",
+      "crop_position": "top",
+      "sharpening": 0.1
+    }
+  },
+  "83": {
+    "class_type": "IPAdapterUnifiedLoader",
+    "inputs": {
+      "model": [
+        "47",
+        0
+      ],
+      "preset": "PLUS (high strength)"
+    }
+  },
+  "84": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "83",
+        0
+      ],
+      "ipadapter": [
+        "83",
+        1
+      ],
+      "image": [
+        "82",
+        0
+      ],
+      "weight": 0.6,
+      "weight_type": "style transfer",
+      "combine_embeds": "concat",
+      "start_at": 0.0,
+      "end_at": 0.85,
+      "embeds_scaling": "V only"
+    }
+  },
+  "90": {
+    "class_type": "ImageDesaturate+",
+    "inputs": {
+      "image": [
+        "54",
+        0
+      ],
+      "factor": 1.0,
+      "method": "luminance (Rec.709)"
+    }
+  },
+  "91": {
+    "class_type": "Image Levels Adjustment",
+    "inputs": {
+      "image": [
+        "90",
+        0
+      ],
+      "black_level": 12.0,
+      "mid_level": 125.0,
+      "white_level": 242.0
+    }
+  },
+  "92": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+    }
+  },
+  "93": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "92",
+        1
+      ],
+      "text": "person"
+    }
+  },
+  "94": {
+    "class_type": "SAM3_Detect",
+    "inputs": {
+      "model": [
+        "92",
+        0
+      ],
+      "image": [
+        "54",
+        0
+      ],
+      "conditioning": [
+        "93",
+        0
+      ],
+      "threshold": 0.35,
+      "refine_iterations": 2,
+      "individual_masks": false
+    }
+  },
+  "95": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "94",
+        0
+      ]
+    }
+  },
+  "96": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "91",
+        0
+      ],
+      "alpha": [
+        "95",
+        0
+      ]
+    }
+  },
+  "97": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "96",
+        0
+      ],
+      "filename_prefix": "MangaGitflow/previs_cut"
+    }
+  },
+  "98": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "94",
+        0
+      ]
+    }
+  },
+  "99": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "98",
+        0
+      ],
+      "filename_prefix": "MangaGitflow/previs_mask"
+    }
+  }
+}

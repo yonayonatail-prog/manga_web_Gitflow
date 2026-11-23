@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manga-gitflow.local/gemma4_module/schemas/gemma4_baton_output.schema.json",
+  "title": "Gemma 4 Lightweight Compiler-Input Output Contract (v1.2)",
+  "description": "Lightweight MangaGitFlow compiler-input JSON emitted by Gemma 4 (without geometry coordinates or fixed asset/segment fields).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "baton_id",
+    "pages"
+  ],
+  "properties": {
+    "baton_id": { "$ref": "#/$defs/id" },
+    "insert_after_page_id": {
+      "anyOf": [
+        { "$ref": "#/$defs/id" },
+        { "type": "null" }
+      ]
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/compiler_page" }
+    },
+    "next_state": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 1500 },
+        { "type": "null" }
+      ]
+    },
+    "applied_rule_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/id" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "layout_id": {
+      "enum": [
+        "3step_emphasis",
+        "3_vertical_focus",
+        "2_columns",
+        "3_columns",
+        "4_grid",
+        "2A",
+        "full",
+        "custom"
+      ]
+    },
+    "background_type": {
+      "enum": [
+        "school", "tone", "white", "night", "gradient",
+        "erase_radial", "erase_slash", "erase_hatch_35", "dot_mist", "zozo_drip",
+        "suspicious_lines", "gloomy_drip", "cloud_gauze", "menace_hatch", "eerie_lines",
+        "uneasy_mist", "noise_splatter", "mottled_grad", "watercolor_hatch_mist", "marble_swirl",
+        "black_snow", "lightning_flash", "kira_hatch",
+        "halftone_flash", "flash_only",
+        "image"
+      ]
+    },
+    "balloon_shape": {
+      "enum": [
+        "ellipse",
+        "thought",
+        "cloud",
+        "box",
+        "rounded",
+        "double_box",
+        "jagged",
+        "flash",
+        "burst",
+        "wavy",
+        "dashed",
+        "none"
+      ]
+    },
+    "compiler_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scene_id", "layout_id", "panels"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "scene_id": { "$ref": "#/$defs/id" },
+        "layout_id": { "$ref": "#/$defs/layout_id" },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/compiler_panel" }
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "layout_id": { "enum": ["3step_emphasis", "3_vertical_focus"] } } }, "then": { "properties": { "panels": { "minItems": 3, "maxItems": 3 } } } },
+        { "if": { "properties": { "layout_id": { "const": "4_grid" } } }, "then": { "properties": { "panels": { "minItems": 4, "maxItems": 4 } } } },
+        { "if": { "properties": { "layout_id": { "const": "2_columns" } } }, "then": { "properties": { "panels": { "minItems": 2, "maxItems": 2 } } } },
+        { "if": { "properties": { "layout_id": { "const": "3_columns" } } }, "then": { "properties": { "panels": { "minItems": 3, "maxItems": 3 } } } },
+        { "if": { "properties": { "layout_id": { "const": "2A" } } }, "then": { "properties": { "panels": { "minItems": 2, "maxItems": 2 } } } },
+        { "if": { "properties": { "layout_id": { "const": "full" } } }, "then": { "properties": { "panels": { "minItems": 1, "maxItems": 1 } } } }
+      ]
+    },
+    "compiler_panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "staging_mode",
+        "coupling_mode",
+        "previs_scope",
+        "interaction_type",
+        "direction",
+        "requires_previs",
+        "line_style",
+        "background",
+        "dialogue"
+      ],
+      "allOf": [
+        {
+          "if": { "properties": { "no_figures": { "const": true } }, "required": ["no_figures"] },
+          "then": {},
+          "else": { "required": ["visual", "layer_prompts"] }
+        }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "staging_mode": { "enum": ["direction_first", "pose_first"] },
+        "coupling_mode": { "enum": ["separated", "coupled"] },
+        "previs_scope": { "enum": ["none", "single", "group"] },
+        "interaction_type": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "direction": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "direction_note": { "type": "string", "maxLength": 2000 },
+        "requires_previs": { "type": "boolean" },
+        "no_figures": { "type": "boolean" },
+        "line_style": { "enum": ["normal", "detailed"] },
+        "visual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["character", "shot", "pose", "expression", "prompt"],
+          "properties": {
+            "character": { "$ref": "#/$defs/id" },
+            "shot": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "pose": { "type": "string", "minLength": 1, "maxLength": 400 },
+            "expression": { "type": "string", "minLength": 1, "maxLength": 400 },
+            "prompt": { "type": "string", "minLength": 10, "maxLength": 1200 }
+          }
+        },
+        "layer_prompts": {
+          "type": "object",
+          "maxProperties": 20,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1200
+          }
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "$ref": "#/$defs/background_type" },
+            "prompt": { "type": "string", "maxLength": 1000 }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "type": { "const": "image" } }, "required": ["type"] },
+              "then": {
+                "required": ["prompt"],
+                "properties": { "prompt": { "type": "string", "minLength": 1, "maxLength": 1000 } }
+              }
+            }
+          ]
+        },
+        "dialogue": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "text", "type", "balloon_shape"],
+            "properties": {
+              "speaker": { "$ref": "#/$defs/id" },
+              "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+              "type": { "enum": ["speech", "thought", "narration"] },
+              "balloon_shape": { "$ref": "#/$defs/balloon_shape" },
+              "direction_note": { "type": "string", "maxLength": 2000 }
+            }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "strength", "font_family"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "strength": { "enum": ["soft", "medium", "impact"] },
+              "font_family": { "enum": ["rock", "reggae", "gothic", "rampart"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

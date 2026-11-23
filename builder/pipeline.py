@@ -401,12 +401,19 @@ def inputs(master, page, panel, stage, settings, project_root=None, build_dir=No
     visual = panel.get('visual', {})
     
     if stage == 'script':
-        return {'direction': panel['direction'], 'scene': scene['direction']}
+        inp = {'direction': panel['direction'], 'scene': scene['direction']}
+        dir_req = str(panel.get('direction_request') or '').strip()
+        if dir_req:
+            inp['direction_request'] = dir_req
+        return inp
         
     if stage == 'visual':
         if panel.get('no_figures'):
             return {'skipped_no_figures': True}
         inp = {'character': next(c for c in master['characters'] if c['id'] == visual['character']), **{k: visual[k] for k in ['shot', 'pose', 'expression', 'prompt']}, 'style': master['style']['visual'], 'planner': settings.get('planner', {})}
+        dir_req = str(panel.get('direction_request') or '').strip()
+        if dir_req:
+            inp['direction_request'] = dir_req
         if panel.get('human_name_override'):
             hno = panel['human_name_override']
             inp['human_name_override'] = {

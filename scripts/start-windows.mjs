@@ -11,11 +11,22 @@ async function studioReady() {
   let response;
   try {
     response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(1500) });
-    if (response.ok && (await response.text()).includes('<title>Manga Gitflow')) return true;
+    if (!response.ok || !(await response.text()).includes('<title>Manga Gitflow')) {
+      throw new Error('Unexpected Studio page.');
+    }
   } catch {
     if (!response) return false;
+    throw new Error('Port 4173 is responding, but it is not serving Manga Gitflow Studio.');
   }
-  throw new Error('Port 4173 is responding, but it is not serving Manga Gitflow Studio.');
+  const draft = await fetch(url + '/api/draft', { redirect: 'manual', signal: AbortSignal.timeout(5000) });
+  if (draft.status === 404) {
+    throw new Error('An older Manga Gitflow Studio is still running on port 4173. Stop it with Ctrl+C in its server window, then run this batch file again.');
+  }
+  const data = await draft.json();
+  if (!draft.ok || !data || !Object.hasOwn(data, 'working_draft')) {
+    throw new Error('Manga Gitflow Studio could not load the working draft: ' + (data?.error ?? `HTTP ${draft.status}`));
+  }
+  return true;
 }
 
 function openStudio() {

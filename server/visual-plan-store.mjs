@@ -56,12 +56,25 @@ export function extractExplicitDirectionNotes(master) {
       if (typeof panel.direction_note === 'string' && panel.direction_note.trim() !== '') {
         notes.push({
           scope: 'panel',
+          field: 'panel_direction_note',
           pageIndex: pIdx,
           panelId: panel.id,
           dialogueId: null,
           speaker: panel.visual?.character ?? null,
           speakerName: null,
           directionNote: panel.direction_note.trim()
+        });
+      }
+      if (typeof panel.direction_request === 'string' && panel.direction_request.trim() !== '') {
+        notes.push({
+          scope: 'panel',
+          field: 'panel_direction_request',
+          pageIndex: pIdx,
+          panelId: panel.id,
+          dialogueId: null,
+          speaker: panel.visual?.character ?? null,
+          speakerName: null,
+          directionNote: panel.direction_request.trim()
         });
       }
       for (const d of panel.dialogue ?? []) {

@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "req_chunk02_continuation_001",
+  "scene_skeleton": {
+    "scene_id": "sc_elev_01",
+    "chunk_id": "chunk_02",
+    "episode_id": "ep_01",
+    "setting": "オフィスビルの密室エレベーター内。7階から5階へ降下中。",
+    "time_and_weather": "平日19時頃・退勤時間帯",
+    "beat_summary": "俺が日和って操作盤のボタンを押し直す隙を突き、好かれ子が自ら『今の、私！』と先制宣言して盤面をひっくり返す。",
+    "direction_intent": "好かれ子を観察者ではなく盤面を壊す能動プレイヤーとして描き、好き子と俺の想定外を一撃で突きつける。",
+    "pacing_notes": "p001_03で俺の日和りと好かれ子の一歩踏み出しを描き、p001_04で先制宣言の決めゴマを置く。",
+    "visual_style_anchor": "現代日本の商業モノクロ漫画調。鋭いGペン主線と抑えたスクリーントーン。",
+    "expected_panels": [
+      {
+        "panel_id": "p001_03",
+        "order": 1,
+        "beat_hint": "俺が日和って操作盤へ手を伸ばし、左奥から好かれ子が中央へ一歩踏み出す。",
+        "no_figures": false,
+        "required_character_ids": ["ore", "sukareko"]
+      },
+      {
+        "panel_id": "p001_04",
+        "order": 2,
+        "beat_hint": "好かれ子が明るく『今の、私！』と宣言し、俺と好き子が凍りつく。",
+        "no_figures": false,
+        "required_character_ids": ["sukareko", "ore", "sukiko"]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "ore",
+      "display_name": "俺",
+      "role": "主人公・会社員",
+      "appearance_fixed_tags": "young Japanese male office worker, short black hair, neat face, gray business suit, white dress shirt, dark necktie, employee ID lanyard around neck, wristwatch on left wrist",
+      "outfit_default": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+      "personality": "空気を読みすぎる小心者だが、好き子には良く見られたい下心と善意が同居している。",
+      "speech_style": "内心は焦り口調、表向きは丁寧な同僚口調",
+      "relationships": [
+        {
+          "target_character_id": "sukiko",
+          "relation": "片思いの同僚",
+          "call_name": "新藤さん",
+          "emotional_stance": "庇いたいが、気まずい誤解は避けたい"
+        },
+        {
+          "target_character_id": "sukareko",
+          "relation": "自分に好意を寄せる同僚",
+          "call_name": "春日さん",
+          "emotional_stance": "目線が鋭くて嘘がバレそうで警戒している"
+        }
+      ]
+    },
+    {
+      "character_id": "sukiko",
+      "display_name": "好き子",
+      "role": "ヒロインA・清楚系同僚",
+      "appearance_fixed_tags": "young Japanese female office worker, dark shoulder-length semi-long hair half-up with side hairpins, white long-sleeve blouse, black knee-length flare skirt, employee ID at waist, holding document folder",
+      "outfit_default": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+      "personality": "プライドが高く完璧主義。恥をかくことを極度に恐れる。",
+      "speech_style": "落ち着いた敬語ベース",
+      "relationships": [
+        {
+          "target_character_id": "ore",
+          "relation": "好意に気づいている同僚",
+          "call_name": "佐伯くん",
+          "emotional_stance": "絶対に今の一件だけは知られたくない"
+        },
+        {
+          "target_character_id": "sukareko",
+          "relation": "同じ職場の女性同僚",
+          "call_name": "春日さん",
+          "emotional_stance": "観察されている気配に強い警戒心を抱く"
+        }
+      ]
+    },
+    {
+      "character_id": "sukareko",
+      "display_name": "好かれ子",
+      "role": "ヒロインB・機転の利く同僚",
+      "appearance_fixed_tags": "petite young Japanese female office worker, shoulder-length short bob hair, two hairpins on left side, small hoop earrings, navy pantsuit, employee ID lanyard around neck",
+      "outfit_default": "紺のパンツスーツ、首から社員証パス",
+      "personality": "状況把握が速く能動的。二人が共犯関係になるのを黙って見過ごさない。",
+      "speech_style": "軽快だが核心を突く口調",
+      "relationships": [
+        {
+          "target_character_id": "ore",
+          "relation": "好意を寄せている先輩",
+          "call_name": "佐伯さん",
+          "emotional_stance": "二人の距離が縮まる展開を先手で崩したい"
+        },
+        {
+          "target_character_id": "sukiko",
+          "relation": "恋のライバル",
+          "call_name": "新藤さん",
+          "emotional_stance": "隙を見逃さず主導権を握ろうとしている"
+        }
+      ]
+    }
+  ],
+  "previs_assets": [],
+  "previous_state": {
+    "from_chunk_id": "chunk_01",
+    "last_panel_id": "p001_02",
+    "scene_time_marker": "エレベーター降下中・階数表示[7]",
+    "spatial_layout": "密室エレベーター内。左前方に操作盤前の俺、右奥に硬直した好き子、左奥に機会を伺う好かれ子。",
+    "characters": [
+      {
+        "character_id": "ore",
+        "position": "foreground_left",
+        "posture": "背中を向けたまま僅かに首だけ右へ傾ぐ",
+        "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+        "emotion": "緊迫と逡巡",
+        "gaze_target": "floor_indicator",
+        "props_held": []
+      },
+      {
+        "character_id": "sukiko",
+        "position": "midground_right",
+        "posture": "肩をすくめ顎を引いた硬直姿勢",
+        "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+        "emotion": "極度の羞恥と硬直",
+        "gaze_target": "floor",
+        "props_held": ["書類ファイル"]
+      },
+      {
+        "character_id": "sukareko",
+        "position": "background_left",
+        "posture": "左奥で直立・腕を軽く下ろす",
+        "outfit_state": "紺のパンツスーツ、首から社員証パス",
+        "emotion": "冷静な計算と先制準備",
+        "gaze_target": "ore",
+        "props_held": ["ショルダーバッグ"]
+      }
+    ],
+    "open_tensions": [
+      "俺が好き子を庇うか、好かれ子の視線に怯んで日和るか未確定",
+      "好かれ子が二人の共犯化を阻止する先制行動を狙っている",
+      "好き子は沈黙を保ちつつ誰が口を開くか怯えている"
+    ]
+  },
+  "skill_context": {
+    "skill_id": "gemma4_manga_director",
+    "skill_version": "1.0.0",
+    "approved_rules": [
+      {
+        "rule_id": "skill_0001",
+        "category": "dialogue",
+        "rule_body": "1つの吹き出しは原則40〜60文字以内に抑え、表情・視線・沈黙で見せられる心理を説明台詞にしない。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0002",
+        "category": "camera",
+        "rule_body": "3Dプリビズが指定されたコマではカメラショット・アングル・人物配置スロットを変更せず、演技と視線演出のみを深化させる。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0003",
+        "category": "prompt",
+        "rule_body": "人物別I2I作画プロンプトは白背景の単独キャラ前景とし、台詞・吹き出し・コマ枠・背景要素を含めない。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0004",
+        "category": "continuity",
+        "rule_body": "前チャンクのnext_stateから位置・姿勢・衣装・所持品が変化する場合は、対象コマ内で変化根拠を描写しstate_transitionsに明記する。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0005",
+        "category": "acting",
+        "rule_body": "複数人シーンでは全員に能動的な心理・視線・利害を持たせ、単なる棒立ち観察者を作らない。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      }
+    ],
+    "blocked_rule_ids": ["skill_9001_candidate", "skill_9002_rejected"]
+  }
+}

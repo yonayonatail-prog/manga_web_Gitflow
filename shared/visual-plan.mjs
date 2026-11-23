@@ -44,6 +44,10 @@ export function visualSourcePayload(master, page, panel) {
     }
   };
 
+  if (typeof panel?.direction_request === 'string' && panel.direction_request.trim() !== '') {
+    payload.direction_request = panel.direction_request.trim();
+  }
+
   if (panel?.human_name_override?.visual_prompt) {
     payload.human_name_override = { visual_prompt: panel.human_name_override.visual_prompt };
   }
@@ -64,6 +68,7 @@ export function hasJapaneseVisualIntent(master, panel) {
     if (containsJapanese(panel.visual?.pose)) return true;
     if (containsJapanese(panel.visual?.expression)) return true;
     if (containsJapanese(panel.visual?.prompt)) return true;
+    if (containsJapanese(panel.direction_request)) return true;
     if (containsJapanese(panel.human_name_override?.visual_prompt)) return true;
   }
   const bg = panel.background ?? {};

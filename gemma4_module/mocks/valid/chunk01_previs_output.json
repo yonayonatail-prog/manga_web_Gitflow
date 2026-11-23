@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_01",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001", "skill_0002", "skill_0003", "skill_0005"],
+  "panels": [
+    {
+      "panel_id": "p001_01",
+      "order": 1,
+      "previs_binding": {
+        "used": true,
+        "previs_ref_ids": [
+          "ref_p001_01_all",
+          "ref_p001_01_ore",
+          "ref_p001_01_sukiko",
+          "ref_p001_01_sukareko",
+          "ref_p001_01_rough"
+        ],
+        "camera_preserved": true,
+        "character_ids_preserved": ["ore", "sukiko", "sukareko"],
+        "vision_observation": "3Dプリビズとラフより、手前中央に扉側を向く俺、右奥に書類を抱えた好き子、左奥に斜め向きで2人を視界に収める好かれ子の三角形配置を確認。"
+      },
+      "dialogues": [],
+      "sfx": [
+        {
+          "sfx_id": "sfx_p001_01_01",
+          "text": "……ぷっ。",
+          "intensity": "subtle",
+          "placement_hint": "右奥の好き子と中央の俺の間の空白に小さく配置"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "操作パネル前の定位置で扉を見つめたまま、音の瞬間に肩だけを僅かに止める。",
+          "posture": "直立・両手を体の前で軽く組む",
+          "expression": "気が抜けた表情から一瞬だけ目を丸くして静止",
+          "gaze_target": "elevator_door",
+          "internal_psychology": "今の小さな音が誰から出たかを瞬時に察知し、振り返るべきか迷い始める。",
+          "subtext": "見ないふりをすれば済むのか、今すぐ庇うべきか計算が始まっている。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_center"
+        },
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "書類ファイルを胸元でぎゅっと抱え直したまま、全身を岩のように硬直させる。",
+          "posture": "背中を壁際に寄せて直立・肩が強張る",
+          "expression": "目を大きく見開き、呼吸を止めた硬直顔",
+          "gaze_target": "floor",
+          "internal_psychology": "密室で逃げ場がない現実に血の気が引き、誰にも気づかれない奇跡を祈っている。",
+          "subtext": "絶対に認めない、聞こえなかったことにしてほしい。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "background_right"
+        },
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "頭は動かさず視線だけを鋭く右奥の好き子と手前の俺の背中へ滑らせる。",
+          "posture": "左奥に自然体で立ち、片手をバッグのストラップに添える",
+          "expression": "静かに目を細め、状況を即座に把握した表情",
+          "gaze_target": "sukiko",
+          "internal_psychology": "音の出所と俺の動揺を同時に把握し、ここで俺が好き子を庇う展開を警戒する。",
+          "subtext": "二人だけの秘密にされたら負け。主導権を奪う一手を探している。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "background_left"
+        }
+      ],
+      "direction": {
+        "shot_type": "wide",
+        "camera_angle": "eye_level",
+        "framing_notes": "プリビズの固定カメラを維持し、3人の全身と密室空間の逃げ場のなさを1枚で提示する。",
+        "eye_line_flow": "扉方向を見つめる俺の背中 → 硬直する右奥の好き子 → 2人を横目で見渡す左奥の好かれ子へ視線が三角循環する。",
+        "staging_intent": "台詞を一切入れず、小さな効果音と3人の静止姿勢だけで異変の起点を成立させる。",
+        "lighting_mood": "蛍光灯の平坦で乾いたオフィス照明。静寂を強調するため過剰な影を落とさない。",
+        "background_direction": "エレベーター扉・階数表示[8]・操作盤・金属壁面を硬質な線画で描写（背景レイヤー専用）。",
+        "panel_pacing_role": "establish"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo young Japanese male office worker, short black hair, neat face, gray business suit, white dress shirt, dark necktie, employee ID lanyard around neck, wristwatch on left wrist, standing upright facing forward with hands loosely clasped in front, shoulders slightly tensed, eyes widened in sudden quiet realization, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "直立・両手を前で軽く組み肩が微かに強張る",
+          "expression_anchor": "驚きを押し殺して静止した目元",
+          "reference_previs_id": "ref_p001_01_ore",
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo young Japanese female office worker, dark shoulder-length semi-long hair half-up with side hairpins, white long-sleeve blouse, black knee-length flare skirt, employee ID at waist, clutching document folder tightly against chest, stiff rigid posture with raised shoulders, eyes frozen wide looking down, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "書類ファイルを胸元で強く抱え込み肩が硬直",
+          "expression_anchor": "呼吸を止めて凍りついた表情",
+          "reference_previs_id": "ref_p001_01_sukiko",
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo petite young Japanese female office worker, shoulder-length short bob hair, two hairpins on left side, small hoop earrings, navy pantsuit, employee ID lanyard around neck, standing calmly with one hand resting on bag strap, head still while glancing sharply sideways with narrowed calculating eyes, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "自然体の直立で視線だけを横へ鋭く滑らせる",
+          "expression_anchor": "状況を瞬時に見抜いた静かな細目",
+          "reference_previs_id": "ref_p001_01_sukareko",
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "p001_02",
+      "order": 2,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_p001_02_01",
+          "speaker_id": "ore",
+          "kind": "thought",
+          "text": "……今、俺が庇えばヒーローか？ いや、背後に春日さんがいる。",
+          "delivery_tone": "早口の葛藤モノローグ",
+          "balloon_hint": "thought"
+        }
+      ],
+      "sfx": [
+        {
+          "sfx_id": "sfx_p001_02_01",
+          "text": "ビクッ",
+          "intensity": "medium",
+          "placement_hint": "好き子の肩の脇"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "耳まで真っ赤に染めながら床の一点を睨み、書類ファイルを握る指先が白くなる。",
+          "posture": "肩をすくめ顎を引いた硬直姿勢",
+          "expression": "頬と耳に濃い赤面トーン、視線を床へ落として唇を噛む",
+          "gaze_target": "floor",
+          "internal_psychology": "否定すれば逆に自白になるジレンマに陥り、沈黙を貫くしかない。",
+          "subtext": "どうか誰も口を開かないでほしい。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "midground_right"
+        },
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "階数表示[7]を睨んだまま、首筋に冷や汗を浮かべて操作パネル側へ僅かに体を傾ける。",
+          "posture": "背中を向けたまま僅かに首だけ右へ傾ぐ",
+          "expression": "冷や汗を流し眉根を寄せた緊迫の横顔",
+          "gaze_target": "floor_indicator",
+          "internal_psychology": "好き子を庇う善意と、好かれ子に下心を見抜かれる恐れが0.5秒で衝突している。",
+          "subtext": "中途半端に動けば両方から軽蔑される。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_left"
+        },
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": false,
+          "action": "左奥の定位置から動かず、俺の次の行動を測っている。",
+          "posture": "左奥で直立・腕を軽く下ろす",
+          "expression": "無表情を装いつつ眼差しだけ鋭い",
+          "gaze_target": "ore",
+          "internal_psychology": "俺が庇う素振りを見せた瞬間に先手を打つ準備を完了している。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "offscreen"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium_close",
+        "camera_angle": "three_quarter",
+        "framing_notes": "手前左に俺の横顔、奥右に硬直する好き子を対比配置し、心の距離と緊張感を強調。",
+        "eye_line_flow": "俺の冷や汗の横顔 → 右奥の赤面した好き子 → 下方へ落ちる好き子の視線。",
+        "staging_intent": "好き子の沈黙と俺の内心の打算を1コマに同居させ、次チャンクの行動分岐へ繋ぐ。",
+        "lighting_mood": "わずかにコントラストを上げ、好き子の赤面トーンと俺の冷や汗を際立たせる。",
+        "background_direction": "階数表示[7]のデジタル数字と淡い緊張トーンのみ（背景レイヤー専用）。",
+        "panel_pacing_role": "tension"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, screentone blush across cheeks and ears, solo young Japanese female office worker, dark shoulder-length semi-long hair half-up with side hairpins, white long-sleeve blouse, black knee-length flare skirt, gripping document folder with tense fingers, hunched rigid shoulders, biting lip while staring intensely downward at floor, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "肩をすくめ顎を引き書類ファイルを強く握りしめる",
+          "expression_anchor": "耳まで真っ赤に赤面し唇を噛み床を睨む",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo young Japanese male office worker, short black hair, gray business suit, white dress shirt, dark necktie, employee ID lanyard around neck, three-quarter profile view, single cold sweat drop on temple, furrowed brows, rigid jaw staring tightly forward, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "操作パネル側へ僅かに傾いた緊張姿勢",
+          "expression_anchor": "こめかみに冷や汗を浮かべ眉根を寄せた緊迫顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    }
+  ],
+  "next_state": {
+    "from_chunk_id": "chunk_01",
+    "last_panel_id": "p001_02",
+    "scene_time_marker": "エレベーター降下中・階数表示[7]",
+    "spatial_layout": "密室エレベーター内。左前方に操作盤前の俺、右奥に硬直した好き子、左奥に機会を伺う好かれ子。",
+    "characters": [
+      {
+        "character_id": "ore",
+        "position": "foreground_left",
+        "posture": "背中を向けたまま僅かに首だけ右へ傾ぐ",
+        "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+        "emotion": "緊迫と逡巡",
+        "gaze_target": "floor_indicator",
+        "props_held": []
+      },
+      {
+        "character_id": "sukiko",
+        "position": "midground_right",
+        "posture": "肩をすくめ顎を引いた硬直姿勢",
+        "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+        "emotion": "極度の羞恥と硬直",
+        "gaze_target": "floor",
+        "props_held": ["書類ファイル"]
+      },
+      {
+        "character_id": "sukareko",
+        "position": "background_left",
+        "posture": "左奥で直立・腕を軽く下ろす",
+        "outfit_state": "紺のパンツスーツ、首から社員証パス",
+        "emotion": "冷静な計算と先制準備",
+        "gaze_target": "ore",
+        "props_held": ["ショルダーバッグ"]
+      }
+    ],
+    "open_tensions": [
+      "俺が好き子を庇うか、好かれ子の視線に怯んで日和るか未確定",
+      "好かれ子が二人の共犯化を阻止する先制行動を狙っている",
+      "好き子は沈黙を保ちつつ誰が口を開くか怯えている"
+    ],
+    "state_transitions": [
+      {
+        "character_id": "ore",
+        "field": "position",
+        "from_value": "foreground_center",
+        "to_value": "foreground_left",
+        "panel_id": "p001_02",
+        "reason": "カメラが操作盤寄りの3/4アングルへ寄ったことに伴う相対位置の明確化"
+      },
+      {
+        "character_id": "sukiko",
+        "field": "emotion",
+        "from_value": "硬直",
+        "to_value": "極度の羞恥と硬直",
+        "panel_id": "p001_02",
+        "reason": "沈黙が長引き耳まで赤面したため"
+      }
+    ]
+  }
+}

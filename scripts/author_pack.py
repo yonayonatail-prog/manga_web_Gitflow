@@ -44,7 +44,8 @@ def author(text):
 def main():
     parser = argparse.ArgumentParser(description='脚本から編集可能な正本JSONの初稿を作成')
     parser.add_argument('scenario')
-    parser.add_argument('--output', default='master/script.json')
+    parser.add_argument('--output', default='build/authored/master.json')
+    parser.add_argument('--allow-canonical-output', action='store_true', help='明示的に master/script.json への出力を許可する')
     parser.add_argument('--api-base', help='Optional OpenAI-compatible authoring endpoint; otherwise deterministic starter')
     parser.add_argument('--model')
     args = parser.parse_args()
@@ -60,6 +61,9 @@ def main():
         master = author(text)
     validate(master)
     output = Path(args.output)
+    canonical_master = (ROOT / 'master' / 'script.json').resolve()
+    if output.resolve() == canonical_master and not args.allow_canonical_output:
+        raise ValueError('正本 master/script.json への直接出力は禁止されています。build/authored/master.json 等に出力し、Studio の読み込み＋承認コミットで反映してください。')
     if output.exists():
         raise ValueError('既存の正本を上書きしません。別の--outputで初稿を作ってStudioへ読み込んでください。')
     write_json(output, master)

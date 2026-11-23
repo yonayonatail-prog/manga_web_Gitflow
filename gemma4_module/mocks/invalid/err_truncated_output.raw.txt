@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_01",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001"],
+  "panels": [
+    {
+      "panel_id": "p001_01",
+      "order": 1,
+      "dialogues": [
+        {
+          "dialogue_id": "d_01",
+          "speaker_id": "ore",
+          "kind": "thought",
+          "text": "途中でトークン上限に達して切れ

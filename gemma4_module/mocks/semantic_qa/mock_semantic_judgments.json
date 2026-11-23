@@ -1,0 +1,69 @@
+{
+  "description": "Model-agnostic deterministic mock judgments for Layer 2 semantic QA. Identical contract applies regardless of whether GLM or DeepSeek profile is selected.",
+  "scenarios": {
+    "valid_chunk01_previs": {
+      "status": "PASS",
+      "mock_token_usage": { "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0 },
+      "evidence": [
+        {
+          "code": "SEMANTIC_OK",
+          "severity": "info",
+          "json_path": "$.panels",
+          "criterion": "direction_intent_alignment",
+          "confidence": 0.94,
+          "summary": "3キャラクターの行動・内面心理・プリビズ構図がシーン演出意図（説明台詞なしの密室緊張）と整合している。"
+        }
+      ]
+    },
+    "valid_chunk02_continuation": {
+      "status": "PASS",
+      "mock_token_usage": { "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0 },
+      "evidence": [
+        {
+          "code": "SEMANTIC_OK",
+          "severity": "info",
+          "json_path": "$.panels[1]",
+          "criterion": "character_psychology_consistency",
+          "confidence": 0.93,
+          "summary": "好かれ子の能動的先制行動と、俺の混乱・好き子の猜疑心がキャラクター関係性および演出意図と整合している。"
+        }
+      ]
+    },
+    "valid_seq_chunk01_to_chunk02": {
+      "status": "PASS",
+      "mock_token_usage": { "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0 },
+      "evidence": [
+        {
+          "code": "SEMANTIC_OK",
+          "severity": "info",
+          "json_path": "$.next_state",
+          "criterion": "narrative_continuity",
+          "confidence": 0.95,
+          "summary": "チャンク間の状態遷移と心理エスカレーションが自然に連続している。"
+        }
+      ]
+    },
+    "warn_chunk02_semantic_drift": {
+      "status": "WARN",
+      "mock_token_usage": { "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0 },
+      "evidence": [
+        {
+          "code": "SEMANTIC_INTENT_MISMATCH",
+          "severity": "warning",
+          "json_path": "$.panels[1].character_states",
+          "criterion": "direction_intent_alignment",
+          "confidence": 0.86,
+          "summary": "演出意図は『盤面崩壊と三者の緊張激化』だが、p001_04で全員が安堵・感謝へ収束しており葛藤が早期解消されている可能性がある（非確定・人間確認推奨）。"
+        },
+        {
+          "code": "SEMANTIC_PSYCHOLOGY_FLATTENING",
+          "severity": "warning",
+          "json_path": "$.panels[0].character_states[1]",
+          "criterion": "character_psychology_consistency",
+          "confidence": 0.82,
+          "summary": "p001_03でsukarekoが左奥で静観するだけの観察者になっており、関係性設定の能動性と乖離している恐れがある。"
+        }
+      ]
+    }
+  }
+}

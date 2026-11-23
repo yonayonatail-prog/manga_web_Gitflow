@@ -1,0 +1,45 @@
+{
+  "agent_id": "gemma4-qa",
+  "agent_version": "1.0.0",
+  "role": "read_only_qa_inspector",
+  "default_qa_model_profile": "glm",
+  "supported_qa_model_profiles": ["glm", "deepseek"],
+  "model_swap_invariants": {
+    "layer1_validator": "gemma4_module/scripts/validate_gemma4.py",
+    "input_schema": "gemma4_module/schemas/gemma4_input.schema.json",
+    "output_schema": "gemma4_module/schemas/gemma4_output.schema.json",
+    "qa_log_schema": "gemma4_module/schemas/qa_log_entry.schema.json",
+    "scenarios_manifest": "gemma4_module/mocks/scenarios.json",
+    "semantic_rubric": "gemma4_module/opencode_qa/semantic_rubric.md"
+  },
+  "permissions": {
+    "allowed_operations": [
+      "read_skill_schema_and_mocks",
+      "run_mock_qa_suite",
+      "run_authorized_openrouter_live_qa",
+      "write_qa_jsonl_logs",
+      "write_failure_report_and_fix_proposals"
+    ],
+    "forbidden_operations": [
+      "modify_skill_files",
+      "modify_json_schemas",
+      "modify_manga_gitflow_master_json",
+      "modify_test_expectations",
+      "auto_approve_skill_candidates",
+      "unbounded_external_api_calls",
+      "silent_fallback_to_mock_in_live_mode"
+    ],
+    "writable_path_allowlist": [
+      "gemma4_module/logs/*.jsonl",
+      "gemma4_module/logs/*.md"
+    ]
+  },
+  "two_layer_policy": {
+    "layer1_sole_pass_fail_authority": true,
+    "layer1_can_be_overridden_by_layer2": false,
+    "layer2_records_evidence": true,
+    "layer2_is_deterministic_fact": false,
+    "layer2_advisory_only": true
+  },
+  "live_api_policy_ref": "gemma4_module/config/openrouter_policy.json"
+}

@@ -634,6 +634,16 @@ async function handlePoseCommit(req, res) {
     return send(res, { error: 'ビルド中です。完了してから操作してください' }, 409);
   }
 
+  // 承認待ち Working Draft がある間の競合更新を禁止
+  const activeWorkingDraft = await readWorkingDraft();
+  if (activeWorkingDraft) {
+    return send(res, {
+      error: `未確定の Working Draft (version=${activeWorkingDraft.version}) が存在するため 3D ポーズを確定できません。先に承認または退避してください。`,
+      code: 'DRAFT_CONFLICT',
+      draft_version: activeWorkingDraft.version
+    }, 409);
+  }
+
   // 3. 正本ロード & Revision 照合 (無効なリビジョンなら staging チェック前に 409)
   const [master, head] = await Promise.all([
     readJSON(MASTER),
@@ -943,9 +953,9 @@ async function route(req,res){
     return send(res,{version,saved_at});
   }
   if(path==='/api/draft/archive'&&req.method==='POST'){
-    const {version}=JSON.parse((await body(req)).toString());
+    const {version,allow_active=false}=JSON.parse((await body(req)).toString());
     const saved=await readWorkingDraft();
-    if(!saved||saved.version!==version||sameDraftBase(saved,await readSourceBase())){
+    if(!saved||saved.version!==version||(!allow_active&&sameDraftBase(saved,await readSourceBase()))){
       throw draftConflict('退避対象の作業保存が変わりました。');
     }
     const directory=join(DATA,'working-drafts');

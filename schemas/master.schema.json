@@ -230,7 +230,25 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" }, "direction": { "type": "string" },
         "direction_note": { "type": "string", "maxLength": 2000 },
+        "direction_request": { "type": "string", "maxLength": 2000 },
         "no_figures": { "type": "boolean" },
+        "staging_mode": { "enum": ["direction_first", "pose_first"] },
+        "coupling_mode": { "enum": ["separated", "coupled"] },
+        "previs_scope": { "enum": ["none", "single", "group"] },
+        "interaction_type": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "requires_previs": { "type": "boolean" },
+        "line_style": { "enum": ["normal", "detailed"] },
+        "layer_prompts": {
+          "type": "object",
+          "maxProperties": 20,
+          "additionalProperties": { "type": "string", "maxLength": 2000 }
+        },
+        "character_ids": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
         "bleed": {
           "type": "array",
           "uniqueItems": true,

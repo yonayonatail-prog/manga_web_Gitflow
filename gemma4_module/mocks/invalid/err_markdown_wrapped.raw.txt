@@ -1,0 +1,8 @@
+```json
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_01",
+  "scene_id": "sc_elev_01"
+}
+```

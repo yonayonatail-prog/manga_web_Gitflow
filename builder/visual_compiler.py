@@ -94,6 +94,10 @@ def visual_source_payload(master, page, panel):
         'background': bg_payload,
     }
 
+    dir_req = str(panel.get('direction_request') or '').strip()
+    if dir_req:
+        payload['direction_request'] = dir_req
+
     hno = panel.get('human_name_override') or {}
     if hno.get('visual_prompt'):
         payload['human_name_override'] = {'visual_prompt': hno['visual_prompt']}
@@ -120,6 +124,8 @@ def has_japanese_visual_intent(master, panel):
         for k in ('pose', 'expression', 'prompt'):
             if contains_japanese(vis.get(k)):
                 return True
+        if contains_japanese(panel.get('direction_request')):
+            return True
         hno = panel.get('human_name_override') or {}
         if contains_japanese(hno.get('visual_prompt')):
             return True

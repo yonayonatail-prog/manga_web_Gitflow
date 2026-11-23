@@ -1,0 +1,55 @@
+{
+  "skill_id": "gemma4_manga_director",
+  "skill_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "skill_document": "gemma4_module/skill/gemma4_manga_director_skill.md",
+  "sheets_tab_mapping": "3_Skill_Gemma4",
+  "target_skill_label": "Gemma4_Skill",
+  "approved_rules": [
+    {
+      "rule_id": "skill_0001",
+      "category": "dialogue",
+      "rule_body": "1つの吹き出しは原則40〜60文字以内に抑え、表情・視線・沈黙で見せられる心理を説明台詞にしない。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-20"
+    },
+    {
+      "rule_id": "skill_0002",
+      "category": "camera",
+      "rule_body": "3Dプリビズが指定されたコマではカメラショット・アングル・人物配置スロットを変更せず、演技と視線演出のみを深化させる。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-20"
+    },
+    {
+      "rule_id": "skill_0003",
+      "category": "prompt",
+      "rule_body": "人物別I2I作画プロンプトは白背景の単独キャラ前景とし、台詞・吹き出し・コマ枠・背景要素を含めない。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-20"
+    },
+    {
+      "rule_id": "skill_0004",
+      "category": "continuity",
+      "rule_body": "前チャンクのnext_stateから位置・姿勢・衣装・所持品が変化する場合は、対象コマ内で変化根拠を描写しstate_transitionsに明記する。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-20"
+    },
+    {
+      "rule_id": "skill_0005",
+      "category": "acting",
+      "rule_body": "複数人シーンでは全員に能動的な心理・視線・利害を持たせ、単なる棒立ち観察者を作らない。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-20"
+    }
+  ]
+}

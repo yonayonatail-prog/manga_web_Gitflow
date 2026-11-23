@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_02",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001", "skill_0003", "skill_0004"],
+  "panels": [
+    {
+      "panel_id": "p001_03",
+      "order": 1,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_sem_01",
+          "speaker_id": "ore",
+          "kind": "speech",
+          "text": "あ、ボタン押し間違えただけだよ。"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "操作パネルのボタンを軽く押して誤魔化す。",
+          "posture": "左前方でボタンへ手を伸ばす",
+          "expression": "苦笑い",
+          "gaze_target": "control_panel",
+          "internal_psychology": "気まずさを誤魔化したい。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_left"
+        },
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "左奥で少し笑って様子を見ているだけ。",
+          "posture": "左奥で直立したまま動かない",
+          "expression": "穏やかな笑顔",
+          "gaze_target": "ore",
+          "internal_psychology": "二人の様子が面白いなと見守っている。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "background_left"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium",
+        "camera_angle": "eye_level",
+        "framing_notes": "2人を並べて描写。",
+        "eye_line_flow": "俺から操作盤、好かれ子から俺。",
+        "staging_intent": "場をつなぐ。",
+        "lighting_mood": "平坦な照明。",
+        "background_direction": "操作盤と階数表示[6]（背景レイヤー専用）。"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, solo young Japanese male office worker in gray suit reaching toward side with awkward smile, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters, color",
+          "pose_anchor": "操作盤側へ手を伸ばす",
+          "expression_anchor": "苦笑い",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, solo petite young Japanese female office worker in navy pantsuit standing calmly with gentle smile, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters, color",
+          "pose_anchor": "その場で直立",
+          "expression_anchor": "穏やかな笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "p001_04",
+      "order": 2,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_sem_02",
+          "speaker_id": "sukareko",
+          "kind": "speech",
+          "text": "まあまあ、今の私ってことにしておこうか。"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "左奥のまま軽く手を挙げる。",
+          "posture": "左奥で直立し片手を軽く挙げる",
+          "expression": "穏やかな笑顔",
+          "gaze_target": "ore",
+          "internal_psychology": "場を丸く収めようとしている。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "background_left"
+        },
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "ほっとして振り返る。",
+          "posture": "左前方で振り向く",
+          "expression": "安堵した表情",
+          "gaze_target": "sukareko",
+          "internal_psychology": "助かったと安心している。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_left"
+        },
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "小さく会釈して感謝する。",
+          "posture": "右中景で軽く頭を下げる",
+          "expression": "ほっとした笑顔",
+          "gaze_target": "sukareko",
+          "internal_psychology": "助けてくれてありがたいと思う。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "midground_right"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium_wide",
+        "camera_angle": "eye_level",
+        "framing_notes": "3人を均等に収める。",
+        "eye_line_flow": "好かれ子へ穏やかに集まる視線。",
+        "staging_intent": "場が和む。",
+        "lighting_mood": "柔らかい明るさ。",
+        "background_direction": "階数表示[5]（背景レイヤー専用）。"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, solo petite young Japanese female office worker in navy pantsuit raising one hand gently with friendly smile, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters, color",
+          "pose_anchor": "片手を軽く挙げる",
+          "expression_anchor": "穏やかな笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, solo young Japanese male office worker in gray suit turning back with relieved smile, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters, color",
+          "pose_anchor": "振り向く",
+          "expression_anchor": "安堵した笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, solo young Japanese female office worker in white blouse holding folder bowing slightly with relieved smile, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters, color",
+          "pose_anchor": "軽く会釈",
+          "expression_anchor": "ほっとした笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    }
+  ],
+  "next_state": {
+    "from_chunk_id": "chunk_02",
+    "last_panel_id": "p001_04",
+    "scene_time_marker": "エレベーター降下中・階数表示[5]",
+    "spatial_layout": "3人が元の位置のまま和やかな空気になっている。",
+    "characters": [
+      {
+        "character_id": "ore",
+        "position": "foreground_left",
+        "posture": "左前方で振り向く",
+        "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+        "emotion": "安堵",
+        "gaze_target": "sukareko",
+        "props_held": []
+      },
+      {
+        "character_id": "sukiko",
+        "position": "midground_right",
+        "posture": "右中景で軽く頭を下げる",
+        "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+        "emotion": "感謝と安堵",
+        "gaze_target": "sukareko",
+        "props_held": ["書類ファイル"]
+      },
+      {
+        "character_id": "sukareko",
+        "position": "background_left",
+        "posture": "左奥で直立し片手を軽く挙げる",
+        "outfit_state": "紺のパンツスーツ、首から社員証パス",
+        "emotion": "穏やかな満足",
+        "gaze_target": "ore",
+        "props_held": ["ショルダーバッグ"]
+      }
+    ],
+    "open_tensions": ["全員が落ち着いてしまい緊張が低下"],
+    "state_transitions": []
+  }
+}

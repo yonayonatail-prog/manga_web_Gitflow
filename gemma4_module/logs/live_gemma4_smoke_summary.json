@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-22T23:28:00Z",
+  "execution_mode": "live_api",
+  "model": "google/gemma-4-31b-it",
+  "provider": "Crusoe",
+  "required_quantization": "bf16",
+  "attached_previs_images": 0,
+  "finish_reason": "stop",
+  "passed": true,
+  "primary_error_code": null,
+  "error_codes": [],
+  "findings": [],
+  "token_usage": {
+    "prompt_tokens": 9520,
+    "completion_tokens": 3199,
+    "total_tokens": 12719
+  },
+  "estimated_cost_usd": 0.002612,
+  "input_sha256": "b1e0d14407d1159be7af6811d9ceaffb83465a923761debe3348f1d949370ea6",
+  "raw_output_sha256": "624f4171ac0c4bf39f4f2a14f554542affa24d8d02525ab935e9db93babb42ba"
+}

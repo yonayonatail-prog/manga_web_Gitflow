@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_02",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001", "skill_0003", "skill_0004", "skill_0005"],
+  "panels": [
+    {
+      "panel_id": "p001_03",
+      "order": 1,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_p001_03_01",
+          "speaker_id": "ore",
+          "kind": "speech",
+          "text": "あ、ごめん、変なボタン押しちゃったかな……。",
+          "delivery_tone": "ぎこちなく誤魔化す乾いた声",
+          "balloon_hint": "ellipse"
+        }
+      ],
+      "sfx": [
+        {
+          "sfx_id": "sfx_p001_03_01",
+          "text": "コツッ",
+          "intensity": "subtle",
+          "placement_hint": "一歩踏み出す好かれ子の足元側"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "庇う決断から日和り、不自然に操作パネルへ右手を伸ばして誤魔化す。",
+          "posture": "左前方の操作盤側へ体を捻り右手をボタンへ伸ばす",
+          "expression": "引きつった苦笑いと泳ぐ視線",
+          "gaze_target": "control_panel",
+          "internal_psychology": "どちらにも決定的な傷を負わずにやり過ごしたい保身が勝った。",
+          "subtext": "これで全員『機械音』ってことにしてくれ。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_left"
+        },
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "左奥から中央へ一歩踏み出し、俺の逃げ道を塞ぐように背筋を伸ばす。",
+          "posture": "中央へ一歩踏み出し、軽く顎を上げた積極姿勢",
+          "expression": "迷いを断ち切った不敵で明るい笑顔",
+          "gaze_target": "ore",
+          "internal_psychology": "俺が逃げた今こそ、二人の間に割り込んで盤面を握る好機だと決断する。",
+          "subtext": "曖昧なまま終わらせない。私が先に罪を被って主導権を取る。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "midground_center"
+        },
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": false,
+          "action": "右奥で呼吸を潜め、俺の誤魔化しに一瞬だけ安堵しかける。",
+          "posture": "右奥で書類ファイルを抱えたまま硬直",
+          "expression": "目を伏せたまま微かに肩の力が抜けかける",
+          "gaze_target": "floor",
+          "internal_psychology": "このまま機械音で流れてくれるなら助かる。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "offscreen"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium",
+        "camera_angle": "eye_level",
+        "framing_notes": "手前左で操作盤へ逃げる俺と、奥から中央へ踏み出す好かれ子の動線を対角線に配置。",
+        "eye_line_flow": "操作盤へ逸れる俺の視線 → 俺の背中を射抜く好かれ子の真っ直ぐな視線。",
+        "staging_intent": "俺の保身ムーブが逆に好かれ子の先制行動のトリガーになる連鎖を見せる。",
+        "lighting_mood": "好かれ子の踏み出しに合わせて輪郭のキレを強めるクリアなコントラスト。",
+        "background_direction": "エレベーター操作盤と階数表示[6]を淡く配置（背景レイヤー専用）。",
+        "panel_pacing_role": "beat"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo young Japanese male office worker, short black hair, gray business suit, white dress shirt, dark necktie, employee ID lanyard around neck, wristwatch on left wrist, twisting upper body awkwardly to reach right hand out toward side, forced strained smile with darting nervous eyes, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "体を捻り右手を操作盤方向へ伸ばすぎこちない姿勢",
+          "expression_anchor": "引きつった苦笑いと泳ぐ目線",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo petite young Japanese female office worker, shoulder-length short bob hair, two hairpins on left side, small hoop earrings, navy pantsuit, employee ID lanyard around neck, stepping briskly forward with confident upright posture, bright decisive smile with sharp focused eyes directed straight ahead, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "中央へ一歩踏み出し背筋を伸ばす",
+          "expression_anchor": "決意を秘めた明るく不敵な笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "p001_04",
+      "order": 2,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_p001_04_01",
+          "speaker_id": "sukareko",
+          "kind": "speech",
+          "text": "あはは、ごめーん！ 今の、私！",
+          "delivery_tone": "わざとらしく朗らかで逃げ道を断つ声",
+          "balloon_hint": "burst"
+        },
+        {
+          "dialogue_id": "d_p001_04_02",
+          "speaker_id": "ore",
+          "kind": "thought",
+          "text": "は！？ なんで春日さんが被るんだよ！？",
+          "delivery_tone": "頭が真っ白になる衝撃",
+          "balloon_hint": "jagged"
+        }
+      ],
+      "sfx": [
+        {
+          "sfx_id": "sfx_p001_04_01",
+          "text": "ガッ",
+          "intensity": "heavy",
+          "placement_hint": "好かれ子の宣言を強調する中央下部"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "自分の胸元を片手で軽く指し示しながら、俺と好き子双方を見据えて先制宣言する。",
+          "posture": "中央に堂々と立ち、右手で自分の胸元を指す",
+          "expression": "満面の笑顔だが瞳の奥は一切笑っていない",
+          "gaze_target": "ore",
+          "internal_psychology": "自ら罪を被ることで、俺の罪悪感と好き子の借り両方を一気に掌握する。",
+          "subtext": "さあ、これで二人は私を無視できなくなった。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "foreground_center"
+        },
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "伸ばしかけた手を宙で止めたまま、驚愕で好かれ子を振り返る。",
+          "posture": "左前方で上半身だけ大きく振り返る",
+          "expression": "目を見開き口が半開きの硬直顔",
+          "gaze_target": "sukareko",
+          "internal_psychology": "真犯人を知っている自分だけが、好かれ子の嘘の意図を測りかねて大混乱する。",
+          "subtext": "ここで否定したら新藤さんを売ることになる……！",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "midground_left"
+        },
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "顔を上げて好かれ子の背中を呆然と見つめ、抱えていた書類ファイルの角を強く折り曲げるほど握り込む。",
+          "posture": "右奥で顔を上げ硬直、書類ファイルを胸元で強く握り締める",
+          "expression": "赤面が引き、驚愕と猜疑が混じった鋭い目つき",
+          "gaze_target": "sukareko",
+          "internal_psychology": "助けられた安堵よりも『なぜこの子が私の罪を奪ったのか』という強烈な警戒が走る。",
+          "subtext": "貸しを作られた……しかも佐伯くんの前で。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "midground_right"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium_wide",
+        "camera_angle": "low_angle",
+        "framing_notes": "中央手前の好かれ子をローアングルで強く押し出し、左右後方で凍りつく俺と好き子を対称配置。",
+        "eye_line_flow": "中央の好かれ子 → 左で振り返る俺の驚愕 → 右で顔を上げた好き子の猜疑視線へ放射状に拡散。",
+        "staging_intent": "盤面が一瞬でひっくり返る決めゴマ。三者三様の思惑を視線の三角形で可視化する。",
+        "lighting_mood": "背景に軽い集中線・フラッシュを想定し、人物の輪郭を鋭く立たせる。",
+        "background_direction": "階数表示[5]と衝撃フラッシュ効果（背景レイヤー専用）。",
+        "panel_pacing_role": "climax"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, crisp screentone, solo petite young Japanese female office worker, shoulder-length short bob hair, two hairpins on left side, small hoop earrings, navy pantsuit, employee ID lanyard around neck, standing boldly from slight low angle pointing one hand cheerfully at her own chest, wide bright smile contrasted with sharp calculating eyes, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "ローアングルで堂々と立ち右手で自分の胸元を指す",
+          "expression_anchor": "朗らかな満面の笑みと笑っていない鋭い瞳",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo young Japanese male office worker, short black hair, gray business suit, white dress shirt, dark necktie, employee ID lanyard around neck, wristwatch on left wrist, spinning torso sharply back with hand frozen mid-air, wide shocked eyes and slightly open mouth, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "右手を宙で止めたまま上半身ごと振り返る",
+          "expression_anchor": "想定外の宣言に目を見開く驚愕顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, sharp G-pen ink, subtle screentone, solo young Japanese female office worker, dark shoulder-length semi-long hair half-up with side hairpins, white long-sleeve blouse, black knee-length flare skirt, employee ID at waist, raising head suddenly while gripping document folder tightly against chest, shocked wary eyes narrowing with suspicion, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, watermark, panel border, comic frame, background scenery, multiple characters, color",
+          "pose_anchor": "顔を上げて書類ファイルを強く握り締めたまま硬直",
+          "expression_anchor": "驚愕と強い猜疑心が混じった鋭い目つき",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    }
+  ],
+  "next_state": {
+    "from_chunk_id": "chunk_02",
+    "last_panel_id": "p001_04",
+    "scene_time_marker": "エレベーター降下中・階数表示[5]",
+    "spatial_layout": "密室エレベーター内。好かれ子が中央前方へ踏み出して主導権を握り、左中景に驚愕する俺、右中景に猜疑する好き子が対峙。",
+    "characters": [
+      {
+        "character_id": "ore",
+        "position": "midground_left",
+        "posture": "左前方で上半身だけ大きく振り返る",
+        "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+        "emotion": "驚愕と大混乱",
+        "gaze_target": "sukareko",
+        "props_held": []
+      },
+      {
+        "character_id": "sukiko",
+        "position": "midground_right",
+        "posture": "右奥で顔を上げ硬直、書類ファイルを胸元で強く握り締める",
+        "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+        "emotion": "驚愕と強い猜疑心",
+        "gaze_target": "sukareko",
+        "props_held": ["書類ファイル"]
+      },
+      {
+        "character_id": "sukareko",
+        "position": "foreground_center",
+        "posture": "中央に堂々と立ち、右手で自分の胸元を指す",
+        "outfit_state": "紺のパンツスーツ、首から社員証パス",
+        "emotion": "先制宣言による優位と計算",
+        "gaze_target": "ore",
+        "props_held": ["ショルダーバッグ"]
+      }
+    ],
+    "open_tensions": [
+      "好かれ子の虚偽自白に対して俺が訂正すれば好き子を売ることになるジレンマ",
+      "好き子が好かれ子に借りを作られたことへの強い警戒と反撃衝動",
+      "1階到着までに誰が主導権を取り返すか"
+    ],
+    "state_transitions": [
+      {
+        "character_id": "sukareko",
+        "field": "position",
+        "from_value": "background_left",
+        "to_value": "foreground_center",
+        "panel_id": "p001_03",
+        "reason": "俺の日和りを見て左奥から中央へ一歩踏み出し、p001_04で主役位置を奪ったため"
+      },
+      {
+        "character_id": "ore",
+        "field": "position",
+        "from_value": "foreground_left",
+        "to_value": "midground_left",
+        "panel_id": "p001_04",
+        "reason": "好かれ子が中央前方へ出たことで俺が左中景へ押し出されたため"
+      },
+      {
+        "character_id": "sukiko",
+        "field": "gaze_target",
+        "from_value": "floor",
+        "to_value": "sukareko",
+        "panel_id": "p001_04",
+        "reason": "好かれ子の先制宣言に驚き床から顔を上げて睨み返したため"
+      }
+    ]
+  }
+}

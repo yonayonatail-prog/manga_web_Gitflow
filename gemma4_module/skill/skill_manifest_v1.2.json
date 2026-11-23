@@ -1,0 +1,130 @@
+{
+  "skill_id": "gemma4_intimate_director",
+  "skill_version": "1.2.0",
+  "schema_version": "1.2.0",
+  "skill_document": "gemma4_module/skill/gemma4_intimate_skill_v1.2.md",
+  "sheets_tab_mapping": "3_Skill_Gemma4",
+  "target_skill_label": "Gemma4_Skill",
+  "approved_rules": [
+    {
+      "rule_id": "G4-001",
+      "category": "continuity",
+      "category_ja": "前後接続",
+      "rule_body": "冒頭コマは必ず prev_bridge の立ち位置・服装・直前セリフから直結させ、最終コマで next_bridge の状態と次パート冒頭セリフへ着地させる。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-002",
+      "category": "continuity",
+      "category_ja": "チャンク維持",
+      "rule_body": "4P超の分割チャンク（inherit_state_required: true）では末尾に必ず next_state（体勢・脱衣状況・距離・感情温度）を3行以内で出力し次チャンクへ引き継ぐ。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-003",
+      "category": "camera",
+      "category_ja": "3D構図固定",
+      "rule_body": "staging_mode=pose_first のコマは 3D プリビズを絶対固定とし、color_mapping に従いカメラアングル・体勢・手の位置を固定し、矛盾する体位を捏造しない。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-004",
+      "category": "composition",
+      "category_ja": "小ゴマ設計",
+      "rule_body": "決めゴマ前後の小ゴマは、決めゴマのパーツ切り出し（視線・口元・指先のアップ等）で構成し、I2I作画の破綻を防ぐ。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-005",
+      "category": "prompt",
+      "category_ja": "レイヤー分離",
+      "rule_body": "作画指示は coupling_mode（separated/coupled）に応じて visual.prompt と layer_prompts に適切に分離・統合して出力し、panel.layers[] への変換に備える。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-006",
+      "category": "prompt",
+      "category_ja": "密度維持",
+      "rule_body": "各コマの visual.prompt は100〜150文字（英語30〜40語）に凝縮し、後半コマでの要約・省略（「激しく求め合う」等）を厳禁とする。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-007",
+      "category": "dialogue",
+      "category_ja": "セリフ演出",
+      "rule_body": "アップ構図や感情ピークの大ゴマでは状況説明セリフを削り、吐息・オノマトペ・本音と建前のモノローグ対比を優先する。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-008",
+      "category": "prompt",
+      "category_ja": "画風切替",
+      "rule_body": "バトンの style_mode_shift に従い、各コマに line_style（normal=記号的線画 / detailed=細密画モード）を明示する。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-009",
+      "category": "general",
+      "category_ja": "スキーマ適合",
+      "rule_body": "target_pages の layout_id とコマ数を厳守し、background.type に transparent を使わず（白背景は white）、sfx.font_family は rock/reggae/gothic/rampart の4種のみ使用する。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-010",
+      "category": "prompt",
+      "category_ja": "責務分離",
+      "rule_body": "visual.prompt にモデル固有呪文（masterpiece等）を焼き込まず、白背景切り抜き・吹き出し/枠線/背景なしを前提とした自然な演出記述に徹する。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-011",
+      "category": "camera",
+      "category_ja": "生成順序分岐",
+      "rule_body": "staging_mode=direction_first では構図・ポーズを自由に具体化してよいが、staging_mode=pose_first ではプリビズのポーズ・配置・カメラを絶対変更せず、表情・視線・心理・描写精度の補強に徹する。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    },
+    {
+      "rule_id": "G4-012",
+      "category": "prompt",
+      "category_ja": "接触結合分岐",
+      "rule_body": "coupling_mode=separated は人物別 layer_prompts 主軸、coupling_mode=coupled（組み技・密着・体重移動）は接点と力の向きを保つ統合 visual.prompt 主軸で出力し、後段SAM分離に備える。",
+      "approval_status": "Approved",
+      "enabled": true,
+      "target_skill": "Gemma4_Skill",
+      "added_date": "2026-11-23"
+    }
+  ]
+}

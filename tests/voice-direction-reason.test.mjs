@@ -102,6 +102,24 @@ test('schema, validateMaster, and stageInput support optional panel.direction_no
   assert.equal(extracted[0].field, 'panel_direction_note');
   assert.equal(extracted[0].panelId, 'p001_01');
   assert.equal(extracted[0].directionNote, '読者に焦りと緊張感を先に感じさせる');
+
+  // panel.direction_request validates cleanly, affects script/visual stageInput only when present, and preserves direction_note
+  assert.deepEqual(panelDef.properties.direction_request, { type: 'string', maxLength: 2000 });
+  const withReq = makeCompositionMaster();
+  withReq.pages[0].panels[0].direction_note = '既存の演出意図';
+  withReq.pages[0].panels[0].direction_request = '煽り角度を強調して距離感を広げる';
+  assert.doesNotThrow(() => validateMaster(withReq));
+  assert.notEqual(
+    stableJSON(stageInput(withNote, withNote.pages[0], withNote.pages[0].panels[0], 'visual', {})),
+    stableJSON(stageInput(withReq, withReq.pages[0], withReq.pages[0].panels[0], 'visual', {}))
+  );
+  assert.equal(
+    stableJSON(stageInput(withNote, withNote.pages[0], withNote.pages[0].panels[0], 'layout', {})),
+    stableJSON(stageInput(withReq, withReq.pages[0], withReq.pages[0].panels[0], 'layout', {}))
+  );
+  const diffReq = analyzeSemanticDiff(withNote, withReq);
+  assert.ok(diffReq.panels[0].changedPaths.includes('pages.0.panels.0.direction_request'));
+  assert.equal(withReq.pages[0].panels[0].direction_note, '既存の演出意図');
 });
 
 test('analyzeSemanticDiff detects composition.tree changes only for geometrically affected panels (no phantom diffs)', () => {

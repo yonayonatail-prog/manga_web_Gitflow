@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manga-gitflow.local/gemma4_module/schemas/gemma4_input.schema.json",
+  "title": "Gemma 4 Manga Director Input Contract",
+  "description": "Independent intermediate input schema for Gemma 4 script, staging, and per-character I2I prompt generation. Never overwrites MangaGitFlow canonical master/script.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "scene_skeleton",
+    "characters",
+    "previous_state",
+    "skill_context"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "request_id": {
+      "$ref": "#/$defs/id"
+    },
+    "scene_skeleton": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "chunk_id",
+        "setting",
+        "beat_summary",
+        "direction_intent",
+        "expected_panels"
+      ],
+      "properties": {
+        "scene_id": { "$ref": "#/$defs/id" },
+        "chunk_id": { "$ref": "#/$defs/id" },
+        "episode_id": { "$ref": "#/$defs/id" },
+        "setting": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "time_and_weather": { "type": "string", "maxLength": 300 },
+        "beat_summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "direction_intent": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "pacing_notes": { "type": "string", "maxLength": 1000 },
+        "visual_style_anchor": { "type": "string", "maxLength": 1000 },
+        "expected_panels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["panel_id", "order", "beat_hint"],
+            "properties": {
+              "panel_id": { "$ref": "#/$defs/id" },
+              "order": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "beat_hint": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "direction_request": { "type": "string", "maxLength": 2000 },
+              "no_figures": { "type": "boolean", "default": false },
+              "required_character_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/id" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "character_id",
+          "display_name",
+          "appearance_fixed_tags",
+          "outfit_default",
+          "personality"
+        ],
+        "properties": {
+          "character_id": { "$ref": "#/$defs/id" },
+          "display_name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "role": { "type": "string", "maxLength": 120 },
+          "appearance_fixed_tags": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "outfit_default": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "personality": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "speech_style": { "type": "string", "maxLength": 500 },
+          "relationships": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target_character_id", "relation", "emotional_stance"],
+              "properties": {
+                "target_character_id": { "$ref": "#/$defs/id" },
+                "relation": { "type": "string", "minLength": 1, "maxLength": 200 },
+                "call_name": { "type": "string", "maxLength": 80 },
+                "emotional_stance": { "type": "string", "minLength": 1, "maxLength": 500 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "previs_assets": {
+      "type": "array",
+      "maxItems": 40,
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "panel_id",
+          "assets",
+          "locked_character_ids",
+          "camera_constraint"
+        ],
+        "properties": {
+          "panel_id": { "$ref": "#/$defs/id" },
+          "previs_mode": {
+            "enum": ["none", "single", "group"]
+          },
+          "assets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref_id", "kind", "image_ref", "sha256"],
+              "properties": {
+                "ref_id": { "$ref": "#/$defs/id" },
+                "kind": {
+                  "enum": ["previs_3d_all", "previs_3d_char", "rough_sketch", "line_guide"]
+                },
+                "character_id": {
+                  "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }]
+                },
+                "image_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "^[^\\\\:\\0]+$"
+                },
+                "sha256": { "$ref": "#/$defs/sha256" },
+                "width": { "type": "integer", "minimum": 64, "maximum": 8192 },
+                "height": { "type": "integer", "minimum": 64, "maximum": 8192 },
+                "color_tag": { "type": "string", "maxLength": 40 },
+                "note": { "type": "string", "maxLength": 500 }
+              }
+            }
+          },
+          "locked_character_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/id" }
+          },
+          "allow_additional_characters": {
+            "type": "boolean",
+            "default": false
+          },
+          "camera_constraint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["locked", "allowed_shot_types", "allowed_camera_angles"],
+            "properties": {
+              "locked": { "type": "boolean" },
+              "allowed_shot_types": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/shot_type" }
+              },
+              "allowed_camera_angles": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/camera_angle" }
+              },
+              "fov_y_deg": { "type": "number", "minimum": 10, "maximum": 120 },
+              "composition_note": { "type": "string", "maxLength": 500 }
+            }
+          },
+          "spatial_slots": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/spatial_slot" }
+          }
+        }
+      }
+    },
+    "previous_state": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/narrative_state" }
+      ]
+    },
+    "skill_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill_id", "skill_version", "approved_rules"],
+      "properties": {
+        "skill_id": { "$ref": "#/$defs/id" },
+        "skill_version": { "$ref": "#/$defs/semver" },
+        "approved_rules": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule_id", "category", "rule_body", "approval_status", "enabled"],
+            "properties": {
+              "rule_id": { "$ref": "#/$defs/id" },
+              "category": {
+                "enum": ["general", "dialogue", "camera", "acting", "composition", "prompt", "continuity"]
+              },
+              "rule_body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+              "approval_status": { "const": "Approved" },
+              "enabled": { "const": true },
+              "target_skill": { "type": "string", "maxLength": 80 },
+              "added_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+            }
+          }
+        },
+        "blocked_rule_ids": {
+          "type": "array",
+          "description": "Optional list of Candidate/Rejected rule IDs that must never be applied or cited.",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "shot_type": {
+      "enum": [
+        "extreme_wide",
+        "wide",
+        "full",
+        "medium_wide",
+        "medium",
+        "medium_close",
+        "close_up",
+        "extreme_close_up",
+        "over_the_shoulder",
+        "insert"
+      ]
+    },
+    "camera_angle": {
+      "enum": [
+        "eye_level",
+        "high_angle",
+        "low_angle",
+        "bird_eye",
+        "worm_eye",
+        "dutch_angle",
+        "profile",
+        "three_quarter"
+      ]
+    },
+    "spatial_slot": {
+      "enum": [
+        "foreground_left",
+        "foreground_center",
+        "foreground_right",
+        "midground_left",
+        "midground_center",
+        "midground_right",
+        "background_left",
+        "background_center",
+        "background_right",
+        "offscreen"
+      ]
+    },
+    "character_continuity_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_id",
+        "position",
+        "posture",
+        "outfit_state",
+        "emotion",
+        "gaze_target"
+      ],
+      "properties": {
+        "character_id": { "$ref": "#/$defs/id" },
+        "position": { "$ref": "#/$defs/spatial_slot" },
+        "posture": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "outfit_state": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "emotion": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "gaze_target": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "props_held": {
+          "type": "array",
+          "maxItems": 10,
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        }
+      }
+    },
+    "narrative_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_chunk_id",
+        "last_panel_id",
+        "scene_time_marker",
+        "spatial_layout",
+        "characters",
+        "open_tensions"
+      ],
+      "properties": {
+        "from_chunk_id": { "$ref": "#/$defs/id" },
+        "last_panel_id": { "$ref": "#/$defs/id" },
+        "scene_time_marker": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "spatial_layout": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": { "$ref": "#/$defs/character_continuity_state" }
+        },
+        "open_tensions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+        },
+        "state_transitions": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["character_id", "field", "from_value", "to_value", "panel_id", "reason"],
+            "properties": {
+              "character_id": { "$ref": "#/$defs/id" },
+              "field": {
+                "enum": ["position", "posture", "outfit_state", "emotion", "gaze_target", "props_held"]
+              },
+              "from_value": { "type": "string", "maxLength": 300 },
+              "to_value": { "type": "string", "maxLength": 300 },
+              "panel_id": { "$ref": "#/$defs/id" },
+              "reason": { "type": "string", "minLength": 1, "maxLength": 300 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

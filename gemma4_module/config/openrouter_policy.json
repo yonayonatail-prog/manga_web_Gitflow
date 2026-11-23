@@ -1,0 +1,97 @@
+{
+  "policy_version": "1.0.1",
+  "api_base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "live_api_gate": {
+    "default_mode": "mock",
+    "require_cli_flag": "--allow-live-api",
+    "require_env_var": "GEMMA4_ALLOW_LIVE_API",
+    "require_env_value": "1",
+    "silent_fallback_to_mock": false
+  },
+  "provider_routing": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny",
+    "zdr": true,
+    "preferred_providers": ["Crusoe", "DeepInfra", "Parasail"],
+    "required_quantizations": ["bf16", "fp8"],
+    "verify_provider_capabilities_before_call": true,
+    "known_provider_capabilities": {
+      "Crusoe": {
+        "supported_quantizations": ["bf16", "fp8"],
+        "supports_zdr": true,
+        "supports_data_collection_deny": true
+      },
+      "DeepInfra": {
+        "supported_quantizations": ["fp8"],
+        "supports_zdr": true,
+        "supports_data_collection_deny": true
+      },
+      "Parasail": {
+        "supported_quantizations": ["bf16", "fp8"],
+        "supports_zdr": true,
+        "supports_data_collection_deny": true
+      },
+      "Google AI Studio": {
+        "supported_quantizations": ["bf16"],
+        "supports_zdr": false,
+        "supports_data_collection_deny": true
+      }
+    }
+  },
+  "limits": {
+    "max_calls_per_run": 5,
+    "max_estimated_cost_usd": 0.25,
+    "timeout_seconds": 45,
+    "max_retries": 1,
+    "retryable_http_statuses": [429, 502, 503, 504],
+    "retry_backoff_seconds": 2.0
+  },
+  "models": {
+    "generator": {
+      "model_id": "google/gemma-4-31b-it",
+      "provider": "Crusoe",
+      "required_quantization": "bf16",
+      "max_tokens": 8192,
+      "temperature": 0.2,
+      "reasoning": { "enabled": false },
+      "pricing_usd_per_1m_tokens": {
+        "prompt": 0.14,
+        "completion": 0.40
+      }
+    },
+    "qa_profiles": {
+      "glm": {
+        "model_id": "z-ai/glm-5.3-flash",
+        "provider": "Parasail",
+        "required_quantization": "fp8",
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "reasoning": { "effort": "low" },
+        "pricing_usd_per_1m_tokens": {
+          "prompt": 0.15,
+          "completion": 0.50
+        }
+      },
+      "deepseek": {
+        "model_id": "deepseek/deepseek-v4.1-flash",
+        "provider": "DeepInfra",
+        "required_quantization": "fp8",
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning": { "effort": "none", "enabled": false },
+        "pricing_usd_per_1m_tokens": {
+          "prompt": 0.14,
+          "completion": 0.42
+        }
+      }
+    }
+  },
+  "logging_privacy": {
+    "store_raw_input_script": false,
+    "store_raw_output_dialogue": false,
+    "store_api_keys": false,
+    "use_sha256_and_ref_ids": true
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "title": "駅前の待ち合わせ",
+  "subtitle": "第1話",
+  "page_size": {
+    "width": 800,
+    "height": 1120
+  },
+  "style": {
+    "visual": "Japanese monochrome manga, clear ink linework, quiet everyday atmosphere; no lettering or speech balloons baked into generated imagery",
+    "text": {
+      "font_size": 21,
+      "line_height": 1.3,
+      "font_family": "sans-serif"
+    }
+  },
+  "characters": [
+    {
+      "id": "hero",
+      "name": "主人公",
+      "prompt": "Young Japanese adult, short dark hair, casual clothing, consistent character design"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "駅前",
+      "direction": "夕暮れの駅前で待ち合わせ。待ち時間が過ぎたことに気づく。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page_001",
+      "scene_id": "scene_01",
+      "layout_id": "3step_emphasis",
+      "panels": [
+        {
+          "id": "p001_01",
+          "direction": "夜の駅前。主人公が待ち合わせ場所に来る。",
+          "visual": {
+            "character": "hero",
+            "shot": "wide",
+            "pose": "standing at station entrance",
+            "expression": "expectant",
+            "prompt": "Foreground Japanese young adult at station, standing at station entrance, expectant, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 420010101,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 1,
+            "x": 0.5,
+            "y": -0.12,
+            "scale": 0.9,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "empty Japanese train station outside at dusk, pavement, signs without text, no people, no balloons"
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_02",
+          "direction": "主人公が時計を見て、時間が過ぎていることに気づく。",
+          "visual": {
+            "character": "hero",
+            "shot": "closeup",
+            "pose": "looking down at wristwatch",
+            "expression": "concerned",
+            "prompt": "Foreground Japanese young adult at station, looking down at wristwatch, concerned, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 420010102,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 2,
+            "x": 0.5,
+            "y": -0.12,
+            "scale": 1.22,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.285,
+              "w": 1,
+              "h": 0.27
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "empty Japanese train station outside at dusk, pavement, signs without text, no people, no balloons"
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [
+            {
+              "id": "p001_02_d01",
+              "speaker": "hero",
+              "text": "あれ、もうこんな時間？",
+              "direction": "vertical",
+              "type": "speech",
+              "balloon": {
+                "x": 0.72,
+                "y": 0.07,
+                "w": 0.24,
+                "h": 0.66,
+                "shape": "ellipse",
+                "tail": {
+                  "x": 0.55,
+                  "y": 0.65
+                }
+              }
+            }
+          ],
+          "sfx": [],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        },
+        {
+          "id": "p001_03",
+          "direction": "遠くに電車が去り、主人公が立ち尽くす。",
+          "visual": {
+            "character": "hero",
+            "shot": "wide",
+            "pose": "standing still with departing train in distance",
+            "expression": "surprised",
+            "prompt": "Foreground Japanese young adult at station, standing still with departing train in distance, surprised, no text, no balloons, no panel borders, no background baked into subject",
+            "seed": 420010103,
+            "model": "workflow_default",
+            "width": 768,
+            "height": 1024
+          },
+          "line": {
+            "width": 1.15
+          },
+          "segment": {
+            "target": "person",
+            "invert": false,
+            "feather": 1.2
+          },
+          "layout": {
+            "slot": 3,
+            "x": 0.5,
+            "y": -0.12,
+            "scale": 1.22,
+            "flip": false,
+            "rect": {
+              "x": 0,
+              "y": 0.57,
+              "w": 1,
+              "h": 0.43
+            }
+          },
+          "background": {
+            "type": "image",
+            "prompt": "empty Japanese train station outside at dusk, pavement, signs without text, no people, no balloons"
+          },
+          "effects": [],
+          "manual_override": false,
+          "dialogue": [],
+          "sfx": [
+            {
+              "id": "p001_03_sfx01",
+              "text": "ガタン",
+              "x": 0.1,
+              "y": 0.55,
+              "w": 0.3,
+              "h": 0.25,
+              "rotation": -15,
+              "font_family": "rock",
+              "font_size": 28,
+              "color": "#202020"
+            }
+          ],
+          "asset": {
+            "source": "generated",
+            "locked": false,
+            "file": null
+          }
+        }
+      ],
+      "composition": {
+        "preset_id": "steady_sequence"
+      }
+    }
+  ]
+}

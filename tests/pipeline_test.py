@@ -3,6 +3,7 @@ import copy
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import threading
@@ -264,6 +265,30 @@ class PipelineTests(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+    def test_author_pack_cli_forbids_direct_canonical_master_write(self):
+        scenario = self.base / 'scenario.md'
+        scenario.write_text('# 放課後テスト\n結衣：大丈夫？\n蓮：うん。\n', encoding='utf-8')
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts' / 'author_pack.py'), str(scenario), '--output', str(ROOT / 'master' / 'script.json')],
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            check=False,
+        )
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn('master/script.json', proc.stderr)
+
+        staged = self.base / 'authored' / 'master.json'
+        ok_proc = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts' / 'author_pack.py'), str(scenario), '--output', str(staged)],
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            check=False,
+        )
+        self.assertEqual(ok_proc.returncode, 0, ok_proc.stderr)
+        self.assertTrue(staged.exists())
 
 
 if __name__ == '__main__':

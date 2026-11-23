@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_01",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001"],
+  "panels": [
+    {
+      "panel_id": "p001_01",
+      "order": 1,
+      "previs_binding": {
+        "used": true,
+        "previs_ref_ids": ["ref_p001_01_all"],
+        "camera_preserved": true,
+        "character_ids_preserved": ["ore", "sukiko", "sukareko"]
+      },
+      "dialogues": [],
+      "character_states": []
+    }
+  ]
+}

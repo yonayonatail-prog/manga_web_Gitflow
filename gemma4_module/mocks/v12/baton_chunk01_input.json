@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.2.0",
+  "baton_id": "ep01_baton_01a",
+  "insert_after_page_id": "page_001",
+  "prev_bridge": {
+    "location": "ホテルの薄暗い寝室・ベッド際",
+    "outfit_state": "奈緒: 肩が少し落ちたゆるいニットワンピース / 真治: 襟元が緩んだワイシャツ",
+    "standing_position": "真治がベッドに仰向け、奈緒がベッド端に腰掛けて見下ろしている",
+    "last_dialogue": "真治「……今日くらい、仕事のことは忘れろよ」",
+    "mood_aftermath": "表面は甘い雰囲気だが、奈緒の視線だけが冷めている"
+  },
+  "next_bridge": {
+    "physical_state": "奈緒が真治の襟元に指をかけたまま、耳元まで顔を寄せた密着状態",
+    "emotional_temperature": "真治は完全に気を許し、奈緒は心中で冷徹な復讐心を研ぎ澄ませている",
+    "next_opening_dialogue": "奈緒（次パート冒頭）「……ね、園子さんのこと、どこまで本気だった？」"
+  },
+  "inherit_state_required": true,
+  "previous_state": null,
+  "style_mode_shift": {
+    "default_line_style": "normal",
+    "shift_rule": "感情ピークの大ゴマ・決めゴマのみ detailed に切り替える"
+  },
+  "characters": [
+    {
+      "character_id": "nao",
+      "display_name": "奈緒",
+      "appearance_fixed_tags": "Japanese woman, loose wavy brown hair, slender face, dark almond eyes",
+      "outfit_default": "off-shoulder cream knit dress",
+      "personality": "表層は甘く従順だが内面は冷徹で執着深い"
+    },
+    {
+      "character_id": "shinji",
+      "display_name": "真治",
+      "appearance_fixed_tags": "Japanese man in late 20s, neat dark hair, sharp jawline",
+      "outfit_default": "unbuttoned white dress shirt",
+      "personality": "自己中心的で油断しやすい"
+    }
+  ],
+  "target_pages": [
+    {
+      "page_id": "page_004",
+      "scene_id": "scene_02",
+      "layout_id": "3step_emphasis",
+      "panel_count": 3,
+      "panels": [
+        {
+          "panel_id": "p004_01",
+          "staging_mode": "direction_first",
+          "coupling_mode": "separated",
+          "previs_scope": "none",
+          "interaction_type": "monologue",
+          "requires_previs": false,
+          "line_style": "normal",
+          "direction_hint": "1コマ目: 奈緒の冷めた横顔と視線。白背景で間を作る"
+        },
+        {
+          "panel_id": "p004_02",
+          "staging_mode": "pose_first",
+          "coupling_mode": "separated",
+          "previs_scope": "single",
+          "interaction_type": "detail_part",
+          "requires_previs": true,
+          "line_style": "normal",
+          "locked_character_ids": ["nao"],
+          "direction_hint": "2コマ目: 決めゴマ前の小ゴマ（襟元に触れる指先と口元の切り出し）"
+        },
+        {
+          "panel_id": "p004_03",
+          "staging_mode": "pose_first",
+          "coupling_mode": "coupled",
+          "previs_scope": "group",
+          "interaction_type": "intimacy",
+          "requires_previs": true,
+          "line_style": "detailed",
+          "color_mapping": {
+            "red": "nao",
+            "blue": "shinji"
+          },
+          "locked_character_ids": ["nao", "shinji"],
+          "direction_hint": "3コマ目（大ゴマ）: 3Dプリビズ通りに奈緒が覆いかぶさり真治の襟を引く"
+        }
+      ]
+    }
+  ],
+  "previs_assets": [
+    {
+      "panel_id": "p004_02",
+      "previs_mode": "single",
+      "locked_character_ids": ["nao"],
+      "allow_additional_characters": false,
+      "assets": [
+        {
+          "ref_id": "ref_p004_02_nao",
+          "kind": "previs_3d_char",
+          "character_id": "nao",
+          "image_ref": "1_Queue_Images/p004_02.nao.png",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "panel_id": "p004_03",
+      "previs_mode": "group",
+      "color_mapping": {
+        "red": "nao",
+        "blue": "shinji"
+      },
+      "locked_character_ids": ["nao", "shinji"],
+      "allow_additional_characters": false,
+      "assets": [
+        {
+          "ref_id": "ref_p004_03_all",
+          "kind": "previs_3d_all",
+          "character_id": null,
+          "image_ref": "1_Queue_Images/p004_03.all.png",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  ],
+  "skill_context": {
+    "skill_id": "gemma4_intimate_director",
+    "skill_version": "1.2.0",
+    "approved_rules": [
+      {
+        "rule_id": "G4-001",
+        "category": "continuity",
+        "category_ja": "前後接続",
+        "rule_body": "冒頭コマは必ず prev_bridge の立ち位置・服装・直前セリフから直結させ、最終コマで next_bridge の状態と次パート冒頭セリフへ着地させる。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-23"
+      },
+      {
+        "rule_id": "G4-003",
+        "category": "camera",
+        "category_ja": "3D構図固定",
+        "rule_body": "staging_mode=pose_first のコマは 3D プリビズを絶対固定とし、color_mapping に従いカメラアングル・体勢・手の位置を固定する。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-23"
+      }
+    ],
+    "blocked_rule_ids": ["G4-999-CANDIDATE"]
+  }
+}

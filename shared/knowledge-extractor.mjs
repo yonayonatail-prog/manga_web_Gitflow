@@ -793,7 +793,11 @@ export function extractKnowledgeCandidates(beforeMaster, afterMaster, options = 
 
     // パネル単位（構図・背景配置・プロンプト等）の変更抽出
     if (panelLevelDiffs.length > 0) {
-      const panelHumanNote = typeof newPanel.direction_note === 'string' && newPanel.direction_note.trim() ? newPanel.direction_note : null;
+      const basePanelNote = typeof newPanel.direction_note === 'string' && newPanel.direction_note.trim() ? newPanel.direction_note.trim() : null;
+      const panelRequestNote = typeof newPanel.direction_request === 'string' && newPanel.direction_request.trim() ? newPanel.direction_request.trim() : null;
+      const panelHumanNote = basePanelNote && panelRequestNote
+        ? `${basePanelNote} / [追加指示] ${panelRequestNote}`
+        : (basePanelNote ?? panelRequestNote);
       const unitContext = {
         scope: 'panel',
         panelId: panelDiff.panelId,

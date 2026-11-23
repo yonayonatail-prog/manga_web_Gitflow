@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manga-gitflow.local/schemas/master.schema.json",
+  "title": "Manga master script pack",
+  "type": "object",
+  "required": ["schema_version", "title", "page_size", "style", "characters", "scenes", "pages"],
+  "properties": {
+    "schema_version": { "enum": ["1.0", "1.1"] },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "page_size": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "number", "minimum": 200, "maximum": 4000 }, "height": { "type": "number", "minimum": 200, "maximum": 6000 } } },
+    "style": { "type": "object", "required": ["visual", "text"], "properties": { "visual": { "type": "string" }, "text": { "type": "object", "required": ["font_size", "line_height", "font_family"], "properties": { "font_size": { "type": "number", "minimum": 8, "maximum": 80 }, "font_weight": { "type": "number", "minimum": 100, "maximum": 900 }, "line_height": { "type": "number", "minimum": 1, "maximum": 3 }, "font_family": { "enum": ["serif", "sans-serif"] } } } } },
+    "characters": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "name", "prompt"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "prompt": { "type": "string" } } } },
+    "scenes": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "direction"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "direction": { "type": "string" } } } },
+    "pages": { "type": "array", "minItems": 1, "maxItems": 200, "items": { "$ref": "#/$defs/page" } },
+    "scene_assets": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/scene_asset" } },
+    "locales": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "scene_generator": {
+      "type": "object",
+      "required": ["adapter", "model_version", "params", "seed"],
+      "additionalProperties": false,
+      "properties": {
+        "adapter": { "$ref": "#/$defs/id" },
+        "model_version": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "weights_sha256": { "$ref": "#/$defs/sha256" },
+        "params": { "type": "object" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+      }
+    },
+    "scene_revision": {
+      "type": "object",
+      "required": ["scene_rev", "source_sha256", "generator", "artifact_sha256", "artifact_format", "frame_spec", "home_fov_y_deg", "norm_matrix"],
+      "additionalProperties": false,
+      "properties": {
+        "scene_rev": { "type": "integer", "minimum": 1 },
+        "source_sha256": { "$ref": "#/$defs/sha256" },
+        "generator": { "$ref": "#/$defs/scene_generator" },
+        "artifact_sha256": { "$ref": "#/$defs/sha256" },
+        "artifact_format": { "enum": ["3dgs_ply"] },
+        "frame_spec": { "const": "mgf-frame-1" },
+        "home_fov_y_deg": { "type": "number", "minimum": 10, "maximum": 120 },
+        "norm_matrix": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "scene_asset": {
+      "type": "object",
+      "required": ["id", "source_image", "generator", "locked", "active_rev", "revisions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "maxLength": 120 },
+        "source_image": {
+          "type": "object",
+          "required": ["file", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "file": { "$ref": "#/$defs/asset_path" },
+            "sha256": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "generator": { "$ref": "#/$defs/scene_generator" },
+        "locked": { "type": "boolean" },
+        "active_rev": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+        "revisions": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/scene_revision" } },
+        "metric_hint": {
+          "type": "object",
+          "required": ["meters_per_unit"],
+          "additionalProperties": false,
+          "properties": {
+            "meters_per_unit": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "scene_camera": {
+      "type": "object",
+      "required": ["spec", "position", "rotation", "fov_y_deg"],
+      "additionalProperties": false,
+      "properties": {
+        "spec": { "const": "mgf-camera-1" },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number", "minimum": -1000, "maximum": 1000 }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number", "minimum": -1, "maximum": 1 }
+        },
+        "fov_y_deg": { "type": "number", "minimum": 10, "maximum": 120 },
+        "near": { "type": "number", "exclusiveMinimum": 0 },
+        "far": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "scene_background": {
+      "type": "object",
+      "required": ["asset_id", "scene_rev", "camera", "style"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": { "$ref": "#/$defs/id" },
+        "scene_rev": { "type": "integer", "minimum": 1 },
+        "camera": { "$ref": "#/$defs/scene_camera" },
+        "style": {
+          "type": "object",
+          "required": ["id", "seed"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+          }
+        },
+        "lock": {
+          "type": "object",
+          "required": ["file", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "file": { "$ref": "#/$defs/asset_path" },
+            "sha256": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      }
+    },
+    "page_trim": {
+      "type": "object",
+      "required": ["margin_top", "margin_bottom", "margin_inside", "margin_outside"],
+      "additionalProperties": false,
+      "properties": {
+        "margin_top": { "type": "number", "minimum": 0, "maximum": 500 },
+        "margin_bottom": { "type": "number", "minimum": 0, "maximum": 500 },
+        "margin_inside": { "type": "number", "minimum": 0, "maximum": 500 },
+        "margin_outside": { "type": "number", "minimum": 0, "maximum": 500 },
+        "unit": { "enum": ["px", "mm"], "default": "px" }
+      }
+    },
+    "screen_text": {
+      "type": "object",
+      "required": ["id", "text", "anchor"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "type": "string", "maxLength": 200 },
+        "anchor": { "enum": ["panel", "scene"] },
+        "rect": { "$ref": "#/$defs/balloon_rect" },
+        "quad": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          }
+        },
+        "rotation": { "type": "number", "minimum": -180, "maximum": 180 },
+        "font_family": { "enum": ["serif", "sans-serif"] },
+        "font_size": { "type": "number", "minimum": 4, "maximum": 240 },
+        "color": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "anchor": { "const": "panel" } } }, "then": { "required": ["rect"] } },
+        { "if": { "properties": { "anchor": { "const": "scene" } } }, "then": { "required": ["quad"] } }
+      ]
+    },
+    "composition": {
+      "type": "object", "required": ["gutter_px", "tree"],
+      "properties": { "gutter_px": { "type": "number", "minimum": 0 }, "tree": { "$ref": "#/$defs/compositionNode" } }
+    },
+    "compositionNode": {
+      "type": "object", "oneOf": [
+        { "required": ["t", "panel_id"], "properties": { "t": { "const": "leaf" }, "panel_id": { "$ref": "#/$defs/id" } } },
+        { "required": ["t", "dir", "a", "b", "c"], "properties": {
+          "t": { "const": "split" }, "dir": { "enum": ["h", "v"] },
+          "a": { "type": "number", "minimum": 0, "maximum": 1 },
+          "b": { "type": "number", "minimum": 0, "maximum": 1 },
+          "c": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/compositionNode" } }
+        } }
+      ]
+    },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,80}$" },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "rect": { "type": "object", "required": ["x", "y", "w", "h"], "properties": { "x": { "$ref": "#/$defs/unit" }, "y": { "$ref": "#/$defs/unit" }, "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } } },
+    "page": {
+      "type": "object", "required": ["id", "scene_id", "layout_id", "panels"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "scene_id": { "$ref": "#/$defs/id" },
+        "composition": { "$ref": "#/$defs/composition" },
+        "layout_id": { "enum": ["3step_emphasis", "3_vertical_focus", "2_columns", "3_columns", "4_grid", "2A", "full", "custom"] },
+        "panels": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/panel" } },
+        "trim": { "$ref": "#/$defs/page_trim" },
+        "bleed_mm": { "type": "number", "minimum": 0, "maximum": 50 }
+      },
+      "allOf": [
+        { "if": { "properties": { "layout_id": { "enum": ["3step_emphasis", "3_vertical_focus"] } } }, "then": { "properties": { "panels": { "minItems": 3, "maxItems": 3 } } } },
+        { "if": { "properties": { "layout_id": { "const": "4_grid" } } }, "then": { "properties": { "panels": { "minItems": 4, "maxItems": 4 } } } },
+        { "if": { "properties": { "layout_id": { "const": "2_columns" } } }, "then": { "properties": { "panels": { "minItems": 2, "maxItems": 2 } } } },
+        { "if": { "properties": { "layout_id": { "const": "3_columns" } } }, "then": { "properties": { "panels": { "minItems": 3, "maxItems": 3 } } } },
+        { "if": { "properties": { "layout_id": { "const": "2A" } } }, "then": { "properties": { "panels": { "minItems": 2, "maxItems": 2 } } } },
+        { "if": { "properties": { "layout_id": { "const": "full" } } }, "then": { "properties": { "panels": { "minItems": 1, "maxItems": 1 } } } }
+      ]
+    },
+    "panel": {
+      "type": "object",
+      "required": ["id", "direction", "layout", "background", "dialogue"],
+      "allOf": [
+        {
+          "if": { "properties": { "no_figures": { "const": true } }, "required": ["no_figures"] },
+          "then": {
+            "properties": {
+              "layers": {
+                "items": { "properties": { "type": { "const": "background" } } }
+              }
+            }
+          },
+          "else": { "required": ["visual", "line", "segment", "asset"] }
+        }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "direction": { "type": "string" },
+        "direction_note": { "type": "string", "maxLength": 2000 },
+        "no_figures": { "type": "boolean" },
+        "bleed": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 4,
+          "items": { "enum": ["top", "right", "bottom", "left"] }
+        },
+        "screen_text": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/screen_text" }
+        },
+        "references": {
+          "type": "array", "maxItems": 50,
+          "items": {
+            "type": "object", "required": ["target", "url", "purpose", "note"],
+            "properties": {
+              "target": { "enum": ["background", "character", "prop"] },
+              "url": { "type": "string", "pattern": "^https?://", "maxLength": 2048 },
+              "purpose": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "note": { "type": "string", "maxLength": 1000 }
+            }
+          }
+        },
+        "reference_assets": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/reference_asset" }
+        },
+        "visual": { "type": "object", "required": ["character", "shot", "pose", "expression", "prompt", "seed", "model", "width", "height"], "properties": { "character": { "$ref": "#/$defs/id" }, "shot": { "type": "string" }, "pose": { "type": "string" }, "expression": { "type": "string" }, "prompt": { "type": "string" }, "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }, "model": { "type": "string" }, "width": { "type": "integer", "minimum": 64, "maximum": 4096 }, "height": { "type": "integer", "minimum": 64, "maximum": 4096 } } },
+        "line": { "type": "object", "required": ["width"], "properties": { "width": { "type": "number", "minimum": 0.2, "maximum": 4 } } },
+        "segment": { "type": "object", "required": ["target", "invert", "feather"], "properties": { "target": { "type": "string" }, "invert": { "type": "boolean" }, "feather": { "type": "number", "minimum": 0, "maximum": 20 } } },
+        "layout": { "type": "object", "required": ["slot", "x", "y", "scale", "flip"], "properties": { "slot": { "type": "integer", "minimum": 1 }, "x": { "type": "number", "minimum": -2, "maximum": 2 }, "y": { "type": "number", "minimum": -2, "maximum": 2 }, "scale": { "type": "number", "minimum": 0.1, "maximum": 5 }, "flip": { "type": "boolean" }, "rect": { "$ref": "#/$defs/rect" } } },
+        "background": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "enum": [
+                "school", "tone", "white", "night", "gradient",
+                "erase_radial", "erase_slash", "erase_hatch_35", "dot_mist", "zozo_drip",
+                "suspicious_lines", "gloomy_drip", "cloud_gauze", "menace_hatch", "eerie_lines",
+                "uneasy_mist", "noise_splatter", "mottled_grad", "watercolor_hatch_mist", "marble_swirl",
+                "black_snow", "lightning_flash", "kira_hatch",
+                "halftone_flash", "flash_only",
+                "image", "scene3d"
+              ]
+            },
+            "prompt": { "type": "string" },
+            "file": { "$ref": "#/$defs/asset_path" },
+            "composite": { "type": "boolean" },
+            "transform": { "$ref": "#/$defs/transform" },
+            "options": { "$ref": "#/$defs/background_options" },
+            "scene": { "$ref": "#/$defs/scene_background" }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "composite": { "const": true } }, "required": ["composite"] },
+              "then": { "required": ["file"], "properties": { "type": { "const": "image" } } }
+            },
+            {
+              "if": { "properties": { "type": { "const": "scene3d" } }, "required": ["type"] },
+              "then": {
+                "required": ["scene"],
+                "not": {
+                  "anyOf": [
+                    { "required": ["file"] },
+                    { "required": ["prompt"] },
+                    { "required": ["options"] },
+                    { "required": ["composite"], "properties": { "composite": { "const": true } } }
+                  ]
+                }
+              },
+              "else": { "not": { "required": ["scene"] } }
+            }
+          ]
+        },
+        "layers": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/layer" } },
+        "motion": { "type": "array", "items": { "$ref": "#/$defs/motion" } },
+        "effects": { "anyOf": [{ "enum": ["none", "speed", "focus", "tone"] }, { "type": "array", "items": { "$ref": "#/$defs/effect" } }] },
+        "manual_override": { "type": "boolean" },
+        "human_name_override": { "$ref": "#/$defs/human_name_override" },
+        "pose_control": {
+          "type": "object",
+          "properties": {
+            "mode": { "type": "string" },
+            "shot_id": { "type": ["string", "null"] },
+            "commit_id": { "$ref": "#/$defs/id" },
+            "bundle_sha256": { "$ref": "#/$defs/sha256" },
+            "scene_file": { "type": ["string", "null"] },
+            "composite_previs": { "type": ["string", "null"] },
+            "id_matte": { "type": ["string", "null"] },
+            "updated_at": { "type": "string" }
+          }
+        },
+        "dialogue": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/dialogue" } },
+        "sfx": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/sfx" } },
+        "asset": { "type": "object", "required": ["source", "locked", "file"], "properties": { "source": { "enum": ["generated", "manual"] }, "locked": { "type": "boolean" }, "file": { "anyOf": [{ "$ref": "#/$defs/asset_path" }, { "type": "null" }] } } }
+      }
+    },
+    "asset_path": { "type": "string", "pattern": "^/assets/[a-zA-Z0-9_.-]+\\.png$" },
+    "reference_asset": {
+      "type": "object",
+      "required": ["id", "path", "origin", "purpose", "enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^[^/\\\\:][^\\\\:]*\\.(png|jpg|jpeg|webp|PNG|JPG|JPEG|WEBP)$"
+        },
+        "origin": { "enum": ["sketch", "blender", "image"] },
+        "purpose": { "enum": ["composition", "pose", "style", "control"] },
+        "enabled": { "type": "boolean" },
+        "control_type": { "enum": ["canny", "depth", "openpose", "lineart", "other"] },
+        "scope": { "enum": ["panel", "character"] },
+        "role": { "enum": ["previs_all", "previs_char", "mask", "sketch_layer", "merged_ref", "general"] },
+        "character_id": { "$ref": "#/$defs/id" },
+        "layer_id": { "$ref": "#/$defs/id" },
+        "underlay_ref_id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "maxLength": 160 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "note": { "type": "string", "maxLength": 500 },
+        "source_pose_commit_id": { "$ref": "#/$defs/id" },
+        "created_at": { "type": "string", "maxLength": 64 }
+      },
+      "allOf": [
+        {
+          "if": { "not": { "properties": { "purpose": { "const": "control" } }, "required": ["purpose"] } },
+          "then": { "not": { "required": ["control_type"] } }
+        }
+      ]
+    },
+    "human_name_override": {
+      "type": "object",
+      "required": ["image_path", "visual_prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "image_path": {
+          "type": "string",
+          "pattern": "^master/overrides/[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+\\.(png|jpg|jpeg|webp)$"
+        },
+        "reference_scope": {
+          "const": "panel"
+        },
+        "visual_prompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "issue_type": {
+          "enum": [
+            "staging_and_pacing",
+            "composition_balance",
+            "acting_emotion",
+            "dialogue_density",
+            "camera_angle",
+            "other"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "transform": { "type": "object", "required": ["x", "y", "scale", "flip"], "properties": { "x": { "type": "number", "minimum": -2, "maximum": 2 }, "y": { "type": "number", "minimum": -2, "maximum": 2 }, "scale": { "type": "number", "minimum": 0.1, "maximum": 5 }, "flip": { "type": "boolean" }, "z": { "type": "number", "minimum": -10, "maximum": 50 } } },
+    "background_options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "density": { "type": "number", "minimum": 0, "maximum": 1 },
+        "scale": { "type": "number", "minimum": 0.25, "maximum": 4 },
+        "angle": { "type": "number", "minimum": -180, "maximum": 180 },
+        "invert": { "type": "boolean" },
+        "palette": { "enum": ["mono", "warm", "sepia", "cool"] },
+        "center": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number", "minimum": -0.5, "maximum": 1.5 },
+            "y": { "type": "number", "minimum": -0.5, "maximum": 1.5 }
+          }
+        },
+        "cutout": { "enum": ["none", "flash", "radial_flash", "soft_vignette", "slash"] },
+        "cutout_radius": { "type": "number", "minimum": 0.05, "maximum": 1 },
+        "cutout_scale": { "type": "number", "minimum": 0.25, "maximum": 4 },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 999999 }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["background", "character"] },
+        "character_id": { "$ref": "#/$defs/id" },
+        "source": { "enum": ["primary", "manual"] },
+        "asset": { "anyOf": [{ "$ref": "#/$defs/asset_path" }, { "type": "null" }] },
+        "transform": { "$ref": "#/$defs/transform" },
+        "clip": { "enum": ["panel", "page", "bleed"] },
+        "locked": { "type": "boolean" },
+        "frame_aligned": { "type": "boolean" },
+        "has_occlusion": { "type": "boolean" },
+        "occlusion_restored": { "type": "boolean" },
+        "group_id": { "$ref": "#/$defs/id" },
+        "pose_assets": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "background" } } },
+          "then": { "properties": { "clip": { "const": "panel" } } }
+        }
+      ]
+    },
+    "motion": { "type": "object", "required": ["id", "target", "preset", "duration", "loop"], "properties": { "id": { "$ref": "#/$defs/id" }, "target": { "type": "string" }, "preset": { "enum": ["zoom_in", "zoom_out", "pan_lr", "shake", "breathing", "sway", "fade_in", "slide_in"] }, "duration": { "type": "integer", "minimum": 100, "maximum": 60000 }, "loop": { "type": "boolean" } } },
+    "effect": { "type": "object", "required": ["id", "preset"], "properties": { "id": { "$ref": "#/$defs/id" }, "preset": { "enum": ["focus", "speed", "tone", "dust", "spark"] }, "intensity": { "$ref": "#/$defs/unit" }, "center": { "type": "object", "required": ["x", "y"], "properties": { "x": { "$ref": "#/$defs/unit" }, "y": { "$ref": "#/$defs/unit" } } } } },
+    "balloon_rect": { "type": "object", "required": ["x", "y", "w", "h"], "properties": { "x": { "type": "number", "minimum": -2, "maximum": 2 }, "y": { "type": "number", "minimum": -2, "maximum": 2 }, "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 }, "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 } } },
+    "sfx": { "type": "object", "required": ["id", "text", "x", "y", "w", "h", "rotation", "font_family"], "properties": { "id": { "$ref": "#/$defs/id" }, "text": { "type": "string", "maxLength": 200 }, "image": { "anyOf": [{ "$ref": "#/$defs/asset_path" }, { "type": "null" }] }, "x": { "type": "number", "minimum": -2, "maximum": 2 }, "y": { "type": "number", "minimum": -2, "maximum": 2 }, "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 }, "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 }, "rotation": { "type": "number", "minimum": -180, "maximum": 180 }, "font_family": { "enum": ["rock", "reggae", "gothic", "rampart"] }, "font_size": { "type": "number", "minimum": 8, "maximum": 240 }, "font_weight": { "type": "number", "minimum": 100, "maximum": 900 }, "color": { "type": "string" } } },
+    "dialogue": { "type": "object", "required": ["id", "speaker", "text", "direction", "type", "balloon"], "properties": { "id": { "$ref": "#/$defs/id" }, "speaker": { "$ref": "#/$defs/id" }, "text": { "type": "string", "maxLength": 2000 }, "direction_note": { "type": "string", "maxLength": 2000 }, "direction": { "enum": ["vertical", "horizontal"] }, "type": { "enum": ["speech", "thought", "narration"] }, "font_size": { "type": "number", "minimum": 8, "maximum": 120 }, "font_weight": { "type": "number", "minimum": 100, "maximum": 900 }, "balloon": { "allOf": [{ "$ref": "#/$defs/balloon_rect" }, { "type": "object", "required": ["shape"], "properties": { "shape": { "enum": ["ellipse", "thought", "cloud", "box", "rounded", "double_box", "jagged", "flash", "burst", "wavy", "dashed", "none"] }, "tail": { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number", "minimum": -2, "maximum": 2 }, "y": { "type": "number", "minimum": -2, "maximum": 2 }, "style": { "enum": ["none", "triangle", "curved", "dots", "zigzag"] } } } } }] } } }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_01",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001", "skill_0002", "skill_0003"],
+  "panels": [
+    {
+      "panel_id": "p001_01",
+      "order": 1,
+      "previs_binding": {
+        "used": true,
+        "previs_ref_ids": [
+          "ref_p001_01_all",
+          "ref_p001_01_ore",
+          "ref_p001_01_sukiko",
+          "ref_p001_01_sukareko",
+          "ref_p001_01_rough"
+        ],
+        "camera_preserved": true,
+        "character_ids_preserved": ["ore", "sukiko", "sukareko"]
+      },
+      "dialogues": [],
+      "character_states": [
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "静止する。",
+          "posture": "直立",
+          "expression": "驚き",
+          "gaze_target": "elevator_door",
+          "internal_psychology": "動揺している。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_center"
+        },
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "硬直する。",
+          "posture": "直立",
+          "expression": "硬直",
+          "gaze_target": "floor",
+          "internal_psychology": "焦っている。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "background_right"
+        },
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "観察する。",
+          "posture": "直立",
+          "expression": "細目",
+          "gaze_target": "sukiko",
+          "internal_psychology": "先手を考えている。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "background_left"
+        }
+      ],
+      "direction": {
+        "shot_type": "wide",
+        "camera_angle": "eye_level",
+        "framing_notes": "引き構図。",
+        "eye_line_flow": "3人の視線交錯。",
+        "staging_intent": "状況提示。",
+        "lighting_mood": "平坦。",
+        "background_direction": "エレベーター内装（背景レイヤー専用）。"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome manga panel with thick panel border, speech bubble above head, detailed background of elevator interior, solo male office worker",
+          "negative_prompt": "color, watermark",
+          "pose_anchor": "直立",
+          "expression_anchor": "驚き",
+          "reference_previs_id": "ref_p001_01_ore",
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, solo female office worker holding folder stiffly, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "硬直直立",
+          "expression_anchor": "凍りつき",
+          "reference_previs_id": "ref_p001_01_sukiko",
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, solo petite female office worker glancing sideways, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "直立横目",
+          "expression_anchor": "冷静な細目",
+          "reference_previs_id": "ref_p001_01_sukareko",
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "p001_02",
+      "order": 2,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [],
+      "character_states": [
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "赤面して固まる。",
+          "posture": "肩をすくめる",
+          "expression": "赤面",
+          "gaze_target": "floor",
+          "internal_psychology": "沈黙するしかない。",
+          "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+          "spatial_slot": "midground_right"
+        },
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "冷や汗を流す。",
+          "posture": "直立",
+          "expression": "緊迫",
+          "gaze_target": "floor_indicator",
+          "internal_psychology": "迷っている。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_left"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium_close",
+        "camera_angle": "three_quarter",
+        "framing_notes": "対比構図。",
+        "eye_line_flow": "俺から好き子へ。",
+        "staging_intent": "緊張。",
+        "lighting_mood": "高コントラスト。",
+        "background_direction": "階数表示7。"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, solo female office worker blushing heavily looking down, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "肩すくめ",
+          "expression_anchor": "赤面",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, solo male office worker sweating nervously, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "直立",
+          "expression_anchor": "冷や汗",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    }
+  ],
+  "next_state": {
+    "from_chunk_id": "chunk_01",
+    "last_panel_id": "p001_02",
+    "scene_time_marker": "7階",
+    "spatial_layout": "エレベーター内",
+    "characters": [
+      {
+        "character_id": "ore",
+        "position": "foreground_left",
+        "posture": "直立",
+        "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+        "emotion": "緊迫",
+        "gaze_target": "floor_indicator"
+      },
+      {
+        "character_id": "sukiko",
+        "position": "midground_right",
+        "posture": "肩をすくめる",
+        "outfit_state": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+        "emotion": "羞恥",
+        "gaze_target": "floor"
+      }
+    ],
+    "open_tensions": ["プロンプト汚染テスト"],
+    "state_transitions": []
+  }
+}

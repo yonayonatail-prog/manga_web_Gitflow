@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "root": "G:/マイドライブ/prbz依頼/雨の日の相合い傘/prbz依頼",
+  "output": "docs/prbz-gantt.md",
+  "interval": 60,
+  "settle_seconds": 2,
+  "max_retry_attempts": 10,
+  "normalization": {
+    "enabled": false,
+    "width": 512,
+    "height": 768,
+    "max_aspect_delta": 0.01,
+    "output_dir": "build/prbz-normalized/ame_no_kaerimichi"
+  },
+  "asset_aliases": {},
+  "projects": {
+    "enabled": false,
+    "owner": "yonayonatail-prog",
+    "work_id": "ame_no_kaerimichi",
+    "project_id": ""
+  },
+  "publish": {
+    "enabled": false,
+    "repository": "https://github.com/yonayonatail-prog/manga_web_Gitflow.git",
+    "branch": "feature/prbz-directive-gantt-20261121",
+    "author_name": "yonayonatail-prog",
+    "author_email": "yonayona.tail@gmail.com"
+  },
+  "generation": {
+    "enabled": false,
+    "comfy_url": "http://127.0.0.1:8188",
+    "workflow": "workflows/prbz_character_local.api.json",
+    "output_dir": "build/prbz-generated/ame_no_kaerimichi",
+    "width": 512,
+    "height": 768,
+    "max_jobs_per_cycle": 1,
+    "job_timeout_seconds": 1800,
+    "bindings": {
+      "guide": "2.image",
+      "reference": "58.image",
+      "tags": "64.text_b",
+      "seed": "41.seed",
+      "width": ["46.width", "60.width"],
+      "height": ["46.height", "60.height"],
+      "prefix": ["12.filename_prefix", "97.filename_prefix", "99.filename_prefix"]
+    },
+    "outputs": { "raw": "12", "foreground": "97", "mask": "99" },
+    "characters": {
+      "ハル": {
+        "image": "references/hal.png",
+        "tags": "adult man, black hair, short center-parted hair, plain short-sleeved t-shirt, gray long pants, canvas sneakers"
+      },
+      "ミオ": {
+        "image": "references/mio.png",
+        "tags": "adult woman, light brown hair, bob haircut, bangs, white collared shirt, long-sleeved cardigan, pleated skirt, socks, canvas sneakers"
+      }
+    }
+  }
+}

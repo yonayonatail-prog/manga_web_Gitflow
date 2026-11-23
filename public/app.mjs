@@ -40,7 +40,7 @@ const layers=new Set(['background','character','effects','balloon','text']);
 const OPERATION_LABELS={validate:'Validate',plan:'Plan',mock:'Mock',comfy:'Comfy',rebuild:'Rebuild'};
 let buildLogTarget='build',buildLogRequest=0;
 const advanced=()=>uiMode==='advanced';
-async function api(path,data,raw=false){const response=await fetch(path,{method:data===undefined?'GET':'POST',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Object.assign(new Error(result.error??'通信に失敗しました'),{code:result.code});return result;}
+async function api(path,data,raw=false){const response=await fetch(path,{method:data===undefined?'GET':'POST',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Object.assign(new Error(result.error??'通信に失敗しました'),{code:result.code,status:response.status});return result;}
 function toast(message,error=false){const el=$('#toast');el.textContent=message;el.className='visible'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='',5500);}
 function imageType(file){const name=file.name.toLowerCase(),declared=file.type.toLowerCase();if(['image/png','image/webp','image/gif','image/jpeg','image/jpg'].includes(declared))return declared;if(name.endsWith('.png'))return'image/png';if(name.endsWith('.webp'))return'image/webp';if(name.endsWith('.gif'))return'image/gif';if(name.endsWith('.jpg')||name.endsWith('.jpeg'))return'image/jpeg';return declared;}
 async function imageAsPNG(file,allowOpaque=false){
@@ -3362,7 +3362,10 @@ document.addEventListener('keydown',event=>{
 });
 window.addEventListener('beforeunload',event=>{if(hasUnsavedWork()){event.preventDefault();event.returnValue='';}});
 try{
-  const {working_draft}=await api('/api/draft');
+  const {working_draft}=await api('/api/draft').catch(error=>{
+    if(error.status===404)throw new Error('起動中のStudioが作業保存に対応していません。サーバーのウィンドウでCtrl+Cを押し、Start Manga Gitflow.batを起動し直してください。');
+    throw error;
+  });
   setState(await api('/api/state'),false,working_draft);
   render();
   if(state.job.running)startPolling();

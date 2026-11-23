@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "req_chunk01_previs_001",
+  "scene_skeleton": {
+    "scene_id": "sc_elev_01",
+    "chunk_id": "chunk_01",
+    "episode_id": "ep_01",
+    "setting": "オフィスビルの密室エレベーター内。10階から降下中、階数表示は8階。",
+    "time_and_weather": "平日19時頃・退勤時間帯",
+    "beat_summary": "静まり返ったエレベーター内で乾いた小さな音が響き、3人全員が一瞬で状況を察知して視線が交錯する。",
+    "direction_intent": "説明台詞を使わず、3人の配置関係・肩の硬直・視線の逸らし方で密室の気まずさと利害の緊張を立ち上げる。",
+    "pacing_notes": "p001_01で3人の位置関係と発生事象を確立し、p001_02で好き子の硬直と好かれ子の観察視線を切り取る。",
+    "visual_style_anchor": "現代日本の商業モノクロ漫画調。鋭いGペン主線と抑えたスクリーントーン。",
+    "expected_panels": [
+      {
+        "panel_id": "p001_01",
+        "order": 1,
+        "beat_hint": "密室エレベーター内の3人の位置関係提示と、小さな音の発生瞬間。",
+        "no_figures": false,
+        "required_character_ids": ["ore", "sukiko", "sukareko"]
+      },
+      {
+        "panel_id": "p001_02",
+        "order": 2,
+        "beat_hint": "好き子の硬直と赤面、それに気づいた俺と好かれ子の微細な視線反応。",
+        "no_figures": false,
+        "required_character_ids": ["sukiko", "ore"]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "ore",
+      "display_name": "俺",
+      "role": "主人公・会社員",
+      "appearance_fixed_tags": "young Japanese male office worker, short black hair, neat face, gray business suit, white dress shirt, dark necktie, employee ID lanyard around neck, wristwatch on left wrist",
+      "outfit_default": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+      "personality": "空気を読みすぎる小心者だが、好き子には良く見られたい下心と善意が同居している。",
+      "speech_style": "内心は焦り口調、表向きは丁寧な同僚口調",
+      "relationships": [
+        {
+          "target_character_id": "sukiko",
+          "relation": "片思いの同僚",
+          "call_name": "新藤さん",
+          "emotional_stance": "庇いたいが、気まずい誤解は避けたい"
+        },
+        {
+          "target_character_id": "sukareko",
+          "relation": "自分に好意を寄せる同僚",
+          "call_name": "春日さん",
+          "emotional_stance": "目線が鋭くて嘘がバレそうで警戒している"
+        }
+      ]
+    },
+    {
+      "character_id": "sukiko",
+      "display_name": "好き子",
+      "role": "ヒロインA・清楚系同僚",
+      "appearance_fixed_tags": "young Japanese female office worker, dark shoulder-length semi-long hair half-up with side hairpins, white long-sleeve blouse, black knee-length flare skirt, employee ID at waist, holding document folder",
+      "outfit_default": "白い長袖ブラウス、黒の膝丈フレアスカート、腰に社員証、書類ファイルを抱えている",
+      "personality": "プライドが高く完璧主義。恥をかくことを極度に恐れる。",
+      "speech_style": "落ち着いた敬語ベース",
+      "relationships": [
+        {
+          "target_character_id": "ore",
+          "relation": "好意に気づいている同僚",
+          "call_name": "佐伯くん",
+          "emotional_stance": "絶対に今の一件だけは知られたくない"
+        },
+        {
+          "target_character_id": "sukareko",
+          "relation": "同じ職場の女性同僚",
+          "call_name": "春日さん",
+          "emotional_stance": "観察されている気配に強い警戒心を抱く"
+        }
+      ]
+    },
+    {
+      "character_id": "sukareko",
+      "display_name": "好かれ子",
+      "role": "ヒロインB・機転の利く同僚",
+      "appearance_fixed_tags": "petite young Japanese female office worker, shoulder-length short bob hair, two hairpins on left side, small hoop earrings, navy pantsuit, employee ID lanyard around neck",
+      "outfit_default": "紺のパンツスーツ、首から社員証パス",
+      "personality": "状況把握が速く能動的。二人が共犯関係になるのを黙って見過ごさない。",
+      "speech_style": "軽快だが核心を突く口調",
+      "relationships": [
+        {
+          "target_character_id": "ore",
+          "relation": "好意を寄せている先輩",
+          "call_name": "佐伯さん",
+          "emotional_stance": "二人の距離が縮まる展開を先手で崩したい"
+        },
+        {
+          "target_character_id": "sukiko",
+          "relation": "恋のライバル",
+          "call_name": "新藤さん",
+          "emotional_stance": "隙を見逃さず主導権を握ろうとしている"
+        }
+      ]
+    }
+  ],
+  "previs_assets": [
+    {
+      "panel_id": "p001_01",
+      "assets": [
+        {
+          "ref_id": "ref_p001_01_all",
+          "kind": "previs_3d_all",
+          "character_id": null,
+          "image_ref": "prbz/inbox/p001_01_prbz.png",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "width": 768,
+          "height": 1024,
+          "note": "エレベーター内3人引き構図・操作盤前に俺、右奥に好き子、左奥に好かれ子"
+        },
+        {
+          "ref_id": "ref_p001_01_ore",
+          "kind": "previs_3d_char",
+          "character_id": "ore",
+          "image_ref": "prbz/inbox/p001_01_prbz_ore_blue.png",
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "width": 768,
+          "height": 1024,
+          "color_tag": "blue"
+        },
+        {
+          "ref_id": "ref_p001_01_sukiko",
+          "kind": "previs_3d_char",
+          "character_id": "sukiko",
+          "image_ref": "prbz/inbox/p001_01_prbz_sukiko_red.png",
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "width": 768,
+          "height": 1024,
+          "color_tag": "red"
+        },
+        {
+          "ref_id": "ref_p001_01_sukareko",
+          "kind": "previs_3d_char",
+          "character_id": "sukareko",
+          "image_ref": "prbz/inbox/p001_01_prbz_sukareko_purple.png",
+          "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+          "width": 768,
+          "height": 1024,
+          "color_tag": "purple"
+        },
+        {
+          "ref_id": "ref_p001_01_rough",
+          "kind": "rough_sketch",
+          "character_id": null,
+          "image_ref": "prbz/inbox/p001_01_rough.png",
+          "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "width": 768,
+          "height": 1024,
+          "note": "手描き視線矢印ガイド付きラフ"
+        }
+      ],
+      "locked_character_ids": ["ore", "sukiko", "sukareko"],
+      "allow_additional_characters": false,
+      "camera_constraint": {
+        "locked": true,
+        "allowed_shot_types": ["wide", "full"],
+        "allowed_camera_angles": ["eye_level", "high_angle"],
+        "fov_y_deg": 42,
+        "composition_note": "3人の全身と距離感が一目で分かる固定カメラ。勝手にアップへ変更しない。"
+      },
+      "spatial_slots": {
+        "ore": "foreground_center",
+        "sukiko": "background_right",
+        "sukareko": "background_left"
+      }
+    }
+  ],
+  "previous_state": null,
+  "skill_context": {
+    "skill_id": "gemma4_manga_director",
+    "skill_version": "1.0.0",
+    "approved_rules": [
+      {
+        "rule_id": "skill_0001",
+        "category": "dialogue",
+        "rule_body": "1つの吹き出しは原則40〜60文字以内に抑え、表情・視線・沈黙で見せられる心理を説明台詞にしない。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0002",
+        "category": "camera",
+        "rule_body": "3Dプリビズが指定されたコマではカメラショット・アングル・人物配置スロットを変更せず、演技と視線演出のみを深化させる。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0003",
+        "category": "prompt",
+        "rule_body": "人物別I2I作画プロンプトは白背景の単独キャラ前景とし、台詞・吹き出し・コマ枠・背景要素を含めない。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0004",
+        "category": "continuity",
+        "rule_body": "前チャンクのnext_stateから位置・姿勢・衣装・所持品が変化する場合は、対象コマ内で変化根拠を描写しstate_transitionsに明記する。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      },
+      {
+        "rule_id": "skill_0005",
+        "category": "acting",
+        "rule_body": "複数人シーンでは全員に能動的な心理・視線・利害を持たせ、単なる棒立ち観察者を作らない。",
+        "approval_status": "Approved",
+        "enabled": true,
+        "target_skill": "Gemma4_Skill",
+        "added_date": "2026-11-20"
+      }
+    ],
+    "blocked_rule_ids": ["skill_9001_candidate", "skill_9002_rejected"]
+  }
+}

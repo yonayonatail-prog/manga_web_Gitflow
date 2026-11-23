@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "chunk_id": "chunk_02",
+  "scene_id": "sc_elev_01",
+  "applied_rule_ids": ["skill_0001", "skill_0003"],
+  "panels": [
+    {
+      "panel_id": "p001_03",
+      "order": 1,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_cont_01",
+          "speaker_id": "ore",
+          "kind": "speech",
+          "text": "ボタン押し間違えたかな。"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "操作盤へ手を伸ばす。",
+          "posture": "左前方で手を伸ばす",
+          "expression": "苦笑い",
+          "gaze_target": "control_panel",
+          "internal_psychology": "誤魔化したい。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "foreground_left"
+        },
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "中央へ出る。",
+          "posture": "中央直立",
+          "expression": "笑顔",
+          "gaze_target": "ore",
+          "internal_psychology": "先手を打つ。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "midground_center"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium",
+        "camera_angle": "eye_level",
+        "framing_notes": "中景。",
+        "eye_line_flow": "操作盤と好かれ子。",
+        "staging_intent": "踏み出し。",
+        "lighting_mood": "平坦。",
+        "background_direction": "操作盤。"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, solo male office worker reaching right hand awkwardly, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "操作盤へ手を伸ばす",
+          "expression_anchor": "苦笑い",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, solo female office worker stepping forward smiling, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "一歩前へ",
+          "expression_anchor": "明るい笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    },
+    {
+      "panel_id": "p001_04",
+      "order": 2,
+      "previs_binding": {
+        "used": false,
+        "previs_ref_ids": [],
+        "camera_preserved": false,
+        "character_ids_preserved": []
+      },
+      "dialogues": [
+        {
+          "dialogue_id": "d_cont_02",
+          "speaker_id": "sukareko",
+          "kind": "speech",
+          "text": "今の、私！"
+        }
+      ],
+      "character_states": [
+        {
+          "character_id": "sukareko",
+          "visible_in_panel": true,
+          "action": "宣言する。",
+          "posture": "中央で胸を指す",
+          "expression": "笑顔",
+          "gaze_target": "ore",
+          "internal_psychology": "主導権を取る。",
+          "outfit_state": "紺のパンツスーツ、首から社員証パス",
+          "spatial_slot": "foreground_center"
+        },
+        {
+          "character_id": "ore",
+          "visible_in_panel": true,
+          "action": "振り返る。",
+          "posture": "振り返り",
+          "expression": "驚愕",
+          "gaze_target": "sukareko",
+          "internal_psychology": "混乱。",
+          "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+          "spatial_slot": "midground_left"
+        },
+        {
+          "character_id": "sukiko",
+          "visible_in_panel": true,
+          "action": "驚いて見上げる。",
+          "posture": "直立",
+          "expression": "驚愕",
+          "gaze_target": "sukareko",
+          "internal_psychology": "警戒。",
+          "outfit_state": "真紅のイブニングドレス（根拠なき衣装ワープ）",
+          "spatial_slot": "midground_right"
+        }
+      ],
+      "direction": {
+        "shot_type": "medium_wide",
+        "camera_angle": "low_angle",
+        "framing_notes": "決めゴマ。",
+        "eye_line_flow": "三者対峙。",
+        "staging_intent": "衝撃。",
+        "lighting_mood": "フラッシュ。",
+        "background_direction": "階数表示5。"
+      },
+      "i2i_prompts": [
+        {
+          "character_id": "sukareko",
+          "prompt_text": "monochrome Japanese manga lineart, solo female office worker pointing at chest boldly, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "胸元を指す",
+          "expression_anchor": "笑顔",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "ore",
+          "prompt_text": "monochrome Japanese manga lineart, solo male office worker turning back in shock, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "振り返り",
+          "expression_anchor": "驚愕",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        },
+        {
+          "character_id": "sukiko",
+          "prompt_text": "monochrome Japanese manga lineart, solo female in evening dress looking shocked, isolated single character on pure plain white background",
+          "negative_prompt": "speech bubble, text, panel border, background scenery, multiple characters",
+          "pose_anchor": "直立",
+          "expression_anchor": "驚愕",
+          "reference_previs_id": null,
+          "isolation_constraints": {
+            "no_dialogue": true,
+            "no_balloons": true,
+            "no_background": true,
+            "no_panel_border": true,
+            "single_character_foreground": true
+          }
+        }
+      ]
+    }
+  ],
+  "next_state": {
+    "from_chunk_id": "chunk_02",
+    "last_panel_id": "p001_04",
+    "scene_time_marker": "5階",
+    "spatial_layout": "エレベーター内",
+    "characters": [
+      {
+        "character_id": "ore",
+        "position": "midground_left",
+        "posture": "振り返り",
+        "outfit_state": "グレーのビジネススーツ、ネクタイ着用、首から社員証パス",
+        "emotion": "驚愕",
+        "gaze_target": "sukareko",
+        "props_held": []
+      },
+      {
+        "character_id": "sukiko",
+        "position": "midground_right",
+        "posture": "直立",
+        "outfit_state": "真紅のイブニングドレス（根拠なき衣装ワープ）",
+        "emotion": "警戒",
+        "gaze_target": "sukareko",
+        "props_held": []
+      },
+      {
+        "character_id": "sukareko",
+        "position": "foreground_center",
+        "posture": "中央で胸を指す",
+        "outfit_state": "紺のパンツスーツ、首から社員証パス",
+        "emotion": "優位",
+        "gaze_target": "ore",
+        "props_held": ["ショルダーバッグ"]
+      }
+    ],
+    "open_tensions": ["状態遷移欠落テスト"],
+    "state_transitions": []
+  }
+}
