@@ -448,8 +448,23 @@ test('E2E: RUN_REBUILD layout-only updates dialogue, edits.jsonl, learning candi
   const learning = await api('/api/learning-candidates');
   assert.ok(learning.total_candidates >= 1);
 
+  const sheetsBeforeExtract = JSON.parse(await readFile(mockSheets, 'utf8'));
+  // P1-02: work approval commits & updates 2_Review without auto-writing 3_Skill_Gemma4
+  assert.equal(sheetsBeforeExtract['3_Skill_Gemma4'].length, 0);
+  assert.equal(sheetsBeforeExtract['2_Review'][0].applied_revision, after.head.id);
+
+  // Trigger decoupled EXTRACT_SKILLS -> populates 3_Skill_Gemma4 Candidate
+  sheetsBeforeExtract['4_Control'].request_id = 'job_e2e_rebuild_001_extract';
+  sheetsBeforeExtract['4_Control'].action_trigger = 'EXTRACT_SKILLS';
+  sheetsBeforeExtract['4_Control'].job_status = 'QUEUED';
+  await writeFile(mockSheets, JSON.stringify(sheetsBeforeExtract, null, 2));
+
+  const resExt = await runWorkerOnce({ project, base, mockSheets, mockDrive });
+  assert.equal(resExt.code, 0, resExt.stderr || resExt.stdout);
+  assert.equal(resExt.parsed?.action, 'completed');
+
   const sheetsAfter = JSON.parse(await readFile(mockSheets, 'utf8'));
-  assert.equal(sheetsAfter['3_Skill_Gemma4'].length, 1);
+  assert.ok(sheetsAfter['3_Skill_Gemma4'].length >= 1);
   assert.equal(sheetsAfter['3_Skill_Gemma4'][0].approval_status, 'Candidate');
   assert.equal(sheetsAfter['3_Skill_Gemma4'][0].enabled, false);
   assert.equal(sheetsAfter['2_Review'][0].applied_revision, after.head.id);

@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import mimetypes
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 import urllib.parse
 import uuid
 
@@ -41,6 +41,8 @@ from worker.sheets_client import (
     make_queue_character_entry_id,
     normalize_queue_row,
     normalize_skill_row,
+    normalize_skill_scope,
+    normalize_skill_tone,
     resolve_queue_preview_image,
 )
 from worker.state_store import utc_now_iso
@@ -249,6 +251,37 @@ class GoogleSheetsDriveClient(SheetsClient):
             json_body={"values": values},
         )
 
+    def _replace_table_rows(
+        self,
+        tab_name: str,
+        default_headers: List[str],
+        rows: Sequence[Dict[str, Any]],
+    ) -> None:
+        """Replace data rows (row 2+) in a tab while keeping row-1 headers intact and clearing stale trailing rows."""
+        headers = self._ensure_sheet_tab(tab_name, default_headers)
+        _, existing_rows = self._read_table(tab_name, headers)
+        end_col = _col_letter(len(headers) - 1)
+        max_existing_row = max((int(r.get("_row_number") or 1) for r in existing_rows), default=1)
+        new_values = [[_stringify_cell(row_data.get(h, "")) for h in headers] for row_data in rows]
+        if new_values:
+            end_row = 1 + len(new_values)
+            a1 = f"'{tab_name}'!A2:{end_col}{end_row}"
+            rng = urllib.parse.quote(a1, safe="!' :")
+            url = f"{SHEETS_API_BASE}/{self.spreadsheet_id}/values/{rng}"
+            self._request(
+                self.sheets_auth,
+                "PUT",
+                url,
+                params={"valueInputOption": "RAW"},
+                json_body={"range": a1, "majorDimension": "ROWS", "values": new_values},
+            )
+        clear_from = 2 + len(new_values)
+        if max_existing_row >= clear_from:
+            clear_a1 = f"'{tab_name}'!A{clear_from}:{end_col}{max_existing_row}"
+            clear_rng = urllib.parse.quote(clear_a1, safe="!' :")
+            clear_url = f"{SHEETS_API_BASE}/{self.spreadsheet_id}/values/{clear_rng}:clear"
+            self._request(self.sheets_auth, "POST", clear_url, json_body={})
+
     # ---- SheetsClient interface ----
 
     def get_control(self) -> Dict[str, Any]:
@@ -382,6 +415,15 @@ class GoogleSheetsDriveClient(SheetsClient):
             self._append_row_by_headers(TAB_REVIEW, headers, merged)
         return merged
 
+    def replace_queue_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        self._replace_table_rows(TAB_QUEUE, QUEUE_HEADERS, rows)
+
+    def replace_queue_character_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        self._replace_table_rows(TAB_QUEUE_CHARACTERS, QUEUE_CHAR_HEADERS, rows)
+
+    def replace_review_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        self._replace_table_rows(TAB_REVIEW, REVIEW_HEADERS, rows)
+
     def list_skills(self) -> List[Dict[str, Any]]:
         _, rows = self._read_table(TAB_SKILL_GEMMA4, SKILL_HEADERS)
         out: List[Dict[str, Any]] = []
@@ -413,6 +455,8 @@ class GoogleSheetsDriveClient(SheetsClient):
             "added_date": candidate.get("added_date") or utc_now_iso()[:10],
             "source_panel_id": src_panel,
             "source_job_id": src_job,
+            "rule_scope": normalize_skill_scope(candidate.get("rule_scope")),
+            "scene_tone": normalize_skill_tone(candidate.get("scene_tone")),
         }
         self._append_row_by_headers(TAB_SKILL_GEMMA4, headers, row)
         return row

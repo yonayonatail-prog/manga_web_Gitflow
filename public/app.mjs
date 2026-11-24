@@ -66,16 +66,27 @@ const hasWorkingConflict=()=>workingConflict||staleWorkingBase();
 const pendingApproval=()=>state?.pending_approval??null;
 const isApprovalEdited=()=>Boolean(pendingApproval()&&(pendingApproval().edited_after_stage||hasUnsavedWork()||(workingVersion&&pendingApproval().staged_draft_version&&workingVersion!==pendingApproval().staged_draft_version)));
 function approvalSyncBadgeHTML(){
+  const badges=[];
   const sync=state?.approval_sync;
-  if(!sync)return '';
-  if(sync.failed_count>0){
-    const err=(sync.items?.[0]?.last_error??'同期に失敗しました').slice(0,200);
-    return `<span class="badge" style="margin-left:6px;background:#b91c1c;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="${esc('正本は確定済みです。Sheets同期は再試行待ち: '+err)}">Sheets再同期待ち(${sync.failed_count})</span>`;
+  if(sync){
+    if(sync.failed_count>0){
+      const err=(sync.items?.[0]?.last_error??'同期に失敗しました').slice(0,200);
+      badges.push(`<span class="badge" style="margin-left:6px;background:#b91c1c;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="${esc('正本は確定済みです。Sheets同期は再試行待ち: '+err)}">Sheets再同期待ち(${sync.failed_count})</span>`);
+    }else if(sync.pending_count>0){
+      badges.push(`<span class="badge" style="margin-left:6px;background:#0369a1;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="正本は確定済みです。WorkerがSheets等へ反映中です。">Sheets同期中(${sync.pending_count})</span>`);
+    }
   }
-  if(sync.pending_count>0){
-    return `<span class="badge" style="margin-left:6px;background:#0369a1;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="正本は確定済みです。WorkerがSheets等へ反映中です。">Sheets同期中(${sync.pending_count})</span>`;
+  const sSync=state?.sheets_sync;
+  if(sSync){
+    if(sSync.failed_count>0){
+      const err=(sSync.items?.find(i=>i.status==='FAILED')?.last_error??'同期に失敗しました').slice(0,200);
+      badges.push(`<span class="badge" style="margin-left:6px;background:#b91c1c;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="${esc('Sheets連携エラー: '+err)}">Sheets連携エラー(${sSync.failed_count})</span>`);
+    }else if(sSync.pending_count>0){
+      const label=(sSync.pending_actions??[]).includes('EXTRACT_SKILLS')&&!(sSync.pending_actions??[]).includes('SYNC_MASTER')?'Skill抽出待ち':'正本同期中';
+      badges.push(`<span class="badge" style="margin-left:6px;background:#0f766e;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="Workerの次回ポーリングでSheetsへ反映されます。">${label}(${sSync.pending_count})</span>`);
+    }
   }
-  return '';
+  return badges.join('');
 }
 function workingStatusHTML(){
   const conflict=hasWorkingConflict();
@@ -569,7 +580,7 @@ function panelMemoSectionHTML(panel,{compact=false}={}){
 }
 function sidebar(){
   const nav=[['name','file','ネーム'],['editor','grid','素材配置'],['reader','book','漫画を読む'],['docs','help','使い方ガイド'],...(advanced()?[['source','code','作品データ'],['history','history','保存履歴']]:[])];
-  return `<aside class="sidebar"><div class="workspace-label">${icon('layers')} ${advanced()?'WORKSPACE':'MY STUDIO'}</div><nav class="navigation" aria-label="作業表示">${nav.map(([id,i,label])=>`<button class="nav-item ${view===id?'active':''}" data-view="${id}">${icon(i)}${label}${id==='history'?`<span class="badge">${state.history.length}</span>`:''}</button>${id==='reader'?`<button class="nav-item" data-action="open-viewer-window" title="別窓のシングルページで開く（全体スクロールキャプチャ用）">${icon('book')}漫画を読む（別窓）<span class="badge">↗</span></button>`:''}`).join('')}</nav><div class="sidebar-heading"><span>PAGES · ${String(draft.pages.length).padStart(2,'0')}</span><button class="quiet small" data-action="add-page" title="ページを追加" aria-label="ページを追加">${icon('plus')}</button><button class="quiet small" data-action="delete-page" ${draft.pages.length<=1?'disabled':''} title="選択ページを削除" aria-label="選択ページを削除">${icon('trash')}</button></div><div class="page-list">${draft.pages.map((page,index)=>`<button class="page-item ${page.id===pageId?'active':''}" data-page="${page.id}"><div class="page-item-head"><span>Page ${String(index+1).padStart(2,'0')}</span><span class="muted">${page.panels.length}コマ</span></div><div class="page-layout-name">${esc(view==='name'?(draft.scenes.find(scene=>scene.id===page.scene_id)?.name??page.scene_id):pageLayoutLabel(page))}</div></button>`).join('')}</div><div class="sidebar-footer"><div class="project-card"><div class="mono">${icon('commit')} ${advanced()?`revision ${state.head.number} <span style="margin-left:auto">${state.head.id.slice(0,7)}</span>`:`保存ポイント ${state.head.number}`}</div><p>${advanced()?'作品データを編集して保存。<br>必要な工程だけ、もう一度。':'編集内容は保存履歴から<br>いつでも戻せます。'}</p></div><button class="quiet small" data-action="import-json" style="margin-top:10px">${icon('upload')} ${advanced()?'台本パック':'作品データ'}を読み込む</button><button class="quiet small" data-action="batch-import-assets" style="margin-top:6px">${icon('layers')} 画像を一括取り込み</button></div></aside>`;
+  return `<aside class="sidebar"><div class="workspace-label">${icon('layers')} ${advanced()?'WORKSPACE':'MY STUDIO'}</div><nav class="navigation" aria-label="作業表示">${nav.map(([id,i,label])=>`<button class="nav-item ${view===id?'active':''}" data-view="${id}">${icon(i)}${label}${id==='history'?`<span class="badge">${state.history.length}</span>`:''}</button>${id==='reader'?`<button class="nav-item" data-action="open-viewer-window" title="別窓のシングルページで開く（全体スクロールキャプチャ用）">${icon('book')}漫画を読む（別窓）<span class="badge">↗</span></button>`:''}`).join('')}</nav><div class="sidebar-heading"><span>PAGES · ${String(draft.pages.length).padStart(2,'0')}</span><button class="quiet small" data-action="add-page" title="ページを追加" aria-label="ページを追加">${icon('plus')}</button><button class="quiet small" data-action="delete-page" ${draft.pages.length<=1?'disabled':''} title="選択ページを削除" aria-label="選択ページを削除">${icon('trash')}</button></div><div class="page-list">${draft.pages.map((page,index)=>`<button class="page-item ${page.id===pageId?'active':''}" data-page="${page.id}"><div class="page-item-head"><span>Page ${String(index+1).padStart(2,'0')}</span><span class="muted">${page.panels.length}コマ</span></div><div class="page-layout-name">${esc(view==='name'?(draft.scenes.find(scene=>scene.id===page.scene_id)?.name??page.scene_id):pageLayoutLabel(page))}</div></button>`).join('')}</div><div class="sidebar-footer"><div class="project-card"><div class="mono">${icon('commit')} ${advanced()?`revision ${state.head.number} <span style="margin-left:auto">${state.head.id.slice(0,7)}</span>`:`保存ポイント ${state.head.number}`}</div><p>${advanced()?'作品データを編集して保存。<br>必要な工程だけ、もう一度。':'編集内容は保存履歴から<br>いつでも戻せます。'}</p></div><button class="quiet small" data-action="import-json" style="margin-top:10px">${icon('upload')} ${advanced()?'台本パック':'作品データ'}を読み込む</button><button class="quiet small" data-action="batch-import-assets" style="margin-top:6px">${icon('layers')} 画像を一括取り込み</button><button class="quiet small" data-action="sheets-sync-master" style="margin-top:6px" title="確定済みの正本 (master/script.json) を Sheets / AppSheet へ片方向同期します">${icon('phone')} Sheetsへ正本を同期</button><button class="quiet small" data-action="sheets-extract-skills" style="margin-top:6px" title="蓄積された承認済み修正理由・PC手動修正理由・公開前メモから Skill 候補を一括抽出します">${icon('spark')} 1話分のSkillを抽出</button></div></aside>`;
 }
 let showNameDirections=false,showNameComposite=true;
 function isPageEditor(){return view==='name'||view==='editor';}
@@ -3201,6 +3212,22 @@ $('#app').addEventListener('click',async event=>{
       case 'motion-preview':motionPreview=!motionPreview;render();break;
       case 'import-json':$('#import-json').click();break;
       case 'batch-import-assets':batchImportModal();break;
+      case 'sheets-sync-master':{
+        const res=await api('/api/sheets/sync-master',{});
+        state.sheets_sync=res.sheets_sync;
+        updateWorkingStatus();
+        toast(res.has_uncommitted_draft
+          ? '確定済み正本の Sheets 同期を予約しました（未コミットの作業中データは含まれません）'
+          : '確定済み正本の Sheets 同期を予約しました（Worker が数秒以内に反映します）');
+        break;
+      }
+      case 'sheets-extract-skills':{
+        const res=await api('/api/sheets/extract-skills',{});
+        state.sheets_sync=res.sheets_sync;
+        updateWorkingStatus();
+        toast('Skill 候補の一括抽出を予約しました（Worker が数秒以内に処理します）');
+        break;
+      }
       case 'upload-character':openAssetPicker('character');break;
       case 'upload-background':openAssetPicker('background');break;
       case 'upload-composite':openAssetPicker('composite');break;

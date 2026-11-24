@@ -92,6 +92,8 @@ SKILL_HEADERS = [
     "added_date",
     "source_panel_id",
     "source_job_id",
+    "rule_scope",
+    "scene_tone",
 ]
 
 CONTROL_HEADERS = [
@@ -113,6 +115,36 @@ TRIGGER_RUN_GEMMA4 = "RUN_GEMMA4"
 TRIGGER_RUN_GEMMA4_REVISION = "RUN_GEMMA4_REVISION"
 TRIGGER_APPROVE_DRAFT = "APPROVE_DRAFT"
 TRIGGER_REJECT_DRAFT = "REJECT_DRAFT"
+TRIGGER_SYNC_MASTER = "SYNC_MASTER"
+TRIGGER_EXTRACT_SKILLS = "EXTRACT_SKILLS"
+
+SKILL_SCOPE_AGNOSTIC = "model_agnostic"
+SKILL_SCOPE_QWEN_EDIT = "qwen_edit"
+SKILL_SCOPE_COMFY_SDXL = "comfy_sdxl"
+SKILL_SCOPE_GEMINI = "gemini"
+SKILL_SCOPE_SPECIFIC = "model_specific"
+VALID_SKILL_SCOPES = {
+    SKILL_SCOPE_AGNOSTIC,
+    SKILL_SCOPE_QWEN_EDIT,
+    SKILL_SCOPE_COMFY_SDXL,
+    SKILL_SCOPE_GEMINI,
+    SKILL_SCOPE_SPECIFIC,
+}
+
+SKILL_TONE_ALL = "all"
+SKILL_TONE_GAG = "gag"
+SKILL_TONE_BATTLE = "battle"
+SKILL_TONE_ROMANCE = "romance"
+SKILL_TONE_SERIOUS = "serious"
+SKILL_TONE_EXPLICIT = "explicit"
+VALID_SKILL_TONES = {
+    SKILL_TONE_ALL,
+    SKILL_TONE_GAG,
+    SKILL_TONE_BATTLE,
+    SKILL_TONE_ROMANCE,
+    SKILL_TONE_SERIOUS,
+    SKILL_TONE_EXPLICIT,
+}
 
 STATUS_IDLE = "IDLE"
 STATUS_QUEUED = "QUEUED"
@@ -322,7 +354,44 @@ SKILL_CATEGORY_JA_MAP: Dict[str, str] = {
     "責務分離": "prompt",
     "生成順序分岐": "camera",
     "接触結合分岐": "prompt",
+    "レイアウト": "layout",
+    "効果音": "sfx",
+    "組版のみ": "layout",
 }
+
+
+def normalize_skill_scope(raw_scope: Any) -> str:
+    val = str(raw_scope or "").strip().lower()
+    if val in VALID_SKILL_SCOPES:
+        return val
+    if val in ("agnostic", "universal", "common", "all", "演出共通", ""):
+        return SKILL_SCOPE_AGNOSTIC
+    if "qwen" in val:
+        return SKILL_SCOPE_QWEN_EDIT
+    if "comfy" in val or "sdxl" in val or "animagine" in val:
+        return SKILL_SCOPE_COMFY_SDXL
+    if "gemini" in val:
+        return SKILL_SCOPE_GEMINI
+    return SKILL_SCOPE_SPECIFIC
+
+
+def normalize_skill_tone(raw_tone: Any) -> str:
+    val = str(raw_tone or "").strip().lower()
+    if val in VALID_SKILL_TONES:
+        return val
+    if val in ("", "共通", "全般", "general", "any"):
+        return SKILL_TONE_ALL
+    if val in ("ギャグ", "コメディ", "comedy"):
+        return SKILL_TONE_GAG
+    if val in ("バトル", "アクション", "action"):
+        return SKILL_TONE_BATTLE
+    if val in ("恋愛", "ラブコメ", "love"):
+        return SKILL_TONE_ROMANCE
+    if val in ("シリアス", "サスペンス", "drama"):
+        return SKILL_TONE_SERIOUS
+    if val in ("エロ", "官能", "成人", "nsfw", "adult", "erotic"):
+        return SKILL_TONE_EXPLICIT
+    return SKILL_TONE_ALL
 
 
 def normalize_skill_row(row: Dict[str, Any]) -> Dict[str, Any]:
@@ -348,6 +417,8 @@ def normalize_skill_row(row: Dict[str, Any]) -> Dict[str, Any]:
         out["added_date"] = str(out.get("追加日") or "").strip()
     if not str(out.get("target_skill") or "").strip():
         out["target_skill"] = str(out.get("対象スキル") or "Gemma4_Skill").strip() or "Gemma4_Skill"
+    out["rule_scope"] = normalize_skill_scope(out.get("rule_scope") or out.get("適用スコープ"))
+    out["scene_tone"] = normalize_skill_tone(out.get("scene_tone") or out.get("場面トーン"))
     return out
 
 
@@ -748,6 +819,18 @@ class SheetsClient(abc.ABC):
         """Insert or update a (panel_id, character_id) row in 1_Queue_Characters."""
         raise NotImplementedError("list_queue_characters / upsert_queue_character is not implemented on this SheetsClient")
 
+    def replace_queue_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        """Replace all data rows in 1_Queue (used on project/episode switch after archival)."""
+        raise NotImplementedError("replace_queue_rows is not implemented on this SheetsClient")
+
+    def replace_queue_character_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        """Replace all data rows in 1_Queue_Characters (used on project/episode switch after archival)."""
+        raise NotImplementedError("replace_queue_character_rows is not implemented on this SheetsClient")
+
+    def replace_review_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        """Replace all data rows in 2_Review (used on project/episode switch after archival)."""
+        raise NotImplementedError("replace_review_rows is not implemented on this SheetsClient")
+
     @abc.abstractmethod
     def list_reviews(self) -> List[Dict[str, Any]]:
         pass
@@ -857,6 +940,25 @@ class MockSheetsClient(SheetsClient):
     def set_reviews(self, rows: List[Dict[str, Any]]) -> None:
         wb = self._load()
         wb[TAB_REVIEW] = copy.deepcopy(rows)
+        self._persist()
+
+    def replace_queue_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        self._check_fault("replace_queue_rows")
+        wb = self._load()
+        char_rows = wb.get(TAB_QUEUE_CHARACTERS) or []
+        wb[TAB_QUEUE] = [normalize_queue_row(copy.deepcopy(r), char_rows=char_rows) for r in rows]
+        self._persist()
+
+    def replace_queue_character_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        self._check_fault("replace_queue_character_rows")
+        wb = self._load()
+        wb[TAB_QUEUE_CHARACTERS] = [copy.deepcopy(r) for r in rows]
+        self._persist()
+
+    def replace_review_rows(self, rows: Sequence[Dict[str, Any]]) -> None:
+        self._check_fault("replace_review_rows")
+        wb = self._load()
+        wb[TAB_REVIEW] = [copy.deepcopy(r) for r in rows]
         self._persist()
 
     def get_control(self) -> Dict[str, Any]:
@@ -996,6 +1098,8 @@ class MockSheetsClient(SheetsClient):
             "added_date": candidate.get("added_date") or utc_now_iso()[:10],
             "source_panel_id": src_panel or "",
             "source_job_id": src_job or "",
+            "rule_scope": normalize_skill_scope(candidate.get("rule_scope")),
+            "scene_tone": normalize_skill_tone(candidate.get("scene_tone")),
         }
         wb[TAB_SKILL_GEMMA4].append(row)
         self._persist()

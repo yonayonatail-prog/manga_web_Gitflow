@@ -408,3 +408,18 @@ class WorkerStateStore:
             data = self.load()
             rec = data.get("last_resolved_draft")
             return copy.deepcopy(rec) if isinstance(rec, dict) else None
+
+    def get_last_synced_master(self) -> Optional[Dict[str, Any]]:
+        with self._lock:
+            data = self.load()
+            rec = data.get("last_synced_master")
+            return copy.deepcopy(rec) if isinstance(rec, dict) else None
+
+    def set_last_synced_master(self, fingerprint: Dict[str, Any]) -> Dict[str, Any]:
+        with self._lock:
+            data = self.load()
+            rec = copy.deepcopy(fingerprint)
+            rec["synced_at"] = utc_now_iso()
+            data["last_synced_master"] = rec
+            self.save(data)
+            return copy.deepcopy(rec)

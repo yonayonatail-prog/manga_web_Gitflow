@@ -80,12 +80,14 @@ from worker.sheets_client import (
     SheetsApiError,
     SheetsClient,
     TRIGGER_APPROVE_DRAFT,
+    TRIGGER_EXTRACT_SKILLS,
     TRIGGER_IDLE,
     TRIGGER_REJECT_DRAFT,
     TRIGGER_RUN_ENDPOINT,
     TRIGGER_RUN_GEMMA4,
     TRIGGER_RUN_GEMMA4_REVISION,
     TRIGGER_RUN_REBUILD,
+    TRIGGER_SYNC_MASTER,
     build_queue_bundle_from_master,
     build_queue_rows_from_master,
     collect_panel_character_previs,
@@ -117,6 +119,8 @@ SUPPORTED_TRIGGERS = {
     TRIGGER_RUN_GEMMA4_REVISION,
     TRIGGER_APPROVE_DRAFT,
     TRIGGER_REJECT_DRAFT,
+    TRIGGER_SYNC_MASTER,
+    TRIGGER_EXTRACT_SKILLS,
 }
 
 REVIEW_SKILL_MAP = {
@@ -416,10 +420,13 @@ class JobRunner:
         sync_report = self.process_pending_approval_syncs()
         self.worker_lock.heartbeat()
 
+        studio_requests_report = self.process_pending_sheets_requests()
+        self.worker_lock.heartbeat()
+
         try:
             control = self.sheets.get_control()
         except AuthExpiredError as exc:
-            return {"action": "failed", "error_code": ERR_AUTH_EXPIRED, "error": str(exc), "recovered": recovered, "sync": sync_report}
+            return {"action": "failed", "error_code": ERR_AUTH_EXPIRED, "error": str(exc), "recovered": recovered, "sync": sync_report, "studio_requests": studio_requests_report}
         except SheetsApiError as exc:
             return {
                 "action": "sheets_error",
@@ -427,12 +434,19 @@ class JobRunner:
                 "error": str(exc),
                 "recovered": recovered,
                 "sync": sync_report,
+                "studio_requests": studio_requests_report,
             }
 
         trigger = str(control.get("action_trigger") or "").strip()
         if not trigger or trigger == TRIGGER_IDLE:
-            action_name = "synced" if (sync_report.get("synced") or sync_report.get("failed")) else "idle"
-            return {"action": action_name, "recovered": recovered, "sync": sync_report}
+            has_sync_work = bool(
+                sync_report.get("synced")
+                or sync_report.get("failed")
+                or studio_requests_report.get("completed")
+                or studio_requests_report.get("failed")
+            )
+            action_name = "synced" if has_sync_work else "idle"
+            return {"action": action_name, "recovered": recovered, "sync": sync_report, "studio_requests": studio_requests_report}
 
         # Require an explicit unique request_id (or legacy job_id) to guarantee idempotency across AppSheet re-syncs.
         job_id = _control_request_id(control)
@@ -567,6 +581,10 @@ class JobRunner:
                 detail = self._execute_approve_draft(job_id, control=control)
             elif trigger == TRIGGER_REJECT_DRAFT:
                 detail = self._execute_reject_draft(job_id, control=control)
+            elif trigger == TRIGGER_SYNC_MASTER:
+                detail = self._execute_sync_master(job_id)
+            elif trigger == TRIGGER_EXTRACT_SKILLS:
+                detail = self._execute_extract_skills(job_id)
             else:
                 detail = self._execute_run_rebuild(job_id)
         except DraftConflictError as exc:
@@ -1055,32 +1073,554 @@ class JobRunner:
         self._validate_character_slots(row, master, char_rows=char_rows)
         return found
 
-    def sync_queue(self) -> Dict[str, Any]:
-        """Synchronize 1_Queue and 1_Queue_Characters from canonical master."""
+    @staticmethod
+    def _master_fingerprint(master: Dict[str, Any], head: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        project = master.get("project") if isinstance(master.get("project"), dict) else {}
+        episode = master.get("episode") if isinstance(master.get("episode"), dict) else {}
+        project_key = str(project.get("id") or project.get("title") or "").strip()
+        episode_key = str(episode.get("id") or episode.get("title") or project.get("subtitle") or "").strip()
+        panel_ids: List[str] = []
+        panel_to_page: Dict[str, str] = {}
+        for page in master.get("pages") or []:
+            if not isinstance(page, dict):
+                continue
+            pg_id = str(page.get("id") or "").strip()
+            for panel in page.get("panels") or []:
+                if not isinstance(panel, dict):
+                    continue
+                pid = str(panel.get("id") or "").strip()
+                if pid:
+                    panel_ids.append(pid)
+                    panel_to_page[pid] = pg_id
+        return {
+            "project_key": project_key,
+            "episode_key": episode_key,
+            "panel_ids": panel_ids,
+            "panel_to_page": panel_to_page,
+            "head_id": str((head or {}).get("id") or "").strip() or None,
+        }
+
+    def _archive_sheets_before_switch(
+        self,
+        *,
+        previous_fingerprint: Optional[Dict[str, Any]],
+        new_fingerprint: Dict[str, Any],
+        existing_queue: Sequence[Dict[str, Any]],
+        existing_chars: Sequence[Dict[str, Any]],
+        existing_reviews: Sequence[Dict[str, Any]],
+    ) -> str:
+        archive_dir = self.project_dir / ".manga" / "sync-archives"
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        stamp = utc_now_iso().replace(":", "").replace("-", "")
+        archive_path = archive_dir / f"sheets_archive_{stamp}_{uuid.uuid4().hex[:6]}.json"
+        atomic_write_json(
+            archive_path,
+            {
+                "schema_version": 1,
+                "archived_at": utc_now_iso(),
+                "previous_fingerprint": previous_fingerprint,
+                "new_fingerprint": {
+                    "project_key": new_fingerprint.get("project_key"),
+                    "episode_key": new_fingerprint.get("episode_key"),
+                    "panel_ids": new_fingerprint.get("panel_ids"),
+                    "head_id": new_fingerprint.get("head_id"),
+                },
+                "1_Queue": list(existing_queue),
+                "1_Queue_Characters": list(existing_chars),
+                "2_Review": list(existing_reviews),
+            },
+        )
+        return str(archive_path.relative_to(self.project_dir).as_posix())
+
+    def sync_master_to_sheets(self, *, force_archive_switch: bool = False) -> Dict[str, Any]:
+        """One-way sync from canonical master (read-only) to 1_Queue / 1_Queue_Characters / 2_Review.
+
+        - Same work/episode: diff-preserving upsert (keeps mobile previs/review inputs intact) and
+          seeds missing initial 2_Review rows without overwriting existing rows.
+        - Different work/episode (or zero panel overlap): archives old 1_Queue / 1_Queue_Characters /
+          2_Review rows locally under .manga/sync-archives/ and cleanly replaces sheet rows.
+          Never modifies 3_Skill_Gemma4 or canonical master/script.json.
+        """
         state = self.mgf.get_state()
         master = state.get("master") or {}
-        existing = self.sheets.list_queue()
+        head = state.get("head") if isinstance(state.get("head"), dict) else {}
+        fp = self._master_fingerprint(master, head=head)
+        panel_ids: List[str] = list(fp["panel_ids"])
+        panel_to_page: Dict[str, str] = dict(fp["panel_to_page"])
+
+        existing_queue = self.sheets.list_queue()
         existing_chars = self.sheets.list_queue_characters()
-        synced_rows, synced_chars = build_queue_bundle_from_master(master, existing, existing_chars)
-        try:
-            for cr in synced_chars:
-                self.sheets.upsert_queue_character(
-                    str(cr["panel_id"]),
-                    str(cr["character_id"]),
-                    {k: v for k, v in cr.items() if k != "updated_at"},
-                )
-        except NotImplementedError:
-            pass
-        for row in synced_rows:
-            pid = str(row["panel_id"])
-            payload = {k: v for k, v in row.items() if k != "panel_id"}
-            self.sheets.update_queue_row(pid, payload)
+        existing_reviews = self.sheets.list_reviews()
+        prev_fp = self.state_store.get_last_synced_master()
+
+        existing_pids = {
+            str(r.get("panel_id") or "").strip()
+            for r in existing_queue
+            if str(r.get("panel_id") or "").strip()
+        }
+        new_pids = set(panel_ids)
+
+        switched = False
+        if force_archive_switch and (existing_queue or existing_chars or existing_reviews):
+            switched = True
+        elif existing_queue:
+            if prev_fp and (
+                (prev_fp.get("project_key") and fp["project_key"] and prev_fp.get("project_key") != fp["project_key"])
+                or (prev_fp.get("episode_key") and fp["episode_key"] and prev_fp.get("episode_key") != fp["episode_key"])
+            ):
+                switched = True
+            elif new_pids and existing_pids and len(existing_pids & new_pids) == 0:
+                switched = True
+
+        archive_rel: Optional[str] = None
+        review_seeded_count = 0
+
+        if switched:
+            archive_rel = self._archive_sheets_before_switch(
+                previous_fingerprint=prev_fp,
+                new_fingerprint=fp,
+                existing_queue=existing_queue,
+                existing_chars=existing_chars,
+                existing_reviews=existing_reviews,
+            )
+            synced_rows, synced_chars = build_queue_bundle_from_master(master, [], [])
+            now_iso = utc_now_iso()
+            fresh_reviews = [
+                {
+                    "panel_id": pid,
+                    "page_id": panel_to_page.get(pid, ""),
+                    "target_character_id": "",
+                    "preview_image": "",
+                    "decision": "",
+                    "revision_instruction": "",
+                    "reason_why": "",
+                    "target_skill": "",
+                    "applied_revision": "",
+                    "applied_job_id": "",
+                    "updated_at": now_iso,
+                }
+                for pid in panel_ids
+            ]
+            review_seeded_count = len(fresh_reviews)
+            try:
+                self.sheets.replace_queue_character_rows(synced_chars)
+                self.sheets.replace_queue_rows(synced_rows)
+                self.sheets.replace_review_rows(fresh_reviews)
+            except NotImplementedError:
+                for cr in synced_chars:
+                    self.sheets.upsert_queue_character(
+                        str(cr["panel_id"]),
+                        str(cr["character_id"]),
+                        {k: v for k, v in cr.items() if k != "updated_at"},
+                    )
+                for row in synced_rows:
+                    pid = str(row["panel_id"])
+                    self.sheets.update_queue_row(pid, {k: v for k, v in row.items() if k != "panel_id"})
+                for rev in fresh_reviews:
+                    pid = str(rev["panel_id"])
+                    self.sheets.upsert_review_row(pid, {k: v for k, v in rev.items() if k != "panel_id"})
+        else:
+            synced_rows, synced_chars = build_queue_bundle_from_master(master, existing_queue, existing_chars)
+            try:
+                for cr in synced_chars:
+                    self.sheets.upsert_queue_character(
+                        str(cr["panel_id"]),
+                        str(cr["character_id"]),
+                        {k: v for k, v in cr.items() if k != "updated_at"},
+                    )
+            except NotImplementedError:
+                pass
+            for row in synced_rows:
+                pid = str(row["panel_id"])
+                payload = {k: v for k, v in row.items() if k != "panel_id"}
+                self.sheets.update_queue_row(pid, payload)
+
+            existing_review_pids = {
+                str(r.get("panel_id") or "").strip()
+                for r in existing_reviews
+                if str(r.get("panel_id") or "").strip()
+            }
+            for pid in panel_ids:
+                if pid not in existing_review_pids:
+                    self.sheets.upsert_review_row(
+                        pid,
+                        {
+                            "page_id": panel_to_page.get(pid, ""),
+                            "target_character_id": "",
+                            "decision": "",
+                            "revision_instruction": "",
+                            "reason_why": "",
+                            "target_skill": "",
+                            "applied_revision": "",
+                            "applied_job_id": "",
+                        },
+                    )
+                    review_seeded_count += 1
+
+        self.state_store.set_last_synced_master(
+            {
+                "project_key": fp["project_key"],
+                "episode_key": fp["episode_key"],
+                "panel_ids": panel_ids,
+                "head_id": fp["head_id"],
+            }
+        )
+        mode_label = "別作品・話数切替（旧行退避＆入替）" if switched else "差分同期（既存入力保護）"
+        summary = (
+            f"SYNC_MASTER 完了・{mode_label} "
+            f"(1_Queue={len(synced_rows)}件, キャラ={len(synced_chars)}件, 2_Review新規={review_seeded_count}件)"
+        )
         return {
             "action": "synced_queue",
+            "switched": switched,
+            "archive_path": archive_rel,
             "count": len(synced_rows),
             "character_rows_count": len(synced_chars),
+            "review_seeded_count": review_seeded_count,
             "panels": [str(r["panel_id"]) for r in synced_rows],
+            "head_id": fp["head_id"],
+            "summary": summary,
         }
+
+    def sync_queue(self) -> Dict[str, Any]:
+        """Synchronize 1_Queue, 1_Queue_Characters, and missing 2_Review rows from canonical master."""
+        return self.sync_master_to_sheets(force_archive_switch=False)
+
+    def _execute_sync_master(self, job_id: str) -> Dict[str, Any]:
+        res = self.sync_master_to_sheets(force_archive_switch=False)
+        res["request_id"] = job_id
+        return res
+
+    def _load_skill_extraction_state(self) -> Dict[str, Any]:
+        path = self.project_dir / ".manga" / "skill_extraction_state.json"
+        data = read_json_file(path, default={"schema_version": 1, "extracted_source_ids": []})
+        if not isinstance(data, dict):
+            data = {"schema_version": 1, "extracted_source_ids": []}
+        raw_ids = data.get("extracted_source_ids")
+        data["extracted_source_ids"] = [str(x) for x in raw_ids if str(x).strip()] if isinstance(raw_ids, list) else []
+        return data
+
+    def _save_skill_extraction_state(self, state: Dict[str, Any]) -> None:
+        path = self.project_dir / ".manga" / "skill_extraction_state.json"
+        atomic_write_json(path, state)
+
+    def extract_skills(
+        self,
+        *,
+        job_id: str,
+        include_studio_edits: bool = True,
+        include_ok_reflections: bool = True,
+    ) -> Dict[str, Any]:
+        """Decoupled Skill extraction job (P1-02 / P1-03 / P1-04).
+
+        Collects unextracted human revision reasons and pre-publish reflections from:
+        1. Approved smartphone revisions/rebuilds (.manga/learning_sources.jsonl)
+        2. PC Studio manual edit commits (history/edits.jsonl, manual reasons only)
+        3. Pre-publish reflections in 2_Review (decision='OK' + human reason_why)
+
+        Enforces mandatory human Why, deterministic explicit/policy leak quarantine,
+        orthogonal rule_scope + scene_tone axes, and zero auto-promotion.
+        """
+        from worker.gemma4_revision import (
+            MockGemma4RevisionClient,
+            has_valid_human_why,
+            persist_dual_track_skill_jsonl,
+            read_learning_sources,
+            validate_and_partition_skill_candidates,
+        )
+
+        rev_client = self.gemma4_revision_client or MockGemma4RevisionClient()
+        ext_state = self._load_skill_extraction_state()
+        extracted_ids = set(ext_state.get("extracted_source_ids") or [])
+
+        try:
+            mgf_state = self.mgf.get_state()
+            master = mgf_state.get("master") or {}
+        except Exception:
+            master = {}
+        fp = self._master_fingerprint(master)
+        current_episode_id = fp["episode_key"] or fp["project_key"] or ""
+
+        candidates_queue: List[Dict[str, Any]] = []
+        skipped_missing_human_why: List[str] = []
+        skipped_already_extracted = 0
+        covered_mobile_revisions: set[Tuple[str, str]] = set()
+
+        # 1. Approved smartphone revision/rebuild learning sources
+        for rec in read_learning_sources(self.project_dir):
+            if not isinstance(rec, dict):
+                continue
+            pid = str(rec.get("panel_id") or "").strip()
+            src_job = str(rec.get("source_job_id") or "").strip()
+            rev_id = str(rec.get("revision_id") or "").strip()
+            if rev_id and pid:
+                covered_mobile_revisions.add((rev_id, pid))
+            target_skill_raw = str(rec.get("target_skill") or "今回のみ").strip()
+            if target_skill_raw == "今回のみ":
+                continue
+            source_id = str(rec.get("source_id") or f"rev:{src_job}:{pid}").strip()
+            if source_id in extracted_ids:
+                skipped_already_extracted += 1
+                continue
+            human_why = str(rec.get("reason_why") or "").strip()
+            if not has_valid_human_why(human_why):
+                if pid:
+                    skipped_missing_human_why.append(pid)
+                continue
+            candidates_queue.append(
+                {
+                    "source_id": source_id,
+                    "source_type": str(rec.get("source_type") or "review_revision"),
+                    "source_job_id": src_job or job_id,
+                    "panel_id": pid,
+                    "decision": str(rec.get("decision") or "再生成"),
+                    "revision_instruction": str(rec.get("revision_instruction") or "").strip(),
+                    "human_why": human_why,
+                    "target_skill_hint": target_skill_raw,
+                    "re_review_verdict": rec.get("re_review_verdict"),
+                    "model_provider": str(rec.get("model_provider") or ""),
+                    "tone_hint": str(rec.get("tone_hint") or ""),
+                    "episode_id": str(rec.get("episode_id") or current_episode_id),
+                }
+            )
+
+        # 2. PC Studio committed manual edit reasons (history/edits.jsonl)
+        if include_studio_edits:
+            edits_path = self.project_dir / "history" / "edits.jsonl"
+            if edits_path.exists():
+                studio_skill_map = {
+                    "name_layout": "Shared_Neon_Gemma4",
+                    "visual_direction": "Shared_Neon_Gemma4",
+                    "prompt_generation": "Gemma4_Skill",
+                }
+                for line in edits_path.read_text(encoding="utf-8").splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        item = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if not isinstance(item, dict):
+                        continue
+                    if item.get("include_in_learning") is False:
+                        continue
+                    if str(item.get("reason_source") or "").strip().lower() != "manual":
+                        continue
+                    pid = str(item.get("panel_id") or "").strip()
+                    rev_id = str(item.get("revision_id") or "").strip()
+                    if rev_id and pid and (rev_id, pid) in covered_mobile_revisions:
+                        continue
+                    reason_text = str(item.get("reason") or item.get("intent") or "").strip()
+                    if not has_valid_human_why(reason_text):
+                        continue
+                    digest = hashlib.sha256(reason_text.encode("utf-8")).hexdigest()[:12]
+                    rev_tag = rev_id or str(item.get("revision_after") or "0")
+                    source_id = f"studio:{rev_tag}:{pid}:{digest}"
+                    if source_id in extracted_ids:
+                        skipped_already_extracted += 1
+                        continue
+                    mapped_target = studio_skill_map.get(str(item.get("target_skill") or "").strip(), "Shared_Neon_Gemma4")
+                    candidates_queue.append(
+                        {
+                            "source_id": source_id,
+                            "source_type": "studio_edit",
+                            "source_job_id": f"studio_{rev_tag}",
+                            "panel_id": pid,
+                            "decision": str(item.get("category") or "組版のみ"),
+                            "revision_instruction": str(item.get("commit_message") or item.get("category") or "").strip(),
+                            "human_why": reason_text,
+                            "target_skill_hint": mapped_target,
+                            "re_review_verdict": None,
+                            "model_provider": str(item.get("backend") or ""),
+                            "tone_hint": "",
+                            "episode_id": current_episode_id,
+                        }
+                    )
+
+        # 3. Pre-publish reflections in 2_Review (P1-04: decision='OK' + human reason_why, no image redraw)
+        if include_ok_reflections:
+            for rev in self.sheets.list_reviews():
+                if not isinstance(rev, dict):
+                    continue
+                if str(rev.get("decision") or "").strip() != DECISION_OK:
+                    continue
+                target_skill_raw = str(rev.get("target_skill") or "").strip()
+                if target_skill_raw == "今回のみ":
+                    continue
+                human_why = str(rev.get("reason_why") or "").strip()
+                if not has_valid_human_why(human_why):
+                    continue
+                pid = str(rev.get("panel_id") or "").strip()
+                digest = hashlib.sha256(human_why.encode("utf-8")).hexdigest()[:12]
+                source_id = f"reflect:{pid}:{digest}"
+                if source_id in extracted_ids:
+                    skipped_already_extracted += 1
+                    continue
+                candidates_queue.append(
+                    {
+                        "source_id": source_id,
+                        "source_type": "pre_publish_reflection",
+                        "source_job_id": job_id,
+                        "panel_id": pid,
+                        "decision": DECISION_OK,
+                        "revision_instruction": str(rev.get("revision_instruction") or "").strip(),
+                        "human_why": human_why,
+                        "target_skill_hint": target_skill_raw or "Shared_Neon_Gemma4",
+                        "re_review_verdict": None,
+                        "model_provider": "",
+                        "tone_hint": "",
+                        "episode_id": current_episode_id,
+                    }
+                )
+
+        gemma4_written_total = 0
+        shared_written_total = 0
+        quarantined_total = 0
+        sources_by_type: Dict[str, int] = {}
+        newly_extracted_ids: List[str] = []
+
+        for src in candidates_queue:
+            raw_split = rev_client.split_skill_candidates(
+                panel_id=src["panel_id"],
+                decision=src["decision"],
+                revision_instruction=src["revision_instruction"],
+                human_why=src["human_why"],
+                target_skill_hint=src["target_skill_hint"],
+                re_review_result={"verdict": src["re_review_verdict"]} if src.get("re_review_verdict") else None,
+            )
+            validated_split = validate_and_partition_skill_candidates(
+                raw_split=raw_split,
+                job_id=src["source_job_id"],
+                panel_id=src["panel_id"],
+                decision=src["decision"],
+                human_why=src["human_why"],
+                re_review_verdict=src.get("re_review_verdict"),
+                episode_id=src.get("episode_id") or "",
+                model_provider=src.get("model_provider") or "",
+                tone_hint=src.get("tone_hint") or "",
+                source_type=src.get("source_type") or "review_revision",
+            )
+            persisted_split = persist_dual_track_skill_jsonl(
+                project_dir=self.project_dir,
+                validated_split=validated_split,
+            )
+            g4_written = persisted_split["gemma4_only_jsonl"]["written"]
+            sh_written = persisted_split["shared_jsonl"]["written"]
+            gemma4_written_total += len(g4_written)
+            shared_written_total += len(sh_written)
+            quarantined_total += len(persisted_split["quarantined_from_shared"])
+            for rec_item in [*g4_written, *sh_written]:
+                self.sheets.append_skill_candidate(
+                    {
+                        "category": rec_item["category"],
+                        "rule_body": rec_item["rule_body"],
+                        "target_skill": rec_item["target_skill"],
+                        "source_panel_id": src["panel_id"],
+                        "source_job_id": src["source_job_id"],
+                        "rule_scope": rec_item.get("rule_scope"),
+                        "scene_tone": rec_item.get("scene_tone"),
+                    }
+                )
+            extracted_ids.add(src["source_id"])
+            newly_extracted_ids.append(src["source_id"])
+            stype = src["source_type"]
+            sources_by_type[stype] = sources_by_type.get(stype, 0) + 1
+
+        if newly_extracted_ids:
+            ext_state["extracted_source_ids"] = sorted(extracted_ids)
+            ext_state["last_extracted_at"] = utc_now_iso()
+            ext_state["last_job_id"] = job_id
+            self._save_skill_extraction_state(ext_state)
+
+        summary = (
+            f"EXTRACT_SKILLS 完了 (抽出ソース={len(newly_extracted_ids)}件, "
+            f"Gemma4専用={gemma4_written_total}件, 共通安全={shared_written_total}件"
+            + (f", 隔離={quarantined_total}件" if quarantined_total else "")
+            + ")"
+        )
+        return {
+            "request_id": job_id,
+            "extracted_sources_count": len(newly_extracted_ids),
+            "skipped_already_extracted": skipped_already_extracted,
+            "skipped_missing_human_why": skipped_missing_human_why,
+            "gemma4_only_written": gemma4_written_total,
+            "shared_written": shared_written_total,
+            "quarantined_count": quarantined_total,
+            "sources_by_type": sources_by_type,
+            "gemma4_only_path": str(self.project_dir / "learning" / "gemma4_only_skills.jsonl"),
+            "shared_path": str(self.project_dir / "learning" / "shared_skills.jsonl"),
+            "summary": summary,
+        }
+
+    def _execute_extract_skills(self, job_id: str) -> Dict[str, Any]:
+        return self.extract_skills(job_id=job_id)
+
+    def process_pending_sheets_requests(self) -> Dict[str, Any]:
+        """Drain Studio-enqueued durable Sheets requests (.manga/sheets-sync-requests/*.json)."""
+        req_dir = self.project_dir / ".manga" / "sheets-sync-requests"
+        if not req_dir.exists():
+            return {"completed": [], "failed": []}
+        completed: List[Dict[str, Any]] = []
+        failed: List[Dict[str, Any]] = []
+        for path in sorted(req_dir.glob("*.json")):
+            rec = read_json_file(path, default=None)
+            if not isinstance(rec, dict):
+                continue
+            status = str(rec.get("status") or "").strip().upper()
+            if status != "PENDING":
+                continue
+            req_id = str(rec.get("request_id") or path.stem)
+            action = str(rec.get("action") or "").strip().upper()
+            opts = rec.get("options") if isinstance(rec.get("options"), dict) else {}
+            rec["attempts"] = int(rec.get("attempts") or 0) + 1
+            rec["status"] = "PROCESSING"
+            rec["updated_at"] = utc_now_iso()
+            atomic_write_json(path, rec)
+            try:
+                if action == TRIGGER_SYNC_MASTER:
+                    res = self.sync_master_to_sheets(force_archive_switch=bool(opts.get("force_archive_switch")))
+                elif action == TRIGGER_EXTRACT_SKILLS:
+                    res = self.extract_skills(
+                        job_id=req_id,
+                        include_studio_edits=bool(opts.get("include_studio_edits", True)),
+                        include_ok_reflections=bool(opts.get("include_ok_reflections", True)),
+                    )
+                else:
+                    raise ValidationError(f"未対応の Studio Sheets リクエストです: {action}")
+                rec["status"] = "DONE"
+                rec["summary"] = res.get("summary")
+                rec["result"] = res
+                rec["last_error"] = None
+                rec["completed_at"] = utc_now_iso()
+                rec["updated_at"] = utc_now_iso()
+                atomic_write_json(path, rec)
+                completed.append({"request_id": req_id, "action": action, "summary": res.get("summary")})
+                try:
+                    ctrl = self.sheets.get_control()
+                    ctrl_status = str(ctrl.get("job_status") or "").strip()
+                    ctrl_trigger = str(ctrl.get("action_trigger") or "").strip()
+                    if ctrl_status not in (STATUS_AWAITING_APPROVAL, STATUS_PROCESSING) and (
+                        not ctrl_trigger or ctrl_trigger == TRIGGER_IDLE
+                    ):
+                        self.sheets.update_control(
+                            {
+                                "job_status": STATUS_COMPLETED,
+                                "error_code": "",
+                                "error_log": "",
+                                "action_trigger": TRIGGER_IDLE,
+                                "progress_message": f"PC Studio 実行完了: {res.get('summary')}",
+                            }
+                        )
+                except Exception:
+                    pass
+            except Exception as exc:
+                rec["status"] = "FAILED"
+                rec["last_error"] = str(exc)
+                rec["updated_at"] = utc_now_iso()
+                atomic_write_json(path, rec)
+                failed.append({"request_id": req_id, "action": action, "error": str(exc)})
+        return {"completed": completed, "failed": failed}
 
     def _download_and_upload_previs_refs_for_row(
         self,
@@ -1521,7 +2061,9 @@ class JobRunner:
 
         edits: List[Dict[str, Any]] = []
         panel_reasons: Dict[str, Dict[str, str]] = {}
-        pending_skill_candidates: List[Dict[str, Any]] = []
+        pending_learning_sources: List[Dict[str, Any]] = []
+        fp = self._master_fingerprint(master)
+        episode_id = fp["episode_key"] or fp["project_key"] or ""
         for rev in actionable:
             pid = str(rev.get("panel_id") or "").strip()
             decision = str(rev.get("decision") or "").strip()
@@ -1541,14 +2083,21 @@ class JobRunner:
                     "include_in_learning": mapped_skill != "none",
                 }
             )
-            if target_skill_raw in ("Gemma4_Skill", "Neon_Skill") and reason_why:
-                pending_skill_candidates.append(
+            if target_skill_raw != "今回のみ" and reason_why:
+                pending_learning_sources.append(
                     {
-                        "category": str(rev.get("decision") or "review"),
-                        "rule_body": reason_why,
-                        "target_skill": target_skill_raw,
-                        "source_panel_id": pid,
+                        "source_id": f"rev:{job_id}:{pid}",
+                        "source_type": "review_rebuild",
                         "source_job_id": job_id,
+                        "panel_id": pid,
+                        "page_id": panel_to_page.get(pid, ""),
+                        "decision": decision,
+                        "revision_instruction": instruction,
+                        "reason_why": reason_why,
+                        "target_skill": target_skill_raw,
+                        "target_character_id": str(rev.get("target_character_id") or "").strip(),
+                        "model_provider": "qwen_edit" if decision != DECISION_LAYOUT_ONLY else "layout_only",
+                        "episode_id": episode_id,
                     }
                 )
 
@@ -1597,7 +2146,7 @@ class JobRunner:
                 "uploaded_page_files": render_summary.get("uploaded_page_files") or {},
                 "psd_files": render_summary.get("psd_files") or {},
                 "prev_review_states": prev_review_states,
-                "pending_skill_candidates": pending_skill_candidates,
+                "pending_learning_sources": pending_learning_sources,
                 "edits": edits,
                 "commit_message": commit_message,
                 "created_at": utc_now_iso(),
@@ -1649,7 +2198,7 @@ class JobRunner:
             return {"processed_panels": [], "revision_id": None, "summary": "Gemma4修正対象レビューなし (0件)"}
 
         skill_rows = self.sheets.list_skills()
-        approved_rules = extract_approved_skill_rules(skill_rows)
+        approved_rules = extract_approved_skill_rules(skill_rows, target_model="qwen_edit")
         rev_client = self.gemma4_revision_client or MockGemma4RevisionClient()
 
         queue_by_panel = {str(r.get("panel_id") or ""): r for r in self.sheets.list_queue()}
@@ -1854,7 +2403,7 @@ class JobRunner:
         uploaded_previews: Dict[str, str] = dict(render_summary.get("uploaded_panel_previews") or {})
         page_png_bytes_map: Dict[str, bytes] = dict(render_summary.get("page_png_bytes") or {})
 
-        # 4. Gemma 4 Vision Re-Review (advisory on staged Draft PNG) & prepare Skill candidates (persist strictly after human approval)
+        # 4. Gemma 4 Vision Re-Review (advisory on staged Draft PNG) & queue learning sources (P1-02: Skill extraction is decoupled to EXTRACT_SKILLS)
         self._safe_update_control(
             {
                 "request_id": job_id,
@@ -1866,12 +2415,16 @@ class JobRunner:
             "gemma4_only_written": 0,
             "shared_written": 0,
             "quarantined_count": 0,
+            "deferred_to_extract_skills": True,
+            "queued_learning_sources": 0,
             "skipped_missing_human_why": [],
             "gemma4_only_path": str(self.project_dir / "learning" / "gemma4_only_skills.jsonl"),
             "shared_path": str(self.project_dir / "learning" / "shared_skills.jsonl"),
         }
-        pending_skill_ops: List[Dict[str, Any]] = []
+        pending_learning_sources: List[Dict[str, Any]] = []
         pending_audit_entries: List[Dict[str, Any]] = []
+        fp = self._master_fingerprint(master)
+        episode_id = fp["episode_key"] or fp["project_key"] or ""
 
         for rev in actionable:
             pid = str(rev.get("panel_id") or "").strip()
@@ -1902,34 +2455,30 @@ class JobRunner:
             if pid in uploaded_previews:
                 self.sheets.upsert_review_row(pid, {"preview_image": uploaded_previews[pid]})
 
-            # Skill Candidate Generation — validated now, persisted strictly AFTER APPROVE_DRAFT
-            validated_split: Optional[Dict[str, Any]] = None
+            # P1-02: Do NOT split/write Skill candidates inline during work revision.
+            # Record validated human Why source for later batch extraction via EXTRACT_SKILLS.
             if target_skill_raw != "今回のみ":
                 if not has_valid_human_why(human_why):
                     skill_jsonl_summary["skipped_missing_human_why"].append(pid)
                 else:
-                    raw_split = rev_client.split_skill_candidates(
-                        panel_id=pid,
-                        decision=decision,
-                        revision_instruction=instruction,
-                        human_why=human_why,
-                        target_skill_hint=target_skill_raw,
-                        re_review_result=re_review_out,
-                    )
-                    validated_split = validate_and_partition_skill_candidates(
-                        raw_split=raw_split,
-                        job_id=job_id,
-                        panel_id=pid,
-                        decision=decision,
-                        human_why=human_why,
-                        re_review_verdict=(re_review_out or {}).get("verdict"),
-                    )
-                    pending_skill_ops.append(
+                    pending_learning_sources.append(
                         {
+                            "source_id": f"rev:{job_id}:{pid}",
+                            "source_type": "review_revision",
+                            "source_job_id": job_id,
                             "panel_id": pid,
-                            "validated_split": validated_split,
+                            "page_id": page_id,
+                            "decision": decision,
+                            "revision_instruction": instruction,
+                            "reason_why": human_why,
+                            "target_skill": target_skill_raw,
+                            "target_character_id": str(rev.get("target_character_id") or "").strip(),
+                            "re_review_verdict": (re_review_out or {}).get("verdict"),
+                            "model_provider": "qwen_edit" if decision != DECISION_LAYOUT_ONLY else "layout_only",
+                            "episode_id": episode_id,
                         }
                     )
+                    skill_jsonl_summary["queued_learning_sources"] += 1
 
             pending_audit_entries.append(
                 {
@@ -1943,11 +2492,7 @@ class JobRunner:
                     "target_skill": target_skill_raw,
                     "re_review_verdict": (re_review_out or {}).get("verdict"),
                     "re_review_summary_ja": (re_review_out or {}).get("summary_ja"),
-                    "skill_candidates_written": {
-                        "gemma4_only": len((validated_split or {}).get("gemma4_only") or []),
-                        "shared": len((validated_split or {}).get("shared") or []),
-                        "quarantined": len((validated_split or {}).get("quarantined_from_shared") or []),
-                    },
+                    "skill_extraction_deferred": True,
                 }
             )
 
@@ -1964,7 +2509,7 @@ class JobRunner:
                 "psd_files": render_summary.get("psd_files") or {},
                 "prev_review_states": prev_review_states,
                 "re_reviews": re_reviews,
-                "pending_skill_ops": pending_skill_ops,
+                "pending_learning_sources": pending_learning_sources,
                 "pending_audit_entries": pending_audit_entries,
                 "skipped_missing_human_why": skill_jsonl_summary["skipped_missing_human_why"],
                 "edits": edits,
@@ -2536,46 +3081,45 @@ class JobRunner:
                         _checkpoint("sheets_review")
 
                     if trigger == TRIGGER_RUN_REBUILD:
+                        from worker.gemma4_revision import append_learning_source
+
+                        recorded_sources = 0
                         if "skill_jsonl" not in completed:
-                            for cand in pending.get("pending_skill_candidates") or []:
-                                self.sheets.append_skill_candidate(cand)
+                            for src in pending.get("pending_learning_sources") or []:
+                                entry = dict(src)
+                                entry["revision_id"] = revision_id
+                                entry["human_edited_before_approval"] = edited_after_stage
+                                entry["approval_actor"] = actor
+                                entry["approved_at"] = utc_now_iso()
+                                append_learning_source(project_dir=self.project_dir, entry=entry)
+                                recorded_sources += 1
                             _checkpoint("skill_jsonl")
+                        out_detail["learning_sources_recorded"] = recorded_sources
                         out_detail["summary"] = (
                             f"APPROVE_DRAFT 完了・RUN_REBUILD 正本反映 ({len(resolved_panel_ids)}コマ, rev={revision_id})"
                         )
                     else:
-                        from worker.gemma4_revision import append_revision_audit_log, persist_dual_track_skill_jsonl
+                        from worker.gemma4_revision import append_learning_source, append_revision_audit_log
 
                         skill_jsonl_summary: Dict[str, Any] = {
                             "gemma4_only_written": 0,
                             "shared_written": 0,
                             "quarantined_count": 0,
+                            "deferred_to_extract_skills": True,
+                            "learning_sources_recorded": 0,
                             "skipped_missing_human_why": list(pending.get("skipped_missing_human_why") or []),
                             "gemma4_only_path": str(self.project_dir / "learning" / "gemma4_only_skills.jsonl"),
                             "shared_path": str(self.project_dir / "learning" / "shared_skills.jsonl"),
                         }
                         if "skill_jsonl" not in completed:
-                            for op in pending.get("pending_skill_ops") or []:
-                                pid = str(op.get("panel_id") or "")
-                                persisted_split = persist_dual_track_skill_jsonl(
-                                    project_dir=self.project_dir,
-                                    validated_split=op["validated_split"],
-                                )
-                                g4_written = persisted_split["gemma4_only_jsonl"]["written"]
-                                sh_written = persisted_split["shared_jsonl"]["written"]
-                                skill_jsonl_summary["gemma4_only_written"] += len(g4_written)
-                                skill_jsonl_summary["shared_written"] += len(sh_written)
-                                skill_jsonl_summary["quarantined_count"] += len(persisted_split["quarantined_from_shared"])
-                                for rec_item in [*g4_written, *sh_written]:
-                                    self.sheets.append_skill_candidate(
-                                        {
-                                            "category": rec_item["category"],
-                                            "rule_body": rec_item["rule_body"],
-                                            "target_skill": rec_item["target_skill"],
-                                            "source_panel_id": pid,
-                                            "source_job_id": source_job_id,
-                                        }
-                                    )
+                            for src in pending.get("pending_learning_sources") or []:
+                                entry = dict(src)
+                                entry["revision_id"] = revision_id
+                                entry["human_edited_before_approval"] = edited_after_stage
+                                entry["approval_actor"] = actor
+                                entry["approved_at"] = utc_now_iso()
+                                append_learning_source(project_dir=self.project_dir, entry=entry)
+                                skill_jsonl_summary["learning_sources_recorded"] += 1
                             for audit_entry in pending.get("pending_audit_entries") or []:
                                 entry = dict(audit_entry)
                                 entry["revision_id"] = revision_id
@@ -3043,7 +3587,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--sheets-sa-json", default=None, help="Optional Service Account JSON path (Sheets API only)")
     parser.add_argument("--drive-root-folder-id", default=None, help="Optional Drive base folder ID for AppSheet paths")
     parser.add_argument("--once", action="store_true", help="Run a single poll iteration and exit")
-    parser.add_argument("--sync-queue", action="store_true", help="Sync 1_Queue direction_note/preview_image/previs_mode from master and exit")
+    parser.add_argument("--sync-queue", action="store_true", help="Sync 1_Queue/1_Queue_Characters/2_Review from canonical master and exit")
+    parser.add_argument("--extract-skills", action="store_true", help="Run decoupled EXTRACT_SKILLS batch from recorded learning sources and exit")
     parser.add_argument("--interval", type=float, default=10.0, help="Polling interval in seconds")
     parser.add_argument("--max-retries", type=int, default=2, help="Max retries for retryable errors")
     parser.add_argument(
@@ -3161,6 +3706,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.sync_queue:
             with runner.worker_lock:
                 res = runner.sync_queue()
+            print(json.dumps(res, ensure_ascii=False))
+            return 0
+        if args.extract_skills:
+            with runner.worker_lock:
+                res = runner.extract_skills(job_id=f"cli_extract_{uuid.uuid4().hex[:8]}")
             print(json.dumps(res, ensure_ascii=False))
             return 0
         if args.once:

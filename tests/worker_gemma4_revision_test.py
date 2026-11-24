@@ -51,6 +51,7 @@ from worker.sheets_client import (
     TAB_REVIEW,
     TAB_SKILL_GEMMA4,
     TRIGGER_APPROVE_DRAFT,
+    TRIGGER_EXTRACT_SKILLS,
     TRIGGER_IDLE,
     TRIGGER_REJECT_DRAFT,
     TRIGGER_RUN_GEMMA4_REVISION,
@@ -87,6 +88,18 @@ class Gemma4RevisionWorkflowTests(unittest.TestCase):
         res = runner.run_once()
         self.assertEqual(res["action"], "completed", res)
         self.assertTrue(res["detail"]["approved"])
+        return res
+
+    def _extract_skills(self, sheets: MockSheetsClient, runner: JobRunner, req_id: str) -> dict:
+        sheets.update_control(
+            {
+                "request_id": req_id,
+                "action_trigger": TRIGGER_EXTRACT_SKILLS,
+                "job_status": STATUS_QUEUED,
+            }
+        )
+        res = runner.run_once()
+        self.assertEqual(res["action"], "completed", res)
         return res
 
     def test_human_why_is_mandatory_for_skill_candidates(self):
@@ -184,6 +197,9 @@ class Gemma4RevisionWorkflowTests(unittest.TestCase):
 
         self._approve_pending(sheets, runner, "rev_reuse_case1_approve")
         self.assertEqual(len(self.fake_server.commits), 1)
+        # P1-02: decoupled Skill extraction stays empty until EXTRACT_SKILLS runs
+        self.assertEqual(_read_jsonl(self.project_dir / "learning" / "shared_skills.jsonl"), [])
+        self._extract_skills(sheets, runner, "rev_reuse_case1_extract")
 
         shared_rows_1 = _read_jsonl(self.project_dir / "learning" / "shared_skills.jsonl")
         self.assertEqual(len(shared_rows_1), 1)
@@ -226,6 +242,7 @@ class Gemma4RevisionWorkflowTests(unittest.TestCase):
         self.assertEqual(res2["action"], "completed", res2)
         self.assertTrue(res2["detail"]["awaiting_approval"])
         self._approve_pending(sheets, runner, "rev_reuse_case2_approve")
+        self._extract_skills(sheets, runner, "rev_reuse_case2_extract")
         shared_rows_2 = _read_jsonl(self.project_dir / "learning" / "shared_skills.jsonl")
         self.assertEqual(len(shared_rows_2), 2)
         row2 = shared_rows_2[1]
@@ -278,8 +295,10 @@ class Gemma4RevisionWorkflowTests(unittest.TestCase):
         self.assertTrue(res["detail"]["awaiting_approval"])
         res_app = self._approve_pending(sheets, runner, "rev_leak_test_01_approve")
         self.assertEqual(res_app["detail"]["skill_jsonl"]["shared_written"], 0)
-        self.assertEqual(res_app["detail"]["skill_jsonl"]["quarantined_count"], 1)
-        self.assertEqual(res_app["detail"]["skill_jsonl"]["gemma4_only_written"], 1)
+        res_ext = self._extract_skills(sheets, runner, "rev_leak_test_01_extract")
+        self.assertEqual(res_ext["detail"]["shared_written"], 0)
+        self.assertEqual(res_ext["detail"]["quarantined_count"], 1)
+        self.assertEqual(res_ext["detail"]["gemma4_only_written"], 1)
 
         # Shared JSONL MUST remain completely clean (empty)
         self.assertEqual(_read_jsonl(self.project_dir / "learning" / "shared_skills.jsonl"), [])
@@ -327,6 +346,7 @@ class Gemma4RevisionWorkflowTests(unittest.TestCase):
         self.assertEqual(res["action"], "completed", res)
         self.assertTrue(res["detail"]["awaiting_approval"])
         self._approve_pending(sheets, runner, "rev_split_01_approve")
+        self._extract_skills(sheets, runner, "rev_split_01_extract")
         g4_rows = _read_jsonl(self.project_dir / "learning" / "gemma4_only_skills.jsonl")
         sh_rows = _read_jsonl(self.project_dir / "learning" / "shared_skills.jsonl")
         self.assertEqual(len(g4_rows), 1)
@@ -482,7 +502,9 @@ class Gemma4RevisionWorkflowTests(unittest.TestCase):
         self.assertEqual(len(self.fake_server.commits), 0)
 
         res_app = self._approve_pending(sheets, runner, "rev_lo_001_approve")
-        self.assertEqual(res_app["detail"]["skill_jsonl"]["shared_written"], 1)
+        self.assertEqual(res_app["detail"]["skill_jsonl"]["shared_written"], 0)
+        res_ext = self._extract_skills(sheets, runner, "rev_lo_001_extract")
+        self.assertEqual(res_ext["detail"]["shared_written"], 1)
         self.assertEqual(self.fake_server.master["pages"][0]["panels"][0]["dialogue"][0]["text"], "……今、言っていい？")
 
     def test_run_gemma4_revision_reject_draft_leaves_master_and_skill_jsonl_clean(self):

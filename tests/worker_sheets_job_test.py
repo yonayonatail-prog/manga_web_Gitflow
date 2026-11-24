@@ -747,12 +747,25 @@ class WorkerSheetsJobTests(unittest.TestCase):
         self.assertEqual(len(self.server.commits), 1)
         self.assertEqual(self.server.master["pages"][0]["panels"][0]["dialogue"][0]["text"], "……やっぱり、なんでもない。")
         self.assertEqual(self.server.master["pages"][0]["panels"][0]["direction_note"], "元の演出メモ")
+        # P1-02: RUN_REBUILD approval records learning source but defers 3_Skill_Gemma4 to EXTRACT_SKILLS
+        self.assertEqual(sheets.list_skills(), [])
+
+        from worker.sheets_client import TRIGGER_EXTRACT_SKILLS
+
+        sheets.update_control(
+            {
+                "request_id": "job_rebuild_001_extract",
+                "action_trigger": TRIGGER_EXTRACT_SKILLS,
+                "job_status": STATUS_QUEUED,
+            }
+        )
+        res_ext = runner.run_once()
+        self.assertEqual(res_ext["action"], "completed", res_ext)
 
         skills = sheets.list_skills()
-        self.assertEqual(len(skills), 1)
-        self.assertEqual(skills[0]["approval_status"], SKILL_CANDIDATE)
-        self.assertFalse(skills[0]["enabled"])
-        self.assertEqual(skills[0]["target_skill"], "Gemma4_Skill")
+        self.assertGreaterEqual(len(skills), 1)
+        self.assertTrue(all(s["approval_status"] == SKILL_CANDIDATE and not s["enabled"] for s in skills))
+        self.assertTrue(any(s["target_skill"] == "Gemma4_Skill" for s in skills))
 
     def test_previs_char_without_explicit_char_id_fails_validation(self):
         sheets = self._make_sheets(

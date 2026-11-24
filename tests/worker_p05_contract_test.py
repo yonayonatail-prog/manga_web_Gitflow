@@ -420,7 +420,18 @@ class TestP05Contracts(unittest.TestCase):
                 self.assertEqual(st_done["head"]["number"], head_num_after_commit, "no double commit on sync retry")
                 self.assertEqual(sheets.get_control()["job_status"], STATUS_COMPLETED)
                 self.assertEqual(sheets.list_reviews()[0]["applied_revision"], committed_rev)
-                self.assertEqual(len(sheets.list_skills()), 1, "skill candidate written exactly once without duplication")
+                # P1-02: work approval records learning_sources.jsonl once without auto-populating 3_Skill_Gemma4
+                from worker.gemma4_revision import read_learning_sources
+                from worker.sheets_client import TRIGGER_EXTRACT_SKILLS
+
+                self.assertEqual(sheets.list_skills(), [])
+                self.assertEqual(len(read_learning_sources(proj)), 1, "learning source recorded exactly once without duplication")
+                sheets.update_control(
+                    {"request_id": "req_e2e_extract", "action_trigger": TRIGGER_EXTRACT_SKILLS, "job_status": STATUS_QUEUED}
+                )
+                ext_run = runner.run_once()
+                self.assertEqual(ext_run["action"], "completed", ext_run)
+                self.assertGreaterEqual(len(sheets.list_skills()), 1)
             finally:
                 proc.terminate()
                 try:

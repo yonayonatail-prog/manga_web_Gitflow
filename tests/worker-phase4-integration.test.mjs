@@ -309,6 +309,25 @@ test('Phase 4 E2E: RUN_GEMMA4_REVISION runs Vision re-review and writes Human-Wh
   assert.equal(resApp.code, 0, resApp.stderr || resApp.stdout);
   assert.equal(resApp.parsed?.detail?.approved, true);
 
+  // P1-02: Work revision approval commits & records learning source without auto-writing 3_Skill_Gemma4;
+  // explicit EXTRACT_SKILLS trigger extracts dual-track Skill JSONL & 3_Skill_Gemma4 Candidates.
+  const sheetsBeforeExtract = JSON.parse(await readFile(mockSheets, 'utf8'));
+  assert.equal(sheetsBeforeExtract['3_Skill_Gemma4'].length, 0);
+  sheetsBeforeExtract['4_Control'].request_id = 'phase4_g4_rev_e2e_01_extract';
+  sheetsBeforeExtract['4_Control'].action_trigger = 'EXTRACT_SKILLS';
+  sheetsBeforeExtract['4_Control'].job_status = 'QUEUED';
+  await writeFile(mockSheets, JSON.stringify(sheetsBeforeExtract, null, 2));
+
+  const resExt = await runWorkerOnce({
+    project,
+    base,
+    mockSheets,
+    mockDrive,
+    extraArgs: ['--sam-mode', 'mock', '--render-mode', 'headless', '--render-scale', '1']
+  });
+  assert.equal(resExt.code, 0, resExt.stderr || resExt.stdout);
+  assert.equal(resExt.parsed?.detail?.extracted_sources_count, 1);
+
   // Verify dual-track JSONL outputs exist and enforce no auto-promotion & sanitized shared channel
   const g4Jsonl = (await readFile(join(project, 'learning', 'gemma4_only_skills.jsonl'), 'utf8'))
     .trim().split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));

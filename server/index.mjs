@@ -47,6 +47,7 @@ const PROJECT=process.env.MANGA_PROJECT_DIR?resolve(process.env.MANGA_PROJECT_DI
 loadEnvFiles([join(PROJECT,'.env'),join(ROOT,'.env')]);
 const DATA=join(PROJECT,'.manga'),MASTER=join(PROJECT,'master/script.json'),BUILD=join(PROJECT,'build'),CONFIG=join(PROJECT,'config/builder.json'),LOCAL_CONFIG=join(PROJECT,'config/local.json');
 const WORKING_DRAFT=join(DATA,'working-draft.json');
+const SHEETS_SYNC_REQUESTS_DIR=join(DATA,'sheets-sync-requests');
 const HISTORY_DIR=join(PROJECT,'history'),EDITS_LOG=join(HISTORY_DIR,'edits.jsonl'),LEARNING_DIR=join(PROJECT,'learning'),DIFF_REPORT=join(LEARNING_DIR,'diff_report.json'),SKILL_CANDIDATES=join(LEARNING_DIR,'skill_candidates.json');
 const QA_MOCK=join(BUILD,'qa-mock'),QA_COMFY=join(BUILD,'qa-comfy');
 const POSES_DIR=join(PROJECT,'master/poses'),POSES_STAGING_DIR=join(POSES_DIR,'staging');
@@ -319,8 +320,65 @@ async function checkLoraReadiness(master) {
   };
 }
 
+async function listSheetsSyncRequests(){
+  if(!existsSync(SHEETS_SYNC_REQUESTS_DIR))return [];
+  const entries=await readdir(SHEETS_SYNC_REQUESTS_DIR).catch(()=>[]);
+  const items=[];
+  for(const name of entries){
+    if(!name.endsWith('.json'))continue;
+    const rec=await readJSON(join(SHEETS_SYNC_REQUESTS_DIR,name));
+    if(rec&&typeof rec==='object'&&rec.request_id)items.push(rec);
+  }
+  items.sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')));
+  return items;
+}
+function summarizeSheetsSync(records){
+  const pending=records.filter(r=>r.status==='PENDING'||r.status==='PROCESSING');
+  const failed=records.filter(r=>r.status==='FAILED');
+  const done=records.filter(r=>r.status==='DONE');
+  const latestDone=done.length?done[done.length-1]:null;
+  return {
+    pending_count:pending.length,
+    failed_count:failed.length,
+    pending_actions:pending.map(r=>r.action),
+    last_synced_at:latestDone?.completed_at??null,
+    last_summary:latestDone?.summary??null,
+    items:[...pending,...failed].slice(-10).map(r=>({
+      request_id:r.request_id,
+      action:r.action,
+      status:r.status,
+      last_error:r.last_error??null,
+      created_at:r.created_at??null,
+    })),
+  };
+}
+async function enqueueSheetsSyncRequest(action,options={}){
+  await mkdir(SHEETS_SYNC_REQUESTS_DIR,{recursive:true});
+  const head=await readJSON(join(DATA,'head.json'));
+  const requestId=`studio_${action.toLowerCase()}_${randomUUID().replace(/-/g,'').slice(0,12)}`;
+  const nowIso=new Date().toISOString();
+  const record={
+    schema_version:1,
+    request_id:requestId,
+    action,
+    actor:'studio',
+    status:'PENDING',
+    head_id:head?.id??null,
+    head_number:head?.number??0,
+    options,
+    attempts:0,
+    summary:null,
+    last_error:null,
+    created_at:nowIso,
+    updated_at:nowIso,
+    completed_at:null,
+  };
+  await atomicJSON(join(SHEETS_SYNC_REQUESTS_DIR,`${requestId}.json`),record);
+  return record;
+}
+
 async function state(){
-  const [master,manifest,settings,history,head,generation_history,workingDraft,pendingRaw,syncRecords]=await Promise.all([
+  const [master,manifest,settings,history,head,generation_history,workingDraft,pendingRaw,syncRecords,sheetsRequests]=await Promise.all([
     readJSON(MASTER),
     readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),
     readJSON(CONFIG),
@@ -330,6 +388,7 @@ async function state(){
     readWorkingDraft().catch(()=>null),
     readPendingApproval(DATA,readJSON),
     listApprovalSyncRecords(DATA,readJSON),
+    listSheetsSyncRequests(),
   ]);
   const lora_readiness = await checkLoraReadiness(master);
   const whisper = resolveWhisperConfig();
@@ -346,6 +405,7 @@ async function state(){
     generation_history,
     pending_approval:buildPendingApprovalView(pendingRaw,workingDraft),
     approval_sync:summarizeApprovalSync(syncRecords),
+    sheets_sync:summarizeSheetsSync(sheetsRequests),
     transcription:{configured:whisper.configured,provider:whisper.provider,model:whisper.model}
   };
 }
@@ -1500,6 +1560,29 @@ async function route(req,res){
   }
   if(path==='/api/diff-report'&&req.method==='GET'){
     return send(res,await readJSON(DIFF_REPORT,{generated_at:null,total_edits:0,by_skill:{},panel_frequencies:{}}));
+  }
+  if(path==='/api/sheets/requests'&&req.method==='GET'){
+    const requests=await listSheetsSyncRequests();
+    return send(res,{requests,summary:summarizeSheetsSync(requests)});
+  }
+  if(path==='/api/sheets/sync-master'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const master=await readJSON(MASTER);
+    if(!master)return send(res,{error:'確定済みの正本 (master/script.json) が見つかりません'},404);
+    const request=await enqueueSheetsSyncRequest('SYNC_MASTER',{
+      force_archive_switch:Boolean(data.force_archive_switch),
+    });
+    const next=await state();
+    return send(res,{queued:true,request,sheets_sync:next.sheets_sync,has_uncommitted_draft:Boolean(await readWorkingDraft().catch(()=>null))},202);
+  }
+  if(path==='/api/sheets/extract-skills'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const request=await enqueueSheetsSyncRequest('EXTRACT_SKILLS',{
+      include_studio_edits:data.include_studio_edits!==false,
+      include_ok_reflections:data.include_ok_reflections!==false,
+    });
+    const next=await state();
+    return send(res,{queued:true,request,sheets_sync:next.sheets_sync},202);
   }
   if(path==='/api/restore'&&req.method==='POST'){
     const [existingDraft,pendingRaw]=await Promise.all([readWorkingDraft().catch(()=>null),readPendingApproval(DATA,readJSON)]);

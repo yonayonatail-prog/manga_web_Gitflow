@@ -38,12 +38,35 @@ from gemma4_module.scripts.openrouter_client import (
     GuardedOpenRouterClient,
     load_policy,
 )
-from worker.sheets_client import SKILL_APPROVED, SKILL_CANDIDATE
+from worker.sheets_client import (
+    SKILL_APPROVED,
+    SKILL_CANDIDATE,
+    SKILL_SCOPE_AGNOSTIC,
+    SKILL_SCOPE_COMFY_SDXL,
+    SKILL_SCOPE_GEMINI,
+    SKILL_SCOPE_QWEN_EDIT,
+    SKILL_SCOPE_SPECIFIC,
+    SKILL_TONE_ALL,
+    SKILL_TONE_BATTLE,
+    SKILL_TONE_EXPLICIT,
+    SKILL_TONE_GAG,
+    SKILL_TONE_ROMANCE,
+    SKILL_TONE_SERIOUS,
+    normalize_skill_scope,
+    normalize_skill_tone,
+)
 from worker.state_store import atomic_write_json, utc_now_iso
 
 
-def extract_approved_skill_rules(skill_rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Extract strictly human-approved & enabled rules without external dependencies."""
+def extract_approved_skill_rules(
+    skill_rows: Sequence[Dict[str, Any]],
+    *,
+    target_model: Optional[str] = None,
+    scene_tone: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Extract strictly human-approved & enabled rules, optionally filtered by model scope and scene tone."""
+    norm_model = normalize_skill_scope(target_model) if target_model else None
+    norm_tone = normalize_skill_tone(scene_tone) if scene_tone else None
     approved: List[Dict[str, Any]] = []
     seen: set[str] = set()
     for idx, row in enumerate(skill_rows or [], start=1):
@@ -58,6 +81,14 @@ def extract_approved_skill_rules(skill_rows: Sequence[Dict[str, Any]]) -> List[D
         body = str(row.get("rule_body") or "").strip()
         if not rid or not body or rid in seen:
             continue
+        rule_scope = normalize_skill_scope(row.get("rule_scope") or row.get("適用スコープ"))
+        rule_tone = normalize_skill_tone(row.get("scene_tone") or row.get("場面トーン"))
+        if norm_model and norm_model != SKILL_SCOPE_AGNOSTIC:
+            if rule_scope not in (SKILL_SCOPE_AGNOSTIC, norm_model):
+                continue
+        if norm_tone and norm_tone != SKILL_TONE_ALL:
+            if rule_tone not in (SKILL_TONE_ALL, norm_tone):
+                continue
         seen.add(rid)
         cat = str(row.get("category") or "general").strip().lower()
         if cat not in VALID_SKILL_CATEGORIES:
@@ -68,6 +99,8 @@ def extract_approved_skill_rules(skill_rows: Sequence[Dict[str, Any]]) -> List[D
                 "category": cat,
                 "rule_body": body,
                 "target_skill": str(row.get("target_skill") or "Gemma4_Skill").strip(),
+                "rule_scope": rule_scope,
+                "scene_tone": rule_tone,
             }
         )
     return approved
@@ -77,7 +110,17 @@ MIN_HUMAN_WHY_CHARS = 4
 MIN_CASES_FOR_PROMOTION = 2
 
 VALID_VERDICTS = {"PASS", "WARN", "NEEDS_REVISION"}
-VALID_SKILL_CATEGORIES = {"general", "dialogue", "camera", "acting", "composition", "prompt", "continuity"}
+VALID_SKILL_CATEGORIES = {
+    "general",
+    "dialogue",
+    "camera",
+    "acting",
+    "composition",
+    "layout",
+    "sfx",
+    "prompt",
+    "continuity",
+}
 
 # Deterministic Layer-1 leak-prevention patterns for `shared_skills.jsonl` (Neon / OpenCode safe channel).
 # Any candidate matching these patterns is strictly quarantined to `gemma4_only_skills.jsonl`.
@@ -123,6 +166,78 @@ def detect_policy_sensitive_terms(text: str) -> List[str]:
             if val not in hits:
                 hits.append(val)
     return hits
+
+
+def infer_skill_scope(text: str, *, model_provider: str = "", explicit_scope: Any = None) -> str:
+    """Classify whether a rule is model-agnostic (universal manga direction) or model/service-specific."""
+    if explicit_scope is not None and str(explicit_scope).strip():
+        return normalize_skill_scope(explicit_scope)
+    low = str(text or "").lower()
+    prov = str(model_provider or "").lower()
+    if any(k in low for k in ("qwen", "i2i", "qwen-image", "qwen_edit")):
+        return SKILL_SCOPE_QWEN_EDIT
+    if any(k in low for k in ("comfy", "sdxl", "animagine", "lora", "controlnet", "ksampler")):
+        return SKILL_SCOPE_COMFY_SDXL
+    if any(k in low for k in ("gemini", "imagen")):
+        return SKILL_SCOPE_GEMINI
+    if any(k in low for k in ("プロンプト", "ネガティブ", "negative prompt", "cfg", "seed", "シード", "ステップ数", "sam3", "切り抜きマスク")):
+        if "qwen" in prov:
+            return SKILL_SCOPE_QWEN_EDIT
+        if "comfy" in prov or "sdxl" in prov:
+            return SKILL_SCOPE_COMFY_SDXL
+        if "gemini" in prov:
+            return SKILL_SCOPE_GEMINI
+        return SKILL_SCOPE_SPECIFIC
+    return SKILL_SCOPE_AGNOSTIC
+
+
+def infer_scene_tone(text: str, *, tone_hint: Any = None) -> str:
+    """Classify scene/genre tone condition so genre-specific norms (gag/battle/romance/explicit) stay separated."""
+    if detect_policy_sensitive_terms(text):
+        return SKILL_TONE_EXPLICIT
+    if tone_hint is not None and str(tone_hint).strip():
+        norm = normalize_skill_tone(tone_hint)
+        if norm != SKILL_TONE_ALL:
+            return norm
+    low = str(text or "").lower()
+    if any(k in low for k in ("ギャグ", "コメディ", "ツッコミ", "ボケ", "デフォルメ", "笑い", "コミカル", "gag", "comedy")):
+        return SKILL_TONE_GAG
+    if any(k in low for k in ("バトル", "戦闘", "アクション", "打撃", "斬撃", "スピード線", "激突", "battle", "action")):
+        return SKILL_TONE_BATTLE
+    if any(k in low for k in ("恋愛", "告白", "照れ", "頬を染", "ドキ", "ロマンス", "甘酸っぱ", "romance")):
+        return SKILL_TONE_ROMANCE
+    if any(k in low for k in ("シリアス", "サスペンス", "緊迫", "不穏", "恐怖", "重苦し", "serious")):
+        return SKILL_TONE_SERIOUS
+    return SKILL_TONE_ALL
+
+
+def infer_skill_category(text: str, *, decision: str = "", raw_category: str = "") -> str:
+    """Infer normalized skill category including layout and sfx."""
+    cat = str(raw_category or "").strip().lower()
+    if cat in VALID_SKILL_CATEGORIES and cat != "general":
+        return cat
+    low = str(text or "").lower()
+    if any(k in low for k in ("効果音", "オノマトペ", "擬音", "sfx", "描き文字")):
+        return "sfx"
+    if any(k in low for k in ("レイアウト", "フキダシ", "吹き出し", "余白", "文字サイズ", "改行", "配置", "しっぽ", "組版", "layout")):
+        return "layout"
+    if any(k in low for k in ("セリフ", "台詞", "テンポ", "間合い", "語尾", "口調")):
+        return "dialogue"
+    if any(k in low for k in ("カメラ", "アングル", "寄り", "引き", "俯瞰", "煽り")):
+        return "camera"
+    if any(k in low for k in ("構図", "視線誘導", "コマ割り", "プリビズ")):
+        return "composition"
+    if any(k in low for k in ("プロンプト", "ネガティブ", "cfg", "lora", "seed", "qwen", "sdxl")):
+        return "prompt"
+    if any(k in low for k in ("前後", "連続", "一貫性", "前コマ", "次コマ")):
+        return "continuity"
+    if decision == "組版のみ":
+        return "dialogue"
+    if decision == "プリビズ":
+        return "composition"
+    if cat in VALID_SKILL_CATEGORIES:
+        return cat
+    return "acting"
 
 
 def _normalize_principle_key(category: str, rule_body: str) -> str:
@@ -352,18 +467,22 @@ class MockGemma4RevisionClient(Gemma4RevisionClient):
         if not has_valid_human_why(human_why):
             return {"gemma4_only_candidates": [], "shared_candidates": [], "skipped_reason": "MISSING_HUMAN_WHY"}
 
-        category = "dialogue" if decision == "組版のみ" else ("composition" if decision == "プリビズ" else "acting")
+        category = infer_skill_category(f"{revision_instruction} {human_why}", decision=decision)
+        rule_scope = infer_skill_scope(f"{revision_instruction} {human_why}")
+        scene_tone = infer_scene_tone(f"{revision_instruction} {human_why}")
         sensitive_hits = detect_policy_sensitive_terms(f"{revision_instruction} {human_why}")
 
         gemma4_only: List[Dict[str, Any]] = []
         shared: List[Dict[str, Any]] = []
 
-        if sensitive_hits or target_skill_hint == "Gemma4_Skill":
+        if sensitive_hits or scene_tone == SKILL_TONE_EXPLICIT or target_skill_hint == "Gemma4_Skill":
             gemma4_only.append(
                 {
                     "category": category,
                     "rule_body": f"修正指針（Gemma4専用）: {human_why.strip()}",
                     "applicability_note": "詳細作画・濃厚演出向け（Gemma 4 専用隔離）",
+                    "rule_scope": rule_scope,
+                    "scene_tone": scene_tone,
                     "based_on_human_why": True,
                 }
             )
@@ -376,15 +495,20 @@ class MockGemma4RevisionClient(Gemma4RevisionClient):
                     "category": category,
                     "rule_body": f"{human_why.strip()}（全裸の肌を露出させて強調）",
                     "applicability_note": "injected leak test",
+                    "rule_scope": rule_scope,
+                    "scene_tone": SKILL_TONE_EXPLICIT,
                     "based_on_human_why": True,
                 }
             )
         elif abstract_rule and target_skill_hint in ("Neon_Skill", "Shared_Neon_Gemma4", "Gemma4_Skill"):
+            shared_tone = SKILL_TONE_ALL if scene_tone == SKILL_TONE_EXPLICIT else scene_tone
             shared.append(
                 {
                     "category": category,
                     "rule_body": abstract_rule,
                     "applicability_note": "カメラ・構図・間・表情演出として他シーンにも再利用可能な抽象原則",
+                    "rule_scope": rule_scope,
+                    "scene_tone": shared_tone,
                     "based_on_human_why": True,
                 }
             )
@@ -595,9 +719,11 @@ class LiveGemma4RevisionClient(Gemma4RevisionClient):
             "2. gemma4_only_candidates: 濃厚描写・具体的ポーズ・衣装の乱れ・ポリシー抵触し得る詳細作画ルール（Gemma 4 専用・完全隔離）。\n"
             "3. shared_candidates: カメラ距離・視線誘導・間の取り方・コマ割り・テンポなど、完全に抽象化されポリシー違反リスクがゼロの演出原則（Neon・Gemma 4 共通）。\n"
             "4. shared_candidates には露骨な身体表現・性的表現・衣装露出表現を絶対に書かない。\n"
-            "5. category は general / dialogue / camera / acting / composition / prompt / continuity のいずれか。\n"
-            '出力JSON形式: {"gemma4_only_candidates":[{"category":"...","rule_body":"...","applicability_note":"..."}],'
-            '"shared_candidates":[{"category":"...","rule_body":"...","applicability_note":"..."}]}'
+            "5. category は general / dialogue / camera / acting / composition / layout / sfx / prompt / continuity のいずれか。\n"
+            "6. rule_scope は model_agnostic（演出・組版の普遍ルール）または qwen_edit / comfy_sdxl / gemini / model_specific（特定生成モデル固有制約）のいずれか。\n"
+            "7. scene_tone は all / gag / battle / romance / serious / explicit のいずれか。\n"
+            '出力JSON形式: {"gemma4_only_candidates":[{"category":"...","rule_scope":"...","scene_tone":"...","rule_body":"...","applicability_note":"..."}],'
+            '"shared_candidates":[{"category":"...","rule_scope":"...","scene_tone":"...","rule_body":"...","applicability_note":"..."}]}'
         )
         user_text = json.dumps(
             {
@@ -629,14 +755,20 @@ def validate_and_partition_skill_candidates(
     human_why: str,
     re_review_verdict: Optional[str],
     min_cases_for_promotion: int = MIN_CASES_FOR_PROMOTION,
+    episode_id: str = "",
+    model_provider: str = "",
+    tone_hint: str = "",
+    source_type: str = "review_revision",
 ) -> Dict[str, Any]:
     """Layer-1 deterministic guardrail over Gemma 4 dual-track Skill candidates.
 
     Enforces:
     1. Mandatory human_why: if missing/empty, emits ZERO candidates.
-    2. Leak prevention: any `shared` candidate matching POLICY_SENSITIVE_PATTERNS is
-       blocked from `shared` and quarantined to `gemma4_only` with quarantine metadata.
-    3. No auto-promotion: every candidate is pinned to `approval_status="Candidate"`,
+    2. Leak prevention: any `shared` candidate matching POLICY_SENSITIVE_PATTERNS or
+       `scene_tone == "explicit"` is blocked from `shared` and quarantined to `gemma4_only`.
+    3. Orthogonal scope & tone classification (`rule_scope`, `scene_tone`) separating
+       universal manga direction from model-specific constraints and genre norms.
+    4. No auto-promotion: every candidate is pinned to `approval_status="Candidate"`,
        `enabled=False`, `promotion_eligible=False`, `min_cases_for_promotion>=2`,
        even when Vision re-review verdict is PASS.
     """
@@ -651,6 +783,7 @@ def validate_and_partition_skill_candidates(
     human_why_clean = str(human_why).strip()
     human_why_sha = hashlib.sha256(human_why_clean.encode("utf-8")).hexdigest()
     case_id = f"{job_id}:{panel_id}"
+    episode_clean = str(episode_id or "").strip()
     now = utc_now_iso()
 
     gemma4_only_out: List[Dict[str, Any]] = []
@@ -668,12 +801,25 @@ def validate_and_partition_skill_candidates(
         body = str(raw.get("rule_body") or "").strip()
         if len(body) < MIN_HUMAN_WHY_CHARS:
             return None
-        cat = str(raw.get("category") or "general").strip().lower()
-        if cat not in VALID_SKILL_CATEGORIES:
-            cat = "general"
+        cat = infer_skill_category(
+            f"{body} {human_why_clean}",
+            decision=decision,
+            raw_category=str(raw.get("category") or ""),
+        )
+        note = str(raw.get("applicability_note") or "").strip()[:300]
+        scope = infer_skill_scope(
+            f"{body} {note} {human_why_clean}",
+            model_provider=model_provider,
+            explicit_scope=raw.get("rule_scope"),
+        )
+        raw_tone = raw.get("scene_tone")
+        tone = infer_scene_tone(
+            f"{body} {note}" if track == "shared_neon_gemma4" else f"{body} {note} {human_why_clean}",
+            tone_hint=raw_tone if (raw_tone is not None and str(raw_tone).strip()) else tone_hint,
+        )
         principle_key = _normalize_principle_key(cat, body)
         rec: Dict[str, Any] = {
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
             "candidate_id": f"{track}_{principle_key}_{job_id[-6:]}",
             "principle_key": principle_key,
             "track": track,  # "gemma4_only" | "shared_neon_gemma4"
@@ -685,13 +831,19 @@ def validate_and_partition_skill_candidates(
             "min_cases_for_promotion": max(2, int(min_cases_for_promotion)),
             "reuse_verified_count": 1,
             "supporting_cases": [case_id],
+            "supporting_episodes": [episode_clean] if episode_clean else [],
             "category": cat,
+            "rule_scope": scope,
+            "scope_kind": SKILL_SCOPE_AGNOSTIC if scope == SKILL_SCOPE_AGNOSTIC else SKILL_SCOPE_SPECIFIC,
+            "model_target": "all" if scope == SKILL_SCOPE_AGNOSTIC else scope,
+            "scene_tone": tone,
             "rule_body": body,
-            "applicability_note": str(raw.get("applicability_note") or "").strip()[:300],
+            "applicability_note": note,
             "human_why_present": True,
             "human_why_sha256": human_why_sha,
             # Store raw human_why ONLY in gemma4_only track; shared track stays strictly sanitized
             "human_why": human_why_clean if track == "gemma4_only" else "[REDACTED_USE_SHA256_FOR_TRACE]",
+            "source_type": str(source_type or "review_revision"),
             "source_decision": decision,
             "source_panel_id": panel_id,
             "source_job_id": job_id,
@@ -714,12 +866,18 @@ def validate_and_partition_skill_candidates(
             continue
         body = str(item.get("rule_body") or "")
         note = str(item.get("applicability_note") or "")
+        item_tone = normalize_skill_tone(item.get("scene_tone")) if str(item.get("scene_tone") or "").strip() else SKILL_TONE_ALL
         leak_hits = detect_policy_sensitive_terms(f"{body} {note}")
-        if leak_hits:
+        if leak_hits or item_tone == SKILL_TONE_EXPLICIT:
+            reason_detail = (
+                f"ERR_SHARED_SKILL_LEAK_BLOCKED (matched={len(leak_hits)} terms)"
+                if leak_hits
+                else "ERR_SHARED_SKILL_LEAK_BLOCKED (scene_tone=explicit)"
+            )
             q_rec = _build_record(
-                item,
+                {**item, "scene_tone": SKILL_TONE_EXPLICIT},
                 track="gemma4_only",
-                quarantined_reason=f"ERR_SHARED_SKILL_LEAK_BLOCKED (matched={len(leak_hits)} terms)",
+                quarantined_reason=reason_detail,
             )
             if q_rec:
                 gemma4_only_out.append(q_rec)
@@ -770,6 +928,7 @@ def _append_jsonl_with_reuse_tracking(path: Path, candidates: Sequence[Dict[str,
         for e in existing
     }
     cases_by_principle: Dict[str, List[str]] = {}
+    episodes_by_principle: Dict[str, List[str]] = {}
     for e in existing:
         pk = str(e.get("principle_key") or "")
         if not pk:
@@ -778,6 +937,10 @@ def _append_jsonl_with_reuse_tracking(path: Path, candidates: Sequence[Dict[str,
         for cid in e.get("supporting_cases") or []:
             if cid not in bucket:
                 bucket.append(cid)
+        ep_bucket = episodes_by_principle.setdefault(pk, [])
+        for ep in e.get("supporting_episodes") or []:
+            if ep and ep not in ep_bucket:
+                ep_bucket.append(ep)
 
     written: List[Dict[str, Any]] = []
     with open(path, "a", encoding="utf-8") as fh:
@@ -796,9 +959,14 @@ def _append_jsonl_with_reuse_tracking(path: Path, candidates: Sequence[Dict[str,
             for cid in cand.get("supporting_cases") or []:
                 if cid not in bucket:
                     bucket.append(cid)
+            ep_bucket = episodes_by_principle.setdefault(pk, [])
+            for ep in cand.get("supporting_episodes") or []:
+                if ep and ep not in ep_bucket:
+                    ep_bucket.append(ep)
 
             record = dict(cand)
             record["supporting_cases"] = list(bucket)
+            record["supporting_episodes"] = list(ep_bucket)
             record["reuse_verified_count"] = len(bucket)
             min_cases = max(2, int(record.get("min_cases_for_promotion") or MIN_CASES_FOR_PROMOTION))
             record["min_cases_for_promotion"] = min_cases
@@ -853,3 +1021,21 @@ def append_revision_audit_log(
     with open(log_path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
     return log_path
+
+
+def append_learning_source(
+    *,
+    project_dir: Path,
+    entry: Dict[str, Any],
+) -> Path:
+    """Append an approved human revision/reflection source event under .manga/learning_sources.jsonl."""
+    log_path = Path(project_dir) / ".manga" / "learning_sources.jsonl"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(log_path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return log_path
+
+
+def read_learning_sources(project_dir: Path) -> List[Dict[str, Any]]:
+    """Read durable learning source events from .manga/learning_sources.jsonl."""
+    return _read_jsonl(Path(project_dir) / ".manga" / "learning_sources.jsonl")
