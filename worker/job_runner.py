@@ -23,6 +23,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import uuid
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from worker.external_api import (
@@ -33,6 +34,7 @@ from worker.external_api import (
     MockExternalApiClient,
     make_minimal_rgba_png,
 )
+from worker.gemma4_compiler import is_layer_asset_locked
 from worker.mgf_bridge import DraftConflictError, MgfApiError, MgfBridge, MgfBridgeError, MgfBusyError
 from worker.page_renderer import BasePageRenderer, HeadlessChromePageRenderer, MockPageRenderer, PageRenderError
 from worker.pipeline_executor import (
@@ -411,21 +413,26 @@ class JobRunner:
 
         self.worker_lock.heartbeat()
 
+        sync_report = self.process_pending_approval_syncs()
+        self.worker_lock.heartbeat()
+
         try:
             control = self.sheets.get_control()
         except AuthExpiredError as exc:
-            return {"action": "failed", "error_code": ERR_AUTH_EXPIRED, "error": str(exc), "recovered": recovered}
+            return {"action": "failed", "error_code": ERR_AUTH_EXPIRED, "error": str(exc), "recovered": recovered, "sync": sync_report}
         except SheetsApiError as exc:
             return {
                 "action": "sheets_error",
                 "error_code": exc.error_code,
                 "error": str(exc),
                 "recovered": recovered,
+                "sync": sync_report,
             }
 
         trigger = str(control.get("action_trigger") or "").strip()
         if not trigger or trigger == TRIGGER_IDLE:
-            return {"action": "idle", "recovered": recovered}
+            action_name = "synced" if (sync_report.get("synced") or sync_report.get("failed")) else "idle"
+            return {"action": action_name, "recovered": recovered, "sync": sync_report}
 
         # Require an explicit unique request_id (or legacy job_id) to guarantee idempotency across AppSheet re-syncs.
         job_id = _control_request_id(control)
@@ -790,17 +797,30 @@ class JobRunner:
         return None
 
     def _write_pending_approval(self, payload: Dict[str, Any]) -> None:
-        atomic_write_json(self._pending_approval_path(), payload)
+        enriched = dict(payload)
+        if not enriched.get("approval_id"):
+            enriched["approval_id"] = f"appr_{uuid.uuid4().hex[:16]}"
+        if enriched.get("draft_version") and not enriched.get("staged_draft_version"):
+            enriched["staged_draft_version"] = str(enriched["draft_version"])
+        atomic_write_json(self._pending_approval_path(), enriched)
 
     def _clear_pending_approval(self) -> None:
         self._pending_approval_path().unlink(missing_ok=True)
         self._legacy_pending_gemma4_path().unlink(missing_ok=True)
 
     def _preflight_draft_free(self) -> Dict[str, Any]:
-        """Verify server is not busy and no conflicting Working Draft exists BEFORE external API calls."""
+        """Verify server is not busy, no pending external sync remains, and no conflicting Working Draft exists."""
         state = self.mgf.get_state()
         if (state.get("job") or {}).get("running"):
             raise MgfBusyError("MangaGitFlow で別ビルドが実行中です")
+        sync_summary = state.get("approval_sync") if isinstance(state.get("approval_sync"), dict) else {}
+        if int(sync_summary.get("pending_count") or 0) > 0 or int(sync_summary.get("failed_count") or 0) > 0:
+            raise MgfApiError(
+                "未完了の外部同期ジョブ (PENDING/FAILED) が残っているため新規生成を一時停止しました。"
+                "同期完了または再試行後に実行してください。",
+                error_code=ERR_SHEETS_API_ERROR,
+                retryable=True,
+            )
         existing = self.mgf.get_draft()
         pending = self._read_pending_approval()
         if existing is not None:
@@ -836,7 +856,7 @@ class JobRunner:
 
         locked_cids: List[str] = []
         for layer in panel.get("layers") or []:
-            if isinstance(layer, dict) and layer.get("type") == "character" and layer.get("locked") is True and layer.get("asset"):
+            if isinstance(layer, dict) and is_layer_asset_locked(panel, layer):
                 lcid = str(layer.get("character_id") or "").strip()
                 if lcid and lcid not in locked_cids:
                     locked_cids.append(lcid)
@@ -957,7 +977,7 @@ class JobRunner:
                 b_locked_layers = {
                     str(l.get("character_id") or l.get("id") or ""): l
                     for l in (b_p.get("layers") or [])
-                    if isinstance(l, dict) and l.get("type") == "character" and l.get("locked") is True and l.get("asset")
+                    if isinstance(l, dict) and is_layer_asset_locked(b_p, l)
                 }
                 a_layers_by_key = {
                     str(l.get("character_id") or l.get("id") or ""): l
@@ -966,7 +986,7 @@ class JobRunner:
                 }
                 for l_key, b_lyr in b_locked_layers.items():
                     a_lyr = a_layers_by_key.get(l_key)
-                    if a_lyr is None or a_lyr.get("asset") != b_lyr.get("asset") or a_lyr.get("locked") is not True:
+                    if a_lyr is None or a_lyr.get("asset") != b_lyr.get("asset") or not is_layer_asset_locked(a_p, a_lyr):
                         raise ValidationError(
                             f"RUN_ENDPOINT 契約違反: {pid} のロック済みキャラクター '{l_key}' レイヤーは変更できません"
                         )
@@ -2272,11 +2292,19 @@ class JobRunner:
             }
 
         draft_version = str(staged_res["draft_version"])
+        from worker.gemma4_bridge import extract_narrative_panel_snapshot
+
+        staged_narrative_snapshot = extract_narrative_panel_snapshot(
+            staged_res["master"], scene_id=resolved_scene_id, panel_ids=resolved_panel_ids
+        )
         self._write_pending_approval(
             {
                 "request_id": job_id,
                 "trigger": TRIGGER_RUN_GEMMA4,
                 "draft_version": draft_version,
+                "staged_draft_version": draft_version,
+                "staged_master_hash": stable_digest(staged_res["master"]),
+                "staged_narrative_snapshot": staged_narrative_snapshot,
                 "contract_version": result.get("contract_version", "1.0.0"),
                 "scene_id": resolved_scene_id,
                 "chunk_id": chunk_id,
@@ -2309,8 +2337,405 @@ class JobRunner:
             ),
         }
 
+    def _execute_single_approval_sync(
+        self,
+        rec: Dict[str, Any],
+        *,
+        control_job_id: Optional[str] = None,
+        persist_outbox: bool = True,
+    ) -> Dict[str, Any]:
+        """Execute Phase 2 external/Worker state sync for one COMMITTED approval-sync record (idempotent & retryable)."""
+        approval_id = str(rec.get("approval_id") or "").strip()
+        decision = str(rec.get("decision") or "").strip().upper()
+        pending = rec.get("pending_payload") if isinstance(rec.get("pending_payload"), dict) else {}
+        trigger = str(rec.get("trigger") or pending.get("trigger") or "")
+        if not trigger and "scene_id" in pending:
+            trigger = TRIGGER_RUN_GEMMA4
+        revision_id = rec.get("revision_id")
+        approved_ver = str(rec.get("approved_draft_version") or "")
+        staged_ver = str(rec.get("staged_draft_version") or "")
+        edited_after_stage = bool(rec.get("edited_after_stage"))
+        actor = str(rec.get("actor") or "appsheet")
+        source_job_id = str(pending.get("request_id") or rec.get("request_id") or control_job_id or approval_id)
+        action_job_id = str(control_job_id or rec.get("action_request_id") or source_job_id)
+
+        completed: set[str] = {str(s) for s in (rec.get("completed_steps") or []) if str(s).strip()}
+        attempts = int(rec.get("sync_attempts") or 0) + 1
+        gemma4_state_result: Optional[Dict[str, Any]] = rec.get("gemma4_state_result") if isinstance(rec.get("gemma4_state_result"), dict) else None
+        out_detail: Dict[str, Any] = {
+            "approval_id": approval_id,
+            "decision": decision,
+            "trigger": trigger,
+            "actor": actor,
+            "revision_id": revision_id,
+            "draft_version": approved_ver or staged_ver or None,
+            "edited_after_stage": edited_after_stage,
+        }
+
+        def _checkpoint(step: str, *, extra_gemma4: Optional[Dict[str, Any]] = None) -> None:
+            completed.add(step)
+            if persist_outbox and approval_id:
+                self.mgf.update_approval_sync(
+                    approval_id,
+                    sync_status="PENDING",
+                    completed_steps=sorted(completed),
+                    sync_attempts=attempts,
+                    last_error=None,
+                    gemma4_state_result=extra_gemma4 if extra_gemma4 is not None else gemma4_state_result,
+                )
+
+        try:
+            if decision == "APPROVED":
+                resolved_panel_ids = [str(p) for p in (pending.get("panel_ids") or []) if str(p).strip()]
+                out_detail["approved"] = True
+                out_detail["processed_panels"] = resolved_panel_ids
+
+                if "worker_state" not in completed:
+                    for ver in [v for v in (approved_ver, staged_ver) if v]:
+                        self.state_store.record_draft_resolution(
+                            ver,
+                            status="approved",
+                            request_id=action_job_id,
+                            revision_id=revision_id,
+                            trigger=trigger or TRIGGER_APPROVE_DRAFT,
+                        )
+                    if source_job_id:
+                        src_job = self.state_store.get_job(source_job_id)
+                        if src_job and src_job.get("status") == STATUS_AWAITING_APPROVAL:
+                            self.state_store.upsert_job(
+                                source_job_id,
+                                {
+                                    "status": STATUS_COMPLETED,
+                                    "committed_revision_id": revision_id,
+                                    "completed_at": utc_now_iso(),
+                                },
+                            )
+                    _checkpoint("worker_state")
+
+                if "rebuild" not in completed:
+                    if resolved_panel_ids:
+                        for pid in resolved_panel_ids:
+                            self.mgf.start_build(operation="rebuild", panel=pid)
+                            self.mgf.wait_for_build(timeout_seconds=self.build_timeout_seconds)
+                    else:
+                        self.mgf.start_build(operation="rebuild")
+                        self.mgf.wait_for_build(timeout_seconds=self.build_timeout_seconds)
+                    _checkpoint("rebuild")
+
+                latest_master = self.mgf.get_state().get("master") or {}
+
+                if trigger == TRIGGER_RUN_GEMMA4:
+                    from worker.gemma4_bridge import Gemma4StateStore, reconcile_gemma4_state_after_human_edit
+
+                    resolved_scene_id = str(pending.get("scene_id") or "")
+                    chunk_id = str(pending.get("chunk_id") or f"chunk_{source_job_id[-12:]}")
+                    out_detail.update(
+                        {
+                            "contract_version": pending.get("contract_version", "1.0.0"),
+                            "scene_id": resolved_scene_id,
+                            "chunk_id": chunk_id,
+                            "applied_rule_ids": pending.get("applied_rule_ids") or [],
+                            "qa_log_path": pending.get("qa_log_path"),
+                            "gen_meta": pending.get("gen_meta"),
+                        }
+                    )
+                    if "gemma4_state" not in completed:
+                        if resolved_scene_id and pending.get("next_state") is not None:
+                            reconciled = reconcile_gemma4_state_after_human_edit(
+                                staged_narrative_snapshot=pending.get("staged_narrative_snapshot"),
+                                approved_master=latest_master,
+                                staged_next_state=pending.get("next_state"),
+                                edited_after_stage=edited_after_stage,
+                                scene_id=resolved_scene_id,
+                                panel_ids=resolved_panel_ids,
+                                revision_id=revision_id,
+                            )
+                            gemma4_state_store = self.gemma4_state_store or Gemma4StateStore(
+                                self.project_dir / ".manga" / "gemma4_state.json"
+                            )
+                            gemma4_state_store.save_scene_state(
+                                resolved_scene_id,
+                                chunk_id=chunk_id,
+                                next_state=reconciled["next_state"],
+                                last_panel_id=(reconciled.get("canonical_excerpt") or {}).get("last_panel_id")
+                                or (resolved_panel_ids[-1] if resolved_panel_ids else None),
+                                revision_id=revision_id,
+                                job_id=action_job_id,
+                                state_source=reconciled["state_source"],
+                                canonical_excerpt=reconciled.get("canonical_excerpt"),
+                            )
+                            gemma4_state_result = {
+                                "state_source": reconciled["state_source"],
+                                "narrative_changed": reconciled["narrative_changed"],
+                                "changed_fields": reconciled["changed_fields"],
+                                "next_state_is_null": reconciled["next_state"] is None,
+                            }
+                        _checkpoint("gemma4_state", extra_gemma4=gemma4_state_result)
+                    out_detail["gemma4_state_result"] = gemma4_state_result
+
+                    if "sheets_queue" not in completed:
+                        existing_queue = self.sheets.list_queue()
+                        existing_chars = self.sheets.list_queue_characters()
+                        synced_rows, synced_chars = build_queue_bundle_from_master(
+                            latest_master, existing_queue, existing_chars
+                        )
+                        synced_by_panel = {str(r["panel_id"]): r for r in synced_rows}
+                        char_rows_by_panel: Dict[str, List[Dict[str, Any]]] = {}
+                        for cr in synced_chars:
+                            cpid = str(cr.get("panel_id") or "").strip()
+                            if cpid:
+                                char_rows_by_panel.setdefault(cpid, []).append(cr)
+                        try:
+                            for cr in synced_chars:
+                                if str(cr.get("panel_id") or "") in resolved_panel_ids:
+                                    self.sheets.upsert_queue_character(
+                                        str(cr["panel_id"]),
+                                        str(cr["character_id"]),
+                                        {k: v for k, v in cr.items() if k != "updated_at"},
+                                    )
+                        except NotImplementedError:
+                            pass
+                        for pid in resolved_panel_ids:
+                            base_row = synced_by_panel.get(pid) or {}
+                            panel_char_rows = char_rows_by_panel.get(pid, [])
+                            q_upd = {
+                                k: v
+                                for k, v in base_row.items()
+                                if k not in ("panel_id", "updated_at")
+                            }
+                            q_upd["status"] = QUEUE_DONE
+                            q_upd["active_job_id"] = ""
+                            q_upd["preview_image"] = resolve_queue_preview_image(base_row, char_rows=panel_char_rows)
+                            self.sheets.update_queue_row(pid, q_upd)
+                        _checkpoint("sheets_queue")
+
+                    out_detail["summary"] = (
+                        f"APPROVE_DRAFT 完了・正本反映 ({len(resolved_panel_ids)}コマ, "
+                        f"chunk={chunk_id}, rev={revision_id})"
+                    )
+
+                elif trigger in (TRIGGER_RUN_REBUILD, TRIGGER_RUN_GEMMA4_REVISION):
+                    uploaded_previews = dict(pending.get("uploaded_previews") or {})
+                    out_detail.update(
+                        {
+                            "source_request_id": source_job_id,
+                            "uploaded_previews": uploaded_previews,
+                            "uploaded_page_files": pending.get("uploaded_page_files") or {},
+                            "psd_files": pending.get("psd_files") or {},
+                        }
+                    )
+                    if "sheets_review" not in completed:
+                        for pid in resolved_panel_ids:
+                            review_updates: Dict[str, Any] = {
+                                "applied_revision": revision_id or "",
+                                "applied_job_id": source_job_id,
+                            }
+                            if pid in uploaded_previews:
+                                review_updates["preview_image"] = uploaded_previews[pid]
+                            self.sheets.upsert_review_row(pid, review_updates)
+                        _checkpoint("sheets_review")
+
+                    if trigger == TRIGGER_RUN_REBUILD:
+                        if "skill_jsonl" not in completed:
+                            for cand in pending.get("pending_skill_candidates") or []:
+                                self.sheets.append_skill_candidate(cand)
+                            _checkpoint("skill_jsonl")
+                        out_detail["summary"] = (
+                            f"APPROVE_DRAFT 完了・RUN_REBUILD 正本反映 ({len(resolved_panel_ids)}コマ, rev={revision_id})"
+                        )
+                    else:
+                        from worker.gemma4_revision import append_revision_audit_log, persist_dual_track_skill_jsonl
+
+                        skill_jsonl_summary: Dict[str, Any] = {
+                            "gemma4_only_written": 0,
+                            "shared_written": 0,
+                            "quarantined_count": 0,
+                            "skipped_missing_human_why": list(pending.get("skipped_missing_human_why") or []),
+                            "gemma4_only_path": str(self.project_dir / "learning" / "gemma4_only_skills.jsonl"),
+                            "shared_path": str(self.project_dir / "learning" / "shared_skills.jsonl"),
+                        }
+                        if "skill_jsonl" not in completed:
+                            for op in pending.get("pending_skill_ops") or []:
+                                pid = str(op.get("panel_id") or "")
+                                persisted_split = persist_dual_track_skill_jsonl(
+                                    project_dir=self.project_dir,
+                                    validated_split=op["validated_split"],
+                                )
+                                g4_written = persisted_split["gemma4_only_jsonl"]["written"]
+                                sh_written = persisted_split["shared_jsonl"]["written"]
+                                skill_jsonl_summary["gemma4_only_written"] += len(g4_written)
+                                skill_jsonl_summary["shared_written"] += len(sh_written)
+                                skill_jsonl_summary["quarantined_count"] += len(persisted_split["quarantined_from_shared"])
+                                for rec_item in [*g4_written, *sh_written]:
+                                    self.sheets.append_skill_candidate(
+                                        {
+                                            "category": rec_item["category"],
+                                            "rule_body": rec_item["rule_body"],
+                                            "target_skill": rec_item["target_skill"],
+                                            "source_panel_id": pid,
+                                            "source_job_id": source_job_id,
+                                        }
+                                    )
+                            for audit_entry in pending.get("pending_audit_entries") or []:
+                                entry = dict(audit_entry)
+                                entry["revision_id"] = revision_id
+                                entry["human_edited_before_approval"] = edited_after_stage
+                                entry["approval_actor"] = actor
+                                append_revision_audit_log(project_dir=self.project_dir, entry=entry)
+                            _checkpoint("skill_jsonl")
+                        out_detail["re_reviews"] = pending.get("re_reviews") or {}
+                        out_detail["skill_jsonl"] = skill_jsonl_summary
+                        out_detail["summary"] = (
+                            f"APPROVE_DRAFT 完了・RUN_GEMMA4_REVISION 正本反映 ({len(resolved_panel_ids)}コマ, rev={revision_id})"
+                        )
+                else:
+                    if "sheets_queue" not in completed:
+                        sync_res = self.sync_queue()
+                        out_detail["processed_panels"] = sync_res.get("panels") or []
+                        _checkpoint("sheets_queue")
+                    out_detail["summary"] = f"APPROVE_DRAFT 完了・正本反映 (rev={revision_id})"
+
+                if "sheets_control" not in completed:
+                    if control_job_id is None:
+                        ctrl = self.sheets.get_control()
+                        ctrl_req = _control_request_id(ctrl)
+                        ctrl_status = str(ctrl.get("job_status") or "").strip()
+                        if ctrl_status == STATUS_AWAITING_APPROVAL or ctrl_req in (source_job_id, action_job_id):
+                            self.sheets.update_control(
+                                {
+                                    "job_status": STATUS_COMPLETED,
+                                    "error_code": "",
+                                    "error_log": "",
+                                    "action_trigger": TRIGGER_IDLE,
+                                    "progress_message": f"PC Studio 承認同期完了 (rev={revision_id})",
+                                }
+                            )
+                    _checkpoint("sheets_control")
+
+            elif decision == "REJECTED":
+                out_detail.update(
+                    {
+                        "rejected": True,
+                        "archived": bool(rec.get("archive")),
+                        "archive": rec.get("archive"),
+                        "summary": (
+                            f"REJECT_DRAFT 完了・Draft退避 (正本・物語状態は不変, "
+                            f"draft={approved_ver or staged_ver or 'none'})"
+                        ),
+                    }
+                )
+                if "worker_state" not in completed:
+                    for ver in [v for v in (approved_ver, staged_ver) if v]:
+                        self.state_store.record_draft_resolution(
+                            ver,
+                            status="rejected",
+                            request_id=action_job_id,
+                            revision_id=None,
+                            trigger=trigger or TRIGGER_REJECT_DRAFT,
+                        )
+                    if source_job_id:
+                        src_job = self.state_store.get_job(source_job_id)
+                        if src_job and src_job.get("status") == STATUS_AWAITING_APPROVAL:
+                            self.state_store.upsert_job(
+                                source_job_id,
+                                {"status": STATUS_COMPLETED, "completed_at": utc_now_iso()},
+                            )
+                    _checkpoint("worker_state")
+
+                if "sheets_restore" not in completed:
+                    if isinstance(pending.get("prev_queue_states"), dict):
+                        for pid, prev_q_state in pending["prev_queue_states"].items():
+                            self.sheets.update_queue_row(pid, prev_q_state)
+                    if isinstance(pending.get("prev_review_states"), dict):
+                        for pid, prev_r_state in pending["prev_review_states"].items():
+                            self.sheets.upsert_review_row(pid, prev_r_state)
+                    _checkpoint("sheets_restore")
+
+                if "sheets_control" not in completed:
+                    if control_job_id is None:
+                        ctrl = self.sheets.get_control()
+                        ctrl_req = _control_request_id(ctrl)
+                        ctrl_status = str(ctrl.get("job_status") or "").strip()
+                        if ctrl_status == STATUS_AWAITING_APPROVAL or ctrl_req in (source_job_id, action_job_id):
+                            self.sheets.update_control(
+                                {
+                                    "job_status": STATUS_COMPLETED,
+                                    "error_code": "",
+                                    "error_log": "",
+                                    "action_trigger": TRIGGER_IDLE,
+                                    "progress_message": f"PC Studio 却下同期完了 (draft={(approved_ver or staged_ver)[:8]})",
+                                }
+                            )
+                    _checkpoint("sheets_control")
+
+            if persist_outbox and approval_id:
+                self.mgf.update_approval_sync(
+                    approval_id,
+                    sync_status="DONE",
+                    completed_steps=sorted(completed),
+                    sync_attempts=attempts,
+                    last_error=None,
+                    gemma4_state_result=gemma4_state_result,
+                )
+            out_detail["sync_status"] = "DONE"
+            return out_detail
+
+        except Exception as exc:
+            if persist_outbox and approval_id:
+                try:
+                    self.mgf.update_approval_sync(
+                        approval_id,
+                        sync_status="FAILED",
+                        completed_steps=sorted(completed),
+                        sync_attempts=attempts,
+                        last_error=str(exc),
+                        gemma4_state_result=gemma4_state_result,
+                    )
+                except Exception:
+                    pass
+            raise
+
+    def process_pending_approval_syncs(
+        self,
+        *,
+        target_approval_id: Optional[str] = None,
+        control_job_id: Optional[str] = None,
+        raise_on_target_error: bool = False,
+    ) -> Dict[str, Any]:
+        """Process COMMITTED approval-sync outbox records (PENDING / FAILED) with per-step retryability."""
+        try:
+            items = self.mgf.list_approval_sync(pending_only=True)
+        except MgfBridgeError as exc:
+            if exc.status_code == 404:
+                return {"synced": [], "failed": [], "details": {}}
+            return {"synced": [], "failed": [{"approval_id": target_approval_id, "error": str(exc)}], "details": {}}
+
+        synced: List[str] = []
+        failed: List[Dict[str, Any]] = []
+        details: Dict[str, Dict[str, Any]] = {}
+        # Process oldest committed first
+        ordered = sorted(items, key=lambda r: str(r.get("committed_at") or r.get("created_at") or ""))
+        for rec in ordered:
+            aid = str(rec.get("approval_id") or "").strip()
+            if not aid:
+                continue
+            if target_approval_id is not None and aid != target_approval_id:
+                continue
+            try:
+                detail = self._execute_single_approval_sync(
+                    rec,
+                    control_job_id=control_job_id if aid == target_approval_id else None,
+                )
+                synced.append(aid)
+                details[aid] = detail
+            except Exception as exc:
+                failed.append({"approval_id": aid, "error": str(exc)})
+                if raise_on_target_error and (target_approval_id is None or aid == target_approval_id):
+                    raise
+        return {"synced": synced, "failed": failed, "details": details}
+
     def _execute_approve_draft(self, job_id: str, *, control: Dict[str, Any]) -> Dict[str, Any]:
-        """Approve a staged Working Draft, commit to canonical master, and run deferred post-commit tasks."""
+        """Approve a staged Working Draft via unified Phase 1 gate, then execute retryable Phase 2 sync."""
         state = self.mgf.get_state()
         if (state.get("job") or {}).get("running"):
             raise MgfBusyError("MangaGitFlow で別ビルドが実行中です")
@@ -2318,7 +2743,8 @@ class JobRunner:
         pending = self._read_pending_approval()
         allow_edited = str(control.get("allow_edited_draft") or "").strip().lower() in ("1", "true", "yes")
         explicit_ver = str(control.get("expected_draft_version") or "").strip() or None
-        pending_ver = str((pending or {}).get("draft_version") or "").strip() or None
+        pending_ver = str((pending or {}).get("staged_draft_version") or (pending or {}).get("draft_version") or "").strip() or None
+        pending_approval_id = str((pending or {}).get("approval_id") or "").strip() or None
         expected_version = explicit_ver or (None if allow_edited else pending_ver)
 
         saved_draft = self.mgf.get_draft()
@@ -2361,6 +2787,69 @@ class JobRunner:
         )
         edits = (pending or {}).get("edits") or []
 
+        # Unified Phase 1 approval gate (shared identically by PC Studio and AppSheet)
+        if pending is not None or saved_draft is None:
+            try:
+                gate_res = self.mgf.approve_pending(
+                    expected_version=expected_version,
+                    approval_id=pending_approval_id,
+                    actor="appsheet",
+                    action_request_id=job_id,
+                    allow_edited_draft=allow_edited,
+                    message=commit_message,
+                    edits=edits,
+                )
+            except MgfBridgeError as exc:
+                if exc.status_code != 404:
+                    raise
+                gate_res = None
+            if gate_res is not None:
+                approval_id = str(gate_res.get("approval_id") or pending_approval_id or "")
+                revision_id = gate_res.get("revision_id") or (gate_res.get("head") or {}).get("id")
+                resolved_ver = str(gate_res.get("draft_version") or expected_version or "")
+                if revision_id:
+                    self.state_store.upsert_job(
+                        job_id,
+                        {
+                            "committed_revision_id": revision_id,
+                            "draft_version": resolved_ver,
+                            "approval_id": approval_id,
+                        },
+                    )
+                if gate_res.get("idempotent") and gate_res.get("sync_status") == "DONE":
+                    return {
+                        "approved": True,
+                        "already_approved": True,
+                        "idempotent": True,
+                        "approval_id": approval_id,
+                        "revision_id": revision_id,
+                        "draft_version": resolved_ver,
+                        "edited_after_stage": bool(gate_res.get("edited_after_stage")),
+                        "summary": (
+                            f"APPROVE_DRAFT 冪等完了・二重コミット防止 "
+                            f"(draft={resolved_ver[:8]}, rev={revision_id})"
+                        ),
+                    }
+                sync_out = self.process_pending_approval_syncs(
+                    target_approval_id=approval_id or None,
+                    control_job_id=job_id,
+                    raise_on_target_error=True,
+                )
+                detail = (sync_out.get("details") or {}).get(approval_id)
+                if detail:
+                    if gate_res.get("idempotent"):
+                        detail["already_approved"] = True
+                        detail["idempotent"] = True
+                    return detail
+                return {
+                    "approved": True,
+                    "approval_id": approval_id,
+                    "revision_id": revision_id,
+                    "draft_version": resolved_ver,
+                    "summary": f"APPROVE_DRAFT 完了・正本反映 (rev={revision_id})",
+                }
+
+        # Fallback for servers without /api/approval/approve or non-pending plain Working Drafts
         commit_res = self.mgf.approve_working_draft(
             expected_version=expected_version,
             message=commit_message,
@@ -2368,199 +2857,38 @@ class JobRunner:
         )
         revision_id = (commit_res.get("head") or {}).get("id")
         resolved_ver = str(commit_res.get("draft_version") or (saved_draft or {}).get("version") or expected_version or "")
-        pending_trigger = str((pending or {}).get("trigger") or "")
-        if not pending_trigger and pending and "scene_id" in pending:
-            pending_trigger = TRIGGER_RUN_GEMMA4
-
+        staged_ver = str((pending or {}).get("staged_draft_version") or (pending or {}).get("draft_version") or resolved_ver)
+        edited_after_stage = bool(staged_ver and resolved_ver and staged_ver != resolved_ver)
         if commit_res.get("changed"):
             self.state_store.upsert_job(
                 job_id,
                 {"committed_revision_id": revision_id, "draft_version": resolved_ver},
             )
-            self.state_store.record_draft_resolution(
-                resolved_ver,
-                status="approved",
-                request_id=job_id,
-                revision_id=revision_id,
-                trigger=pending_trigger or TRIGGER_APPROVE_DRAFT,
-            )
-
-        latest_master = commit_res.get("master") or (self.mgf.get_state().get("master") or {})
-
-        if pending and pending_trigger == TRIGGER_RUN_GEMMA4:
-            from worker.gemma4_bridge import Gemma4StateStore
-
-            resolved_scene_id = str(pending.get("scene_id") or "")
-            chunk_id = str(pending.get("chunk_id") or f"chunk_{job_id[-12:]}")
-            resolved_panel_ids = [str(p) for p in (pending.get("panel_ids") or []) if str(p).strip()]
-            if resolved_scene_id and pending.get("next_state") is not None:
-                gemma4_state_store = self.gemma4_state_store or Gemma4StateStore(
-                    self.project_dir / ".manga" / "gemma4_state.json"
-                )
-                gemma4_state_store.save_scene_state(
-                    resolved_scene_id,
-                    chunk_id=chunk_id,
-                    next_state=pending["next_state"],
-                    last_panel_id=resolved_panel_ids[-1] if resolved_panel_ids else None,
-                    revision_id=revision_id,
-                    job_id=job_id,
-                )
-
-            for pid in resolved_panel_ids:
-                self.mgf.start_build(operation="rebuild", panel=pid)
-                self.mgf.wait_for_build(timeout_seconds=self.build_timeout_seconds)
-
-            existing_queue = self.sheets.list_queue()
-            existing_chars = self.sheets.list_queue_characters()
-            synced_rows, synced_chars = build_queue_bundle_from_master(
-                latest_master, existing_queue, existing_chars
-            )
-            synced_by_panel = {str(r["panel_id"]): r for r in synced_rows}
-            char_rows_by_panel: Dict[str, List[Dict[str, Any]]] = {}
-            for cr in synced_chars:
-                cpid = str(cr.get("panel_id") or "").strip()
-                if cpid:
-                    char_rows_by_panel.setdefault(cpid, []).append(cr)
-            try:
-                for cr in synced_chars:
-                    if str(cr.get("panel_id") or "") in resolved_panel_ids:
-                        self.sheets.upsert_queue_character(
-                            str(cr["panel_id"]),
-                            str(cr["character_id"]),
-                            {k: v for k, v in cr.items() if k != "updated_at"},
-                        )
-            except NotImplementedError:
-                pass
-
-            for pid in resolved_panel_ids:
-                base_row = synced_by_panel.get(pid) or {}
-                panel_char_rows = char_rows_by_panel.get(pid, [])
-                q_upd = {
-                    k: v
-                    for k, v in base_row.items()
-                    if k not in ("panel_id", "updated_at")
-                }
-                q_upd["status"] = QUEUE_DONE
-                q_upd["active_job_id"] = ""
-                q_upd["preview_image"] = resolve_queue_preview_image(base_row, char_rows=panel_char_rows)
-                self.sheets.update_queue_row(pid, q_upd)
-
-            self._clear_pending_approval()
-            return {
-                "approved": True,
-                "trigger": pending_trigger,
-                "contract_version": pending.get("contract_version", "1.0.0"),
-                "scene_id": resolved_scene_id,
-                "chunk_id": chunk_id,
-                "processed_panels": resolved_panel_ids,
-                "applied_rule_ids": pending.get("applied_rule_ids") or [],
-                "revision_id": revision_id,
-                "draft_version": resolved_ver,
-                "qa_log_path": pending.get("qa_log_path"),
-                "gen_meta": pending.get("gen_meta"),
-                "summary": (
-                    f"APPROVE_DRAFT 完了・正本反映 ({len(resolved_panel_ids)}コマ, "
-                    f"chunk={chunk_id}, rev={revision_id})"
-                ),
-            }
-
-        if pending and pending_trigger in (TRIGGER_RUN_REBUILD, TRIGGER_RUN_GEMMA4_REVISION):
-            resolved_panel_ids = [str(p) for p in (pending.get("panel_ids") or []) if str(p).strip()]
-            source_job_id = str(pending.get("request_id") or job_id)
-            uploaded_previews = dict(pending.get("uploaded_previews") or {})
-            for pid in resolved_panel_ids:
-                self.mgf.start_build(operation="rebuild", panel=pid)
-                self.mgf.wait_for_build(timeout_seconds=self.build_timeout_seconds)
-
-            for pid in resolved_panel_ids:
-                review_updates: Dict[str, Any] = {
-                    "applied_revision": revision_id or "",
-                    "applied_job_id": source_job_id,
-                }
-                if pid in uploaded_previews:
-                    review_updates["preview_image"] = uploaded_previews[pid]
-                self.sheets.upsert_review_row(pid, review_updates)
-
-            out_detail: Dict[str, Any] = {
-                "approved": True,
-                "trigger": pending_trigger,
-                "source_request_id": source_job_id,
-                "processed_panels": resolved_panel_ids,
-                "revision_id": revision_id,
-                "draft_version": resolved_ver,
-                "uploaded_previews": uploaded_previews,
-                "uploaded_page_files": pending.get("uploaded_page_files") or {},
-                "psd_files": pending.get("psd_files") or {},
-            }
-
-            if pending_trigger == TRIGGER_RUN_REBUILD:
-                for cand in pending.get("pending_skill_candidates") or []:
-                    self.sheets.append_skill_candidate(cand)
-                out_detail["summary"] = (
-                    f"APPROVE_DRAFT 完了・RUN_REBUILD 正本反映 ({len(resolved_panel_ids)}コマ, rev={revision_id})"
-                )
-            else:
-                from worker.gemma4_revision import append_revision_audit_log, persist_dual_track_skill_jsonl
-
-                skill_jsonl_summary: Dict[str, Any] = {
-                    "gemma4_only_written": 0,
-                    "shared_written": 0,
-                    "quarantined_count": 0,
-                    "skipped_missing_human_why": list(pending.get("skipped_missing_human_why") or []),
-                    "gemma4_only_path": str(self.project_dir / "learning" / "gemma4_only_skills.jsonl"),
-                    "shared_path": str(self.project_dir / "learning" / "shared_skills.jsonl"),
-                }
-                for op in pending.get("pending_skill_ops") or []:
-                    pid = str(op.get("panel_id") or "")
-                    persisted_split = persist_dual_track_skill_jsonl(
-                        project_dir=self.project_dir,
-                        validated_split=op["validated_split"],
-                    )
-                    g4_written = persisted_split["gemma4_only_jsonl"]["written"]
-                    sh_written = persisted_split["shared_jsonl"]["written"]
-                    skill_jsonl_summary["gemma4_only_written"] += len(g4_written)
-                    skill_jsonl_summary["shared_written"] += len(sh_written)
-                    skill_jsonl_summary["quarantined_count"] += len(persisted_split["quarantined_from_shared"])
-                    for rec in [*g4_written, *sh_written]:
-                        self.sheets.append_skill_candidate(
-                            {
-                                "category": rec["category"],
-                                "rule_body": rec["rule_body"],
-                                "target_skill": rec["target_skill"],
-                                "source_panel_id": pid,
-                                "source_job_id": source_job_id,
-                            }
-                        )
-                for audit_entry in pending.get("pending_audit_entries") or []:
-                    entry = dict(audit_entry)
-                    entry["revision_id"] = revision_id
-                    append_revision_audit_log(project_dir=self.project_dir, entry=entry)
-                out_detail["re_reviews"] = pending.get("re_reviews") or {}
-                out_detail["skill_jsonl"] = skill_jsonl_summary
-                out_detail["summary"] = (
-                    f"APPROVE_DRAFT 完了・RUN_GEMMA4_REVISION 正本反映 ({len(resolved_panel_ids)}コマ, rev={revision_id})"
-                )
-
-            self._clear_pending_approval()
-            return out_detail
-
-        self.mgf.start_build(operation="rebuild")
-        self.mgf.wait_for_build(timeout_seconds=self.build_timeout_seconds)
-        sync_res = self.sync_queue()
-        self._clear_pending_approval()
-        return {
-            "approved": True,
-            "processed_panels": sync_res.get("panels") or [],
+        synthetic_rec = {
+            "approval_id": pending_approval_id or job_id,
+            "decision": "APPROVED",
+            "trigger": str((pending or {}).get("trigger") or (TRIGGER_RUN_GEMMA4 if (pending and "scene_id" in pending) else "")),
+            "actor": "appsheet",
+            "request_id": (pending or {}).get("request_id") or job_id,
+            "action_request_id": job_id,
             "revision_id": revision_id,
-            "draft_version": resolved_ver,
-            "summary": f"APPROVE_DRAFT 完了・正本反映 (rev={revision_id})",
+            "staged_draft_version": staged_ver,
+            "approved_draft_version": resolved_ver,
+            "edited_after_stage": edited_after_stage,
+            "pending_payload": pending or {},
+            "completed_steps": [],
+            "sync_attempts": 0,
         }
+        detail = self._execute_single_approval_sync(synthetic_rec, control_job_id=job_id, persist_outbox=False)
+        self._clear_pending_approval()
+        return detail
 
     def _execute_reject_draft(self, job_id: str, *, control: Dict[str, Any]) -> Dict[str, Any]:
-        """Archive a pending Working Draft without mutating canonical master, next_state, or Skill JSONL."""
+        """Reject/archive a pending Working Draft via unified Phase 1 gate, then execute retryable Phase 2 sync."""
         pending = self._read_pending_approval()
         explicit_ver = str(control.get("expected_draft_version") or "").strip() or None
-        pending_ver = str((pending or {}).get("draft_version") or "").strip() or None
+        pending_ver = str((pending or {}).get("staged_draft_version") or (pending or {}).get("draft_version") or "").strip() or None
+        pending_approval_id = str((pending or {}).get("approval_id") or "").strip() or None
         expected_version = explicit_ver or pending_ver
 
         saved_draft = self.mgf.get_draft()
@@ -2589,37 +2917,75 @@ class JobRunner:
                         "summary": f"REJECT_DRAFT 冪等完了 (既に退避済み draft={str(res.get('draft_version') or '')[:8]})",
                     }
 
+        if pending is not None or saved_draft is None:
+            try:
+                gate_res = self.mgf.reject_pending(
+                    expected_version=expected_version,
+                    approval_id=pending_approval_id,
+                    actor="appsheet",
+                    action_request_id=job_id,
+                )
+            except MgfBridgeError as exc:
+                if exc.status_code != 404:
+                    raise
+                gate_res = None
+            if gate_res is not None:
+                approval_id = str(gate_res.get("approval_id") or pending_approval_id or "")
+                rejected_ver = str(gate_res.get("draft_version") or expected_version or "")
+                if gate_res.get("idempotent") and gate_res.get("sync_status") == "DONE":
+                    return {
+                        "rejected": True,
+                        "already_rejected": True,
+                        "idempotent": True,
+                        "archived": False,
+                        "archive": gate_res.get("archive"),
+                        "approval_id": approval_id or None,
+                        "draft_version": rejected_ver or None,
+                        "revision_id": None,
+                        "summary": f"REJECT_DRAFT 冪等完了 (既に退避済み draft={rejected_ver[:8]})",
+                    }
+                sync_out = self.process_pending_approval_syncs(
+                    target_approval_id=approval_id or None,
+                    control_job_id=job_id,
+                    raise_on_target_error=True,
+                )
+                detail = (sync_out.get("details") or {}).get(approval_id)
+                if detail:
+                    if gate_res.get("idempotent"):
+                        detail["already_rejected"] = True
+                        detail["idempotent"] = True
+                    return detail
+                return {
+                    "rejected": True,
+                    "archived": gate_res.get("archived"),
+                    "archive": gate_res.get("archive"),
+                    "approval_id": approval_id or None,
+                    "draft_version": rejected_ver or None,
+                    "revision_id": None,
+                    "summary": f"REJECT_DRAFT 完了・Draft退避 (正本・物語状態は不変, draft={rejected_ver or 'none'})",
+                }
+
         reject_res = self.mgf.reject_working_draft(expected_version=expected_version)
         rejected_ver = str(reject_res.get("draft_version") or expected_version or "")
-        if rejected_ver:
-            self.state_store.record_draft_resolution(
-                rejected_ver,
-                status="rejected",
-                request_id=job_id,
-                revision_id=None,
-                trigger=str((pending or {}).get("trigger") or TRIGGER_REJECT_DRAFT),
-            )
-
-        if pending and isinstance(pending.get("prev_queue_states"), dict):
-            for pid, prev_q_state in pending["prev_queue_states"].items():
-                self.sheets.update_queue_row(pid, prev_q_state)
-
-        if pending and isinstance(pending.get("prev_review_states"), dict):
-            for pid, prev_r_state in pending["prev_review_states"].items():
-                self.sheets.upsert_review_row(pid, prev_r_state)
-
-        self._clear_pending_approval()
-        return {
-            "rejected": True,
-            "archived": reject_res.get("archived"),
-            "archive": reject_res.get("archive"),
-            "draft_version": rejected_ver or None,
+        synthetic_rec = {
+            "approval_id": pending_approval_id or job_id,
+            "decision": "REJECTED",
+            "trigger": str((pending or {}).get("trigger") or TRIGGER_REJECT_DRAFT),
+            "actor": "appsheet",
+            "request_id": (pending or {}).get("request_id") or job_id,
+            "action_request_id": job_id,
             "revision_id": None,
-            "summary": (
-                f"REJECT_DRAFT 完了・Draft退避 (正本・物語状態は不変, "
-                f"draft={rejected_ver or 'none'})"
-            ),
+            "archive": reject_res.get("archive"),
+            "staged_draft_version": str((pending or {}).get("staged_draft_version") or rejected_ver),
+            "approved_draft_version": rejected_ver,
+            "pending_payload": pending or {},
+            "completed_steps": [],
+            "sync_attempts": 0,
         }
+        detail = self._execute_single_approval_sync(synthetic_rec, control_job_id=job_id, persist_outbox=False)
+        detail["archived"] = reject_res.get("archived")
+        self._clear_pending_approval()
+        return detail
 
     def run_forever(self, *, max_iterations: Optional[int] = None) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []

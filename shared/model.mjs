@@ -59,9 +59,42 @@ export function staticEffect(panel) {
   return panel.effects?.find(effect=>['speed','focus','tone'].includes(effect.preset))?.preset??'none';
 }
 
+export function isLayerAssetLocked(panel, layer) {
+  if (!layer || layer.type !== 'character') return false;
+  const hasAsset = Boolean(layer.asset) || (layer.source === 'primary' && Boolean(panel?.asset?.file));
+  if (!hasAsset) return false;
+  if (typeof layer.asset_locked === 'boolean') return layer.asset_locked;
+  // Legacy migration fallback ONLY when asset_locked is absent
+  if (layer.source === 'primary' && panel?.asset?.locked === true) return true;
+  return layer.locked === true;
+}
+
+export function migrateMasterLayerLocks(master) {
+  if (!master || !Array.isArray(master.pages)) return { master, migratedCount: 0 };
+  let migratedCount = 0;
+  for (const page of master.pages) {
+    for (const panel of page.panels ?? []) {
+      if (!Array.isArray(panel.layers)) continue;
+      for (const layer of panel.layers) {
+        if (!layer || layer.type !== 'character') continue;
+        if (typeof layer.asset_locked !== 'boolean') {
+          layer.asset_locked = isLayerAssetLocked(panel, layer);
+          migratedCount += 1;
+        }
+      }
+    }
+  }
+  return { master, migratedCount };
+}
+
 export function panelLayers(panel) {
   if(Array.isArray(panel.layers)&&panel.layers.length) {
-    return panel.layers.map(layer => ({ ...layer, clip: layer.clip ?? (layer.transform?.z < 0 ? 'page' : 'panel'), locked: Boolean(layer.locked) }));
+    return panel.layers.map(layer => ({
+      ...layer,
+      clip: layer.clip ?? (layer.transform?.z < 0 ? 'page' : 'panel'),
+      locked: Boolean(layer.locked),
+      ...(layer.type === 'character' ? { asset_locked: isLayerAssetLocked(panel, layer) } : {})
+    }));
   }
   const bgTransform = panel.background?.transform ?? {x:0, y:0, scale:1, flip:false, z:0};
   if (panel.no_figures) {
@@ -72,7 +105,7 @@ export function panelLayers(panel) {
   const charZ = panel.layout?.z ?? 1;
   return [
     {id:'background',type:'background',transform:bgTransform,clip:'panel'},
-    {id:'character_primary',type:'character',character_id:panel.visual?.character,source:'primary',asset:null,transform:{x:panel.layout?.x??.5,y:panel.layout?.y??0,scale:panel.layout?.scale??1,flip:panel.layout?.flip??false,z:charZ},clip:charZ<0?'page':'panel',locked:Boolean(panel.layout?.locked)}
+    {id:'character_primary',type:'character',character_id:panel.visual?.character,source:'primary',asset:null,transform:{x:panel.layout?.x??.5,y:panel.layout?.y??0,scale:panel.layout?.scale??1,flip:panel.layout?.flip??false,z:charZ},clip:charZ<0?'page':'panel',locked:Boolean(panel.layout?.locked),asset_locked:Boolean(panel.asset?.locked&&panel.asset?.file)}
   ];
 }
 
@@ -453,6 +486,7 @@ export function validateMaster(master) {
 
           if(layer.transform!==undefined){const t=layer.transform;required(t&&finite(t.x,-2,2)&&finite(t.y,-2,2)&&finite(t.scale,.1,5)&&typeof t.flip==='boolean','layer.transformが範囲外です');if(t.z!==undefined)required(finite(t.z,-10,50),'layer.transform.zが範囲外です');}
           if(layer.locked!==undefined)required(typeof layer.locked==='boolean','layer.lockedはbooleanにしてください');
+          if(layer.asset_locked!==undefined)required(typeof layer.asset_locked==='boolean','layer.asset_lockedはbooleanにしてください');
           if(layer.frame_aligned!==undefined)required(typeof layer.frame_aligned==='boolean','layer.frame_alignedはbooleanにしてください');
           if(layer.has_occlusion!==undefined)required(typeof layer.has_occlusion==='boolean','layer.has_occlusionはbooleanにしてください');
           if(layer.occlusion_restored!==undefined)required(typeof layer.occlusion_restored==='boolean','layer.occlusion_restoredはbooleanにしてください');
@@ -461,6 +495,7 @@ export function validateMaster(master) {
             required(master.characters.some(c=>c.id===(layer.character_id??panel.visual?.character)),'layerの人物が見つかりません');
             required(['primary','manual'].includes(layer.source??'manual'),'layer.sourceはprimary / manualにしてください');
             if(layer.asset!==null&&layer.asset!==undefined)required(/^\/assets\/[a-zA-Z0-9_.-]+\.png$/.test(layer.asset),'layer.assetは読み込み済みPNGにしてください');
+            if(layer.asset_locked===true)required(Boolean(layer.asset)||(layer.source==='primary'&&Boolean(panel.asset?.file)),'再生成保護する人物レイヤーには素材ファイルが必要です');
             const t=layer.transform;required(t,'character layerにtransformが必要です');
           }
         }

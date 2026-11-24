@@ -156,7 +156,8 @@ test('Phase 4 E2E: SAM cutout layers -> MangaGitFlow build -> real headless page
   const charLayer = updatedPanel.layers.find(l => l.type === 'character');
   assert.ok(charLayer, 'Character layer missing');
   assert.equal(charLayer.character_id, firstPanel.visual.character);
-  assert.equal(charLayer.locked, true);
+  assert.equal(charLayer.asset_locked, true);
+  assert.equal(charLayer.locked, false);
   assert.equal(charLayer.frame_aligned, true);
   assert.match(charLayer.asset, /^\/assets\/worker_/);
 
@@ -391,9 +392,12 @@ test('Phase 4 E2E: target_character_id regenerates only targeted character while
   const layers1 = Object.fromEntries(
     stateLocked.master.pages[0].panels[0].layers.filter(l => l.type === 'character').map(l => [l.character_id, l])
   );
-  assert.equal(layers1.emi.locked, true);
-  assert.equal(layers1.nagi.locked, true);
-  assert.equal(layers1.mio.locked, true);
+  assert.equal(layers1.emi.asset_locked, true);
+  assert.equal(layers1.nagi.asset_locked, true);
+  assert.equal(layers1.mio.asset_locked, true);
+  assert.equal(layers1.emi.locked, false);
+  assert.equal(layers1.nagi.locked, false);
+  assert.equal(layers1.mio.locked, false);
 
   // Target ONLY `nagi` in 2_Review
   const s2 = JSON.parse(await readFile(mockSheets, 'utf8'));

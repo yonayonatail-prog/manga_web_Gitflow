@@ -3,7 +3,7 @@ import { COMPOSITION_PRESETS, applyCompositionPreset, detectCompositionPreset, e
 import { planBatchAssetMatches } from '/shared/batch-match.mjs';
 import { mountBoundaryEditor } from './boundary-editor.mjs';
 import { openComfyStudio } from './comfy-studio.mjs';
-import { STAGES, LABELS, LAYOUTS, downstream, stageInput, stableJSON, validateMaster, allPanels, panelLayers, staticEffect } from '/shared/model.mjs';
+import { STAGES, LABELS, LAYOUTS, downstream, stageInput, stableJSON, validateMaster, allPanels, panelLayers, staticEffect, isLayerAssetLocked } from '/shared/model.mjs';
 import { analyzeSemanticDiff, SKILL_CATEGORIES, PRESET_TAGS } from '/shared/semantic-diff.mjs';
 import { draftSignature, sameDraftBase } from '/shared/working-draft.mjs';
 import { renderPage, renderReader, renderPageToCanvas, renderVerticalStripToCanvas, canvasToBlob, buildStoredZip } from '/shared/renderer.mjs';
@@ -63,12 +63,29 @@ const hasUnsavedWork=()=>Boolean(draft)&&draftSignature(workingSnapshot())!==sav
 const staleWorkingBase=()=>!sameDraftBase(workingBase,state.source_base);
 const hasWorkingConflict=()=>workingConflict||staleWorkingBase();
 
+const pendingApproval=()=>state?.pending_approval??null;
+const isApprovalEdited=()=>Boolean(pendingApproval()&&(pendingApproval().edited_after_stage||hasUnsavedWork()||(workingVersion&&pendingApproval().staged_draft_version&&workingVersion!==pendingApproval().staged_draft_version)));
+function approvalSyncBadgeHTML(){
+  const sync=state?.approval_sync;
+  if(!sync)return '';
+  if(sync.failed_count>0){
+    const err=(sync.items?.[0]?.last_error??'同期に失敗しました').slice(0,200);
+    return `<span class="badge" style="margin-left:6px;background:#b91c1c;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="${esc('正本は確定済みです。Sheets同期は再試行待ち: '+err)}">Sheets再同期待ち(${sync.failed_count})</span>`;
+  }
+  if(sync.pending_count>0){
+    return `<span class="badge" style="margin-left:6px;background:#0369a1;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;" title="正本は確定済みです。WorkerがSheets等へ反映中です。">Sheets同期中(${sync.pending_count})</span>`;
+  }
+  return '';
+}
 function workingStatusHTML(){
   const conflict=hasWorkingConflict();
+  const pending=pendingApproval();
   const label=conflict?'作業保存が競合':workingError?'作業保存・確定に失敗':workingOperation==='save'?'作業保存中…'
-    :workingOperation==='commit'?'確定中…':hasUnsavedWork()?'未保存':workingVersion?'作業保存済み・未コミット':'コミット済み';
-  const canArchive=conflict&&staleWorkingBase()&&workingVersion&&!hasUnsavedWork()&&!workingOperation;
-  return `<span class="dot ${conflict||workingError||hasUnsavedWork()?'dirty':''}"></span><span title="${esc(workingError??'')}">${label}</span>${conflict?'<button class="quiet small" data-action="download-draft">作業データを保存</button>':''}${canArchive?'<button class="quiet small" data-action="archive-draft">退避して正本を開く</button>':''}`;
+    :workingOperation==='commit'?'確定中…':workingOperation==='reject'?'却下中…'
+    :pending?(isApprovalEdited()?'承認待ち（PC修正あり）':'承認待ち')
+    :hasUnsavedWork()?'未保存':workingVersion?'作業保存済み・未コミット':'コミット済み';
+  const canArchive=!pending&&conflict&&staleWorkingBase()&&workingVersion&&!hasUnsavedWork()&&!workingOperation;
+  return `<span class="dot ${conflict||workingError||hasUnsavedWork()||pending?'dirty':''}"></span><span title="${esc(workingError??'')}">${label}</span>${approvalSyncBadgeHTML()}${conflict?'<button class="quiet small" data-action="download-draft">作業データを保存</button>':''}${canArchive?'<button class="quiet small" data-action="archive-draft">退避して正本を開く</button>':''}`;
 }
 function updateWorkingStatus(){
   document.querySelectorAll('[data-working-status]').forEach(status=>{status.innerHTML=workingStatusHTML();});
@@ -76,6 +93,8 @@ function updateWorkingStatus(){
   if(save)save.disabled=Boolean(workingOperation)||!hasUnsavedWork();
   const commit=$('[data-action="commit"]');
   if(commit)commit.disabled=Boolean(workingOperation)||hasWorkingConflict()||!changed()||state.job.running;
+  const reject=$('[data-action="reject-approval"]');
+  if(reject)reject.disabled=Boolean(workingOperation)||state.job.running||!pendingApproval();
 }
 async function persistWorkingDraft(snapshot){
   const signature=draftSignature(snapshot);
@@ -135,6 +154,35 @@ function archiveWorkingDraft(){
     }catch(error){
       await reportWorkingFailure(error);
       const button=$('#confirm-draft-archive');if(button)button.disabled=false;
+    }finally{
+      workingOperation=null;
+      updateWorkingStatus();
+    }
+  };
+}
+function rejectApprovalModal(){
+  const pending=pendingApproval();
+  if(!pending||workingOperation||state.job.running)return;
+  const dialog=modal(`${modalHeading('AI提案を却下して戻す')}`
+    +`<p class="help-text">承認待ちの作業データ（${esc(pending.trigger??'Worker提案')}）を退避し、正本を変更せず元に戻します。AppSheet / Sheets 側も同期ジョブで元へ戻されます。</p>`
+    +'<div class="modal-actions"><button data-close>キャンセル</button><button class="primary" id="confirm-approval-reject">却下して戻す</button></div>');
+  $('#confirm-approval-reject').onclick=async event=>{
+    event.currentTarget.disabled=true;
+    workingOperation='reject';
+    updateWorkingStatus();
+    try{
+      const next=await api('/api/approval/reject',{
+        approval_id:pending.approval_id,
+        expected_version:workingVersion??pending.current_draft_version,
+        actor:'studio',
+      });
+      setState(next);
+      dialog.close();
+      render();
+      toast('AI提案を却下し退避しました（正本は変更していません）');
+    }catch(error){
+      await reportWorkingFailure(error);
+      const button=$('#confirm-approval-reject');if(button)button.disabled=false;
     }finally{
       workingOperation=null;
       updateWorkingStatus();
@@ -1233,7 +1281,7 @@ function inspector(){const panel=currentPanel(),stages=state.manifest.panels?.[p
     const bgT=panel.background?.transform??{x:0,y:0,scale:1,flip:false,z:0};
     const isImageBg=panel.background?.type==='image'||panel.background?.composite===true;
     const bgSection=`<div class="inspector-rule"></div><div class="section-label">コマ画像・背景の配置 <span class="eyebrow">${panel.background?.composite?'COMPOSITE':'BACKGROUND'}</span></div>${isImageBg?`<div class="dialogue-card scope-card${isCardSelected('background','background',panel.id)?' active-card':''}" data-card-type="background" data-card-id="background" data-card-panel="${esc(panel.id)}"><div class="field-row"><label class="field"><span class="field-title">横位置 (X)</span><input type="number" min="-2" max="2" step=".01" data-background-transform="true" data-transform-key="x" value="${bgT.x}"></label><label class="field"><span class="field-title">縦位置 (Y)</span><input type="number" min="-2" max="2" step=".01" data-background-transform="true" data-transform-key="y" value="${bgT.y}"></label></div><label class="field"><span class="field-title">拡大・縮小 <span class="range-value">${Number(bgT.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-background-transform="true" data-transform-key="scale" value="${bgT.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)</span><input type="number" min="-10" max="50" step="1" data-background-transform="true" data-transform-key="z" value="${bgT.z??0}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-background-transform="true" data-transform-key="flip" ${bgT.flip?'checked':''}> 左右反転</label></div></div><p class="help-text">アスペクト比を保ったまま拡大・縮小・配置できます。プレビュー上で画像をドラッグして移動も可能です。</p><div class="field-row"><button class="small quiet" data-action="reset-background-transform">配置を初期値に戻す</button><button class="small quiet danger" data-action="delete-background">${icon('trash')} ${panel.background?.composite?'完成画像を削除':'背景画像を削除'}</button></div>${!panel.background?.composite?`<div style="margin-top:8px">${backgroundOptionsHTML(panel,'right')}</div>`:''}</div>`:`<div class="dialogue-card scope-card${isCardSelected('background','background',panel.id)?' active-card':''}" data-card-type="background" data-card-id="background" data-card-panel="${esc(panel.id)}">${field('背景','background.type',{values:backgroundSelectOptions(panel.background?.type)})}${backgroundPresetPickerHTML(panel,'right')}${backgroundOptionsHTML(panel,'right')}<div style="margin-top:8px"><button class="small" data-action="upload-background">${icon('upload')} 背景画像を読み込む</button></div></div>`}`;
-    content=`${panelMemoSectionHTML(panel,{compact:true})}<div class="section-label">ページのコマ割り <span class="eyebrow">LAYOUT</span></div>${pageTemplatePickerHTML(currentPage())}${currentPage().composition?`<p class="help-text">境界線をドラッグして移動、両端の丸をドラッグして傾きを調整。</p>`:`<p class="help-text">横2列・横3列もスマホでは読順どおり縦に並びます。追加・削除するとカスタムへ切り替わります。</p><div class="field-row"><button class="small" data-action="add-panel" ${currentPage().composition?'disabled':''}>${icon('plus')} コマを追加</button><button class="small" data-action="delete-panel" ${currentPage().panels.length<=1?'disabled':''}>${icon('trash')} コマを削除</button></div>${currentPage().layout_id==='custom'?`<div class="inspector-rule"></div><div class="section-label">カスタム矩形（0〜1）</div><div class="field-row">${['x','y','w','h'].map(k=>field(k.toUpperCase(),`layout.rect.${k}`,{type:'number',min:0,max:1,step:.01})).join('')}</div>`:''}`}<div class="inspector-rule"></div>${splitControls()}${bgSection}<div class="inspector-rule"></div><div class="section-label">人物レイヤー <button class="quiet small" data-action="add-character-layer">${icon('plus')} 人物</button></div>${chars.map((layer,i)=>{const t=layer.transform??panel.layout,name=draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??'人物',hasOccl=Boolean(layer.has_occlusion||layer.group_id),isRestored=Boolean(layer.occlusion_restored),isLocked=hasOccl&&!isRestored,hasAsset=layer.source==='primary'?(Boolean(panel.asset?.file)||Boolean(layer.asset)):Boolean(layer.asset);return`<div class="dialogue-card character-layer-card${isCardSelected('character',layer.id,panel.id)?' active-card':''}" data-card-type="character" data-card-id="${esc(layer.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${esc(name)} · ${esc(layer.id)}</span>${layer.locked?'<span class="badge" style="font-size:10px;padding:2px 6px;border-radius:4px;background:#475569;color:#fff;">🔒ロック中</span>':''}${hasOccl?`<span class="badge" style="font-size:10px;padding:2px 6px;border-radius:4px;background:${isRestored?'#15803d':'#c2410c'};color:#fff;">${isRestored?'補完済 (個別可)':'⚠️重なり連動中'}</span>`:''}${i?`<button class="quiet small" data-delete-layer="${esc(layer.id)}" title="人物レイヤーを削除">${icon('trash')}</button>`:'<span class="eyebrow">PRIMARY</span>'}</div>${hasOccl?`<div style="font-size:11px;color:#9a3412;background:#fff7ed;padding:6px 8px;border-radius:4px;margin-bottom:8px;border:1px solid #fed7aa;">${isLocked?'🔒 <b>オクルージョン未復元</b>: 隠蔽部位が未補完のため、誤認防止のためグループ連動移動に制限されています。':'✓ <b>補完済み</b>: 個別移動が許可されています。'}<br><label class="inline-check" style="margin-top:4px;display:inline-flex;align-items:center;cursor:pointer;"><input type="checkbox" data-layer-restore-toggle="${esc(layer.id)}" ${isRestored?'checked':''}> 隠蔽部を復元済みとして個別移動を許可</label></div>`:''}<label class="field"><span class="field-title">人物</span><select data-layer-character="${esc(layer.id)}">${options(draft.characters.map(c=>[c.id,c.name]),layer.character_id??panel.visual.character)}</select></label><div class="field-row"><label class="field"><span class="field-title">横位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="x" value="${t.x}"></label><label class="field"><span class="field-title">縦位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="y" value="${t.y}"></label></div><label class="field"><span class="field-title">拡大率 <span class="range-value">${Number(t.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-layer-transform="${esc(layer.id)}" data-transform-key="scale" value="${t.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)${Number(t.z??(layer.source==='primary'?1:2))<0?' <b style="color:var(--accent)">[ぶち抜き]</b>':''}</span><input type="number" min="-10" max="50" step="1" data-layer-transform="${esc(layer.id)}" data-transform-key="z" value="${t.z??(layer.source==='primary'?1:2)}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-layer-transform="${esc(layer.id)}" data-transform-key="flip" ${t.flip?'checked':''}> 左右反転</label></div></div><div style="margin:4px 0 8px"><label class="inline-check" style="cursor:pointer;font-size:11px"><input type="checkbox" data-layer-lock="${esc(layer.id)}" ${layer.locked?'checked':''}> <span>🔒 位置をロック（クリック透過・下のコマを操作可能に）</span></label></div><div class="field-row"><button class="small" data-upload-layer="${esc(layer.id)}">${icon('upload')} ${layer.source==='primary'?'主役の透過素材':'透過人物画像'}を${hasAsset?'差し替え':'読み込む'}</button>${hasAsset?`<button class="small quiet danger" data-delete-layer-asset="${esc(layer.id)}">${icon('trash')} 素材画像を削除</button>`:''}</div>${i?`<div style="margin-top:8px;display:flex;justify-content:flex-end"><button class="small quiet danger" data-delete-layer="${esc(layer.id)}">${icon('trash')} 人物レイヤーを削除</button></div>`:''}</div>`;}).join('')}<label class="inline-check"><input type="checkbox" data-field="manual_override" ${panel.manual_override?'checked':''}> 手動調整のコマとして記録</label><p class="help-text">画像や人物ごとに透過PNGを重ねられます。プレビュー上でドラッグしても配置を更新できます。</p>`;
+    content=`${panelMemoSectionHTML(panel,{compact:true})}<div class="section-label">ページのコマ割り <span class="eyebrow">LAYOUT</span></div>${pageTemplatePickerHTML(currentPage())}${currentPage().composition?`<p class="help-text">境界線をドラッグして移動、両端の丸をドラッグして傾きを調整。</p>`:`<p class="help-text">横2列・横3列もスマホでは読順どおり縦に並びます。追加・削除するとカスタムへ切り替わります。</p><div class="field-row"><button class="small" data-action="add-panel" ${currentPage().composition?'disabled':''}>${icon('plus')} コマを追加</button><button class="small" data-action="delete-panel" ${currentPage().panels.length<=1?'disabled':''}>${icon('trash')} コマを削除</button></div>${currentPage().layout_id==='custom'?`<div class="inspector-rule"></div><div class="section-label">カスタム矩形（0〜1）</div><div class="field-row">${['x','y','w','h'].map(k=>field(k.toUpperCase(),`layout.rect.${k}`,{type:'number',min:0,max:1,step:.01})).join('')}</div>`:''}`}<div class="inspector-rule"></div>${splitControls()}${bgSection}<div class="inspector-rule"></div><div class="section-label">人物レイヤー <button class="quiet small" data-action="add-character-layer">${icon('plus')} 人物</button></div>${chars.map((layer,i)=>{const t=layer.transform??panel.layout,name=draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??'人物',hasOccl=Boolean(layer.has_occlusion||layer.group_id),isRestored=Boolean(layer.occlusion_restored),isLocked=hasOccl&&!isRestored,hasAsset=layer.source==='primary'?(Boolean(panel.asset?.file)||Boolean(layer.asset)):Boolean(layer.asset),isAssetLocked=isLayerAssetLocked(panel,layer);return`<div class="dialogue-card character-layer-card${isCardSelected('character',layer.id,panel.id)?' active-card':''}" data-card-type="character" data-card-id="${esc(layer.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${esc(name)} · ${esc(layer.id)}</span>${isAssetLocked?'<span class="badge" style="font-size:10px;padding:2px 6px;border-radius:4px;background:#15803d;color:#fff;">🛡️再生成保護</span>':''}${layer.locked?'<span class="badge" style="font-size:10px;padding:2px 6px;border-radius:4px;background:#475569;color:#fff;">🔒位置ロック</span>':''}${hasOccl?`<span class="badge" style="font-size:10px;padding:2px 6px;border-radius:4px;background:${isRestored?'#15803d':'#c2410c'};color:#fff;">${isRestored?'補完済 (個別可)':'⚠️重なり連動中'}</span>`:''}${i?`<button class="quiet small" data-delete-layer="${esc(layer.id)}" title="人物レイヤーを削除">${icon('trash')}</button>`:'<span class="eyebrow">PRIMARY</span>'}</div>${hasOccl?`<div style="font-size:11px;color:#9a3412;background:#fff7ed;padding:6px 8px;border-radius:4px;margin-bottom:8px;border:1px solid #fed7aa;">${isLocked?'🔒 <b>オクルージョン未復元</b>: 隠蔽部位が未補完のため、誤認防止のためグループ連動移動に制限されています。':'✓ <b>補完済み</b>: 個別移動が許可されています。'}<br><label class="inline-check" style="margin-top:4px;display:inline-flex;align-items:center;cursor:pointer;"><input type="checkbox" data-layer-restore-toggle="${esc(layer.id)}" ${isRestored?'checked':''}> 隠蔽部を復元済みとして個別移動を許可</label></div>`:''}<label class="field"><span class="field-title">人物</span><select data-layer-character="${esc(layer.id)}">${options(draft.characters.map(c=>[c.id,c.name]),layer.character_id??panel.visual.character)}</select></label><div class="field-row"><label class="field"><span class="field-title">横位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="x" value="${t.x}"></label><label class="field"><span class="field-title">縦位置</span><input type="number" min="-2" max="2" step=".01" data-layer-transform="${esc(layer.id)}" data-transform-key="y" value="${t.y}"></label></div><label class="field"><span class="field-title">拡大率 <span class="range-value">${Number(t.scale).toFixed(2)}</span></span><input type="range" min=".1" max="5" step=".05" data-layer-transform="${esc(layer.id)}" data-transform-key="scale" value="${t.scale}"></label><div class="field-row"><label class="field"><span class="field-title">Z位置 (重ね順)${Number(t.z??(layer.source==='primary'?1:2))<0?' <b style="color:var(--accent)">[ぶち抜き]</b>':''}</span><input type="number" min="-10" max="50" step="1" data-layer-transform="${esc(layer.id)}" data-transform-key="z" value="${t.z??(layer.source==='primary'?1:2)}"></label><div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="inline-check"><input type="checkbox" data-layer-transform="${esc(layer.id)}" data-transform-key="flip" ${t.flip?'checked':''}> 左右反転</label></div></div><div style="margin:4px 0 4px"><label class="inline-check" style="cursor:pointer;font-size:11px"><input type="checkbox" data-layer-asset-lock="${esc(layer.id)}" ${isAssetLocked?'checked':''} ${!hasAsset&&!isAssetLocked?'disabled':''}> <span>🛡️ 画像を再生成から保護（確定済み素材）</span></label></div><div style="margin:2px 0 8px"><label class="inline-check" style="cursor:pointer;font-size:11px"><input type="checkbox" data-layer-lock="${esc(layer.id)}" ${layer.locked?'checked':''}> <span>🔒 位置をロック（ドラッグ禁止・クリック透過）</span></label></div><div class="field-row"><button class="small" data-upload-layer="${esc(layer.id)}">${icon('upload')} ${layer.source==='primary'?'主役の透過素材':'透過人物画像'}を${hasAsset?'差し替え':'読み込む'}</button>${hasAsset?`<button class="small quiet danger" data-delete-layer-asset="${esc(layer.id)}">${icon('trash')} 素材画像を削除</button>`:''}</div>${i?`<div style="margin-top:8px;display:flex;justify-content:flex-end"><button class="small quiet danger" data-delete-layer="${esc(layer.id)}">${icon('trash')} 人物レイヤーを削除</button></div>`:''}</div>`;}).join('')}<label class="inline-check"><input type="checkbox" data-field="manual_override" ${panel.manual_override?'checked':''}> 手動調整のコマとして記録</label><p class="help-text">画像や人物ごとに透過PNGを重ねられます。プレビュー上でドラッグしても配置を更新できます。</p>`;
   }
   if(tab==='asset'){const composite=panel.background?.composite===true,hasBgFile=Boolean(panel.background?.file),hasCharAsset=Boolean(panel.asset?.file)||Boolean(panel.asset?.locked),asset=composite?panel.background.file:(panel.asset?.locked?panel.asset.file:stages.segment?.file);content=`<div class="section-label">コマの画像 <span class="eyebrow">${composite?'COMPLETE PANEL':advanced()?'RGBA PNG':'IMAGE'}</span></div><div class="asset-preview">${asset?`<img src="${esc(asset)}" alt="コマ素材の確認">`:'<p class="help-text">まだ画像がありません</p>'}</div>${(composite||hasBgFile||hasCharAsset)?`<div class="field-row" style="margin-bottom:12px">${composite?`<button class="small danger" data-action="delete-background">${icon('trash')} 完成画像を削除</button>`:''}${!composite&&hasBgFile?`<button class="small danger" data-action="delete-background">${icon('trash')} 背景画像を削除</button>`:''}${hasCharAsset?`<button class="small danger" data-action="delete-panel-asset">${icon('trash')} 人物素材を削除</button>`:''}</div>`:''}<div class="import-route recommended-route"><div><span class="mode-tag">Gemini向け</span><strong>かんたん貼り付け</strong><p>背景込みJPGを完成コマとして使います。台詞は後から編集できます。</p></div><button class="small primary" data-action="upload-composite">${icon('upload')} 完成画像を使う</button></div><div class="import-route"><div><strong>画像の一括取り込み</strong><p>フォルダまたは複数画像から、コマID（p001_01等）に一致する完成画像をまとめて反映します。</p></div><button class="small" data-action="batch-import-assets">${icon('layers')} まとめて取り込む</button></div><div class="import-route"><div><strong>あとから編集</strong><p>人物だけの透過PNG／WebP／GIF。人物と背景を個別に調整できます。</p></div><button class="small" data-action="upload-character">${icon('upload')} 透過人物を使う</button></div><dl class="asset-metadata advanced-only"><dt>mode</dt><dd>${composite?'composite':'layers'}</dd><dt>source</dt><dd>${esc(panel.asset.source)}</dd><dt>revision</dt><dd>${esc(stages.segment?.source_revision??'—')}</dd><dt>hash</dt><dd>${esc(stages.segment?.hash?.slice(0,16)??'—')}</dd></dl>${!composite?`<label class="inline-check"><input type="checkbox" id="asset-lock" ${panel.asset.locked?'checked':''}> ${icon('lock')} この素材を保護する</label><p class="help-text">保護した素材は、ほかの変更を反映しても作り直されません。</p>`:''}${asset?`<a href="${esc(asset)}" download class="muted" style="font-size:10px">使用中のPNGをダウンロード ↗</a>`:''}<div class="advanced-only"><div class="inspector-rule"></div><div class="section-label">ここからやり直す</div><div class="stack-buttons">${['raw','line','segment'].map(s=>`<button class="small" data-rebuild="${s}" ${state.job.running||panel.asset.locked?'disabled':''}>${icon('play')} ${LABELS[s]}から再ビルド</button>`).join('')}</div><p class="help-text">入力・出力・生成元revisionはビルドマニフェストで追跡できます。</p></div>`;}
   if(tab==='motion'){const target=chars.find(layer=>layer.id===motionTarget)??chars[0],camera=(panel.motion??[]).find(item=>item.target==='camera'),person=(panel.motion??[]).find(item=>item.target===target?.id),effects=Array.isArray(panel.effects)?panel.effects:panel.effects==='none'?[]:[{id:'legacy',preset:panel.effects,intensity:.5,center:{x:.5,y:.5}}];content=`<div class="section-label">コマ演出 <span class="eyebrow">WEB MOTION</span></div><label class="field"><span class="field-title">カメラ</span><select data-motion-preset="camera">${options([['none','なし'],['zoom_in','ゆっくり寄る'],['zoom_out','引く'],['pan_lr','左→右パン'],['shake','微振動']],camera?.preset??'none')}</select></label>${camera?`<label class="field"><span class="field-title">時間（ms）</span><input type="number" min="100" max="60000" step="100" data-motion-duration="${camera.id}" value="${camera.duration}"></label>`:''}<div class="inspector-rule"></div><div class="section-label">人物</div><label class="field"><span class="field-title">対象</span><select id="motion-target">${chars.map(layer=>`<option value="${esc(layer.id)}" ${layer.id===target?.id?'selected':''}>${esc(draft.characters.find(c=>c.id===(layer.character_id??panel.visual.character))?.name??layer.id)}</option>`).join('')}</select></label>${target?`<label class="field"><span class="field-title">動き</span><select data-motion-preset="${esc(target.id)}">${options([['none','なし'],['breathing','呼吸'],['sway','微揺れ'],['fade_in','フェードイン'],['slide_in','スライドイン']],person?.preset??'none')}</select></label>${person?`<label class="field"><span class="field-title">時間（ms）</span><input type="number" min="100" max="60000" step="100" data-motion-duration="${person.id}" value="${person.duration}"></label>`:''}`:'<p class="help-text">先に配置タブで人物レイヤーを追加してください。</p>'}<div class="inspector-rule"></div><div class="section-label">エフェクト <button class="quiet small" data-action="add-effect">${icon('plus')} 追加</button></div>${effects.map(effect=>`<div class="dialogue-card${isCardSelected('effect',effect.id,panel.id)?' active-card':''}" data-card-type="effect" data-card-id="${esc(effect.id)}" data-card-panel="${esc(panel.id)}"><div class="dialogue-card-head"><span>${esc(effect.preset)}</span><button class="quiet small" data-delete-effect="${esc(effect.id)}">${icon('trash')}</button></div><label class="field"><span class="field-title">preset</span><select data-effect-field="${esc(effect.id)}" data-effect-key="preset">${options([['focus','集中線'],['speed','スピード線'],['tone','トーン'],['dust','パーティクル：埃'],['spark','パーティクル：光']],effect.preset)}</select></label><label class="field"><span class="field-title">強度 <span class="range-value">${Number(effect.intensity??.5).toFixed(2)}</span></span><input type="range" min="0" max="1" step=".05" data-effect-field="${esc(effect.id)}" data-effect-key="intensity" value="${effect.intensity??.5}"></label>${effect.preset==='focus'?`<div class="field-row"><label class="field"><span class="field-title">中心 X</span><input type="number" min="0" max="1" step=".01" data-effect-field="${esc(effect.id)}" data-effect-key="center.x" value="${effect.center?.x??.5}"></label><label class="field"><span class="field-title">中心 Y</span><input type="number" min="0" max="1" step=".01" data-effect-field="${esc(effect.id)}" data-effect-key="center.y" value="${effect.center?.y??.5}"></label></div>`:''}</div>`).join('')}<button class="primary" data-action="motion-preview">${icon('play')} ${motionPreview?'動きを停止':'動きをプレビュー'}</button><p class="help-text">プリセットだけを保存します。自由キーフレーム編集はまだ行いません。motion / effects が空なら従来どおり静止漫画です。</p>`;}
@@ -1697,7 +1745,7 @@ function render(){
   captureScrollState();
   cleanup.forEach(fn=>fn());cleanup=[];const open=$('.app-shell')?.classList.contains('inspector-open');
   const histState=draftHistory.status();
-  $('#app').innerHTML=`<div class="app-shell ${view==='name'?'name-mode':''} ${!isPageEditor()?'wide':''} ${view==='docs'?'content-only':''} ${advanced()?'advanced-mode':'simple-mode'} ${open?'inspector-open':''}"><header class="app-header"><div class="brand"><span class="brand-mark">m</span><div><div class="brand-name">manga gitflow</div><div class="brand-sub">EDITABLE MANGA STUDIO.</div></div></div><span class="header-divider"></span><div class="header-project">${icon('book')}<strong>${esc(draft.title)}</strong><span class="pill">${esc(draft.subtitle||'第1話')}</span></div>${buildStrip()}<div class="header-status" data-working-status aria-live="polite">${workingStatusHTML()}</div><div class="header-actions"><button class="quiet small icon-btn" data-action="undo" ${histState.canUndo?'':'disabled'} aria-label="元に戻す (Ctrl+Z)" title="操作を元に戻す (Ctrl+Z)">↶</button><button class="quiet small icon-btn" data-action="redo" ${histState.canRedo?'':'disabled'} aria-label="やり直す (Ctrl+Y)" title="やり直す (Ctrl+Y)">↷</button><button class="quiet" data-action="tutorial" aria-label="チュートリアル" title="チュートリアル">${icon('help')}</button><button class="quiet" id="settings" data-action="settings" aria-label="表示設定" title="表示設定">${icon('settings')}</button><button class="small" data-action="export-images" title="Web表示のまま縦長PNG（赤入れレビュー用）や連番PNG（Kindle用）を書き出します">${icon('download')}<span class="export-label">画像書き出し</span></button><button class="small" data-action="export" ${state.job.running?'disabled':''} title="Web漫画HTML一式と透過PNGをZIPで書き出し">${icon('download')}<span class="export-label">Web書き出し</span></button><button class="small" data-action="save-draft" title="作業保存 (Ctrl+S)" aria-label="作業保存 (Ctrl+S)" ${!hasUnsavedWork()||workingOperation?'disabled':''}>${icon('file')}<span class="save-draft-label">作業保存</span></button><button class="small" data-action="commit" ${!changed()||state.job.running||workingOperation||hasWorkingConflict()?'disabled':''}>${icon('commit')} ${advanced()?'コミット':'保存ポイント'}</button><button class="primary small" data-action="build" ${state.job.running?'disabled':''}>${icon('play')} ${state.job.running?(advanced()?'ビルド中…':'反映中…'):(advanced()?'再ビルド':'変更を反映')}</button></div></header>${sidebar()}<main class="main-workspace"><div class="working-status-mobile" data-working-status aria-live="polite">${workingStatusHTML()}</div>${toolbar()}<div id="view-content" style="display:flex;flex:1;flex-direction:column;min-height:0"></div></main>${inspector()}</div>`;
+  $('#app').innerHTML=`<div class="app-shell ${view==='name'?'name-mode':''} ${!isPageEditor()?'wide':''} ${view==='docs'?'content-only':''} ${advanced()?'advanced-mode':'simple-mode'} ${open?'inspector-open':''}"><header class="app-header"><div class="brand"><span class="brand-mark">m</span><div><div class="brand-name">manga gitflow</div><div class="brand-sub">EDITABLE MANGA STUDIO.</div></div></div><span class="header-divider"></span><div class="header-project">${icon('book')}<strong>${esc(draft.title)}</strong><span class="pill">${esc(draft.subtitle||'第1話')}</span></div>${buildStrip()}<div class="header-status" data-working-status aria-live="polite">${workingStatusHTML()}</div><div class="header-actions"><button class="quiet small icon-btn" data-action="undo" ${histState.canUndo?'':'disabled'} aria-label="元に戻す (Ctrl+Z)" title="操作を元に戻す (Ctrl+Z)">↶</button><button class="quiet small icon-btn" data-action="redo" ${histState.canRedo?'':'disabled'} aria-label="やり直す (Ctrl+Y)" title="やり直す (Ctrl+Y)">↷</button><button class="quiet" data-action="tutorial" aria-label="チュートリアル" title="チュートリアル">${icon('help')}</button><button class="quiet" id="settings" data-action="settings" aria-label="表示設定" title="表示設定">${icon('settings')}</button><button class="small" data-action="export-images" title="Web表示のまま縦長PNG（赤入れレビュー用）や連番PNG（Kindle用）を書き出します">${icon('download')}<span class="export-label">画像書き出し</span></button><button class="small" data-action="export" ${state.job.running?'disabled':''} title="Web漫画HTML一式と透過PNGをZIPで書き出し">${icon('download')}<span class="export-label">Web書き出し</span></button><button class="small" data-action="save-draft" title="作業保存 (Ctrl+S)" aria-label="作業保存 (Ctrl+S)" ${!hasUnsavedWork()||workingOperation?'disabled':''}>${icon('file')}<span class="save-draft-label">作業保存</span></button>${pendingApproval()?`<button class="small quiet danger" data-action="reject-approval" ${state.job.running||workingOperation?'disabled':''}>却下</button>`:''}<button class="small" data-action="commit" ${!changed()||state.job.running||workingOperation||hasWorkingConflict()?'disabled':''}>${icon('commit')} ${pendingApproval()?(isApprovalEdited()?'修正版を承認':'承認してコミット'):(advanced()?'コミット':'保存ポイント')}</button><button class="primary small" data-action="build" ${state.job.running?'disabled':''}>${icon('play')} ${state.job.running?(advanced()?'ビルド中…':'反映中…'):(advanced()?'再ビルド':'変更を反映')}</button></div></header>${sidebar()}<main class="main-workspace"><div class="working-status-mobile" data-working-status aria-live="polite">${workingStatusHTML()}</div>${toolbar()}<div id="view-content" style="display:flex;flex:1;flex-direction:column;min-height:0"></div></main>${inspector()}</div>`;
   renderContent({fromRender:true});
   renderQuickInspector();
   scheduleRestoreScrollState();
@@ -2186,12 +2234,22 @@ async function commitModal(after){
 
       const message=dialog.querySelector('#commit-message').value;
       await persistWorkingDraft(snapshot);
-      const next=await api('/api/commit',{
-        master:snapshot.master,
-        message,
-        edits,
-        working_draft:{...reviewedBase,version:workingVersion}
-      });
+      const activePending=pendingApproval();
+      const next=activePending
+        ? await api('/api/approval/approve',{
+            approval_id:activePending.approval_id,
+            expected_version:workingVersion,
+            actor:'studio',
+            allow_edited_draft:true,
+            message,
+            edits,
+          })
+        : await api('/api/commit',{
+            master:snapshot.master,
+            message,
+            edits,
+            working_draft:{...reviewedBase,version:workingVersion}
+          });
       const localChanged=draftSignature(workingSnapshot())!==draftSignature(snapshot);
       if(next.draft_cleared&&!localChanged)setState(next);
       else{
@@ -2633,7 +2691,7 @@ function deletePanelAssetAction(){
   p.asset={source:'generated',locked:false,file:null};
   if(p.layers){
     const primary=p.layers.find(l=>l.source==='primary'||l.id==='character_primary');
-    if(primary)primary.asset=null;
+    if(primary){primary.asset=null;primary.asset_locked=false;}
   }
   updateDraft();
   render();
@@ -2648,8 +2706,10 @@ function deleteLayerAssetAction(layerId){
     if(layer.source==='primary'){
       p.asset={source:'generated',locked:false,file:null};
       layer.asset=null;
+      layer.asset_locked=false;
     }else{
       layer.asset=null;
+      layer.asset_locked=false;
     }
     updateDraft();
     render();
@@ -3099,6 +3159,7 @@ $('#app').addEventListener('click',async event=>{
       case 'build':await build();break;
       case 'build-menu':openBuildMenu();break;
       case 'commit':await commitModal();break;
+      case 'reject-approval':rejectApprovalModal();break;
       case 'save-draft':await saveWorkingDraft();break;
       case 'download-draft':downloadWorkingDraft();break;
       case 'archive-draft':archiveWorkingDraft();break;
@@ -3285,13 +3346,32 @@ $('#app').addEventListener('change',event=>{
     }
     return;
   }
+  if(input.dataset.layerAssetLock){
+    const p=currentPanel(),layer=editableLayers().find(item=>item.id===input.dataset.layerAssetLock);
+    if(layer){
+      const fallbackAsset=layer.source==='primary'?(p.asset?.file??state.manifest.panels?.[p.id]?.stages?.segment?.file):null;
+      if(input.checked&&!layer.asset&&!fallbackAsset){
+        input.checked=false;
+        toast('保護する画像素材がありません',true);
+        return;
+      }
+      layer.asset_locked=input.checked;
+      if(layer.source==='primary'){
+        p.asset.locked=input.checked;
+        if(input.checked)p.asset.file??=layer.asset??fallbackAsset;
+      }
+      updateDraft();render();if(quickInspectorVisible)renderQuickInspector(true);
+      toast(input.checked?'この人物画像をAI再生成から保護しました':'この人物画像のAI再生成保護を解除しました');
+    }
+    return;
+  }
   if(input.dataset.layerLock){
     const layer=editableLayers().find(item=>item.id===input.dataset.layerLock);
     if(layer){
       layer.locked=input.checked;
       if(layer.source==='primary')currentPanel().layout.locked=input.checked;
       updateDraft();render();if(quickInspectorVisible)renderQuickInspector(true);
-      toast(input.checked?'人物レイヤーをロックしました（下のコマを直接編集できます）':'人物レイヤーのロックを解除しました');
+      toast(input.checked?'位置をロックしました（AI再生成保護とは独立しています）':'位置ロックを解除しました（AI再生成保護は維持されます）');
     }
     return;
   }
@@ -3300,7 +3380,7 @@ $('#app').addEventListener('change',event=>{
   if(input.id==='mobile-view'){view=input.value;render();}
   if(input.id==='prompt-format'){promptFormat=input.value;}
   if(input.id==='motion-target'){motionTarget=input.value;render();}
-  if(input.id==='asset-lock'){const p=currentPanel(),asset=state.manifest.panels?.[p.id]?.stages?.segment?.file;if(input.checked&&!p.asset.file&&!asset){input.checked=false;toast('ロックするカットがありません',true);return;}p.asset.locked=input.checked;if(input.checked)p.asset.file??=asset;updateDraft();}
+  if(input.id==='asset-lock'){const p=currentPanel(),asset=state.manifest.panels?.[p.id]?.stages?.segment?.file;if(input.checked&&!p.asset.file&&!asset){input.checked=false;toast('ロックするカットがありません',true);return;}p.asset.locked=input.checked;if(input.checked)p.asset.file??=asset;if(p.layers){const primary=p.layers.find(l=>l.source==='primary'||l.id==='character_primary');if(primary)primary.asset_locked=input.checked;}updateDraft();render();}
   if(input.dataset.field==='style.text.font_size'){
     const raw=input.value.trim(),parsed=Number(raw);
     const clamped=raw===''||!Number.isFinite(parsed)?Number(draft.style.text.font_size??16):Math.max(8,Math.min(80,parsed));
@@ -3312,8 +3392,8 @@ async function applyUploadedAssetFile(file,role=assetRole,target=assetTarget){
   const transparent=['character','character-layer','sfx'].includes(role),normalized=await imageAsPNG(file,!transparent),uploadRole=transparent?'character':'background',response=await fetch('/api/asset?role='+uploadRole,{method:'POST',headers:{'Content-Type':'image/png'},body:normalized.body}),asset=await response.json();
   if(!response.ok)throw new Error(asset.error);
   const panel=currentPanel();
-  if(role==='character'){panel.asset={source:'manual',locked:true,file:asset.file};if(panel.background?.composite)panel.background={type:'white'};if(panel.layers){const primary=panel.layers.find(l=>l.source==='primary'||l.id==='character_primary');if(primary)primary.asset=asset.file;}}
-  else if(role==='character-layer'){const layer=editableLayers(panel).find(item=>item.id===target);if(!layer)throw new Error('人物レイヤーが見つかりません');if(layer.source==='primary'){panel.asset={source:'manual',locked:true,file:asset.file};layer.asset=asset.file;}else layer.asset=asset.file;}
+  if(role==='character'){panel.asset={source:'manual',locked:true,file:asset.file};if(panel.background?.composite)panel.background={type:'white'};if(panel.layers){const primary=panel.layers.find(l=>l.source==='primary'||l.id==='character_primary');if(primary){primary.asset=asset.file;primary.asset_locked=true;}}}
+  else if(role==='character-layer'){const layer=editableLayers(panel).find(item=>item.id===target);if(!layer)throw new Error('人物レイヤーが見つかりません');if(layer.source==='primary'){panel.asset={source:'manual',locked:true,file:asset.file};layer.asset=asset.file;layer.asset_locked=true;}else{layer.asset=asset.file;layer.asset_locked=true;}}
   else if(role==='sfx'){const sfx=(panel.sfx??[]).find(item=>item.id===target);if(!sfx)throw new Error('効果音が見つかりません');sfx.image=asset.file;}
   else if(role==='composite'){panel.background={type:'image',file:asset.file,composite:true};panel.effects=[];}
   else{panel.background={...panel.background,type:'image',file:asset.file,composite:false};delete panel.background.options;}

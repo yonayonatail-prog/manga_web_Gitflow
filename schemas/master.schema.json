@@ -452,6 +452,7 @@
         "transform": { "$ref": "#/$defs/transform" },
         "clip": { "enum": ["panel", "page", "bleed"] },
         "locked": { "type": "boolean" },
+        "asset_locked": { "type": "boolean" },
         "frame_aligned": { "type": "boolean" },
         "has_occlusion": { "type": "boolean" },
         "occlusion_restored": { "type": "boolean" },

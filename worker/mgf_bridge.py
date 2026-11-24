@@ -115,7 +115,14 @@ class MgfBridge:
                 pass
             msg = str(parsed.get("error") or raw_text or f"HTTP {exc.code}")
             if exc.code == 409:
-                if parsed.get("code") == "DRAFT_CONFLICT":
+                err_code = str(parsed.get("code") or "")
+                if err_code in (
+                    "DRAFT_CONFLICT",
+                    "APPROVAL_REQUIRED",
+                    "DRAFT_ALREADY_APPROVED",
+                    "DRAFT_ALREADY_REJECTED",
+                    "SYNC_PENDING",
+                ):
                     raise DraftConflictError(msg, status_code=409, response_body=parsed) from exc
                 if "ビルド中" in msg or "接続設定を保存中" in msg:
                     raise MgfBusyError(msg, status_code=409, response_body=parsed) from exc
@@ -373,6 +380,83 @@ class MgfBridge:
             "archive": res.get("archive"),
             "draft_version": draft_version,
         }
+
+    def approve_pending(
+        self,
+        *,
+        expected_version: Optional[str] = None,
+        approval_id: Optional[str] = None,
+        actor: str = "appsheet",
+        action_request_id: Optional[str] = None,
+        allow_edited_draft: bool = False,
+        message: Optional[str] = None,
+        edits: Optional[List[Dict[str, Any]]] = None,
+    ) -> Dict[str, Any]:
+        """Approve a pending Working Draft via the unified Studio approval gate (/api/approval/approve)."""
+        payload: Dict[str, Any] = {
+            "actor": actor,
+            "allow_edited_draft": bool(allow_edited_draft),
+        }
+        if approval_id:
+            payload["approval_id"] = approval_id
+        if expected_version:
+            payload["expected_version"] = expected_version
+        if action_request_id:
+            payload["action_request_id"] = action_request_id
+        if message:
+            payload["message"] = message
+        if edits:
+            payload["edits"] = edits
+        return self._request("POST", "/api/approval/approve", json_body=payload)
+
+    def reject_pending(
+        self,
+        *,
+        expected_version: Optional[str] = None,
+        approval_id: Optional[str] = None,
+        actor: str = "appsheet",
+        action_request_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Reject/archive a pending Working Draft via the unified Studio approval gate (/api/approval/reject)."""
+        payload: Dict[str, Any] = {"actor": actor}
+        if approval_id:
+            payload["approval_id"] = approval_id
+        if expected_version:
+            payload["expected_version"] = expected_version
+        if action_request_id:
+            payload["action_request_id"] = action_request_id
+        return self._request("POST", "/api/approval/reject", json_body=payload)
+
+    def list_approval_sync(self, *, pending_only: bool = True) -> List[Dict[str, Any]]:
+        """List committed approval-sync outbox records from Studio (/api/approval/sync)."""
+        qs = "?status=pending" if pending_only else ""
+        res = self._request("GET", f"/api/approval/sync{qs}")
+        items = res.get("items")
+        return list(items) if isinstance(items, list) else []
+
+    def update_approval_sync(
+        self,
+        approval_id: str,
+        *,
+        sync_status: str,
+        completed_steps: Optional[List[str]] = None,
+        sync_attempts: Optional[int] = None,
+        last_error: Optional[str] = None,
+        gemma4_state_result: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Persist Phase 2 sync progress/failure/completion back to Studio's serialized outbox store."""
+        payload: Dict[str, Any] = {
+            "approval_id": approval_id,
+            "sync_status": sync_status,
+            "last_error": last_error,
+        }
+        if completed_steps is not None:
+            payload["completed_steps"] = list(completed_steps)
+        if sync_attempts is not None:
+            payload["sync_attempts"] = int(sync_attempts)
+        if gemma4_state_result is not None:
+            payload["gemma4_state_result"] = gemma4_state_result
+        return self._request("POST", "/api/approval/sync", json_body=payload)
 
     def commit_via_working_draft(
         self,

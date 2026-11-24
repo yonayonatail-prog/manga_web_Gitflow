@@ -28,6 +28,19 @@ import {
   saveManualVisualPlan
 } from './visual-plan-store.mjs';
 import { MAX_AUDIO_BYTES, loadEnvFiles, resolveWhisperConfig, transcribeAudio } from './transcribe.mjs';
+import {
+  APPROVAL_SYNC_SCHEMA,
+  buildPendingApprovalView,
+  clearPendingApprovalFiles,
+  findMatchingCommittedSync,
+  listApprovalSyncRecords,
+  readApprovalSyncRecord,
+  readPendingApproval,
+  recoverApprovalJournal,
+  sanitizeApprovalId,
+  summarizeApprovalSync,
+  writeApprovalSyncRecord,
+} from './approval-journal.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const PROJECT=process.env.MANGA_PROJECT_DIR?resolve(process.env.MANGA_PROJECT_DIR):ROOT;
@@ -71,8 +84,13 @@ async function readWorkingDraft() {
   }
   return draft;
 }
-function draftConflict(message) {
-  return Object.assign(new Error(message),{statusCode:409,code:'DRAFT_CONFLICT'});
+function draftConflict(message, code='DRAFT_CONFLICT') {
+  return Object.assign(new Error(message),{statusCode:409,code});
+}
+function triggerTestFault(stage) {
+  if (process.env.MGF_ALLOW_TEST_FAULTS === '1' && process.env.MGF_TEST_FAULT_STAGE === stage) {
+    process.exit(99);
+  }
 }
 async function checkWorkingDraft(input, expectedVersion) {
   const existing=await readWorkingDraft();
@@ -86,12 +104,12 @@ async function checkWorkingDraft(input, expectedVersion) {
   return existing;
 }
 // Serialize checks and writes with all Studio operations that can advance HEAD.
-const sourceWriteRoutes=new Set(['/api/draft','/api/draft/archive','/api/commit','/api/restore','/api/poses/commit','/api/build']);
+const sourceWriteRoutes=new Set(['/api/draft','/api/draft/archive','/api/commit','/api/restore','/api/poses/commit','/api/build','/api/approval/approve','/api/approval/reject','/api/approval/sync']);
 let sourceQueue=Promise.resolve();
 async function scheduleRoute(req,res){
   const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   if(!((req.method==='POST'&&sourceWriteRoutes.has(path))
-    ||(req.method==='GET'&&['/api/state','/api/draft'].includes(path))))return route(req,res);
+    ||(req.method==='GET'&&['/api/state','/api/draft','/api/approval/sync'].includes(path))))return route(req,res);
   const pending=sourceQueue.then(()=>route(req,res));
   sourceQueue=pending.catch(()=>{});
   return pending;
@@ -302,10 +320,34 @@ async function checkLoraReadiness(master) {
 }
 
 async function state(){
-  const [master,manifest,settings,history,head,generation_history]=await Promise.all([readJSON(MASTER),readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),readJSON(CONFIG),readJSON(join(DATA,'history.json'),[]),readJSON(join(DATA,'head.json')),readGenerationHistory(BUILD)]);
+  const [master,manifest,settings,history,head,generation_history,workingDraft,pendingRaw,syncRecords]=await Promise.all([
+    readJSON(MASTER),
+    readJSON(join(BUILD,'build_manifest.json'),{panels:{}}),
+    readJSON(CONFIG),
+    readJSON(join(DATA,'history.json'),[]),
+    readJSON(join(DATA,'head.json')),
+    readGenerationHistory(BUILD),
+    readWorkingDraft().catch(()=>null),
+    readPendingApproval(DATA,readJSON),
+    listApprovalSyncRecords(DATA,readJSON),
+  ]);
   const lora_readiness = await checkLoraReadiness(master);
   const whisper = resolveWhisperConfig();
-  return {master,manifest,settings,history,head,source_base:sourceBase(master,head),plan:cachedPlan,job:await jobView(settings?.mode),lora_readiness,generation_history,transcription:{configured:whisper.configured,provider:whisper.provider,model:whisper.model}};
+  return {
+    master,
+    manifest,
+    settings,
+    history,
+    head,
+    source_base:sourceBase(master,head),
+    plan:cachedPlan,
+    job:await jobView(settings?.mode),
+    lora_readiness,
+    generation_history,
+    pending_approval:buildPendingApprovalView(pendingRaw,workingDraft),
+    approval_sync:summarizeApprovalSync(syncRecords),
+    transcription:{configured:whisper.configured,provider:whisper.provider,model:whisper.model}
+  };
 }
 async function recordEdits(revision, edits=[], master=null, oldHead=null){
   if(!Array.isArray(edits)||edits.length===0)return;
@@ -382,15 +424,21 @@ async function recordEdits(revision, edits=[], master=null, oldHead=null){
     });
   }catch(e){console.error('Learning reports error:',e);}
 }
-async function createRevision(master,message,restoreManifest=null,edits=[]){
+async function createRevision(master,message,restoreManifest=null,edits=[],options={}){
   validateMaster(master);
   const current=await readJSON(MASTER),oldHead=await readJSON(join(DATA,'head.json'));
   if(current&&oldHead&&hash(master)===hash(current)&&!restoreManifest)throw new Error('正本に変更がありません');
-  // The current source revision keeps its completed artifact snapshot.
-  if(oldHead){const oldManifest=await readJSON(join(BUILD,'build_manifest.json'),{panels:{}});await atomicJSON(join(DATA,'revisions',oldHead.id,'manifest.json'),oldManifest);}
+  // Guarantee oldHead snapshot exists on disk before mutating MASTER so crash recovery can always roll back cleanly.
+  if(oldHead){
+    if(current&&!existsSync(join(DATA,'revisions',oldHead.id,'master.json'))){
+      await atomicJSON(join(DATA,'revisions',oldHead.id,'master.json'),current);
+    }
+    const oldManifest=await readJSON(join(BUILD,'build_manifest.json'),{panels:{}});
+    await atomicJSON(join(DATA,'revisions',oldHead.id,'manifest.json'),oldManifest);
+  }
   const history=await readJSON(join(DATA,'history.json'),[]);
   const revision={
-    id:hash({master,parent:oldHead?.id,time:Date.now(),salt:randomUUID()}).slice(0,12),
+    id:options.revisionId??hash({master,parent:oldHead?.id,time:Date.now(),salt:randomUUID()}).slice(0,12),
     number:history.length+1,
     parent:oldHead?.id??null,
     message:message.trim()||'正本を更新',
@@ -399,12 +447,26 @@ async function createRevision(master,message,restoreManifest=null,edits=[]){
     edits_count:Array.isArray(edits)?edits.length:0,
     edits_summary:Array.isArray(edits)&&edits.length>0?edits.map(e=>e.reason||e.intent||e.tags?.[0]||e.category).filter(Boolean).slice(0,3).join(' / '):null
   };
+  const fault=options.faultHook;
   await atomicJSON(join(DATA,'revisions',revision.id,'master.json'),master);
+  fault?.('after_revision_master');
   await atomicJSON(join(DATA,'revisions',revision.id,'manifest.json'),restoreManifest??await readJSON(join(BUILD,'build_manifest.json'),{panels:{}}));
-  await recordEdits(revision,edits,master,oldHead);
+  fault?.('after_revision_manifest');
   await atomicJSON(MASTER,master);
+  fault?.('after_master');
   if(restoreManifest)await atomicJSON(join(BUILD,'build_manifest.json'),restoreManifest);
-  await atomicJSON(join(DATA,'history.json'),[revision,...history]);await atomicJSON(join(DATA,'head.json'),revision);
+  await atomicJSON(join(DATA,'history.json'),[revision,...history]);
+  fault?.('after_history');
+  await atomicJSON(join(DATA,'head.json'),revision);
+  fault?.('after_head');
+  if(Array.isArray(edits)&&edits.length>0){
+    const editsMarker=join(DATA,'revisions',revision.id,'edits_recorded.json');
+    if(!existsSync(editsMarker)){
+      await recordEdits(revision,edits,master,oldHead);
+      await atomicJSON(editsMarker,{recorded_at:new Date().toISOString(),revision_id:revision.id});
+    }
+  }
+  fault?.('after_record_edits');
   await refreshPlan();return revision;
 }
 function startOperation(operation,{args=[],panel=null,mode='mock',output=BUILD,config=CONFIG,preflight=null}={}){
@@ -954,7 +1016,10 @@ async function route(req,res){
   }
   if(path==='/api/draft/archive'&&req.method==='POST'){
     const {version,allow_active=false}=JSON.parse((await body(req)).toString());
-    const saved=await readWorkingDraft();
+    const [saved,pendingRaw]=await Promise.all([readWorkingDraft(),readPendingApproval(DATA,readJSON)]);
+    if(saved&&pendingRaw){
+      throw draftConflict('AI提案の承認待ち中のため、通常の退避は使えません。却下操作（/api/approval/reject）から実行してください。','APPROVAL_REQUIRED');
+    }
     if(!saved||saved.version!==version||(!allow_active&&sameDraftBase(saved,await readSourceBase()))){
       throw draftConflict('退避対象の作業保存が変わりました。');
     }
@@ -963,6 +1028,278 @@ async function route(req,res){
     await mkdir(directory,{recursive:true});
     await rename(WORKING_DRAFT,file);
     return send(res,{archive:rel(file)});
+  }
+  if(path==='/api/approval/sync'&&req.method==='GET'){
+    const statusFilter=url.searchParams.get('status')??'';
+    const records=await listApprovalSyncRecords(DATA,readJSON);
+    const committed=records.filter(r=>r.phase==='COMMITTED');
+    const filtered=statusFilter==='pending'
+      ? committed.filter(r=>r.sync_status==='PENDING'||r.sync_status==='FAILED')
+      : (statusFilter ? committed.filter(r=>r.sync_status===statusFilter) : committed);
+    return send(res,{items:filtered,summary:summarizeApprovalSync(records)});
+  }
+  if(path==='/api/approval/sync'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString());
+    const id=sanitizeApprovalId(data.approval_id);
+    const existing=await readApprovalSyncRecord(DATA,id,readJSON);
+    if(!existing)return send(res,{error:'同期レコードが見つかりません: '+id},404);
+    const nextStatus=data.sync_status??existing.sync_status;
+    if(!['PENDING','DONE','FAILED'].includes(nextStatus))throw new Error('sync_status が不正です: '+nextStatus);
+    const merged={
+      ...existing,
+      sync_status:nextStatus,
+      completed_steps:Array.isArray(data.completed_steps)?Array.from(new Set(data.completed_steps.map(String))):existing.completed_steps??[],
+      sync_attempts:data.sync_attempts!==undefined?Number(data.sync_attempts):Number(existing.sync_attempts??0),
+      last_error:data.last_error!==undefined?data.last_error:existing.last_error??null,
+      gemma4_state_result:data.gemma4_state_result!==undefined?data.gemma4_state_result:existing.gemma4_state_result??null,
+      synced_at:nextStatus==='DONE'?(data.synced_at??new Date().toISOString()):existing.synced_at??null,
+      updated_at:new Date().toISOString(),
+    };
+    await writeApprovalSyncRecord(DATA,merged,atomicJSON);
+    return send(res,{record:merged,summary:summarizeApprovalSync(await listApprovalSyncRecords(DATA,readJSON))});
+  }
+  if(path==='/api/approval/approve'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const actor=data.actor==='appsheet'?'appsheet':'studio';
+    const reqApprovalId=data.approval_id?String(data.approval_id).trim():null;
+    const reqExpectedVersion=data.expected_version?String(data.expected_version).trim():null;
+    const allowEdited=Boolean(data.allow_edited_draft);
+    const [savedDraft,pendingRaw,records,currentHead,currentMaster]=await Promise.all([
+      readWorkingDraft(),
+      readPendingApproval(DATA,readJSON),
+      listApprovalSyncRecords(DATA,readJSON),
+      readJSON(join(DATA,'head.json')),
+      readJSON(MASTER),
+    ]);
+    if(!savedDraft){
+      const match=findMatchingCommittedSync(records,{approvalId:reqApprovalId,expectedVersion:reqExpectedVersion,headId:currentHead?.id});
+      if(match){
+        if(match.decision==='APPROVED'){
+          await clearPendingApprovalFiles(DATA);
+          const next=await state();
+          return send(res,{
+            ...next,
+            approved:true,
+            idempotent:true,
+            already_approved:true,
+            approval_id:match.approval_id,
+            revision_id:match.revision_id,
+            draft_version:match.approved_draft_version,
+            staged_draft_version:match.staged_draft_version,
+            edited_after_stage:Boolean(match.edited_after_stage),
+            sync_status:match.sync_status,
+            draft_cleared:true,
+          });
+        }
+        throw draftConflict(`Working Draft (approval_id=${match.approval_id}) は既に却下済みのため承認できません。`,'DRAFT_ALREADY_REJECTED');
+      }
+      throw draftConflict('承認待ちの Working Draft が見つかりません。');
+    }
+    if(!pendingRaw){
+      throw draftConflict('承認待ちメタデータが存在しない通常Draftです。通常のコミットを使用してください。');
+    }
+    if(reqApprovalId&&pendingRaw.approval_id&&reqApprovalId!==pendingRaw.approval_id){
+      throw draftConflict(`承認対象IDが一致しません (expected=${reqApprovalId}, actual=${pendingRaw.approval_id})`);
+    }
+    const base=sourceBase(currentMaster,currentHead);
+    if(!sameDraftBase(savedDraft,base)){
+      throw draftConflict('正本が先に更新されたため Working Draft を確定できません。');
+    }
+    const effectiveExpected=reqExpectedVersion??(allowEdited?savedDraft.version:pendingRaw.staged_draft_version);
+    if(effectiveExpected&&effectiveExpected!==savedDraft.version){
+      throw draftConflict(`承認対象の Working Draft バージョンが一致しません (expected=${effectiveExpected}, actual=${savedDraft.version})。最新版を確認してから承認してください。`);
+    }
+    const editedAfterStage=Boolean(pendingRaw.staged_draft_version&&savedDraft.version!==pendingRaw.staged_draft_version);
+    if(editedAfterStage&&!allowEdited){
+      throw draftConflict('PC Studio で承認前 Draft が修正されています。修正後の最新版を確認してから承認してください。');
+    }
+    validateMaster(savedDraft.master);
+    for(const page of savedDraft.master.pages)for(const p of page.panels)for(const file of [p.asset?.file,p.background?.file,...(p.layers??[]).map(layer=>layer.asset),...(p.sfx??[]).map(item=>item.image)].filter(Boolean))if(!existsSync(join(BUILD,'assets',basename(file))))throw new Error('素材が見つかりません: '+file);
+    await validateMasterReferenceFiles(savedDraft.master,PROJECT);
+    if(currentMaster&&hash(savedDraft.master)===hash(currentMaster)){
+      throw new Error('正本に変更がありません');
+    }
+
+    const approvalId=sanitizeApprovalId(pendingRaw.approval_id||pendingRaw.request_id||savedDraft.version);
+    const expectedRevisionId=hash({master:savedDraft.master,parent:currentHead?.id,approvalId,salt:randomUUID()}).slice(0,12);
+    const commitMessage=String(data.message||pendingRaw.commit_message||`Working Draft 承認コミット (${actor})`);
+    const mergedEdits=Array.isArray(data.edits)&&data.edits.length>0?data.edits:(Array.isArray(pendingRaw.edits)?pendingRaw.edits:[]);
+    const nowIso=new Date().toISOString();
+    const walRecord={
+      schema_version:APPROVAL_SYNC_SCHEMA,
+      approval_id:approvalId,
+      decision:'APPROVED',
+      phase:'COMMITTING',
+      sync_status:'PENDING',
+      actor,
+      request_id:pendingRaw.request_id||null,
+      action_request_id:data.action_request_id||null,
+      trigger:pendingRaw.trigger||'RUN_GEMMA4',
+      old_head_id:currentHead?.id??null,
+      old_source_hash:currentMaster?hash(currentMaster):null,
+      expected_revision_id:expectedRevisionId,
+      revision_id:null,
+      expected_archive_path:null,
+      archive:null,
+      staged_draft_version:pendingRaw.staged_draft_version||null,
+      approved_draft_version:savedDraft.version,
+      edited_after_stage:editedAfterStage,
+      commit_message:commitMessage,
+      edits:mergedEdits,
+      pending_payload:pendingRaw,
+      completed_steps:[],
+      sync_attempts:0,
+      last_error:null,
+      created_at:nowIso,
+      committed_at:null,
+      updated_at:nowIso,
+    };
+    await writeApprovalSyncRecord(DATA,walRecord,atomicJSON);
+    triggerTestFault('after_wal_committing');
+
+    const revision=await createRevision(savedDraft.master,commitMessage,null,mergedEdits,{revisionId:expectedRevisionId,faultHook:triggerTestFault});
+    const committedRecord={
+      ...walRecord,
+      phase:'COMMITTED',
+      sync_status:'PENDING',
+      revision_id:revision.id,
+      committed_at:revision.created_at,
+      updated_at:new Date().toISOString(),
+    };
+    await writeApprovalSyncRecord(DATA,committedRecord,atomicJSON);
+    triggerTestFault('after_wal_committed');
+
+    await unlink(WORKING_DRAFT).catch(()=>{});
+    triggerTestFault('after_draft_deleted');
+    await clearPendingApprovalFiles(DATA);
+    triggerTestFault('after_pending_deleted');
+
+    const next=await state();
+    return send(res,{
+      ...next,
+      approved:true,
+      idempotent:false,
+      already_approved:false,
+      approval_id:approvalId,
+      revision_id:revision.id,
+      draft_version:savedDraft.version,
+      staged_draft_version:pendingRaw.staged_draft_version||null,
+      edited_after_stage:editedAfterStage,
+      sync_status:'PENDING',
+      draft_cleared:true,
+    });
+  }
+  if(path==='/api/approval/reject'&&req.method==='POST'){
+    const data=JSON.parse((await body(req)).toString()||'{}');
+    const actor=data.actor==='appsheet'?'appsheet':'studio';
+    const reqApprovalId=data.approval_id?String(data.approval_id).trim():null;
+    const reqExpectedVersion=data.expected_version?String(data.expected_version).trim():null;
+    const [savedDraft,pendingRaw,records,currentHead]=await Promise.all([
+      readWorkingDraft(),
+      readPendingApproval(DATA,readJSON),
+      listApprovalSyncRecords(DATA,readJSON),
+      readJSON(join(DATA,'head.json')),
+    ]);
+    if(!savedDraft){
+      const match=findMatchingCommittedSync(records,{approvalId:reqApprovalId,expectedVersion:reqExpectedVersion,headId:currentHead?.id});
+      if(match){
+        if(match.decision==='REJECTED'){
+          await clearPendingApprovalFiles(DATA);
+          const next=await state();
+          return send(res,{
+            ...next,
+            rejected:true,
+            idempotent:true,
+            already_rejected:true,
+            archived:false,
+            archive:match.archive||null,
+            approval_id:match.approval_id,
+            draft_version:match.approved_draft_version,
+            sync_status:match.sync_status,
+          });
+        }
+        throw draftConflict(`Working Draft (approval_id=${match.approval_id}) は既に承認済みのため却下できません。`,'DRAFT_ALREADY_APPROVED');
+      }
+      await clearPendingApprovalFiles(DATA);
+      const next=await state();
+      return send(res,{...next,rejected:true,idempotent:true,archived:false,archive:null,approval_id:reqApprovalId,draft_version:null,sync_status:'DONE'});
+    }
+    if(!pendingRaw){
+      throw draftConflict('承認待ちメタデータが存在しない通常Draftです。通常の退避を使用してください。');
+    }
+    if(reqApprovalId&&pendingRaw.approval_id&&reqApprovalId!==pendingRaw.approval_id){
+      throw draftConflict(`却下対象IDが一致しません (expected=${reqApprovalId}, actual=${pendingRaw.approval_id})`);
+    }
+    if(reqExpectedVersion&&reqExpectedVersion!==savedDraft.version){
+      throw draftConflict(`却下対象の Working Draft バージョンが一致しません (expected=${reqExpectedVersion}, actual=${savedDraft.version})`);
+    }
+    const approvalId=sanitizeApprovalId(pendingRaw.approval_id||pendingRaw.request_id||savedDraft.version);
+    const archiveDir=join(DATA,'working-drafts');
+    const archiveFile=join(archiveDir,`${savedDraft.version}-${approvalId}.json`);
+    const archiveRel=rel(archiveFile);
+    const nowIso=new Date().toISOString();
+    const walRecord={
+      schema_version:APPROVAL_SYNC_SCHEMA,
+      approval_id:approvalId,
+      decision:'REJECTED',
+      phase:'COMMITTING',
+      sync_status:'PENDING',
+      actor,
+      request_id:pendingRaw.request_id||null,
+      action_request_id:data.action_request_id||null,
+      trigger:pendingRaw.trigger||'RUN_GEMMA4',
+      old_head_id:currentHead?.id??null,
+      old_source_hash:null,
+      expected_revision_id:null,
+      revision_id:null,
+      expected_archive_path:archiveRel,
+      archive:null,
+      staged_draft_version:pendingRaw.staged_draft_version||null,
+      approved_draft_version:savedDraft.version,
+      edited_after_stage:Boolean(pendingRaw.staged_draft_version&&savedDraft.version!==pendingRaw.staged_draft_version),
+      commit_message:null,
+      edits:[],
+      pending_payload:pendingRaw,
+      completed_steps:[],
+      sync_attempts:0,
+      last_error:null,
+      created_at:nowIso,
+      committed_at:null,
+      updated_at:nowIso,
+    };
+    await writeApprovalSyncRecord(DATA,walRecord,atomicJSON);
+    triggerTestFault('after_reject_wal_committing');
+
+    await mkdir(archiveDir,{recursive:true});
+    await rename(WORKING_DRAFT,archiveFile);
+    triggerTestFault('after_reject_archive');
+
+    const committedRecord={
+      ...walRecord,
+      phase:'COMMITTED',
+      sync_status:'PENDING',
+      archive:archiveRel,
+      committed_at:new Date().toISOString(),
+      updated_at:new Date().toISOString(),
+    };
+    await writeApprovalSyncRecord(DATA,committedRecord,atomicJSON);
+    triggerTestFault('after_reject_wal_committed');
+
+    await clearPendingApprovalFiles(DATA);
+    triggerTestFault('after_reject_pending_deleted');
+
+    const next=await state();
+    return send(res,{
+      ...next,
+      rejected:true,
+      idempotent:false,
+      already_rejected:false,
+      archived:true,
+      archive:archiveRel,
+      approval_id:approvalId,
+      draft_version:savedDraft.version,
+      sync_status:'PENDING',
+    });
   }
   if(path==='/api/transcribe'&&req.method==='POST'){
     const rawType=String(req.headers['content-type']||'');
@@ -993,6 +1330,10 @@ async function route(req,res){
   if(path==='/api/poses/panels'&&req.method==='GET')return handleGetPosePanels(req,res);
   if(path==='/api/poses/commit'&&req.method==='POST')return handlePoseCommit(req,res);
   if(path==='/api/commit'&&req.method==='POST'){
+    const [existingDraft,pendingRaw]=await Promise.all([readWorkingDraft().catch(()=>null),readPendingApproval(DATA,readJSON)]);
+    if(existingDraft&&pendingRaw){
+      throw draftConflict('AI提案の承認待ち中のため、通常のコミットは使えません。承認操作（/api/approval/approve）から確定してください。','APPROVAL_REQUIRED');
+    }
     const data=JSON.parse((await body(req)).toString());validateMaster(data.master);
     for(const page of data.master.pages)for(const p of page.panels)for(const file of [p.asset?.file,p.background?.file,...(p.layers??[]).map(layer=>layer.asset),...(p.sfx??[]).map(item=>item.image)].filter(Boolean))if(!existsSync(join(BUILD,'assets',basename(file))))throw new Error('素材が見つかりません: '+file);
     await validateMasterReferenceFiles(data.master,PROJECT);
@@ -1161,6 +1502,10 @@ async function route(req,res){
     return send(res,await readJSON(DIFF_REPORT,{generated_at:null,total_edits:0,by_skill:{},panel_frequencies:{}}));
   }
   if(path==='/api/restore'&&req.method==='POST'){
+    const [existingDraft,pendingRaw]=await Promise.all([readWorkingDraft().catch(()=>null),readPendingApproval(DATA,readJSON)]);
+    if(existingDraft&&pendingRaw){
+      throw draftConflict('AI提案の承認待ち中は履歴を復元できません。先に承認または却下してください。','APPROVAL_REQUIRED');
+    }
     const {id}=JSON.parse((await body(req)).toString());if(!/^[a-f0-9]{12}$/.test(id))throw new Error('Revision ID invalid');
     const master=await readJSON(join(DATA,'revisions',id,'master.json'));if(!master)throw new Error('リビジョンがありません');
     await createRevision(master,`復元: ${id}`,await readJSON(join(DATA,'revisions',id,'manifest.json'),{panels:{}}));return send(res,await state());
@@ -1284,6 +1629,16 @@ if(!existsSync(join(DATA,'head.json'))){
   sample.locales??={en:{d001_01:'Hey, Ren.\nCan we talk\nfor a minute?',d001_02:'Of course.\nWhat is it?',d001_03:'I have always…'}};
   await createRevision(sample,'はじめの正本 · 放課後、まだ言えない。');
 }
+await recoverApprovalJournal({
+  projectDir:PROJECT,
+  dataDir:DATA,
+  masterPath:MASTER,
+  workingDraftPath:WORKING_DRAFT,
+  readJSON,
+  atomicJSON,
+  hash,
+  recordEdits,
+});
 await refreshPlan();
 if(!existsSync(join(BUILD,'build_manifest.json'))) {
   console.log('Building first demo…');const head=await readJSON(join(DATA,'head.json'));const result=await runPython(['--mock','--revision',head.id]);
@@ -1294,6 +1649,7 @@ if(!existsSync(join(BUILD,'build_manifest.json'))) {
   }
 }
 const port=Number(process.env.PORT??4173),host=process.env.HOST??'127.0.0.1';
-const server=http.createServer((req,res)=>{scheduleRoute(req,res).catch(error=>{if(error.code==='ENOENT')send(res,{error:'Not found'},404);else send(res,{error:sanitizeText(error.message||'Request failed'),...(error.code==='DRAFT_CONFLICT'?{code:error.code}:{})},error.statusCode??400);});});
+const PASSTHROUGH_ERROR_CODES=new Set(['DRAFT_CONFLICT','APPROVAL_REQUIRED','DRAFT_ALREADY_APPROVED','DRAFT_ALREADY_REJECTED','SYNC_PENDING']);
+const server=http.createServer((req,res)=>{scheduleRoute(req,res).catch(error=>{if(error.code==='ENOENT')send(res,{error:'Not found'},404);else send(res,{error:sanitizeText(error.message||'Request failed'),...(PASSTHROUGH_ERROR_CODES.has(error.code)?{code:error.code}:{})},error.statusCode??400);});});
 server.listen(port,host,()=>console.log(`Manga Gitflow Studio: http://${host}:${server.address().port}\nPython: ${PYTHON}`));
 server.on('error',error=>{console.error(error.message);process.exitCode=1;});

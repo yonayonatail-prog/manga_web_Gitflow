@@ -387,7 +387,7 @@ class Phase4PipelineIntegrationTests(unittest.TestCase):
         self.assertTrue(p1["asset"]["file"].startswith("/assets/worker_p001_01_mio_"))
         char_layers = [l for l in p1["layers"] if l["type"] == "character"]
         self.assertEqual([l["character_id"] for l in char_layers], ["mio", "ren"])
-        self.assertTrue(all(l["locked"] and l["frame_aligned"] for l in char_layers))
+        self.assertTrue(all(l["asset_locked"] and not l["locked"] and l["frame_aligned"] for l in char_layers))
 
         # Provenance saved under .manga/sam_provenance/
         prov_path = Path(res["detail"]["sam_provenance"]["p001_01"])

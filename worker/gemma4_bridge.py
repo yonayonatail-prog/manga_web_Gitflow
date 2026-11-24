@@ -61,6 +61,7 @@ from worker.gemma4_compiler import (
     build_generation_contracts_for_panel,
     compile_v12_output_to_master,
     extract_v12_skill_context,
+    is_layer_asset_locked,
 )
 from worker.sheets_client import (
     SKILL_APPROVED,
@@ -210,6 +211,13 @@ class Gemma4StateStore:
             return state
         return None
 
+    def get_canonical_excerpt(self, scene_id: str) -> Optional[Dict[str, Any]]:
+        rec = self.get_scene_record(scene_id)
+        if not rec:
+            return None
+        excerpt = rec.get("canonical_excerpt")
+        return copy.deepcopy(excerpt) if isinstance(excerpt, dict) else None
+
     def save_scene_state(
         self,
         scene_id: str,
@@ -219,6 +227,8 @@ class Gemma4StateStore:
         last_panel_id: Optional[str] = None,
         revision_id: Optional[str] = None,
         job_id: Optional[str] = None,
+        state_source: str = "gemma4_output",
+        canonical_excerpt: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         data = self._load()
         resolved_last_pid = last_panel_id
@@ -229,6 +239,8 @@ class Gemma4StateStore:
             "last_chunk_id": chunk_id,
             "last_panel_id": resolved_last_pid,
             "next_state": copy.deepcopy(next_state),
+            "state_source": str(state_source or "gemma4_output"),
+            "canonical_excerpt": copy.deepcopy(canonical_excerpt) if isinstance(canonical_excerpt, dict) else None,
             "revision_id": revision_id,
             "job_id": job_id,
             "updated_at": utc_now_iso(),
@@ -236,6 +248,260 @@ class Gemma4StateStore:
         data["scenes"][scene_id] = record
         atomic_write_json(self.state_path, data)
         return copy.deepcopy(record)
+
+
+def extract_narrative_panel_snapshot(
+    master: Dict[str, Any],
+    *,
+    scene_id: Optional[str] = None,
+    panel_ids: Optional[Sequence[str]] = None,
+) -> Dict[str, Dict[str, Any]]:
+    """Extract ONLY narrative/direction fields from master panels (ignoring pure layout/cosmetic fields)."""
+    target_set = {str(p).strip() for p in (panel_ids or ()) if str(p).strip()}
+    out: Dict[str, Dict[str, Any]] = {}
+    for page in master.get("pages") or []:
+        if not isinstance(page, dict):
+            continue
+        if scene_id and not target_set and str(page.get("scene_id") or "") != str(scene_id):
+            continue
+        for panel in page.get("panels") or []:
+            if not isinstance(panel, dict):
+                continue
+            pid = str(panel.get("id") or "").strip()
+            if not pid:
+                continue
+            if target_set and pid not in target_set:
+                continue
+            vis = panel.get("visual") if isinstance(panel.get("visual"), dict) else {}
+            bg = panel.get("background") if isinstance(panel.get("background"), dict) else {}
+            dialogues = [
+                {
+                    "id": str(d.get("id") or ""),
+                    "speaker": str(d.get("speaker") or ""),
+                    "text": str(d.get("text") or ""),
+                    "type": str(d.get("type") or ""),
+                }
+                for d in (panel.get("dialogue") or [])
+                if isinstance(d, dict)
+            ]
+            out[pid] = {
+                "id": pid,
+                "no_figures": bool(panel.get("no_figures", False)),
+                "direction": str(panel.get("direction") or ""),
+                "direction_note": str(panel.get("direction_note") or ""),
+                "direction_request": str(panel.get("direction_request") or ""),
+                "character_ids": [str(c) for c in (panel.get("character_ids") or []) if str(c).strip()],
+                "visual": {
+                    "character": str(vis.get("character") or ""),
+                    "shot": str(vis.get("shot") or ""),
+                    "pose": str(vis.get("pose") or ""),
+                    "expression": str(vis.get("expression") or ""),
+                    "prompt": str(vis.get("prompt") or ""),
+                },
+                "background_prompt": str(bg.get("prompt") or ""),
+                "layer_prompts": copy.deepcopy(panel.get("layer_prompts") or {}),
+                "dialogue": dialogues,
+            }
+    return out
+
+
+def classify_master_edit_scope(
+    staged_narrative_snapshot: Optional[Dict[str, Dict[str, Any]]],
+    approved_master: Dict[str, Any],
+    *,
+    scene_id: Optional[str] = None,
+    panel_ids: Optional[Sequence[str]] = None,
+) -> Dict[str, Any]:
+    """Classify whether PC edits touched narrative/direction fields vs layout/cosmetic fields only."""
+    approved_snap = extract_narrative_panel_snapshot(
+        approved_master, scene_id=scene_id, panel_ids=panel_ids
+    )
+    if not isinstance(staged_narrative_snapshot, dict) or not staged_narrative_snapshot:
+        return {
+            "narrative_changed": True,
+            "changed_panel_ids": sorted(approved_snap.keys()),
+            "changed_fields": ["snapshot_unavailable"],
+        }
+
+    changed_panels: List[str] = []
+    changed_fields: List[str] = []
+    all_pids = sorted(set(staged_narrative_snapshot.keys()) | set(approved_snap.keys()))
+    for pid in all_pids:
+        before = staged_narrative_snapshot.get(pid)
+        after = approved_snap.get(pid)
+        if before is None or after is None:
+            changed_panels.append(pid)
+            changed_fields.append(f"{pid}:panel_set_changed")
+            continue
+        panel_diff = False
+        for key in sorted(set(before.keys()) | set(after.keys())):
+            if before.get(key) != after.get(key):
+                panel_diff = True
+                changed_fields.append(f"{pid}.{key}")
+        if panel_diff:
+            changed_panels.append(pid)
+
+    return {
+        "narrative_changed": bool(changed_panels),
+        "changed_panel_ids": changed_panels,
+        "changed_fields": changed_fields,
+    }
+
+
+def extract_canonical_scene_excerpt(
+    master: Dict[str, Any],
+    *,
+    scene_id: Optional[str] = None,
+    panel_ids: Optional[Sequence[str]] = None,
+    revision_id: Optional[str] = None,
+    max_panels: int = 3,
+) -> Dict[str, Any]:
+    """Extract strictly factual panel records verbatim from committed canonical master (zero fabrication)."""
+    target_set = {str(p).strip() for p in (panel_ids or ()) if str(p).strip()}
+    matched: List[Dict[str, Any]] = []
+    for page in master.get("pages") or []:
+        if not isinstance(page, dict):
+            continue
+        if scene_id and not target_set and str(page.get("scene_id") or "") != str(scene_id):
+            continue
+        for panel in page.get("panels") or []:
+            if not isinstance(panel, dict):
+                continue
+            pid = str(panel.get("id") or "").strip()
+            if not pid:
+                continue
+            if target_set and pid not in target_set:
+                continue
+            vis = panel.get("visual") if isinstance(panel.get("visual"), dict) else {}
+            cids: List[str] = []
+            for raw_cid in panel.get("character_ids") or []:
+                c = str(raw_cid or "").strip()
+                if c and c not in cids:
+                    cids.append(c)
+            vc = str(vis.get("character") or "").strip()
+            if vc and vc not in cids and not panel.get("no_figures"):
+                cids.append(vc)
+            entry: Dict[str, Any] = {
+                "panel_id": pid,
+                "character_ids": cids,
+            }
+            direction = str(panel.get("direction") or "").strip()
+            if direction:
+                entry["direction"] = direction[:300]
+            pose = str(vis.get("pose") or "").strip()
+            if pose:
+                entry["pose"] = pose[:200]
+            expression = str(vis.get("expression") or "").strip()
+            if expression:
+                entry["expression"] = expression[:200]
+            dialogues = [
+                {"speaker": str(d.get("speaker") or "").strip(), "text": str(d.get("text") or "").strip()[:200]}
+                for d in (panel.get("dialogue") or [])
+                if isinstance(d, dict) and str(d.get("text") or "").strip()
+            ]
+            if dialogues:
+                entry["dialogues"] = dialogues
+            matched.append(entry)
+    tail = matched[-max(1, int(max_panels)) :] if matched else []
+    return {
+        "scene_id": scene_id,
+        "revision_id": revision_id,
+        "last_panel_id": tail[-1]["panel_id"] if tail else None,
+        "panels": tail,
+    }
+
+
+def format_canonical_excerpt_lines(excerpt: Dict[str, Any], *, max_lines: int = 3, max_chars: int = 500) -> str:
+    """Format strictly verbatim lines from a canonical master excerpt without adding invented details."""
+    lines: List[str] = []
+    for p in (excerpt.get("panels") or [])[-max_lines:]:
+        parts: List[str] = [str(p.get("panel_id") or "")]
+        if p.get("character_ids"):
+            parts.append("登場:" + ",".join(p["character_ids"]))
+        if p.get("direction"):
+            parts.append(p["direction"])
+        if p.get("pose"):
+            parts.append("ポーズ:" + p["pose"])
+        if p.get("expression"):
+            parts.append("表情:" + p["expression"])
+        dlgs = p.get("dialogues") or []
+        if dlgs:
+            dlg_text = " / ".join(f"{d['speaker']}「{d['text']}」" for d in dlgs[:2])
+            parts.append(dlg_text)
+        line = " | ".join(part for part in parts if part).replace("\n", " ").strip()
+        if line:
+            lines.append(line[:160])
+    joined = "\n".join(lines[:max_lines]).strip()
+    return joined[:max_chars]
+
+
+def reconcile_gemma4_state_after_human_edit(
+    *,
+    staged_narrative_snapshot: Optional[Dict[str, Dict[str, Any]]],
+    approved_master: Dict[str, Any],
+    staged_next_state: Any,
+    edited_after_stage: bool,
+    scene_id: str,
+    panel_ids: Optional[Sequence[str]] = None,
+    revision_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Reconcile persisted Gemma 4 `next_state` with zero fabrication when PC edited a pending draft.
+
+    Contract:
+    - Unedited draft -> persist `staged_next_state` as-is (`gemma4_output`).
+    - PC edited layout/cosmetic fields ONLY -> preserve `staged_next_state` (`preserved_layout_only_edit`).
+    - PC edited narrative/direction/dialogue/characters:
+      - v1.2 (string summary): rebuild strictly verbatim <=3-line summary from committed canonical master
+        (`rebuilt_from_master`). Never invents facts absent from `approved_master`.
+      - v1.0 (structured `narrative_state` dict): NEVER fabricate `position` (`spatial_slot`),
+        `outfit_state`, `props_held`, `gaze_target`, `emotion`, or `open_tensions`. Reset `next_state` to
+        `None` (valid per `gemma4_input.schema.json`) and store verbatim `canonical_excerpt` from committed
+        master (`canonical_master_only`) so the next chunk grounds itself strictly in canonical master.
+    """
+    excerpt = extract_canonical_scene_excerpt(
+        approved_master, scene_id=scene_id, panel_ids=panel_ids, revision_id=revision_id
+    )
+    if not edited_after_stage:
+        return {
+            "next_state": copy.deepcopy(staged_next_state),
+            "state_source": "gemma4_output",
+            "narrative_changed": False,
+            "changed_fields": [],
+            "canonical_excerpt": excerpt,
+        }
+
+    scope = classify_master_edit_scope(
+        staged_narrative_snapshot, approved_master, scene_id=scene_id, panel_ids=panel_ids
+    )
+    if not scope["narrative_changed"]:
+        return {
+            "next_state": copy.deepcopy(staged_next_state),
+            "state_source": "preserved_layout_only_edit",
+            "narrative_changed": False,
+            "changed_fields": [],
+            "canonical_excerpt": excerpt,
+        }
+
+    if isinstance(staged_next_state, str):
+        factual_summary = format_canonical_excerpt_lines(excerpt, max_lines=3, max_chars=500)
+        return {
+            "next_state": factual_summary if factual_summary else None,
+            "state_source": "rebuilt_from_master" if factual_summary else "canonical_master_only",
+            "narrative_changed": True,
+            "changed_fields": scope["changed_fields"],
+            "canonical_excerpt": excerpt,
+        }
+
+    # Structured v1.0 narrative_state requires enum spatial_slot & non-empty outfit/gaze fields that do not
+    # exist in canonical master. To guarantee zero fabrication, clear structured next_state to None and pass
+    # verbatim canonical_excerpt as factual context on the next chunk.
+    return {
+        "next_state": None,
+        "state_source": "canonical_master_only",
+        "narrative_changed": True,
+        "changed_fields": scope["changed_fields"],
+        "canonical_excerpt": excerpt,
+    }
 
 
 def extract_skill_context(
@@ -1096,6 +1362,7 @@ def apply_gemma4_output_to_master(
                         },
                         "clip": "panel",
                         "locked": False,
+                        "asset_locked": False,
                     }
                 # Ensure layer IDs stay unique within panel
                 if idx == 0:
@@ -1110,12 +1377,12 @@ def apply_gemma4_output_to_master(
             for ex_layer in existing_layers:
                 if (
                     isinstance(ex_layer, dict)
-                    and ex_layer.get("type") == "character"
-                    and ex_layer.get("locked") is True
-                    and ex_layer.get("asset")
+                    and is_layer_asset_locked(panel, ex_layer)
                     and str(ex_layer.get("character_id") or "") not in seen_cids
                 ):
-                    new_char_layers.append(copy.deepcopy(ex_layer))
+                    preserved = copy.deepcopy(ex_layer)
+                    preserved["asset_locked"] = True
+                    new_char_layers.append(preserved)
 
             # Deduplicate layer IDs within panel
             seen_layer_ids: set[str] = set()
@@ -1248,6 +1515,16 @@ def run_gemma4_chunk_pipeline(
     previous_state = (
         gemma4_state_store.get_previous_state(resolved_scene_id) if gemma4_state_store is not None else None
     )
+    effective_beat_summary = beat_summary
+    if previous_state is None and gemma4_state_store is not None:
+        canonical_excerpt = gemma4_state_store.get_canonical_excerpt(resolved_scene_id)
+        if canonical_excerpt and canonical_excerpt.get("panels"):
+            excerpt_text = format_canonical_excerpt_lines(canonical_excerpt, max_lines=3, max_chars=500)
+            if excerpt_text:
+                rev_tag = canonical_excerpt.get("revision_id") or "latest"
+                prefix = f"[直前確定正本 rev={rev_tag}]\n{excerpt_text}"
+                base_summary = str(effective_beat_summary or scene_obj.get("direction") or scene_obj.get("name") or "").strip()
+                effective_beat_summary = (f"{base_summary}\n{prefix}" if base_summary else prefix)[:2000]
 
     input_payload = build_gemma4_input_from_master(
         master=master,
@@ -1258,7 +1535,7 @@ def run_gemma4_chunk_pipeline(
         skill_rows=skill_rows,
         previous_state=previous_state,
         previs_assets=previs_assets,
-        beat_summary=beat_summary,
+        beat_summary=effective_beat_summary,
         direction_intent=direction_intent,
         setting=setting,
         direction_requests=direction_requests,

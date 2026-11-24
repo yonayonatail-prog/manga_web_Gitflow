@@ -20,7 +20,7 @@ import re
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from worker.external_api import ExternalCallDispatcher, make_minimal_rgba_png
-from worker.gemma4_compiler import build_generation_contracts_for_panel
+from worker.gemma4_compiler import build_generation_contracts_for_panel, is_layer_asset_locked
 from worker.mgf_bridge import MgfBridge
 from worker.page_renderer import BasePageRenderer, MockPageRenderer, export_panel_psds
 from worker.runpod_client import build_panel_generation_payload
@@ -163,7 +163,7 @@ def apply_segmented_panel_to_master(
         ex_cid = str(ex_layer.get("character_id") or "").strip()
         if not ex_cid or ex_cid in ordered_merge_cids:
             continue
-        is_locked = bool(ex_layer.get("locked") is True and ex_layer.get("asset"))
+        is_locked = is_layer_asset_locked(panel, ex_layer)
         if is_locked or ex_cid in generated_by_cid:
             ordered_merge_cids.append(ex_cid)
     for cl in uploaded_char_layers:
@@ -177,10 +177,10 @@ def apply_segmented_panel_to_master(
         if (
             not cid_allowed
             and existing_layer is not None
-            and existing_layer.get("locked") is True
-            and existing_layer.get("asset")
+            and is_layer_asset_locked(panel, existing_layer)
         ):
             kept = copy.deepcopy(existing_layer)
+            kept["asset_locked"] = True
             lid = str(kept.get("id") or f"character_{_sanitize_asset_token(cid)}")[:80]
             base_id = lid
             suffix = 2
@@ -194,8 +194,9 @@ def apply_segmented_panel_to_master(
 
         cl = generated_by_cid.get(cid)
         if cl is None:
-            if existing_layer is not None and existing_layer.get("locked") is True and existing_layer.get("asset"):
+            if existing_layer is not None and is_layer_asset_locked(panel, existing_layer):
                 kept = copy.deepcopy(existing_layer)
+                kept["asset_locked"] = True
                 lid = str(kept.get("id") or f"character_{_sanitize_asset_token(cid)}")[:80]
                 used_ids.add(lid)
                 kept["id"] = lid
@@ -224,11 +225,12 @@ def apply_segmented_panel_to_master(
             "id": lid,
             "type": "character",
             "character_id": cid,
-            "source": "manual",
+            "source": "primary" if (existing_layer and existing_layer.get("source") == "primary") else "manual",
             "asset": cl["asset_file"],
             "transform": transform,
             "clip": "panel",
-            "locked": True,
+            "locked": bool((existing_layer or {}).get("locked", False)),
+            "asset_locked": True,
             "frame_aligned": bool(cl.get("frame_aligned", True)),
         }
         if cl.get("has_occlusion"):
@@ -415,7 +417,7 @@ class Phase4PipelineExecutor:
 
             locked_existing_cids: List[str] = []
             for lyr in panel.get("layers") or []:
-                if isinstance(lyr, dict) and lyr.get("type") == "character" and lyr.get("locked") is True and lyr.get("asset"):
+                if isinstance(lyr, dict) and is_layer_asset_locked(panel, lyr):
                     lc = str(lyr.get("character_id") or "").strip()
                     if lc and lc not in locked_existing_cids:
                         locked_existing_cids.append(lc)

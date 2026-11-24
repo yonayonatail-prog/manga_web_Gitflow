@@ -88,6 +88,50 @@ def _sanitize_id(raw: str, fallback: str = "id_01") -> str:
     return cleaned or fallback
 
 
+def is_layer_asset_locked(panel: Dict[str, Any], layer: Dict[str, Any]) -> bool:
+    """Return True if a character layer is protected from AI regeneration.
+
+    Responsibility separation contract (P0.5):
+    - `layer.locked` is strictly the Studio UI position/click-through lock.
+    - `layer.asset_locked` is the AI regeneration protection flag.
+    - Legacy migration fallback: ONLY when `layer.asset_locked` is absent (`None`/missing),
+      existing data with `layer.locked is True` (or primary `panel.asset.locked is True`)
+      and a backing asset is conservatively treated as protected so legacy assets are
+      never silently unlocked on upgrade.
+    """
+    if not isinstance(layer, dict) or layer.get("type") != "character":
+        return False
+    panel_asset = panel.get("asset") if isinstance(panel.get("asset"), dict) else {}
+    has_asset = bool(layer.get("asset")) or (
+        layer.get("source") == "primary" and bool(panel_asset.get("file"))
+    )
+    if not has_asset:
+        return False
+    if "asset_locked" in layer and layer.get("asset_locked") is not None:
+        return bool(layer.get("asset_locked"))
+    if layer.get("source") == "primary" and panel_asset.get("locked") is True:
+        return True
+    return layer.get("locked") is True
+
+
+def migrate_master_layer_locks(master: Dict[str, Any]) -> int:
+    """Explicitly materialize `asset_locked` on character layers lacking it without altering UI `locked`."""
+    migrated = 0
+    for page in master.get("pages") or []:
+        if not isinstance(page, dict):
+            continue
+        for panel in page.get("panels") or []:
+            if not isinstance(panel, dict) or not isinstance(panel.get("layers"), list):
+                continue
+            for layer in panel["layers"]:
+                if not isinstance(layer, dict) or layer.get("type") != "character":
+                    continue
+                if "asset_locked" not in layer or layer.get("asset_locked") is None:
+                    layer["asset_locked"] = is_layer_asset_locked(panel, layer)
+                    migrated += 1
+    return migrated
+
+
 def _collect_all_master_ids(master: Dict[str, Any]) -> set[str]:
     ids: set[str] = set()
     for c in master.get("characters") or []:
@@ -735,6 +779,7 @@ def compile_v12_output_to_master(
                             },
                             "clip": "panel",
                             "locked": False,
+                            "asset_locked": False,
                         }
                     if idx == 0:
                         layer_obj["source"] = "primary"
@@ -752,12 +797,12 @@ def compile_v12_output_to_master(
                 for ex_layer in existing_layers:
                     if (
                         isinstance(ex_layer, dict)
-                        and ex_layer.get("type") == "character"
-                        and ex_layer.get("locked") is True
-                        and ex_layer.get("asset")
+                        and is_layer_asset_locked(compiled_panel, ex_layer)
                         and str(ex_layer.get("character_id") or "") not in seen_char_cids
                     ):
-                        char_layers.append(copy.deepcopy(ex_layer))
+                        preserved = copy.deepcopy(ex_layer)
+                        preserved["asset_locked"] = True
+                        char_layers.append(preserved)
 
                 seen_lids: set[str] = set()
                 final_layers: List[Dict[str, Any]] = []
@@ -879,7 +924,7 @@ def build_generation_contracts_for_panel(
             panel_asset.get("file") if cid == primary_cid else None
         )
         is_locked = bool(
-            (layer_obj and layer_obj.get("locked") is True and layer_obj.get("asset"))
+            (layer_obj is not None and is_layer_asset_locked(panel, layer_obj))
             or (not existing_char_layers and panel_asset_locked and cid == primary_cid)
         )
         return layer_id, existing_asset, is_locked
@@ -918,7 +963,7 @@ def build_generation_contracts_for_panel(
             panel_locked = bool(
                 panel_asset_locked
                 and all(
-                    bool(existing_char_layers.get(c, {}).get("locked") is True and existing_char_layers.get(c, {}).get("asset"))
+                    is_layer_asset_locked(panel, existing_char_layers.get(c) or {})
                     for c in all_cids
                 )
             )
